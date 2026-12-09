@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
+// Phiên bản 1.1.1 — 09/12/2026 — MUA bật đáy mặc định TẮT (đang nghiên cứu); lệnh đóng nhanh vẫn hiện khung màu rủi ro/mục tiêu (rộng ít nhất 3 nến).
 // Phiên bản 1.1.0 — 09/12/2026 — thêm tín hiệu MUA bật đáy (Williams VIX Fix + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc, ghi kèm mẫu nến.
 // Phiên bản 1.0.1 — 09/12/2026 — cổ phiếu VN báo MUA và BÁN như sàn quốc tế (nhãn "BÁN").
 // Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
@@ -25,7 +26,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.1.0", shorttitle = "secPhan v1.1.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.1.1", shorttitle = "secPhan v1.1.1", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -49,7 +50,7 @@ minScore     = input.int(60, "Điểm setup tối thiểu (0-100)", minval = 0, 
 cooldownBars = input.int(3, "Số nến nghỉ giữa 2 tín hiệu", minval = 0, group = grpE, tooltip = "Tránh vào lệnh dồn dập ngay sau lệnh vừa đóng.", display = display.none)
 useDmi       = input.bool(true, "Lọc hướng DMI", group = grpE, tooltip = "Quy tắc hướng DMI (Wilder; Schaap, ADXcellence): chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI. Kiểm thử vàng 08/12/2026: cải thiện kết quả ở khung 15 phút và 1 giờ (2 năm dữ liệu, cả 3 giai đoạn), không giúp ở khung 5 phút.", display = display.none)
 sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự động", "Cho phép", "Không"], group = grpE, tooltip = "Tự động/Cho phép (mặc định): mọi mã, kể cả cổ phiếu Việt Nam, đều báo cả MUA và BÁN như sàn quốc tế. Không: chỉ báo MUA.", display = display.none)
-bounceOn     = input.bool(true, "MUA bật đáy (VIX Fix + khối lượng)", group = grpE, tooltip = "Tín hiệu MUA thứ hai, nhãn xanh ngọc, bắt nhịp bật từ đáy mà tín hiệu theo xu hướng bỏ lỡ: Williams VIX Fix (đo mức hoảng loạn: giá thấp nhất so với giá đóng cao nhất 22 nến) vừa hết vùng cao (trên dải Bollinger 20 nến hoặc trên 85% mức cao nhất 50 nến) + nến đóng cao hơn nến trước + khối lượng nến này hoặc nến trước ≥ mức bên dưới × trung bình 20 nến. Nhãn ghi kèm mẫu nến nếu có (nhấn chìm, búa, sao mai). Kiểm thử 09/12/2026 (VN 30 mã khung ngày, crypto, vàng H4): dương ở cả 4 thị trường, VN +0,20R/lệnh, nhưng âm ở vài năm. SL/TP như tín hiệu thường.", display = display.none)
+bounceOn     = input.bool(false, "MUA bật đáy (VIX Fix + khối lượng)", group = grpE, tooltip = "Mặc định TẮT (đang nghiên cứu). Tín hiệu MUA thứ hai, nhãn xanh ngọc, bắt nhịp bật từ đáy mà tín hiệu theo xu hướng bỏ lỡ: Williams VIX Fix (đo mức hoảng loạn: giá thấp nhất so với giá đóng cao nhất 22 nến) vừa hết vùng cao (trên dải Bollinger 20 nến hoặc trên 85% mức cao nhất 50 nến) + nến đóng cao hơn nến trước + khối lượng nến này hoặc nến trước ≥ mức bên dưới × trung bình 20 nến. Nhãn ghi kèm mẫu nến nếu có (nhấn chìm, búa, sao mai). Kiểm thử 09/12/2026 (VN 30 mã khung ngày, crypto, vàng H4): dương ở cả 4 thị trường, VN +0,20R/lệnh, nhưng âm ở vài năm. SL/TP như tín hiệu thường.", display = display.none)
 bounceVolX   = input.float(1.5, "MUA bật đáy: khối lượng tối thiểu (x TB 20 nến)", minval = 0, step = 0.1, group = grpE, tooltip = "0 = không xét khối lượng (kiểm thử kém hơn). Mã không có dữ liệu khối lượng thì không báo.", display = display.none)
 vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN không vướng T+2.", display = display.none)
 
@@ -522,7 +523,7 @@ if doClose
     for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
         line.set_x2(l, bar_index)
     for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
-        box.set_right(b, bar_index)
+        box.set_right(b, math.max(bar_index, startBar + 3))   // lệnh đóng nhanh vẫn giữ khung màu rộng ít nhất 3 nến để nhìn thấy
     // Lệnh đã đóng: gom SL, giá vào, TP1-TP4 vào MỘT nhãn xám nhiều dòng (xếp theo giá, ghi đã chạm/chưa chạm)
     // để khung nào cũng đọc được: không chồng chữ ở khung nhỏ (5m), không bị đẩy ra ngoài khung nhìn ở khung 15m/30m.
     label.delete(lbE)
@@ -1034,7 +1035,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.1.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.1.1", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1126,4 +1127,4 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.1.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.1.1 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")

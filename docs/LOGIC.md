@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v1.1.0 (09/12/2026, tiếp nối secPhan 2.8.9).
+Phiên bản: v1.1.1 (09/12/2026, tiếp nối secPhan 2.8.9).
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |
@@ -35,7 +35,7 @@ Phiên bản: v1.1.0 (09/12/2026, tiếp nối secPhan 2.8.9).
 - Williams VIX Fix: `wvf = (highest(close, 22) − low) / highest(close, 22) × 100`. Vùng hoảng loạn: `wvf ≥ SMA20(wvf) + 2 × độ lệch chuẩn 20 (tổng thể)` hoặc `wvf ≥ 0,85 × highest(wvf, 50)`.
 - Điều kiện: nến trước trong vùng hoảng loạn, nến tín hiệu đã ra khỏi vùng, `close > close[1]`, và `max(vol/SMA20(vol)[1], vol[1]/SMA20(vol)[2]) ≥ 1,5` (0 = không xét). MT5 dùng tick volume.
 - Chỉ xét khi không có MUA/BÁN theo xu hướng trên cùng nến; vẫn qua bộ lọc chung (một lệnh một lúc, nghỉ 3 nến, phiên, lỗ ngày, rủi ro). SL/TP như mục 4.
-- Mặc định: TradingView BẬT, MT5 TẮT (chờ chạy thử demo). Nhãn TradingView ghi mẫu nến nếu có (nhấn chìm, búa + xác nhận, sao mai), chỉ để tham khảo.
+- Mặc định: TẮT ở cả TradingView và MT5 (từ v1.1.1, người dùng chốt: còn nghiên cứu). Nhãn TradingView ghi mẫu nến nếu có (nhấn chìm, búa + xác nhận, sao mai), chỉ để tham khảo.
 - Kiểm thử 09/12/2026 (mô phỏng, phí đã trừ): VN 30 mã khung ngày +0,20R/lệnh (402 lệnh), crypto D +0,17R, crypto H4 +0,06R, vàng (PAXG) H4 +0,14R; VN âm năm 2019, 2022, 2026.
 
 ## 3. Điểm setup (0–100)
