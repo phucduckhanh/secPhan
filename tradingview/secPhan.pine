@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.1 — 09/12/2026 — MUA bật đáy mặc định TẮT (đang nghiên cứu); lệnh đóng nhanh vẫn hiện khung màu rủi ro/mục tiêu (rộng ít nhất 3 nến).
+// Phiên bản 1.1.1 — 09/12/2026 — MUA bật đáy mặc định TẮT (đang nghiên cứu); lệnh cũ còn nhãn thì còn khung màu rủi ro/mục tiêu (xoá trọn từng lệnh cũ), lệnh đóng nhanh khung rộng ít nhất 3 nến.
 // Phiên bản 1.1.0 — 09/12/2026 — thêm tín hiệu MUA bật đáy (Williams VIX Fix + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc, ghi kèm mẫu nến.
 // Phiên bản 1.0.1 — 09/12/2026 — cổ phiếu VN báo MUA và BÁN như sàn quốc tế (nhãn "BÁN").
 // Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
@@ -342,6 +342,14 @@ var label lb4  = na
 var array<line>  histLines  = array.new<line>()
 var array<box>   histBoxes  = array.new<box>()
 var array<label> histLabels = array.new<label>()
+var array<int>   tLbN       = array.new<int>()   // số nhãn của từng lệnh (để xoá cả lệnh cũ một lượt: nhãn, khung màu, đường)
+var array<int>   tMkN       = array.new<int>()   // số mũi tên của từng lệnh
+f_cntLb() =>
+    if array.size(tLbN) > 0
+        array.set(tLbN, array.size(tLbN) - 1, array.last(tLbN) + 1)
+f_cntMk() =>
+    if array.size(tMkN) > 0
+        array.set(tMkN, array.size(tMkN) - 1, array.last(tMkN) + 1)
 var array<label> histSkip   = array.new<label>()
 
 dayVN = dayofmonth(time, TZ)
@@ -488,7 +496,9 @@ if tpTxt != ""
     for k = 0 to array.size(tpPx) - 1
         [tpLb, tpLn] = f_mark(bar_index, array.get(tpPx, k), -dirNow, array.get(tpTx, k), cTP, array.get(tpTx, k) + "\nSL hiện tại " + fmtP(sl), true, -4, 0.0)
         array.push(histLabels, tpLb)
+        f_cntLb()
         array.push(markLines, tpLn)
+        f_cntMk()
         if str.startswith(array.get(tpTx, k), "TP1")
             mkTp1 := tpLb
     flashBar := bar_index
@@ -512,7 +522,9 @@ if doClose
         if stage == 0
             [resLb, resLn] = f_mark(bar_index, sl, dir, "SL " + fmtP(sl), cSL, resTip, true, -4, 1.8)
             array.push(histLabels, resLb)
+            f_cntLb()
             array.push(markLines, resLn)
+            f_cntMk()
         else if stage == 1
             label.set_text(mkEntry, label.get_text(mkEntry) + "  ·  SL về hoà vốn, đóng hết")
             label.set_tooltip(mkEntry, resTip)
@@ -609,7 +621,11 @@ if (buySig or sellSig or bounceSig) and not showHist
         label.delete(array.shift(histSkip))
     while array.size(skipLines) > 0
         line.delete(array.shift(skipLines))
+    array.clear(tLbN)
+    array.clear(tMkN)
 if buySig or sellSig or bounceSig
+    array.push(tLbN, 0)
+    array.push(tMkN, 0)
     dir := buySig or bounceSig ? 1 : -1
     isBounce := bounceSig
     float rawSL = dir == 1 ? swingLo - slBufAtr * atr : swingHi + slBufAtr * atr
@@ -689,22 +705,32 @@ if buySig or sellSig or bounceSig
         label.set_textcolor(sigLb, cText)
     line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSell)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
     array.push(markLines, sigLn)
+    f_cntMk()
     warned := false
     mkEntry := sigLb
     mkEntryLn := sigLn
     mkTp1 := na
     array.push(histLabels, sigLb)
+    f_cntLb()
     alert("secPhan: " + side + " " + syminfo.ticker + " " + fmtP(entry) + " | SL " + fmtP(sl) + " | TP1 " + fmtP(t1) + " | TP2 " + fmtP(t2) + " | Điểm " + str.tostring(sc) + " | " + lotTxt, alert.freq_once_per_bar_close)
 
-// Chỉ giữ hình vẽ của vài lệnh gần nhất cho đỡ rối
-while array.size(histLines) > keepN * 6
-    line.delete(array.shift(histLines))
-while array.size(histBoxes) > keepN * 5
-    box.delete(array.shift(histBoxes))
-while array.size(histLabels) > keepN * 7
-    label.delete(array.shift(histLabels))
-while array.size(markLines) > keepN * 6
-    line.delete(array.shift(markLines))
+// Chỉ giữ hình vẽ của vài lệnh gần nhất cho đỡ rối: xoá trọn từng lệnh cũ (nhãn, mũi tên, khung màu, đường) để lệnh nào còn nhãn thì còn khung màu
+while array.size(tLbN) > keepN
+    int nLb = array.shift(tLbN)
+    int nMk = array.shift(tMkN)
+    for q = 1 to nLb
+        if array.size(histLabels) > 0
+            label.delete(array.shift(histLabels))
+    for q = 1 to nMk
+        if array.size(markLines) > 0
+            line.delete(array.shift(markLines))
+    for q = 1 to 6
+        if array.size(histLines) > 0
+            line.delete(array.shift(histLines))
+    if showZones
+        for q = 1 to 5
+            if array.size(histBoxes) > 0
+                box.delete(array.shift(histBoxes))
 while array.size(histSkip) > keepN * 3
     label.delete(array.shift(histSkip))
 while array.size(skipLines) > keepN * 3
@@ -727,6 +753,7 @@ if dir != 0 and stage >= 1 and stage < 4 and barstate.isconfirmed and not warned
         string why = (revE ? "đóng qua EMA" + str.tostring(emaFastLen) + " " : "") + (revK ? "nến ngược mạnh " : "") + (revD ? "DMI đổi chiều" : "")
         wLb = label.new(bar_index, na, "⚠ đảo chiều", yloc = dir == 1 ? yloc.abovebar : yloc.belowbar, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.rgb(255, 152, 0), textcolor = color.white, text_formatting = text.format_bold, size = size.small, tooltip = "Dấu hiệu đảo chiều: " + str.trim(why) + "\nChỉ để tham khảo. Kế hoạch giữ nguyên: SL đã bảo vệ phần còn lại.", force_overlay = true)
         array.push(histLabels, wLb)
+        f_cntLb()
         alert("secPhan: " + syminfo.ticker + " ⚠ dấu hiệu đảo chiều sau TP (" + str.trim(why) + "), kế hoạch giữ nguyên, SL " + fmtP(sl), alert.freq_once_per_bar_close)
 
 // Nền nhấp nháy ở nến chạm TP và nến kế tiếp (thời gian thực: đổi màu mỗi giây theo nhịp giá)
