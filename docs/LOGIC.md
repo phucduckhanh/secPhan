@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v1.0.1 (09/12/2026, tiếp nối secPhan 2.8.9).
+Phiên bản: v1.1.0 (09/12/2026, tiếp nối secPhan 2.8.9).
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |
@@ -30,6 +30,13 @@ Phiên bản: v1.0.1 (09/12/2026, tiếp nối secPhan 2.8.9).
 6. Không có lệnh đang chạy; đã qua > 3 nến kể từ tín hiệu trước; chưa chạm giới hạn lỗ ngày; trong phiên nếu bật lọc phiên (mặc định tắt).
 - BÁN: `highWin ≥ EMA21 − 0,1 ATR`; nến giảm, `close < EMA21`, `close < low[1]`; `EMA21 < EMA50`; `−DI > +DI`. Nếu cùng nến có cả MUA và BÁN thì lấy MUA.
 - Cổ phiếu VN: mặc định báo cả MUA và BÁN như sàn quốc tế (nhãn "BÁN"); lệnh MUA vẫn theo T+2 (chỉ TradingView).
+
+## 2b. MUA bật đáy (từ v1.1.0)
+- Williams VIX Fix: `wvf = (highest(close, 22) − low) / highest(close, 22) × 100`. Vùng hoảng loạn: `wvf ≥ SMA20(wvf) + 2 × độ lệch chuẩn 20 (tổng thể)` hoặc `wvf ≥ 0,85 × highest(wvf, 50)`.
+- Điều kiện: nến trước trong vùng hoảng loạn, nến tín hiệu đã ra khỏi vùng, `close > close[1]`, và `max(vol/SMA20(vol)[1], vol[1]/SMA20(vol)[2]) ≥ 1,5` (0 = không xét). MT5 dùng tick volume.
+- Chỉ xét khi không có MUA/BÁN theo xu hướng trên cùng nến; vẫn qua bộ lọc chung (một lệnh một lúc, nghỉ 3 nến, phiên, lỗ ngày, rủi ro). SL/TP như mục 4.
+- Mặc định: TradingView BẬT, MT5 TẮT (chờ chạy thử demo). Nhãn TradingView ghi mẫu nến nếu có (nhấn chìm, búa + xác nhận, sao mai), chỉ để tham khảo.
+- Kiểm thử 09/12/2026 (mô phỏng, phí đã trừ): VN 30 mã khung ngày +0,20R/lệnh (402 lệnh), crypto D +0,17R, crypto H4 +0,06R, vàng (PAXG) H4 +0,14R; VN âm năm 2019, 2022, 2026.
 
 ## 3. Điểm setup (0–100)
 | Thành phần | Điểm |

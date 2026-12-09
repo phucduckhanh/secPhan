@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v1.0.1 - robot MT5                                        |
+//| secPhan v1.1.0 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md, khớp chỉ báo secPhan trên TradingView.  |
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "1.0.1"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "1.01"
+#define SECPHAN_VER "1.1.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "1.10"
 
 #include <Trade/Trade.mqh>
 
@@ -28,6 +28,8 @@ input int    InpMinScore    = 60;    // Điểm setup tối thiểu (0-100)
 input int    InpCooldown    = 3;     // Số nến nghỉ giữa 2 tín hiệu
 input bool   InpUseDmi      = true;  // Lọc hướng DMI
 input bool   InpAllowSell   = true;  // Cho phép BÁN
+input bool   InpBounce      = false; // MUA bật đáy (VIX Fix + khối lượng) - mặc định tắt tới khi chạy thử demo
+input double InpBounceVolX  = 1.5;   // MUA bật đáy: khối lượng tối thiểu (x TB 20 nến, 0 = không xét)
 
 input group "2. SL và TP"
 input int    InpAtrLen      = 14;    // Độ dài ATR
@@ -207,6 +209,8 @@ struct Sig
    double close, open, high, low, prevHigh, prevLow;
    double lowWin, highWin, swingLo, swingHi;
    bool   htfUp, htfDn;
+   bool   bounce;      // MUA bật đáy: VIX Fix hết vùng hoảng loạn + nến tăng + khối lượng
+   double volX;        // khối lượng lớn nhất (nến này / nến trước) so với TB 20 nến
 };
 
 bool BuildSig(Sig &g)
@@ -253,6 +257,29 @@ bool BuildSig(Sig &g)
    g.swingLo = l[k]; g.swingHi = h[k];
    for(int i = k - InpSwingLen + 1; i <= k; i++) { g.swingLo = MathMin(g.swingLo, l[i]); g.swingHi = MathMax(g.swingHi, h[i]); }
 
+   // MUA bật đáy: Williams VIX Fix (22 nến), dải Bollinger 20 nến x2, hoặc 85% mức cao nhất 50 nến
+   g.bounce = false; g.volX = 0;
+   if(k >= 75)
+   {
+      double wvf[];
+      ArrayResize(wvf, n);
+      for(int i = 0; i < n; i++)
+      {
+         double hc22 = c[i];
+         for(int j = MathMax(0, i - 21); j <= i; j++) hc22 = MathMax(hc22, c[j]);
+         wvf[i] = (hc22 - l[i]) / hc22 * 100.0;
+      }
+      bool spNow = WvfSpike(wvf, k), spPrev = WvfSpike(wvf, k - 1);
+      double vAvgNow = 0, vAvgPrev = 0;
+      for(int j = k - 20; j <= k - 1; j++) vAvgNow += (double)r[j].tick_volume;
+      for(int j = k - 21; j <= k - 2; j++) vAvgPrev += (double)r[j].tick_volume;
+      vAvgNow /= 20.0; vAvgPrev /= 20.0;
+      double xNow = vAvgNow > 0 ? (double)r[k].tick_volume / vAvgNow : 0;
+      double xPrev = vAvgPrev > 0 ? (double)r[k - 1].tick_volume / vAvgPrev : 0;
+      g.volX = MathMax(xNow, xPrev);
+      g.bounce = spPrev && !spNow && c[k] > c[k - 1] && (InpBounceVolX <= 0 || g.volX >= InpBounceVolX);
+   }
+
    // Khung lớn: nến khung lớn đã đóng trước nến tín hiệu
    ENUM_TIMEFRAMES htf = HtfTf();
    int sh = iBarShift(_Symbol, htf, r[k].time, false);
@@ -267,6 +294,17 @@ bool BuildSig(Sig &g)
    g.htfDn = hc[hn - 1] < he[hn - 1];
    g.ok = true;
    return true;
+}
+
+bool WvfSpike(const double &w[], int i)
+{
+   double m = 0, sd = 0, hi = w[i];
+   for(int j = i - 19; j <= i; j++) m += w[j];
+   m /= 20.0;
+   for(int j = i - 19; j <= i; j++) sd += (w[j] - m) * (w[j] - m);
+   sd = MathSqrt(sd / 20.0);
+   for(int j = i - 49; j <= i; j++) hi = MathMax(hi, w[j]);
+   return w[i] >= m + 2 * sd || w[i] >= hi * 0.85;
 }
 
 int Score(bool htfOk, bool stackFull, bool stackPart, bool sideOk, bool deep, double bodyP, bool rsiOk, bool volOk)
@@ -321,14 +359,15 @@ void CheckSignal()
 
    bool buy  = touchBuy && trigBuy && g.emaF > g.emaS && scB >= InpMinScore && dmiB;
    bool sell = !buy && InpAllowSell && touchSell && trigSell && g.emaF < g.emaS && scS >= InpMinScore && dmiS;
-   if(!buy && !sell) return;
+   bool bounce = !buy && !sell && InpBounce && g.bounce;
+   if(!buy && !sell && !bounce) return;
 
-   int d = buy ? 1 : -1;
+   int d = buy || bounce ? 1 : -1;
    double raw = d == 1 ? g.swingLo - InpSlBufAtr * g.atr : g.swingHi + InpSlBufAtr * g.atr;
    double dist = MathMin(MathMax(MathAbs(g.close - raw), InpSlMinAtr * g.atr), InpSlMaxAtr * g.atr);
    lastSigTime = sigTime;   // tính thời gian nghỉ từ tín hiệu, kể cả khi không vào được
    SaveState();
-   OpenTrade(d, g.close, dist, g.atr, d == 1 ? scB : scS);
+   OpenTrade(d, g.close, dist, g.atr, d == 1 ? scB : scS, bounce ? "MUA bật đáy (KL " + DoubleToString(g.volX, 1) + "x)" : "");
 }
 
 //+------------------------------------------------------------------+
@@ -340,9 +379,9 @@ void Notify(string msg)
 
 double NormPrice(double p) { return NormalizeDouble(p, _Digits); }
 
-void OpenTrade(int d, double ref, double dist, double atr, int score)
+void OpenTrade(int d, double ref, double dist, double atr, int score, string sideTxt = "")
 {
-   string side = d == 1 ? "MUA" : "BÁN";
+   string side = sideTxt != "" ? sideTxt : (d == 1 ? "MUA" : "BÁN");
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if(InpMaxSpreadAtr > 0 && ask - bid > InpMaxSpreadAtr * atr)
    { Notify("secPhan " + _Symbol + ": bỏ qua " + side + " vì spread rộng"); return; }

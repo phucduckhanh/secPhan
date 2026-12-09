@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
+// Phiên bản 1.1.0 — 09/12/2026 — thêm tín hiệu MUA bật đáy (Williams VIX Fix + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc, ghi kèm mẫu nến.
 // Phiên bản 1.0.1 — 09/12/2026 — cổ phiếu VN báo MUA và BÁN như sàn quốc tế (nhãn "BÁN").
 // Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
 // 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau
@@ -24,7 +25,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.0.1", shorttitle = "secPhan v1.0.1", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.1.0", shorttitle = "secPhan v1.1.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -48,6 +49,8 @@ minScore     = input.int(60, "Điểm setup tối thiểu (0-100)", minval = 0, 
 cooldownBars = input.int(3, "Số nến nghỉ giữa 2 tín hiệu", minval = 0, group = grpE, tooltip = "Tránh vào lệnh dồn dập ngay sau lệnh vừa đóng.", display = display.none)
 useDmi       = input.bool(true, "Lọc hướng DMI", group = grpE, tooltip = "Quy tắc hướng DMI (Wilder; Schaap, ADXcellence): chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI. Kiểm thử vàng 08/12/2026: cải thiện kết quả ở khung 15 phút và 1 giờ (2 năm dữ liệu, cả 3 giai đoạn), không giúp ở khung 5 phút.", display = display.none)
 sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự động", "Cho phép", "Không"], group = grpE, tooltip = "Tự động/Cho phép (mặc định): mọi mã, kể cả cổ phiếu Việt Nam, đều báo cả MUA và BÁN như sàn quốc tế. Không: chỉ báo MUA.", display = display.none)
+bounceOn     = input.bool(true, "MUA bật đáy (VIX Fix + khối lượng)", group = grpE, tooltip = "Tín hiệu MUA thứ hai, nhãn xanh ngọc, bắt nhịp bật từ đáy mà tín hiệu theo xu hướng bỏ lỡ: Williams VIX Fix (đo mức hoảng loạn: giá thấp nhất so với giá đóng cao nhất 22 nến) vừa hết vùng cao (trên dải Bollinger 20 nến hoặc trên 85% mức cao nhất 50 nến) + nến đóng cao hơn nến trước + khối lượng nến này hoặc nến trước ≥ mức bên dưới × trung bình 20 nến. Nhãn ghi kèm mẫu nến nếu có (nhấn chìm, búa, sao mai). Kiểm thử 09/12/2026 (VN 30 mã khung ngày, crypto, vàng H4): dương ở cả 4 thị trường, VN +0,20R/lệnh, nhưng âm ở vài năm. SL/TP như tín hiệu thường.", display = display.none)
+bounceVolX   = input.float(1.5, "MUA bật đáy: khối lượng tối thiểu (x TB 20 nến)", minval = 0, step = 0.1, group = grpE, tooltip = "0 = không xét khối lượng (kiểm thử kém hơn). Mã không có dữ liệu khối lượng thì không báo.", display = display.none)
 vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN không vướng T+2.", display = display.none)
 
 grpM = "2. Quản lý vốn"
@@ -157,6 +160,7 @@ cBorder = isLight ? color.rgb(209, 212, 220) : color.rgb(67, 70, 81)
 cBuy    = color.rgb(8, 153, 129)
 cSell   = color.rgb(242, 54, 69)
 cEntry  = color.rgb(41, 98, 255)
+cBounce = color.rgb(0, 150, 136)   // MUA bật đáy
 cSL     = color.rgb(242, 54, 69)
 cTP     = color.rgb(8, 153, 129)
 cEmaF   = color.rgb(255, 152, 0)
@@ -244,6 +248,22 @@ f_score(bool htfOk, bool stackFull, bool stackPart, bool sideOk, bool deep, floa
     s += volatOk ? 10 : 0
     s
 
+// MUA bật đáy: Williams VIX Fix (Larry Williams) hết vùng hoảng loạn + khối lượng lớn
+wvfHc    = ta.highest(close, 22)
+wvf      = (wvfHc - low) / wvfHc * 100
+wvfSpike = wvf >= ta.sma(wvf, 20) + 2 * ta.stdev(wvf, 20) or wvf >= ta.highest(wvf, 50) * 0.85
+volAvg20 = ta.sma(volume, 20)
+volXNow  = volume / volAvg20[1]
+volXPrev = volume[1] / volAvg20[2]
+volXMax  = math.max(nz(volXNow), nz(volXPrev))
+bounceRaw = bar_index > 50 and wvfSpike[1] and not wvfSpike and close > close[1] and (bounceVolX <= 0 or volXMax >= bounceVolX)
+// Mẫu nến đảo chiều tăng (chỉ ghi trên nhãn)
+f_body(int k) => math.abs(close[k] - open[k])
+patEngulf = close[1] < open[1] and close > open and close >= open[1] and open <= close[1] and f_body(0) > f_body(1)
+patHammer = high[1] - low[1] > 0 and math.min(open[1], close[1]) - low[1] >= 0.55 * (high[1] - low[1]) and high[1] - math.max(open[1], close[1]) <= 0.2 * (high[1] - low[1]) and close > open and close > high[1]
+patMorning = close[2] < open[2] and f_body(2) > 0.6 * atr and f_body(1) < 0.3 * atr and close > open and close > (open[2] + close[2]) / 2
+patName = patEngulf ? "nhấn chìm" : patHammer ? "búa" : patMorning ? "sao mai" : ""
+
 scoreBuy  = f_score(htfUp, emaF > emaS and emaS > emaT, emaF > emaS, close > emaT, deepBuy,  bodyPct, rsiBuyOk,  volOk)
 scoreSell = f_score(htfDn, emaF < emaS and emaS < emaT, emaF < emaS, close < emaT, deepSell, bodyPct, rsiSellOk, volOk)
 
@@ -260,6 +280,7 @@ var float t3         = na
 var float t4         = na
 var int   stage      = 0      // số TP đã chạm (0-4)
 var int   startBar   = na
+var bool  isBounce   = false  // lệnh hiện tại là MUA bật đáy
 var float realized   = 0.0    // R đã chốt của lệnh hiện tại (chia 4 phần, mỗi TP chốt 1/4)
 var int   lastSigBar = -100000
 var string lotTxt    = ""
@@ -513,7 +534,7 @@ if doClose
         string s3 = "TP3  " + fmtP(t3) + (stage >= 3 ? "  ✓ đã chạm" : "  · chưa chạm")
         string s2 = "TP2  " + fmtP(t2) + (stage >= 2 ? "  ✓ đã chạm" : "  · chưa chạm")
         string s1 = "TP1  " + fmtP(t1) + (stage >= 1 ? "  ✓ đã chạm" : "  · chưa chạm")
-        string sM = (dir == 1 ? "MUA  " : "BÁN  ") + fmtP(entry) + "  ·  ĐÃ ĐÓNG (" + resTxt + ")"
+        string sM = (isBounce ? "MUA bật đáy  " : dir == 1 ? "MUA  " : "BÁN  ") + fmtP(entry) + "  ·  ĐÃ ĐÓNG (" + resTxt + ")"
         string sS = "SL  " + fmtP(slOrig) + (exitTxt == "TP4" ? "" : sl != slOrig ? "  · đóng ở SL đã dời " + fmtP(sl) : "  ✕ đã chạm")
         string sumTxt = dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4
         label.set_text(mkEntry, sumTxt)
@@ -558,6 +579,7 @@ riskOkSell = not skipOverRisk or not hasCap or riskUsd / (distSell * contractSiz
 
 buySig  = canSignal and touchBuy  and trigBuy  and emaF > emaS and scoreBuy  >= minScore and riskOkBuy and dmiBuyOk
 sellSig = canSignal and allowSell and touchSell and trigSell and emaF < emaS and scoreSell >= minScore and riskOkSell and dmiSellOk and not buySig
+bounceSig = canSignal and bounceOn and bounceRaw and riskOkBuy and not buySig and not sellSig
 var int nSkipRisk = 0
 skipBuy  = canSignal and touchBuy and trigBuy and emaF > emaS and scoreBuy >= minScore and dmiBuyOk and not riskOkBuy
 skipSell = canSignal and allowSell and touchSell and trigSell and emaF < emaS and scoreSell >= minScore and dmiSellOk and not riskOkSell and not skipBuy
@@ -572,7 +594,7 @@ if skipBuy or skipSell
         array.push(histSkip, skLb)
         array.push(skipLines, skLn)
 
-if (buySig or sellSig) and not showHist
+if (buySig or sellSig or bounceSig) and not showHist
     // Chỉ giữ lệnh mới nhất: xoá hình vẽ của các lệnh trước
     while array.size(histLines) > 0
         line.delete(array.shift(histLines))
@@ -586,8 +608,9 @@ if (buySig or sellSig) and not showHist
         label.delete(array.shift(histSkip))
     while array.size(skipLines) > 0
         line.delete(array.shift(skipLines))
-if buySig or sellSig
-    dir := buySig ? 1 : -1
+if buySig or sellSig or bounceSig
+    dir := buySig or bounceSig ? 1 : -1
+    isBounce := bounceSig
     float rawSL = dir == 1 ? swingLo - slBufAtr * atr : swingHi + slBufAtr * atr
     float dist  = math.abs(close - rawSL)
     dist := math.min(math.max(dist, slMinAtr * atr), slMaxAtr * atr)
@@ -648,7 +671,7 @@ if buySig or sellSig
     lb3  := label.new(x2, t3,    "TP3  " + fmtP(t3) + "  ·  chốt 1/4, giữ SL ở TP1", style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
     lb4  := label.new(x2, t4,    "TP4  " + fmtP(t4) + "  ·  chốt hết", style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
 
-    string side = dir == 1 ? "MUA" : "BÁN"
+    string side = isBounce ? "MUA bật đáy" + (patName != "" ? " · " + patName : "") + " · KL " + str.tostring(volXMax, "#.#") + "x" : dir == 1 ? "MUA" : "BÁN"
     if isVNStock and tfSecAll < 86400 and not na(vnRef)   // TP vượt trần/sàn hôm nay
         float lim = dir == 1 ? vnCeil : vnFloor
         array<float> tps = array.from(t1, t2, t3, t4)
@@ -659,11 +682,11 @@ if buySig or sellSig
     // Nhãn vào lệnh: chữ đậm ghi giá, mũi tên chéo chỉ đúng giá vào (chữ nằm phía TP để không chồng nhãn SL)
     bool hrsOn = tfSecAll < 86400
     string hrsName = hrsNow == 3 ? "giờ giao dịch mạnh nhất" : hrsNow == 2 ? "giờ giao dịch mạnh" : hrsNow == 1 ? "giờ giao dịch không mạnh" : "giờ nghỉ"
-    color sigC = color.new(dir == 1 ? cEntry : cSell, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
+    color sigC = color.new(isBounce ? cBounce : dir == 1 ? cEntry : cSell, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
     [sigLb, sigLn] = f_mark(bar_index, entry, -dir, side + " " + fmtP(entry) + (hrsOn ? " · " + hrsName : "") + (na(sellFrom) ? "" : " · bán từ " + f_t2Txt(sellFrom) + " (T+2)"), sigC, side + " " + fmtP(entry) + (na(sellFrom) ? "" : "\nT+2: bán được từ phiên " + f_t2Txt(sellFrom)) + (isVNStock ? "\nSàn " + vnEx + " · biên độ ±" + str.tostring(vnBand * 100, "#") + "% · trần " + fmtP(vnCeil) + " · sàn " + fmtP(vnFloor) : "") + "\nSL " + fmtP(sl) + "\nTP1 " + fmtP(t1) + " · TP2 " + fmtP(t2) + "\nTP3 " + fmtP(t3) + " · TP4 " + fmtP(t4) + "\nĐiểm setup " + str.tostring(sc) + "/100\n" + lotTxt + (hrsOn ? "\nTín hiệu trong " + hrsName + (hrsNow <= 1 ? ": kiểm thử cho kết quả kém hơn" : "") : ""), true, 3 + labelGap, 1.8)
     if hrsOn and hrsNow <= 1
         label.set_textcolor(sigLb, cText)
-    line.set_color(sigLn, dir == 1 ? cEntry : cSell)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
+    line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSell)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
     array.push(markLines, sigLn)
     warned := false
     mkEntry := sigLb
@@ -712,6 +735,7 @@ bgcolor(flashOn ? color.new(cTP, blink ? 95 : 80) : na, title = "Nhấp nháy kh
 
 alertcondition(buySig,  "secPhan: tín hiệu MUA", "secPhan: MUA {{ticker}} giá {{close}}")
 alertcondition(sellSig, "secPhan: tín hiệu BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
+alertcondition(bounceSig, "secPhan: tín hiệu MUA bật đáy", "secPhan: MUA bật đáy {{ticker}} giá {{close}}")
 
 // ============================================================
 // 5. HIỂN THỊ
@@ -1010,7 +1034,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.0.1", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.1.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1044,7 +1068,7 @@ if showTable and barstate.islast and not isPhone
         table.cell_set_text_formatting(tb, 1, 14, text.format_bold)
 
 // ---------- Bảng chú thích ----------
-var table lg = table.new(f_pos(legendPosStr), 2, 16, bgcolor = cPanel, frame_color = cBorder, frame_width = 1, border_color = cBorder, border_width = 1, force_overlay = true)
+var table lg = table.new(f_pos(legendPosStr), 2, 17, bgcolor = cPanel, frame_color = cBorder, frame_width = 1, border_color = cBorder, border_width = 1, force_overlay = true)
 f_leg(table t, int r, color sw, string swTxt, string desc) =>
     table.cell(t, 0, r, swTxt, text_color = color.white, bgcolor = sw, text_size = legSize)
     table.cell(t, 1, r, desc, text_color = cText, bgcolor = cPanel, text_size = legSize, text_halign = text.align_left)
@@ -1067,6 +1091,7 @@ if showLegend and barstate.islast
     f_leg(lg, 12, color.rgb(120, 123, 134), "DMI", useDmi ? "Chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI" : "Lọc hướng DMI: TẮT")
     f_leg(lg, 13, cSkip, "bỏ qua", "Nhãn xám: tín hiệu vượt rủi ro, không vào · rê chuột xem số tiền")
     f_leg(lg, 14, color.rgb(120, 123, 134), "1:" + str.tostring(leverage), "Đòn bẩy: chỉ đổi tiền ký quỹ, không đổi số tiền lỗ khi chạm SL")
+    f_leg(lg, 16, cBounce, "MUA bật đáy", bounceOn ? "Nhãn xanh ngọc: hết vùng hoảng loạn (Williams VIX Fix) + khối lượng ≥ " + str.tostring(bounceVolX) + "x trung bình, ghi kèm mẫu nến nếu có" : "MUA bật đáy: TẮT")
     f_leg(lg, 15, color.rgb(255, 152, 0), "⚠", "Dấu hiệu đảo chiều sau TP: chỉ tham khảo, kế hoạch và SL giữ nguyên")
 
 // ---------- Giao diện điện thoại: dùng chung bảng tb, chỉ giữ 4 dòng (0, 4, 14, 15), chữ nhỏ ----------
@@ -1101,4 +1126,4 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.0.1 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.1.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
