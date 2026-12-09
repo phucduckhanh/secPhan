@@ -1,1455 +1,179 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
-// secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.0 — 09/12/2026 — theo kiểm thử vàng 1 phút 2020–11/2026: thêm cách chốt lời "SL kéo theo ATR" (mặc định, 3 ATR, cả lệnh đóng một lần khi chạm SL kéo; TP1-TP4 chỉ để tham khảo); khung nhỏ hơn 4 giờ chỉ vào lệnh khi H4 và khung ngày cùng hướng (EMA50); cảnh báo khi xem vàng/ngoại tệ/CFD ở khung dưới 1 giờ (kiểm thử không có lợi thế sau phí, nên dùng H4).
-// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên: tín hiệu MUA/BÁN theo xu hướng (EMA 21/50/200, khung lớn, nhịp hồi, nến xác nhận, RSI, lọc DMI, điểm setup), SL theo đỉnh/đáy, 4 TP; dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn, T+2); giới hạn lỗ ngày theo %; MUA bật đáy (mặc định tắt); nhãn lệnh đã qua ghi ngày, màu khuyến nghị khác màu nến.
+// secPhan — chỉ báo theo xu hướng cho vàng và BTC (dùng được cho mã khác)
+// Phiên bản 2.0.0 — 09/12/2026 — làm lại từ đầu theo kiểm thử vàng 2020–12/2026 và BTC 2018–12/2026:
+//   MUA khi Supertrend (10, 3) chuyển tăng và nến ngày gần nhất đóng trên EMA 50 ngày; BÁN ngược lại.
+//   Thoát khi Supertrend đổi chiều (nến đóng qua đường Supertrend) hoặc chạm SL bảo hiểm 3 ATR.
+//   Khung khuyên dùng: 1 giờ (chính) hoặc 4 giờ. Khung dưới 1 giờ không có lợi thế sau phí.
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
-//
-// HƯỚNG DẪN NHANH
-// - Mọi thông số mặc định đã chọn sẵn; chỉ cần sửa mục 2 "Vốn tài khoản" theo đúng tài khoản của bạn.
-// - Các mục ghi "Tự động" sẽ tự nhận loại mã: vàng/ngoại tệ (lot), cổ phiếu (cổ phiếu, VN bội số 100), crypto.
-// - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
-// - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
+// Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v1.1.0", shorttitle = "secPhan v1.1.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v2.0.0", shorttitle = "secPhan v2.0.0", overlay = true, max_labels_count = 200, max_lines_count = 50)
 
 // ============================================================
-// BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
+// 1. THÔNG SỐ
 // ============================================================
-grp0 = "0. Hiển thị nhanh (bật/tắt)"
-showHist    = input.bool(false, "Hiện các tín hiệu đã xảy ra", group = grp0, tooltip = "Tắt (mặc định): chỉ vẽ lệnh gần nhất (đang chạy hoặc vừa đóng) cho gọn, không chồng chữ. Bật: vẽ thêm các lệnh cũ, số lượng chỉnh ở mục 6 \"Số lệnh cũ giữ lại\". Thống kê luôn tính toàn bộ lịch sử.", display = display.none)
-showHrsBar  = input.bool(false, "Hiện dải màu giờ giao dịch", group = grp0, tooltip = "Dải ô vuông dưới đáy biểu đồ, mỗi ô ứng với một nến (khớp trục thời gian của biểu đồ): xám = nghỉ, xanh nhạt = mở nhưng không mạnh, xanh vừa = giờ giao dịch mạnh, xanh đậm = mạnh nhất. Chỉ hiện ở khung dưới 1 ngày.", display = display.none)
-showTable   = input.bool(false, "Hiện bảng trạng thái", group = grp0, tooltip = "Mặc định tắt cho gọn. Khi không thấy tín hiệu, xem dòng trên cùng của bảng để biết lý do (ngoài phiên, vượt rủi ro, đủ lệnh trong ngày).", display = display.none)
-showLegend  = input.bool(false, "Hiện bảng chú thích", group = grp0, tooltip = "Mặc định ẩn. TradingView không cho kéo bảng bằng chuột; đổi chỗ và cỡ chữ ở mục 6.", display = display.none)
-showPat     = input.bool(false, "Hiện mô hình giá và vùng cản/hỗ trợ", group = grp0, tooltip = "Chỉ vẽ để tham khảo, KHÔNG ảnh hưởng tín hiệu. Vùng cản (đỏ, trên giá) và hỗ trợ (xanh, dưới giá): nơi có từ 2 đỉnh/đáy trong 300 nến gần nhất. Mô hình 2-3 đáy/đỉnh và vai-đầu-vai: chỉ vẽ khi nến đóng phá đường cổ, mũi tên tới mục tiêu tham khảo = chiều cao mô hình. Kiểm thử vàng 1 giờ 2 năm (NGHIEN-CUU.md): đạt mục tiêu khoảng 60% nhưng gần như hoà vốn, nên không dùng để vào lệnh riêng.", display = display.none)
-uiMode      = input.string("Tự động", "Giao diện", options = ["Tự động", "Máy tính", "Điện thoại"], group = grp0, tooltip = "Tự động: khi biểu đồ chỉ hiện ít nến (màn hình hẹp như app iPhone) thì dùng giao diện gọn: bảng 4 dòng, chữ nhỏ, nhãn sát vùng lệnh. Máy tính/Điện thoại: luôn dùng một kiểu.", display = display.none)
-phoneBars   = input.int(150, "Giao diện gọn khi biểu đồ hiện ít hơn (nến)", minval = 20, group = grp0, tooltip = "Dùng cho Giao diện = Tự động. iPhone và iPad hiện ít nến hơn máy tính nên tự dùng kiểu gọn. Nếu iPad vẫn hiện bảng lớn thì tăng số này; nếu máy tính bị chuyển sang kiểu gọn thì giảm.", display = display.none)
+grpS = "1. Tín hiệu"
+stLen    = input.int(10, "Supertrend: độ dài ATR", minval = 1, group = grpS, tooltip = "Mặc định 10.", display = display.none)
+stFactor = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Mặc định 3. Kiểm thử: 2,5 đến 3 đều có lời ở vàng và BTC khung 1 giờ và 4 giờ. Nhỏ hơn: nhiều lệnh hơn nhưng nhiều lệnh thua nhỏ hơn.", display = display.none)
+useDaily = input.bool(true, "Chỉ vào lệnh theo xu hướng ngày", group = grpS, tooltip = "Bật (mặc định): chỉ MUA khi nến ngày gần nhất đã đóng trên EMA ngày bên dưới, chỉ BÁN khi đóng dưới. Kiểm thử: tắt bộ lọc này thì lời giảm rõ, khung 15 phút và vàng chiều BÁN bị lỗ.", display = display.none)
+dEmaLen  = input.int(50, "EMA khung ngày", minval = 2, group = grpS, tooltip = "Mặc định 50. Kiểm thử 20, 50, 100 đều có lời.", display = display.none)
+sideStr  = input.string("Cả hai", "Chiều lệnh", options = ["Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Cả hai (mặc định). Vàng 2020–2026 chiều BÁN ở khung 1 giờ hơi lỗ vì vàng tăng mạnh; chọn Chỉ MUA là đặt cược xu hướng tăng tiếp diễn.", display = display.none)
 
-grpE = "1. Tín hiệu (điểm vào)"
-pullbackBars = input.int(5, "Số nến tìm nhịp hồi", minval = 1, group = grpE, tooltip = "Trong bấy nhiêu nến gần nhất, giá phải từng chạm EMA nhanh (nhịp hồi) thì mới xét vào lệnh. Mặc định 5.", display = display.none)
-rsiLen       = input.int(14, "Độ dài RSI", minval = 2, group = grpE, tooltip = "Mặc định 14.", display = display.none)
-rsiBuyMin    = input.float(45, "RSI thấp nhất khi MUA", group = grpE, tooltip = "RSI dưới mức này: đà tăng còn yếu. Khi BÁN dùng đối xứng (100 trừ đi).", display = display.none)
-rsiBuyMax    = input.float(70, "RSI cao nhất khi MUA", group = grpE, tooltip = "RSI trên mức này: đã tăng quá nóng, dễ đu đỉnh. Khi BÁN dùng đối xứng.", display = display.none)
-minBodyPct   = input.float(50, "Thân nến xác nhận tối thiểu (%)", minval = 0, maxval = 100, group = grpE, tooltip = "Thân nến (mở-đóng) phải chiếm ít nhất bấy nhiêu % chiều dài nến. Loại nến râu dài, lưỡng lự.", display = display.none)
-minScore     = input.int(60, "Điểm setup tối thiểu (0-100)", minval = 0, maxval = 100, group = grpE, tooltip = "Chỉ báo tín hiệu khi đủ điểm. Tăng lên 70-80 để ít tín hiệu nhưng chắc hơn. Cách tính điểm xem bảng chú thích / README.", display = display.none)
-cooldownBars = input.int(3, "Số nến nghỉ giữa 2 tín hiệu", minval = 0, group = grpE, tooltip = "Tránh vào lệnh dồn dập ngay sau lệnh vừa đóng.", display = display.none)
-useDmi       = input.bool(true, "Lọc hướng DMI", group = grpE, tooltip = "Quy tắc hướng DMI (Wilder; Schaap, ADXcellence): chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI. Kiểm thử vàng 08/12/2026: cải thiện kết quả ở khung 15 phút và 1 giờ (2 năm dữ liệu, cả 3 giai đoạn), không giúp ở khung 5 phút.", display = display.none)
-sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự động", "Cho phép", "Không"], group = grpE, tooltip = "Tự động/Cho phép (mặc định): mọi mã, kể cả cổ phiếu Việt Nam, đều báo cả MUA và BÁN như sàn quốc tế. Không: chỉ báo MUA.", display = display.none)
-bounceOn     = input.bool(false, "MUA bật đáy (VIX Fix + khối lượng)", group = grpE, tooltip = "Mặc định TẮT (đang nghiên cứu). Tín hiệu MUA thứ hai, nhãn xanh ngọc, bắt nhịp bật từ đáy mà tín hiệu theo xu hướng bỏ lỡ: Williams VIX Fix (đo mức hoảng loạn: giá thấp nhất so với giá đóng cao nhất 22 nến) vừa hết vùng cao (trên dải Bollinger 20 nến hoặc trên 85% mức cao nhất 50 nến) + nến đóng cao hơn nến trước + khối lượng nến này hoặc nến trước ≥ mức bên dưới × trung bình 20 nến. Nhãn ghi kèm mẫu nến nếu có (nhấn chìm, búa, sao mai). Kiểm thử 09/12/2026 (VN 30 mã khung ngày, crypto, vàng H4): dương ở cả 4 thị trường, VN +0,20R/lệnh, nhưng âm ở vài năm. SL/TP như tín hiệu thường.", display = display.none)
-bounceVolX   = input.float(1.5, "MUA bật đáy: khối lượng tối thiểu (x TB 20 nến)", minval = 0, step = 0.1, group = grpE, tooltip = "0 = không xét khối lượng (kiểm thử kém hơn). Mã không có dữ liệu khối lượng thì không báo.", display = display.none)
-vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN không vướng T+2.", display = display.none)
+grpR = "2. Thoát lệnh"
+slAtr    = input.float(3.0, "SL bảo hiểm (x ATR 14)", minval = 0.5, step = 0.5, group = grpR, tooltip = "SL cố định tính từ giá vào. Lệnh thường đóng trước đó khi Supertrend đổi chiều. 1R = khoảng cách này. Kiểm thử: 3 ATR tốt nhất; 2 ATR hay bị quét rồi giá quay lại.", display = display.none)
+halfOn   = input.bool(false, "Chốt một nửa ở 1R rồi dời SL về giá vào", group = grpR, tooltip = "Tắt (mặc định). Bật: thắng nhiều lệnh hơn (khoảng 50%) nhưng lời trung bình giảm khoảng 1/3 vì lệnh chạy dài chỉ còn nửa khối lượng.", display = display.none)
 
-grpM = "2. Quản lý vốn"
-accBal       = input.float(0, "Vốn tài khoản (0 = chưa nhập)", minval = 0, group = grpM, tooltip = "Để 0 (mặc định): dùng được ở mọi khung (M5, M15, H1, H4, D…), lot nhỏ nhất. Nhập vốn (vàng/ngoại tệ = USD, ví dụ 1000; cổ phiếu VN = VND): áp giới hạn lỗ trong ngày (%), tính lot theo % rủi ro và cảnh báo vượt rủi ro. Lọc giờ 14:00-02:00 chỉ áp cho khung ≤ 1 giờ.", display = display.none)
-riskPct      = input.float(1.0, "Rủi ro mỗi lệnh (% vốn)", minval = 0.1, step = 0.25, group = grpM, tooltip = "Nếu dính SL thì mất bấy nhiêu % vốn. Mặc định 1%, không nên quá 2%.", display = display.none)
-skipOverRisk = input.bool(false, "Bỏ qua lệnh vượt rủi ro", group = grpM, tooltip = "Mặc định TẮT: vẫn báo tín hiệu khi SL xa, bảng hiện dòng đỏ cảnh báo số tiền lỗ thật nếu chạm SL. Bật: nếu khối lượng nhỏ nhất (vd 0,01 lot) vẫn lỗ quá số tiền rủi ro ở trên thì KHÔNG báo tín hiệu đó (hiện nhãn xám bỏ qua).", display = display.none)
-sizeAuto     = input.bool(true, "Tự nhận đơn vị khối lượng", group = grpM, tooltip = "Bật: vàng 1 lot = 100 oz, bạc 5000 oz, ngoại tệ 100.000, bước 0,01 lot; cổ phiếu VN bước 100 cp; cổ phiếu nước ngoài 1 cp; crypto 0,0001. Tắt: dùng 2 ô bên dưới.", display = display.none)
-contractManual = input.float(100, "Hợp đồng 1 lot (khi tắt tự nhận)", minval = 0.0001, group = grpM, tooltip = "Số đơn vị tài sản trong 1 lot. Xem trong thông số hợp đồng của sàn (Exness XAUUSD = 100).", display = display.none)
-stepManual   = input.float(0.01, "Khối lượng nhỏ nhất (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
-leverage     = input.int(200, "Đòn bẩy tài khoản (1:x)", minval = 1, group = grpM, tooltip = "Chỉ dùng cho vàng/ngoại tệ/CFD. Xem trong Exness: Tài khoản → Cài đặt → Đòn bẩy. Đòn bẩy chỉ ảnh hưởng tiền ký quỹ cần để mở lệnh, KHÔNG đổi số tiền lỗ khi chạm SL.", display = display.none)
-stopOutPct   = input.float(0, "Mức stop out của sàn (%)", minval = 0, group = grpM, tooltip = "Exness tài khoản Standard: gọi ký quỹ 60%, stop out 0% (kiểm tra lại với loại tài khoản của bạn). Mức ký quỹ = vốn còn lại / ký quỹ đang dùng × 100%.", display = display.none)
-dayLossPct   = input.float(3.0, "Giới hạn lỗ trong ngày (% vốn, 0 = tắt)", minval = 0, step = 0.5, group = grpM, tooltip = "Lỗ đã chốt trong ngày (giờ VN) chạm mức này thì ngừng báo tín hiệu tới hết ngày. Mặc định 3%, chỉnh tuỳ ý, 0 = không giới hạn. Không giới hạn số lệnh, không dừng theo số lệnh thua. Chỉ áp dụng khi đã nhập Vốn.", display = display.none)
+grpM = "3. Khối lượng"
+accBal   = input.float(0, "Vốn tài khoản (0 = không tính)", minval = 0, group = grpM, tooltip = "Nhập vốn (USD cho vàng/BTC) để tính khối lượng theo % rủi ro trên khoảng SL bảo hiểm.", display = display.none)
+riskPct  = input.float(1.0, "Rủi ro mỗi lệnh (% vốn)", minval = 0.1, step = 0.25, group = grpM, tooltip = "Chạm SL bảo hiểm thì mất bấy nhiêu % vốn. Mặc định 1%.", display = display.none)
+sizeAuto = input.bool(true, "Tự nhận đơn vị khối lượng", group = grpM, tooltip = "Vàng 1 lot = 100 oz, bạc 5000 oz, ngoại tệ 100.000, bước 0,01 lot; crypto của sàn CFD 1 lot = 1 coin; crypto sàn coin bước 0,0001; cổ phiếu VN bước 100, nước ngoài 1.", display = display.none)
+contractManual = input.float(100, "Hợp đồng 1 lot (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
+stepManual = input.float(0.01, "Khối lượng nhỏ nhất (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
+
+grpD = "4. Hiển thị"
+showHist  = input.bool(false, "Hiện các lệnh đã qua", group = grpD, tooltip = "Tắt (mặc định): chỉ vẽ lệnh gần nhất. Thống kê trong bảng luôn tính mọi lệnh trên các nến đã tải.", display = display.none)
+keepN     = input.int(30, "Số lệnh cũ giữ lại", minval = 1, maxval = 90, group = grpD, display = display.none)
+showSt    = input.bool(true, "Hiện đường Supertrend", group = grpD, display = display.none)
+showTable = input.bool(true, "Hiện bảng trạng thái", group = grpD, display = display.none)
+tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
 
 // ============================================================
-// 0. NHẬN DIỆN LOẠI MÃ
+// 2. LOẠI MÃ, MÀU
 // ============================================================
 isFx     = syminfo.type == "forex"
 isCfd    = syminfo.type == "cfd" or syminfo.type == "commodity" or syminfo.type == "futures"
 isStock  = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr"
 isCrypto = syminfo.type == "crypto"
 isMetal  = str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "XAG")
-isLotAsset = isFx or isCfd or isMetal
-isVN     = syminfo.currency == "VND"
-isVNStock = isStock and isVN
-vnEx   = str.contains(syminfo.prefix, "HOSE") ? "HOSE" : str.contains(syminfo.prefix, "HNX") ? "HNX" : "UPCOM"
-vnBand = vnEx == "HOSE" ? 0.07 : vnEx == "HNX" ? 0.10 : 0.15
-// Bước giá cổ phiếu VN theo sàn. HOSE: dưới 10.000đ bước 10đ, 10.000-49.950đ bước 50đ, từ 50.000đ bước 100đ; HNX, UPCoM: 100đ.
-// Mã hiện giá theo nghìn đồng (giá < 1.000) thì tự đổi tỉ lệ.
-f_vnTick(float p) =>
-    float k = p < 1000 ? 0.001 : 1.0
-    float pd = p / k
-    float stp = vnEx == "HOSE" ? (pd < 10000 ? 10.0 : pd < 50000 ? 50.0 : 100.0) : 100.0
-    stp * k
-f_vnRound(float p, bool up) =>
-    float s = f_vnTick(p)
-    up ? math.ceil(p / s - 1e-9) * s : math.floor(p / s + 1e-9) * s
-// Crypto của sàn CFD (Pepperstone, OANDA, Exness...): tính theo lot (1 lot = 1 coin, bước 0,01) như MT5
 isBrokerCrypto = isCrypto and array.includes(str.split("PEPPERSTONE,OANDA,EXNESS,FXCM,ICMARKETS,FOREXCOM,CAPITALCOM,FPMARKETS,EIGHTCAP,VANTAGE,BLACKBULL,TICKMILL,FXOPEN,ACTIVTRADES,SAXO,IG,FX", ","), syminfo.prefix)
-isLotSize = isLotAsset or isBrokerCrypto
-assetName = isBrokerCrypto ? "Crypto CFD" : isMetal ? "Kim loại" : isFx ? "Ngoại tệ" : isStock ? (isVN ? "Cổ phiếu VN" : "Cổ phiếu") : isCrypto ? "Crypto" : isCfd ? "CFD" : "Khác"
+isLotSize = isFx or isCfd or isMetal or isBrokerCrypto
+contractSize = sizeAuto ? (str.contains(syminfo.ticker, "XAU") ? 100.0 : str.contains(syminfo.ticker, "XAG") ? 5000.0 : isFx ? 100000.0 : 1.0) : contractManual
+lotStep  = sizeAuto ? (isLotSize ? 0.01 : isStock ? (syminfo.currency == "VND" ? 100.0 : 1.0) : isCrypto ? 0.0001 : 1.0) : stepManual
+unitName = isLotSize ? "lot" : isStock ? "cp" : "đv"
+qtyFmt   = isLotSize ? "#.##" : isStock ? "#,###" : "#.####"
+tfSec    = timeframe.in_seconds(timeframe.period)
 
-// ============================================================
-// 1. THÔNG SỐ (mặc định đã chọn sẵn, có ghi chú)
-// ============================================================
-grpT = "3. Xu hướng"
-emaFastLen  = input.int(21,  "EMA nhanh", minval = 2, group = grpT, tooltip = "Đường bám giá. Giá hồi về đây là vùng tìm điểm vào. Mặc định 21.", display = display.none)
-emaSlowLen  = input.int(50,  "EMA chậm", minval = 2, group = grpT, tooltip = "EMA nhanh nằm trên EMA chậm thì chỉ tìm MUA, nằm dưới thì chỉ tìm BÁN. Mặc định 50.", display = display.none)
-emaTrendLen = input.int(200, "EMA xu hướng", minval = 2, group = grpT, tooltip = "Xu hướng chính. Giá trên đường này được cộng điểm cho MUA, dưới thì cho BÁN. Mặc định 200.", display = display.none)
-htfAuto     = input.bool(true, "Tự chọn khung lớn", group = grpT, tooltip = "Bật: tự lấy khung lớn hơn khung đang xem (1-15 phút → 1 giờ, 1 giờ → 4 giờ, 4 giờ → ngày, ngày → tuần). Tắt: dùng ô bên dưới.", display = display.none)
-htfManual   = input.timeframe("60", "Khung lớn (khi tắt tự chọn)", group = grpT, tooltip = "Phải LỚN HƠN khung biểu đồ, nếu không bộ lọc xu hướng mất tác dụng.", display = display.none)
-htfEmaLen   = input.int(50, "EMA khung lớn", minval = 2, group = grpT, tooltip = "Giá khung lớn trên đường này = xu hướng lớn TĂNG (cộng 25 điểm cho MUA).", display = display.none)
-htfStack    = input.bool(true, "Khung dưới 4 giờ: chỉ vào khi H4 và ngày cùng hướng", group = grpT, tooltip = "Bật (mặc định): ở khung nhỏ hơn 4 giờ, chỉ MUA khi giá đóng nến H4 và nến ngày gần nhất đều trên EMA50 của khung đó (BÁN: đều dưới). Kiểm thử vàng H1 2020–11/2026: từ khoảng 0R lên +0,10R/lệnh (2020–23) và +0,20R/lệnh (2024–26) khi dùng kèm SL kéo.", display = display.none)
-
-grpR = "4. Cắt lỗ (SL) / Chốt lời (TP)"
-atrLen   = input.int(14, "Độ dài ATR", minval = 1, group = grpR, tooltip = "ATR = biên độ dao động trung bình mỗi nến, dùng để đặt SL theo độ biến động.", display = display.none)
-swingLen = input.int(10, "Số nến tìm đỉnh/đáy đặt SL", minval = 2, group = grpR, tooltip = "MUA: SL đặt dưới đáy thấp nhất của bấy nhiêu nến. BÁN: trên đỉnh cao nhất.", display = display.none)
-slBufAtr = input.float(0.2, "Đệm SL ngoài đỉnh/đáy (x ATR)", step = 0.1, group = grpR, tooltip = "Đặt SL lùi thêm một chút để tránh bị quét râu.", display = display.none)
-slMinAtr = input.float(0.7, "SL gần nhất (x ATR)", step = 0.1, group = grpR, tooltip = "SL không được gần hơn mức này, tránh bị nhiễu giá quét.", display = display.none)
-slMaxAtr = input.float(2.5, "SL xa nhất (x ATR)", step = 0.1, group = grpR, tooltip = "SL không được xa hơn mức này, tránh rủi ro quá lớn.", display = display.none)
-tp1R     = input.float(1.0, "TP1 (bội số R)", step = 0.25, group = grpR, tooltip = "R = khoảng cách Entry-SL. TP1 = 1R nghĩa là lời bằng đúng số đã chấp nhận lỗ.", display = display.none)
-tp2R     = input.float(1.5, "TP2 (bội số R)", step = 0.25, group = grpR, display = display.none)
-tp3R     = input.float(2.0, "TP3 (bội số R)", step = 0.25, group = grpR, display = display.none)
-tp4R     = input.float(3.0, "TP4 (bội số R)", step = 0.25, group = grpR, tooltip = "Mỗi TP chốt 1/4 khối lượng. Thống kê được tính theo cách chốt này.", display = display.none)
-trailSL  = input.bool(true, "Dời SL bảo vệ lãi", group = grpR, tooltip = "Chỉ dùng khi Cách chốt lời = 4 TP. Chạm TP1: dời SL về giá vào (hoà vốn). Chạm TP2: dời SL lên TP1.", display = display.none)
-exitModeStr = input.string("SL kéo theo ATR", "Cách chốt lời", options = ["SL kéo theo ATR", "4 TP"], group = grpR, tooltip = "SL kéo theo ATR (mặc định): giữ cả lệnh, mỗi nến đóng kéo SL theo giá (MUA: đỉnh cao nhất từ lúc vào trừ bội số ATR bên dưới; BÁN ngược lại), chạm SL kéo thì đóng hết. TP1-TP4 chỉ để tham khảo. Kiểm thử vàng 2020–11/2026 khung H4: +0,20R/lệnh (2020–23) và +0,35R/lệnh (2024–26), tốt hơn 4 TP (+0,18R và +0,27R). 4 TP: mỗi TP chốt 1/4 khối lượng như bản cũ.", display = display.none)
-trailAtr = input.float(3.0, "SL kéo: cách giá (x ATR)", minval = 0.5, step = 0.5, group = grpR, tooltip = "Mặc định 3. Nhỏ hơn thì chốt sớm hơn, lệnh lời ít hơn nhưng thắng nhiều hơn.", display = display.none)
-
-grpS = "5. Phiên giao dịch (giờ Việt Nam)"
-sessModeStr = input.string("Tắt", "Lọc theo phiên", options = ["Tắt", "Tự động", "Bật"], group = grpS, tooltip = "Tắt (mặc định): báo tín hiệu mọi giờ; bảng chỉ ghi chú giờ hoạt động mạnh, nhãn tín hiệu ngoài giờ mạnh có ghi chú. Tự động: vàng/ngoại tệ/CFD chỉ báo trong giờ bên dưới (khung ≤ 1 giờ). Bật: áp dụng cho mọi mã.", display = display.none)
-sessionStr  = input.session("1400-0200", "Giờ hoạt động mạnh (giờ VN)", group = grpS, tooltip = "Mặc định 14:00-02:00 giờ VN = phiên London và New York, vàng/ngoại tệ biến động mạnh, spread thấp.", display = display.none)
-TZ = "Asia/Ho_Chi_Minh"
-
-grpD = "6. Hiển thị"
-showEma     = input.bool(true, "Hiện các đường EMA", group = grpD, display = display.none)
-showZones   = input.bool(true, "Tô vùng rủi ro (đỏ) và mục tiêu (xanh, 4 dải TP1-TP4)", group = grpD, display = display.none)
-showSkipped = input.bool(true, "Hiện mờ tín hiệu bị bỏ qua vì vượt rủi ro", group = grpD, tooltip = "Mũi tên xám tại tín hiệu không đủ điều kiện vốn. Rê chuột xem giá vào/SL/TP và số tiền rủi ro thật nếu vào 1 đơn vị nhỏ nhất. Không tính vào thống kê.", display = display.none)
-keepTrades  = input.int(20, "Số lệnh cũ giữ lại trên biểu đồ", minval = 1, maxval = 60, group = grpD, tooltip = "Dùng khi bật \"Hiện các tín hiệu đã xảy ra\" ở mục 0. Chỉ ảnh hưởng hình vẽ. Thống kê vẫn tính toàn bộ lịch sử.", display = display.none)
-keepN = showHist ? keepTrades : 1
-tablePosStr = input.string("Dưới phải", "Vị trí bảng trạng thái", options = ["Trên phải", "Trên giữa", "Trên trái", "Giữa phải", "Giữa trái", "Dưới phải", "Dưới giữa", "Dưới trái"], group = grpD, display = display.none)
-legendPosStr = input.string("Trên phải", "Vị trí bảng chú thích", options = ["Trên phải", "Trên giữa", "Trên trái", "Giữa phải", "Giữa trái", "Dưới phải", "Dưới giữa", "Dưới trái"], group = grpD, display = display.none)
-cprPosStr = input.string("Trên giữa", "Vị trí dòng bản quyền", options = ["Trên phải", "Trên giữa", "Trên trái", "Giữa phải", "Giữa trái", "Dưới phải", "Dưới giữa", "Dưới trái"], group = grpD, display = display.none)
-legendSizeStr = input.string("Vừa", "Cỡ chữ bảng chú thích", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
-textSizeStr = input.string("Vừa", "Cỡ chữ nhãn và bảng trạng thái", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
-
-// Giá trị suy ra từ loại mã
-f_autoHtf() =>
-    int s = timeframe.in_seconds(timeframe.period)
-    s <= 300 ? "60" : s <= 900 ? "60" : s <= 3600 ? "240" : s <= 14400 ? "D" : s <= 86400 ? "W" : "M"
-htfTf = htfAuto ? f_autoHtf() : htfManual
-hasCap = accBal > 0   // đã nhập vốn thì mới áp các giới hạn
-useSessionCfg = sessModeStr == "Bật" or (sessModeStr == "Tự động" and isLotAsset)
-tfSecAll = timeframe.in_seconds(timeframe.period)
-visBars  = (chart.right_visible_bar_time - chart.left_visible_bar_time) / (tfSecAll * 1000.0)
-isPhone  = uiMode == "Điện thoại" or (uiMode == "Tự động" and visBars < phoneBars)
-trailMode  = exitModeStr == "SL kéo theo ATR"
-useSession = useSessionCfg and tfSecAll <= 3600   // lọc giờ chỉ áp cho khung trong ngày ≤ 1 giờ; H4, D, W… không lọc giờ
-allowSell  = sellModeStr != "Không"
-contractSize = sizeAuto ? (str.contains(syminfo.ticker, "XAU") ? 100.0 : str.contains(syminfo.ticker, "XAG") ? 5000.0 : isFx ? 100000.0 : isCfd ? 1.0 : 1.0) : contractManual
-lotStep      = sizeAuto ? (isLotSize ? 0.01 : isStock ? (isVN ? 100.0 : 1.0) : isCrypto ? 0.0001 : 1.0) : stepManual
-unitName     = isLotSize ? "lot" : isStock ? "cp" : "đv"
-qtyFmt       = isLotSize ? "#.##" : isStock ? "#,###" : "#.####"
-ccy          = syminfo.currency
-
-// ============================================================
-// 2. MÀU VÀ KIỂU (tự hợp nền sáng/tối)
-// ============================================================
 isLight = color.r(chart.bg_color) + color.g(chart.bg_color) + color.b(chart.bg_color) > 382
 cText   = isLight ? color.rgb(19, 23, 34) : color.rgb(232, 234, 237)
 cPanel  = isLight ? color.new(color.white, 8) : color.new(color.rgb(19, 23, 34), 12)
-cBorder = isLight ? color.rgb(209, 212, 220) : color.rgb(67, 70, 81)
-cBuy    = color.rgb(8, 153, 129)
-cSell   = color.rgb(242, 54, 69)
-cSellLb = color.rgb(194, 24, 91)    // nhãn/mũi tên BÁN: hồng sẫm, khác màu nến giảm
-cEntry  = color.rgb(41, 98, 255)
-cBounce = color.rgb(0, 150, 136)   // MUA bật đáy
-cSL     = color.rgb(245, 124, 0)    // SL màu cam (khác màu đỏ của BÁN)
-cRev    = color.rgb(186, 104, 200)  // nhãn đảo chiều trong khuyến nghị: tím nhạt
-cTP     = color.rgb(67, 160, 71)    // TP chưa chạm: xanh lá cây như bảng giá (xanh lơ trùng màu giá sàn), khác màu nến tăng
-cHit    = color.rgb(27, 94, 32)     // TP đã chạm: xanh lá sẫm (cùng gam TP chưa chạm, sẫm hơn để phân biệt)
-cEmaF   = color.rgb(255, 152, 0)
-cEmaS   = color.rgb(156, 39, 176)
-cEmaT   = color.rgb(120, 123, 134)
-cRiskZ  = color.new(color.rgb(245, 124, 0), 85)   // vùng rủi ro: cam nhạt (cùng màu SL), khác màu nến giảm
-// Vùng mục tiêu chia 4 dải, càng xa giá vào càng đậm
-cRew1   = color.new(cTP, 78)   // khung mục tiêu: TP1 đậm nhất, nhạt dần tới TP4 (người dùng chọn)
-cRew2   = color.new(cTP, 83)
-cRew3   = color.new(cTP, 87)
-cRew4   = color.new(cTP, 91)
-cSkip   = color.rgb(150, 153, 163)
-cBrand  = color.rgb(41, 98, 255)   // xanh giống nút MUA của TradingView
-cArrow  = color.new(color.rgb(100, 181, 246), 25)   // mũi tên chỉ điểm: xanh dương nhạt, nét mảnh, không lẫn với nến
+cBuyLb  = color.rgb(41, 98, 255)    // MUA: xanh dương, khác màu nến tăng
+cSellLb = color.rgb(194, 24, 91)    // BÁN: hồng sẫm, khác màu nến giảm
+cSL     = color.rgb(245, 124, 0)    // SL: cam
+cWin    = color.rgb(27, 94, 32)
+cLoss   = color.rgb(120, 123, 134)
 
-f_size(string s) =>
-    s == "Nhỏ" ? size.small : s == "Lớn" ? size.large : size.normal
-
-f_pos(string s) =>
-    switch s
-        "Trên trái"  => position.top_left
-        "Trên giữa"  => position.top_center
-        "Giữa phải"  => position.middle_right
-        "Giữa trái"  => position.middle_left
-        "Dưới phải"  => position.bottom_right
-        "Dưới giữa"  => position.bottom_center
-        "Dưới trái"  => position.bottom_left
-        => position.top_right
-
-txtSize = f_size(textSizeStr)
-legSize = f_size(legendSizeStr)
-
-// ============================================================
-// 3. TÍNH TOÁN CHỈ BÁO
-// ============================================================
-emaF = ta.ema(close, emaFastLen)
-emaS = ta.ema(close, emaSlowLen)
-emaT = ta.ema(close, emaTrendLen)
-atr  = ta.atr(atrLen)
-atrAvg = ta.sma(atr, 100)
-rsi  = ta.rsi(close, rsiLen)
-[diPlus, diMinus, adxVal] = ta.dmi(14, 14)
-dmiBuyOk  = not useDmi or diPlus > diMinus
-dmiSellOk = not useDmi or diMinus > diPlus
-// Khung dưới 4 giờ: H4 và khung ngày cùng hướng (nến đã đóng gần nhất so với EMA50 của khung đó)
-h4C = request.security(syminfo.tickerid, "240", close[1], lookahead = barmerge.lookahead_on)
-h4E = request.security(syminfo.tickerid, "240", ta.ema(close, 50)[1], lookahead = barmerge.lookahead_on)
-d1C = request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on)
-d1E = request.security(syminfo.tickerid, "D", ta.ema(close, 50)[1], lookahead = barmerge.lookahead_on)
-stackOn  = htfStack and timeframe.in_seconds(timeframe.period) < 14400
-stackBuy  = not stackOn or (h4C > h4E and d1C > d1E)
-stackSell = not stackOn or (h4C < h4E and d1C < d1E)
-
-// Khung lớn: lấy nến ĐÃ ĐÓNG để không vẽ lại (non-repaint)
-htfClose = request.security(syminfo.tickerid, htfTf, close[1], lookahead = barmerge.lookahead_on)
-htfEma   = request.security(syminfo.tickerid, htfTf, ta.ema(close, htfEmaLen)[1], lookahead = barmerge.lookahead_on)
-htfUp = htfClose > htfEma
-htfDn = htfClose < htfEma
-
-inGoodHours = not isLotAsset or tfSecAll > 3600 or not na(time(timeframe.period, sessionStr, TZ))   // trong giờ hoạt động mạnh (chỉ để ghi chú)
-inSession = not useSession or not na(time(timeframe.period, sessionStr, TZ))
-
-// Khoảng SL dự kiến cho mỗi hướng, để kiểm tra rủi ro trước khi báo
-f_dist(float raw) => math.min(math.max(math.abs(close - raw), slMinAtr * atr), slMaxAtr * atr)
-
-bodyPct = high - low > 0 ? math.abs(close - open) / (high - low) * 100 : 0.0
-volOk   = atr > atrAvg * 0.7 and atr < atrAvg * 2.0
-
-lowWin  = ta.lowest(low, pullbackBars)
-highWin = ta.highest(high, pullbackBars)
-swingLo = ta.lowest(low, swingLen)
-swingHi = ta.highest(high, swingLen)
-
-touchBuy  = lowWin <= emaF + 0.1 * atr
-deepBuy   = lowWin <= emaS
-touchSell = highWin >= emaF - 0.1 * atr
-deepSell  = highWin >= emaS
-
-trigBuy  = close > open and close > emaF and close > high[1] and bodyPct >= minBodyPct
-trigSell = close < open and close < emaF and close < low[1]  and bodyPct >= minBodyPct
-
-rsiBuyOk  = rsi >= rsiBuyMin and rsi <= rsiBuyMax
-rsiSellOk = rsi >= 100 - rsiBuyMax and rsi <= 100 - rsiBuyMin
-
-f_score(bool htfOk, bool stackFull, bool stackPart, bool sideOk, bool deep, float bodyP, bool rsiOk, bool volatOk) =>
-    int s = 0
-    s += htfOk ? 25 : 0
-    s += stackFull ? 20 : stackPart ? 10 : 0
-    s += sideOk ? 10 : 0
-    s += deep ? 10 : 5
-    s += bodyP >= 70 ? 15 : bodyP >= minBodyPct ? 10 : 0
-    s += rsiOk ? 10 : 0
-    s += volatOk ? 10 : 0
-    s
-
-// MUA bật đáy: Williams VIX Fix (Larry Williams) hết vùng hoảng loạn + khối lượng lớn
-wvfHc    = ta.highest(close, 22)
-wvf      = (wvfHc - low) / wvfHc * 100
-wvfUb    = ta.sma(wvf, 20) + 2 * ta.stdev(wvf, 20)   // tính riêng mỗi nến (không đặt trong "or") để chuỗi giá trị đúng
-wvfRh    = ta.highest(wvf, 50) * 0.85
-wvfSpike = wvf >= wvfUb or wvf >= wvfRh
-volAvg20 = ta.sma(volume, 20)
-volXNow  = volume / volAvg20[1]
-volXPrev = volume[1] / volAvg20[2]
-volXMax  = math.max(nz(volXNow), nz(volXPrev))
-bounceRaw = bar_index > 50 and wvfSpike[1] and not wvfSpike and close > close[1] and (bounceVolX <= 0 or volXMax >= bounceVolX)
-// Mẫu nến đảo chiều tăng (chỉ ghi trên nhãn)
-f_body(int k) => math.abs(close[k] - open[k])
-patEngulf = close[1] < open[1] and close > open and close >= open[1] and open <= close[1] and f_body(0) > f_body(1)
-patHammer = high[1] - low[1] > 0 and math.min(open[1], close[1]) - low[1] >= 0.55 * (high[1] - low[1]) and high[1] - math.max(open[1], close[1]) <= 0.2 * (high[1] - low[1]) and close > open and close > high[1]
-patMorning = close[2] < open[2] and f_body(2) > 0.6 * atr and f_body(1) < 0.3 * atr and close > open and close > (open[2] + close[2]) / 2
-patName = patEngulf ? "nhấn chìm" : patHammer ? "búa" : patMorning ? "sao mai" : ""
-
-scoreBuy  = f_score(htfUp, emaF > emaS and emaS > emaT, emaF > emaS, close > emaT, deepBuy,  bodyPct, rsiBuyOk,  volOk)
-scoreSell = f_score(htfDn, emaF < emaS and emaS < emaT, emaF < emaS, close < emaT, deepSell, bodyPct, rsiSellOk, volOk)
-
-// ============================================================
-// 4. TRẠNG THÁI LỆNH VÀ THỐNG KÊ
-// ============================================================
-var int   dir        = 0      // 0 = không có lệnh, 1 = MUA, -1 = BÁN
-var float entry      = na
-var float sl         = na
-var float risk       = na
-var float t1         = na
-var float t2         = na
-var float t3         = na
-var float t4         = na
-var int   stage      = 0      // số TP đã chạm (0-4)
-var int   startBar   = na
-var int   entryTime  = na     // thời điểm vào lệnh (ghi vào nhãn tóm tắt)
-var int   tradeSeq   = 0      // số thứ tự lệnh, để mỗi lệnh cũ một màu đường dẫn
-var bool  isBounce   = false  // lệnh hiện tại là MUA bật đáy
-var float realized   = 0.0    // R đã chốt của lệnh hiện tại (4 TP: chia 4 phần; SL kéo: cả lệnh)
-var float bestPx     = na     // SL kéo: giá tốt nhất từ lúc vào (MUA: cao nhất, BÁN: thấp nhất)
-var int   lastSigBar = -100000
-var string lotTxt    = ""
-var int   sellFrom   = na     // cổ phiếu VN, lệnh MUA: thời điểm được bán (T+2)
-var bool  t2Breach   = false  // đã thủng SL khi còn chờ T+2
-
-// Ngày T+2 (tính từ 0:00 giờ VN), bỏ qua thứ Bảy, Chủ nhật; chưa trừ ngày lễ
-f_t2(int t) =>
-    string z = "Asia/Ho_Chi_Minh"
-    int d = timestamp(z, year(t, z), month(t, z), dayofmonth(t, z), 0, 0)
-    int n = 0
-    while n < 2
-        d += 86400000
-        int w = dayofweek(d, z)
-        if w != dayofweek.saturday and w != dayofweek.sunday
-            n += 1
-    d
-f_t2Txt(int t) => str.format_time(t, "dd/MM", "Asia/Ho_Chi_Minh")
-
-// Giá tham chiếu (đóng cửa phiên trước) để tính trần/sàn cổ phiếu VN
-vnRef   = request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on)
-vnCeil  = isVNStock ? f_vnRound(vnRef * (1 + vnBand), false) : na
-vnFloor = isVNStock ? f_vnRound(vnRef * (1 - vnBand), true) : na
-
-var int   nTrades = 0
-var int   nWins   = 0
-var float sumR    = 0.0
-var float peakR   = 0.0
-var float maxDD   = 0.0
-
-var int tradesToday = 0
-var float dayR = 0.0      // R đã chốt trong ngày (giờ VN)
-
-// Hình vẽ của lệnh đang chạy
-var line  lnE  = na
-var line  lnSL = na
-var line  ln1  = na
-var line  ln2  = na
-var line  ln3  = na
-var line  ln4  = na
-var box   bxRisk = na
-var box   bxRew1 = na
-var box   bxRew2 = na
-var box   bxRew3 = na
-var box   bxRew4 = na
-var float marginUsed = na     // ký quỹ ước tính của lệnh gần nhất
-var float slLossAmt  = na     // số tiền lỗ nếu chạm SL của lệnh gần nhất
-var label lbE  = na
-var label lbSL = na
-var line  slK1 = na   // đường gấp khúc nối nhãn SL lệch về mức SL
-var line  slK2 = na
-var label lb1  = na
-var label lb2  = na
-var label lb3  = na
-var label lb4  = na
-
-// Lưu hình vẽ cũ để xoá bớt, chỉ giữ vài lệnh gần nhất
-var array<line>  histLines  = array.new<line>()
-var array<box>   histBoxes  = array.new<box>()
-var array<label> histLabels = array.new<label>()
-var array<int>   tLbN       = array.new<int>()   // số nhãn của từng lệnh (để xoá cả lệnh cũ một lượt: nhãn, khung màu, đường)
-var array<int>   tMkN       = array.new<int>()   // số mũi tên của từng lệnh
-var array<label> tSum       = array.new<label>() // nhãn chính (sau khi đóng là nhãn tóm tắt) của từng lệnh
-var array<line>  tArr       = array.new<line>()  // mũi tên của nhãn chính
-var array<int>   tEb        = array.new<int>()   // nến vào lệnh
-var array<float> tEp        = array.new<float>() // giá vào lệnh
-var array<int>   tId        = array.new<int>()   // số thứ tự lệnh (chọn màu)
-var array<line>  elbows     = array.new<line>()  // đường gấp vuông nối nhãn tóm tắt về điểm vào (vẽ lại ở nến cuối)
-max_bars_back(high, 5000)   // nhãn lệnh đã qua cần đọc đỉnh/đáy nến cũ để né
-max_bars_back(low, 5000)
-var float vHi = na
-var float vLo = na
-if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
-    vHi := na(vHi) ? high : math.max(vHi, high)
-    vLo := na(vLo) ? low : math.min(vLo, low)
-var int vCnt = 0              // số nến thật đang hiện (không tính ngày nghỉ)
-var int vT0  = na             // thời điểm nến đầu tiên đang hiện
-if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
-    vCnt += 1
-    vT0 := na(vT0) ? time : vT0
-f_cntLb() =>
-    if array.size(tLbN) > 0
-        array.set(tLbN, array.size(tLbN) - 1, array.last(tLbN) + 1)
-f_cntMk() =>
-    if array.size(tMkN) > 0
-        array.set(tMkN, array.size(tMkN) - 1, array.last(tMkN) + 1)
-var array<label> histSkip   = array.new<label>()
-
-dayVN = dayofmonth(time, TZ)
-if dayVN != dayVN[1]
-    tradesToday := 0
-    dayR := 0.0
-
-riskUsd = accBal * riskPct / 100
 fmtP(float p) => str.tostring(p, format.mintick)
+fmtR(float r) => str.tostring(r, "+0.00;-0.00") + "R"
 
-// Nhãn chữ đặt cách xa nến + mũi tên NGANG chỉ vào đúng điểm (x, y): giá vào lệch trái, TP/SL lệch phải, mỗi TP nằm ngay mức (dải) TP của nó.
-// side = 1: chữ nằm phía dưới điểm; side = -1: chữ nằm phía trên điểm. Nhãn vào lệnh đặt phía TP (SL ở phía kia), TP xếp bậc thang. dx: lệch ngang (vào lệnh lệch trái, TP/SL lệch phải để không chồng chữ).
-f_inHm(int h, int m, int h1, int m1, int h2, int m2) =>
-    int t = h * 60 + m
-    int a = h1 * 60 + m1
-    int b = h2 * 60 + m2
-    a <= b ? (t >= a and t < b) : (t >= a or t < b)
-f_hm(int t, string tz) =>
-    str.format("{0}:{1}", str.tostring(hour(t, tz), "00"), str.tostring(minute(t, tz), "00"))
-// Trạng thái giờ tại thời điểm t: 0 nghỉ, 1 mở nhưng không mạnh, 2 mạnh, 3 mạnh nhất
-f_hrState(int t) =>
-    string vz = "Asia/Ho_Chi_Minh"
-    int hv = hour(t, vz)
-    int mv = minute(t, vz)
-    int dw = dayofweek(t, vz)
-    bool wd = dw != dayofweek.saturday and dw != dayofweek.sunday
-    int sh1 = int(str.tonumber(str.substring(sessionStr, 0, 2)))
-    int sm1 = int(str.tonumber(str.substring(sessionStr, 2, 4)))
-    int sh2 = int(str.tonumber(str.substring(sessionStr, 5, 7)))
-    int sm2 = int(str.tonumber(str.substring(sessionStr, 7, 9)))
-    int st = 1
-    if isStock and isVN
-        bool hose = str.contains(syminfo.prefix, "HOSE")
-        bool op = wd and (f_inHm(hv, mv, 9, 0, 11, 30) or f_inHm(hv, mv, 13, 0, hose ? 14 : 15, hose ? 45 : 0))
-        st := not op ? 0 : (f_inHm(hv, mv, 9, 0, 9, 15) or f_inHm(hv, mv, 14, 30, 15, 0)) ? 3 : (f_inHm(hv, mv, 9, 15, 9, 45) or f_inHm(hv, mv, 14, 15, 14, 30)) ? 2 : 1
-    else if isStock
-        string nz = "America/New_York"
-        int hn = hour(t, nz)
-        int mn = minute(t, nz)
-        int dn = dayofweek(t, nz)
-        bool op = dn != dayofweek.saturday and dn != dayofweek.sunday and f_inHm(hn, mn, 9, 30, 16, 0)
-        st := not op ? 0 : (f_inHm(hn, mn, 9, 30, 10, 0) or f_inHm(hn, mn, 15, 30, 16, 0)) ? 3 : (f_inHm(hn, mn, 10, 0, 10, 30) or f_inHm(hn, mn, 15, 0, 15, 30)) ? 2 : 1
+// ============================================================
+// 3. TÍN HIỆU
+// ============================================================
+[stLine, stDir] = ta.supertrend(stFactor, stLen)
+stUp   = stDir < 0
+flipUp = stUp and not stUp[1]
+flipDn = not stUp and stUp[1]
+atr14  = ta.atr(14)
+// nến ngày đã đóng gần nhất (không nhìn trước)
+dClose = request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on)
+dEma   = request.security(syminfo.tickerid, "D", ta.ema(close, dEmaLen)[1], lookahead = barmerge.lookahead_on)
+dUp    = dClose > dEma
+dDn    = dClose < dEma
+okBuy  = sideStr != "Chỉ BÁN" and (not useDaily or dUp)
+okSell = sideStr != "Chỉ MUA" and (not useDaily or dDn)
+buySig  = flipUp and okBuy and barstate.isconfirmed
+sellSig = flipDn and okSell and barstate.isconfirmed
+
+// ============================================================
+// 4. TRẠNG THÁI LỆNH (tính khi nến đóng)
+// ============================================================
+var int   dir = 0
+var float entry = na
+var float sl = na
+var float risk = na
+var int   eBar = na
+var bool  halfDone = false
+var float banked = 0.0
+var int   nTrades = 0
+var int   nWins = 0
+var float sumR = 0.0
+var array<label> lbs = array.new<label>()
+
+f_keep() =>
+    int cap = showHist ? keepN * 2 : 2   // tắt: chỉ giữ lệnh đang chạy và nhãn đóng của lệnh trước
+    while array.size(lbs) > cap
+        label.delete(array.shift(lbs))
+
+closedNow = false
+closeR = 0.0
+closeWhy = ""
+if barstate.isconfirmed and dir != 0 and bar_index > eBar
+    bool hitSl = dir == 1 ? low <= sl : high >= sl
+    float px = na
+    if hitSl
+        px := dir == 1 ? math.min(open, sl) : math.max(open, sl)
+        closeWhy := halfDone ? "SL hoà vốn" : "SL bảo hiểm"
     else
-        // vàng/ngoại tệ theo giờ New York (tự đổi giờ hè/đông): nghỉ từ 17:00 thứ Sáu đến 18:00 Chủ nhật, nghỉ ngày 17:00-18:00
-        int hy = hour(t, "America/New_York")
-        int dy = dayofweek(t, "America/New_York")
-        bool fxOff = dy == dayofweek.saturday or (dy == dayofweek.friday and hy >= 17) or (dy == dayofweek.sunday and hy < 18) or hy == 17
-        bool op = isCrypto or not fxOff
-        st := not op ? 0 : f_inHm(hv, mv, 19, 0, 23, 0) ? 3 : f_inHm(hv, mv, sh1, sm1, sh2, sm2) ? 2 : 1
-    st
-cHrs0 = color.new(color.rgb(120, 123, 134), 40)
-cHrs1 = color.new(cBrand, 80)
-cHrs2 = color.new(cBrand, 45)
-cHrs3 = cBrand
-f_hrColor(int st) => st == 0 ? cHrs0 : st == 1 ? cHrs1 : st == 2 ? cHrs2 : cHrs3
-hrsNow = f_hrState(time)
-plotshape(showHrsBar and tfSecAll < 86400, "Giờ giao dịch", shape.square, location.bottom, f_hrColor(hrsNow), size = size.tiny, display = display.pane, force_overlay = true)
+        if halfOn and not halfDone and (dir == 1 ? high >= entry + risk : low <= entry - risk)
+            halfDone := true
+            banked := 0.5
+            sl := entry
+        if dir == 1 ? flipDn : flipUp
+            px := close
+            closeWhy := "Supertrend đổi chiều"
+    if not na(px)
+        float rest = halfDone ? 0.5 : 1.0
+        closeR := banked + rest * (px - entry) * dir / risk
+        closedNow := true
+        nTrades += 1
+        nWins += closeR > 0 ? 1 : 0
+        sumR += closeR
+        float yL = dir == 1 ? high : low
+        label lb = label.new(bar_index, yL, "Đóng " + fmtR(closeR) + "\n" + closeWhy, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(closeR > 0 ? cWin : cLoss, 15), textcolor = color.white, size = size.small, tooltip = "Giá đóng " + fmtP(px) + " · " + str.format_time(time, "dd/MM HH:mm", "Asia/Ho_Chi_Minh"))
+        array.push(lbs, lb)
+        dir := 0
 
-f_mark(int x, float y, int side, string txt, color c, string tip, bool bold, int dx, float lift) =>
-    // Kẻ NGANG: chữ nằm cùng mức giá với điểm, lệch sang trái (dx < 0) hoặc phải (dx > 0), mũi tên ngang chỉ vào điểm.
-    // side/lift giữ lại cho tương thích, không dùng.
-    int   lx  = x + dx
-    float ly  = y
-    label lb = label.new(lx, ly, txt, style = dx >= 0 ? label.style_label_left : label.style_label_right, color = c, textcolor = color.white, size = txtSize, tooltip = tip, text_formatting = text.format_bold, force_overlay = true)
-    line  ln = line.new(lx, ly, x, y, color = cArrow, width = 1, style = line.style_arrow_right, force_overlay = true)
-    [lb, ln]
-
-var array<line> markLines = array.new<line>()
-var array<line> skipLines = array.new<line>()
-var int  flashBar = -1        // nến chạm TP gần nhất, để nền nhấp nháy
-var bool warned   = false     // đã báo dấu hiệu đảo chiều cho lệnh này chưa
-var array<label> closedLbs = array.new<label>()   // nhãn TP/SL (xám) của lệnh vừa đóng
-cClosed = color.rgb(120, 123, 134)
-var label mkEntry = na        // nhãn giá vào của lệnh đang chạy
-var line  mkEntryLn = na      // mũi tên của nhãn giá vào
-labelGap = 18                 // khoảng cách (số nến) từ mép phải vùng lệnh tới cột nhãn
-var label mkTp1   = na        // nhãn TP1 của lệnh đang chạy
-var array<label> actTpLb = array.new<label>()   // nhãn TP đã chạm (vẽ ở nến chạm) của lệnh đang chạy: ẩn, vì đã ghi vào cột kiến nghị
-var array<line>  actTpLn = array.new<line>()
-f_ft(int t) => str.format_time(t, tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm", TZ)   // khung ngày: ngày; khung trong ngày: ngày + giờ
-hitD = f_ft(time)
-var int tH1 = na              // thời điểm chạm TP1-TP4 của lệnh đang chạy
-var int tH2 = na
-var int tH3 = na
-var int tH4 = na
-var int bH1 = na              // nến chạm TP1-TP4 (để mũi tên chỉ đúng ngày chạm)
-var int bH2 = na
-var int bH3 = na
-var int bH4 = na
-var array<line> tpArrows = array.new<line>()
-
-// ---------- Theo dõi lệnh đang chạy ----------
-bool   doClose = false
-string exitTxt = ""
-string tpTxt   = ""           // các TP chạm trong nến này (giá + việc cần làm), vẽ thành 1 nhãn
-tpPx = array.new<float>()     // giá từng TP chạm trong nến này: mỗi TP một nhãn + mũi tên riêng
-tpTx = array.new<string>()
-int    dirNow  = dir
-if dir != 0 and bar_index > startBar
-    bool t2Lock = not na(sellFrom) and time < sellFrom
-    bool slHit = dir == 1 ? low <= sl : high >= sl
-    if t2Lock
-        if slHit
-            t2Breach := true
-    else if slHit
-        float slPx = not na(sellFrom) and dir == 1 ? math.min(sl, open) : sl   // T+2: mở cửa đã dưới SL thì bán ở giá mở cửa
-        float slR = (slPx - entry) / risk * dir
-        realized += trailMode ? slR : (4 - stage) / 4.0 * slR
-        doClose := true
-        exitTxt := trailMode ? (math.abs(sl - (entry - dir * risk)) < syminfo.mintick ? "SL" : slR > 0 ? "Chốt lời (SL kéo)" : "SL kéo") : stage == 0 ? "SL" : stage == 1 ? "Hoà vốn" : "Chốt tại TP1"
-    else
-        if stage == 0 and (dir == 1 ? high >= t1 : low <= t1)
-            stage := 1
-            tH1 := time
-            bH1 := bar_index
-            realized += trailMode ? 0.0 : tp1R / 4
-            line.set_style(ln1, line.style_solid)
-            label.set_text(lb1, "✓ TP1  " + fmtP(t1) + "  ·  đã chạm " + hitD + (trailMode ? "  ·  tham khảo, SL đang kéo theo giá" : "") + (trailMode ? "" : "  ·  đã chốt 1/4") + (trailSL and not trailMode ? ", SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : ""))
-            label.set_color(lb1, cHit)
-            line.set_color(ln1, cHit)
-            tpTxt += "TP1 " + fmtP(t1) + (trailMode ? " · tham khảo, SL kéo theo giá" : trailSL ? " · chốt 1/4, kéo SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : " · chốt 1/4")
-            array.push(tpPx, t1)
-            array.push(tpTx, "TP1 " + fmtP(t1) + (trailMode ? " · tham khảo, SL kéo theo giá" : trailSL ? " · chốt 1/4, kéo SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : " · chốt 1/4"))
-            if trailSL and not trailMode
-                sl := entry
-        if stage == 1 and (dir == 1 ? high >= t2 : low <= t2)
-            stage := 2
-            tH2 := time
-            bH2 := bar_index
-            realized += trailMode ? 0.0 : tp2R / 4
-            line.set_style(ln2, line.style_solid)
-            label.set_text(lb2, "✓ TP2  " + fmtP(t2) + "  ·  đã chạm " + hitD + (trailMode ? "  ·  tham khảo, SL đang kéo theo giá" : "  ·  đã chốt 1/4") + (trailSL and not trailMode ? ", SL về TP1 (" + fmtP(t1) + ")" : ""))
-            label.set_color(lb2, cHit)
-            line.set_color(ln2, cHit)
-            tpTxt += (tpTxt == "" ? "" : "\n") + "TP2 " + fmtP(t2) + (trailMode ? " · tham khảo, SL kéo theo giá" : trailSL ? " · chốt 1/4, kéo SL về TP1 (" + fmtP(t1) + ")" : " · chốt 1/4")
-            array.push(tpPx, t2)
-            array.push(tpTx, "TP2 " + fmtP(t2) + (trailMode ? " · tham khảo, SL kéo theo giá" : trailSL ? " · chốt 1/4, kéo SL về TP1 (" + fmtP(t1) + ")" : " · chốt 1/4"))
-            if trailSL and not trailMode
-                sl := t1
-        if stage == 2 and (dir == 1 ? high >= t3 : low <= t3)
-            stage := 3
-            tH3 := time
-            bH3 := bar_index
-            realized += trailMode ? 0.0 : tp3R / 4
-            line.set_style(ln3, line.style_solid)
-            label.set_text(lb3, "✓ TP3  " + fmtP(t3) + "  ·  đã chạm " + hitD + (trailMode ? "  ·  tham khảo, SL đang kéo theo giá" : "  ·  đã chốt 1/4, còn 1/4 chờ TP4"))
-            label.set_color(lb3, cHit)
-            line.set_color(ln3, cHit)
-            tpTxt += (tpTxt == "" ? "" : "\n") + "TP3 " + fmtP(t3) + (trailMode ? " · tham khảo, SL kéo theo giá" : " · chốt 1/4, còn 1/4 chờ TP4")
-            array.push(tpPx, t3)
-            array.push(tpTx, "TP3 " + fmtP(t3) + (trailMode ? " · tham khảo, SL kéo theo giá" : " · chốt 1/4, còn 1/4 chờ TP4"))
-        if stage == 3 and (dir == 1 ? high >= t4 : low <= t4)
-            stage := 4
-            tH4 := time
-            bH4 := bar_index
-            realized += trailMode ? 0.0 : tp4R / 4
-            tpTxt += (tpTxt == "" ? "" : "\n") + "TP4 " + fmtP(t4) + (trailMode ? " · tham khảo, SL kéo theo giá" : " · chốt hết")
-            array.push(tpPx, t4)
-            array.push(tpTx, "TP4 " + fmtP(t4) + (trailMode ? " · tham khảo, SL kéo theo giá" : " · chốt hết"))
-            if not trailMode
-                doClose := true
-                exitTxt := "TP4"
-    // SL kéo theo ATR: cập nhật sau khi nến đóng (có hiệu lực từ nến sau)
-    if trailMode and not doClose and not t2Lock
-        bestPx := dir == 1 ? math.max(nz(bestPx, entry), high) : math.min(nz(bestPx, entry), low)
-        float nsl = bestPx - dir * trailAtr * atr
-        sl := dir == 1 ? math.max(sl, nsl) : math.min(sl, nsl)
-    if not doClose
-        line.set_y1(lnSL, sl)
-        line.set_y2(lnSL, sl)
-        box.set_top(bxRisk, math.max(entry, sl))
-        box.set_bottom(bxRisk, math.min(entry, sl))
-        label.set_text(lbSL, (trailMode and math.abs(sl - (entry - dir * risk)) >= syminfo.mintick ? "SL kéo  " : sl == entry ? "SL (hoà vốn)  " : "SL  ") + fmtP(sl) + (t2Lock ? "  ·  T+2: bán được từ " + f_t2Txt(sellFrom) + (t2Breach ? "  ·  ⚠ ĐÃ THỦNG SL" : "") : "  ·  chạm thì đóng hết"))
-
-// Mỗi TP chạm: một nhãn chữ đậm (giá + việc cần làm) + mũi tên chéo riêng chỉ đúng mức TP đó; nền nhấp nháy
-if tpTxt != ""
-    for k = 0 to array.size(tpPx) - 1
-        [tpLb, tpLn] = f_mark(bar_index, array.get(tpPx, k), -dirNow, array.get(tpTx, k), cTP, array.get(tpTx, k) + "\nSL hiện tại " + fmtP(sl), true, -4, 0.0)
-        array.push(histLabels, tpLb)
-        f_cntLb()
-        array.push(markLines, tpLn)
-        f_cntMk()
-        array.push(actTpLb, tpLb)
-        array.push(actTpLn, tpLn)
-        if str.startswith(array.get(tpTx, k), "TP1")
-            mkTp1 := tpLb
-    flashBar := bar_index
-    alert("secPhan: " + syminfo.ticker + " " + str.replace_all(tpTxt, "\n", " | "), alert.freq_once_per_bar)
-
-if doClose
-    nTrades += 1
-    tradesToday += 1
-    if trailMode ? realized > 0 : stage >= 1
-        nWins += 1
-    dayR += realized
-    sumR += realized
-    peakR := math.max(peakR, sumR)
-    maxDD := math.max(maxDD, peakR - sumR)
-    resCol = realized > 0 ? cBuy : realized < 0 ? cSell : color.rgb(120, 123, 134)
-    string resTxt = exitTxt + " " + str.tostring(realized, "+0.00;-0.00") + "R"
-    string resTip = exitTxt + "\nKết quả " + str.tostring(realized, "+0.00;-0.00") + "R ≈ " + str.tostring(realized * riskUsd, "+#,##0.##;-#,##0.##") + " " + ccy
-    // Đóng lệnh do chạm SL: chữ đậm (giá SL) + mũi tên chéo chỉ vào mức SL. Chạm TP4 đã có nhãn TP.
-    // Đóng do chạm SL. SL gốc: nhãn riêng kẻ ngang. SL đã dời về giá vào/TP1 (mức đó đã có nhãn): ghi nối vào nhãn đó để không chồng chữ.
-    if exitTxt != "TP4"
-        if stage == 0 or trailMode
-            [resLb, resLn] = f_mark(bar_index, sl, dir, (trailMode and math.abs(sl - (entry - dir * risk)) >= syminfo.mintick ? "SL kéo " : "SL ") + fmtP(sl), cSL, resTip, true, -4, 1.8)
-            array.push(histLabels, resLb)
-            f_cntLb()
-            array.push(markLines, resLn)
-            f_cntMk()
-        else if stage == 1
-            label.set_text(mkEntry, label.get_text(mkEntry) + "  ·  SL về hoà vốn, đóng hết")
-            label.set_tooltip(mkEntry, resTip)
-        else
-            label.set_text(mkTp1, label.get_text(mkTp1) + " · sau đó SL về đây, đóng hết")
-            label.set_tooltip(mkTp1, resTip)
-    alert("secPhan: đóng lệnh " + exitTxt + " " + str.tostring(realized, "+0.00;-0.00") + "R", alert.freq_once_per_bar)
-    for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
-        line.set_x1(l, startBar)
-        line.set_x2(l, bar_index)
-    for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
-        box.set_right(b, math.max(bar_index, startBar + 3))   // lệnh đóng nhanh vẫn giữ khung màu rộng ít nhất 3 nến để nhìn thấy
-    // Lệnh đã đóng: gom SL, giá vào, TP1-TP4 vào MỘT nhãn xám nhiều dòng (xếp theo giá, ghi đã chạm/chưa chạm)
-    // để khung nào cũng đọc được: không chồng chữ ở khung nhỏ (5m), không bị đẩy ra ngoài khung nhìn ở khung 15m/30m.
-    label.delete(lbE)
-    for b in array.from(lbSL, lb1, lb2, lb3, lb4)
-        label.delete(b)
-    if not na(mkEntry)
-        float slOrig = entry - dir * risk
-        string s4 = "TP4  " + fmtP(t4) + (stage >= 4 ? "  ✓ đã chạm " + f_ft(tH4) : "  · chưa chạm")
-        string s3 = "TP3  " + fmtP(t3) + (stage >= 3 ? "  ✓ đã chạm " + f_ft(tH3) : "  · chưa chạm")
-        string s2 = "TP2  " + fmtP(t2) + (stage >= 2 ? "  ✓ đã chạm " + f_ft(tH2) : "  · chưa chạm")
-        string s1 = "TP1  " + fmtP(t1) + (stage >= 1 ? "  ✓ đã chạm " + f_ft(tH1) : "  · chưa chạm")
-        string sM = (isBounce ? "MUA bật đáy  " : dir == 1 ? "MUA  " : "BÁN  ") + fmtP(entry) + "  ·  vào " + f_ft(entryTime) + "  ·  ĐÃ ĐÓNG (" + resTxt + ")"
-        string sS = "SL  " + fmtP(slOrig) + (exitTxt == "TP4" ? "" : sl != slOrig ? "  · đóng ở SL đã dời " + fmtP(sl) + " lúc " + f_ft(time) : "  ✕ đã chạm " + f_ft(time))
-        string fmtD = tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm"
-        string sD = "Vào " + str.format_time(entryTime, fmtD, TZ) + "  →  đóng " + str.format_time(time, fmtD, TZ)
-        string sumTxt = (dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4)
-        // Trên biểu đồ chỉ 2 dòng gọn (nhãn nhỏ thì dễ xếp không chồng nhau, không che nến); rê chuột xem đủ 6 dòng
-        string hitTx = ""
-        array<int> tHs = array.from(tH1, tH2, tH3, tH4)
-        for k = 0 to 3
-            if stage >= k + 1
-                hitTx += (hitTx == "" ? "✓ " : "  ·  ") + "TP" + str.tostring(k + 1) + " " + f_ft(array.get(tHs, k))
-        if exitTxt != "TP4"
-            hitTx += (hitTx == "" ? "" : "  ·  ") + (sl != slOrig ? "SL dời " + fmtP(sl) : "✕ SL " + fmtP(sl)) + " " + f_ft(time)
-        string shortTxt = (isBounce ? "MUA bật đáy " : dir == 1 ? "MUA " : "BÁN ") + fmtP(entry) + " · " + f_ft(entryTime) + "  →  " + resTxt + "\n" + hitTx
-        label.set_text(mkEntry, shortTxt)
-        label.set_tooltip(mkEntry, sumTxt)
-        label.set_color(mkEntry, cClosed)
-        label.set_textcolor(mkEntry, color.white)
-        label.set_textalign(mkEntry, text.align_left)
-    line.delete(slK1)
-    line.delete(slK2)
-    dir := 0
-
-// Kéo dài kế hoạch theo giá khi lệnh đang chạy
-if dir != 0
-    int colX = bar_index + 3 + (isPhone ? 6 : labelGap)   // cột nhãn MUA/BÁN, TP, SL: cách mép phải vùng lệnh đúng labelGap nến
-    for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
-        line.set_x2(l, colX)
-    // TP chưa chạm: không kẻ xuyên qua khung màu, chỉ kẻ từ mép phải khung tới nhãn
-    // TP đã chạm: chỉ kẻ từ nến chạm
-    array<int> bHk = array.from(bH1, bH2, bH3, bH4)
-    for [k, l] in array.from(ln1, ln2, ln3, ln4)
-        line.set_x1(l, stage >= k + 1 ? nz(array.get(bHk, k), startBar) : bar_index + 3)
-    for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
-        box.set_right(b, bar_index + 3)
-    for b in array.from(lbE, lbSL, lb1, lb2, lb3, lb4)
-        label.set_x(b, colX)
-    label.set_x(mkEntry, colX)
-    line.set_x1(mkEntryLn, colX)
-    // SL trùng giá MUA/BÁN (sau TP1) hoặc trùng TP1 (sau TP2): nhãn SL lệch xuống (mua) / lên (bán) 1 ATR,
-    // nối về đúng mức SL bằng đường gấp khúc vuông góc (dọc rồi ngang)
-    line.delete(slK1)
-    line.delete(slK2)
-    if sl == entry or sl == t1
-        float yL = sl - dir * atr
-        label.set_y(lbSL, yL)
-        slK1 := line.new(colX - 2, sl, colX - 2, yL, color = cSL, width = 1, force_overlay = true)
-        slK2 := line.new(colX - 2, yL, colX, yL, color = cSL, width = 1, force_overlay = true)
-    else
-        label.set_y(lbSL, sl)
-
-// ---------- Tín hiệu mới ----------
-dayLocked = hasCap and dayLossPct > 0 and -dayR * riskPct >= dayLossPct
-canSignal = dir == 0 and inSession and not dayLocked and bar_index - lastSigBar > cooldownBars and barstate.isconfirmed and not na(atr) and not na(emaT)
-
-distBuy  = f_dist(swingLo - slBufAtr * atr)
-distSell = f_dist(swingHi + slBufAtr * atr)
-riskOkBuy  = not skipOverRisk or not hasCap or riskUsd / (distBuy  * contractSize) >= lotStep
-riskOkSell = not skipOverRisk or not hasCap or riskUsd / (distSell * contractSize) >= lotStep
-
-buySig  = canSignal and touchBuy  and trigBuy  and emaF > emaS and scoreBuy  >= minScore and riskOkBuy and dmiBuyOk and stackBuy
-sellSig = canSignal and allowSell and touchSell and trigSell and emaF < emaS and scoreSell >= minScore and riskOkSell and dmiSellOk and stackSell and not buySig
-bounceSig = canSignal and bounceOn and bounceRaw and riskOkBuy and not buySig and not sellSig
-var int nSkipRisk = 0
-skipBuy  = canSignal and touchBuy and trigBuy and emaF > emaS and scoreBuy >= minScore and dmiBuyOk and stackBuy and not riskOkBuy
-skipSell = canSignal and allowSell and touchSell and trigSell and emaF < emaS and scoreSell >= minScore and dmiSellOk and stackSell and not riskOkSell and not skipBuy
-if skipBuy or skipSell
-    nSkipRisk += 1
-    if showSkipped
-        int   sd  = skipBuy ? 1 : -1
-        float sdd = skipBuy ? distBuy : distSell
-        float riskMin = lotStep * contractSize * sdd
-        string sTip = "BỎ QUA vì vượt rủi ro\n" + (sd == 1 ? "MUA " : "BÁN ") + fmtP(close) + "\nSL " + fmtP(close - sd * sdd) + "\nTP1 " + fmtP(close + sd * tp1R * sdd) + " · TP4 " + fmtP(close + sd * tp4R * sdd) + "\nĐiểm " + str.tostring(skipBuy ? scoreBuy : scoreSell) + "/100\nVào " + str.tostring(lotStep, qtyFmt) + " " + unitName + " thì lỗ tới SL ≈ " + str.tostring(riskMin, "#,##0.##") + " " + ccy + " (" + str.tostring(riskMin / accBal * 100, "#.#") + "% vốn), vượt mức " + str.tostring(riskUsd, "#,##0.##") + " " + ccy
-        [skLb, skLn] = f_mark(bar_index, close, -sd, "bỏ qua " + fmtP(close), cSkip, sTip, false, labelGap, 1.8)
-        array.push(histSkip, skLb)
-        array.push(skipLines, skLn)
-
-if (buySig or sellSig or bounceSig) and not showHist
-    // Chỉ giữ lệnh mới nhất: xoá hình vẽ của các lệnh trước
-    while array.size(histLines) > 0
-        line.delete(array.shift(histLines))
-    while array.size(histBoxes) > 0
-        box.delete(array.shift(histBoxes))
-    while array.size(histLabels) > 0
-        label.delete(array.shift(histLabels))
-    while array.size(markLines) > 0
-        line.delete(array.shift(markLines))
-    while array.size(histSkip) > 0
-        label.delete(array.shift(histSkip))
-    while array.size(skipLines) > 0
-        line.delete(array.shift(skipLines))
-    array.clear(tLbN)
-    array.clear(tMkN)
-    array.clear(tSum)
-    array.clear(tArr)
-    array.clear(tEb)
-    array.clear(tEp)
-    array.clear(tId)
-if buySig or sellSig or bounceSig
-    array.push(tLbN, 0)
-    array.push(tMkN, 0)
-    dir := buySig or bounceSig ? 1 : -1
-    isBounce := bounceSig
-    float rawSL = dir == 1 ? swingLo - slBufAtr * atr : swingHi + slBufAtr * atr
-    float dist  = math.abs(close - rawSL)
-    dist := math.min(math.max(dist, slMinAtr * atr), slMaxAtr * atr)
+openedNow = false
+if buySig or sellSig
+    dir := buySig ? 1 : -1
     entry := close
-    risk  := dist
-    sl    := close - dir * dist
-    t1    := close + dir * tp1R * dist
-    t2    := close + dir * tp2R * dist
-    t3    := close + dir * tp3R * dist
-    t4    := close + dir * tp4R * dist
-    if isVNStock   // làm tròn theo bước giá của sàn: SL ra xa giá vào, TP về phía giá vào
-        bool upR = dir == -1
-        sl := f_vnRound(sl, upR)
-        t1 := f_vnRound(t1, upR)
-        t2 := f_vnRound(t2, upR)
-        t3 := f_vnRound(t3, upR)
-        t4 := f_vnRound(t4, upR)
-        dist := math.abs(entry - sl)
-        risk := dist
-    sellFrom := isVNStock and vnT2 and dir == 1 ? f_t2(time) : na
-    t2Breach := false
-    stage := 0
-    realized := 0.0
-    bestPx := close
-    startBar := bar_index
-    entryTime := time
-    tH1 := na
-    tH2 := na
-    tH3 := na
-    tH4 := na
-    bH1 := na
-    bH2 := na
-    bH3 := na
-    bH4 := na
-    tradeSeq += 1
-    lastSigBar := bar_index
-
-    float lotRaw = riskUsd / (dist * contractSize)
-    float lot    = hasCap ? math.floor(lotRaw / lotStep) * lotStep : lotStep
-    float lotUse = math.max(lot, lotStep)
-    slLossAmt  := lotUse * contractSize * dist
-    marginUsed := isLotSize ? lotUse * contractSize * close / leverage : na
-    lotTxt := not hasCap ? str.tostring(lotStep, qtyFmt) + " " + unitName + " (nhỏ nhất · chưa nhập vốn)" : lot >= lotStep ?str.tostring(lot, qtyFmt) + " " + unitName : str.tostring(lotStep, qtyFmt) + " " + unitName + " ⚠ rủi ro " + str.tostring(lotStep * contractSize * dist, "#,##0.#") + " " + ccy
-    int sc = dir == 1 ? scoreBuy : scoreSell
-
-    int x2 = bar_index + 3 + labelGap
-    if showZones
-        bxRisk := box.new(bar_index, math.max(entry, sl), bar_index + 3, math.min(entry, sl), border_color = na, bgcolor = cRiskZ, force_overlay = true)
-        bxRew1 := box.new(bar_index, math.max(entry, t1), bar_index + 3, math.min(entry, t1), border_color = na, bgcolor = cRew1, force_overlay = true)
-        bxRew2 := box.new(bar_index, math.max(t1, t2),    bar_index + 3, math.min(t1, t2),    border_color = na, bgcolor = cRew2, force_overlay = true)
-        bxRew3 := box.new(bar_index, math.max(t2, t3),    bar_index + 3, math.min(t2, t3),    border_color = na, bgcolor = cRew3, force_overlay = true)
-        bxRew4 := box.new(bar_index, math.max(t3, t4),    bar_index + 3, math.min(t3, t4),    border_color = na, bgcolor = cRew4, force_overlay = true)
-        for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
-            array.push(histBoxes, b)
-    lnE  := line.new(bar_index, entry, x2, entry, color = cEntry, width = 1, force_overlay = true)
-    lnSL := line.new(bar_index, sl,    x2, sl,    color = cSL,    width = 1, force_overlay = true)
-    ln1  := line.new(bar_index, t1,    x2, t1,    color = cTP, style = line.style_solid, force_overlay = true)
-    ln2  := line.new(bar_index, t2,    x2, t2,    color = cTP, style = line.style_solid, force_overlay = true)
-    ln3  := line.new(bar_index, t3,    x2, t3,    color = cTP, style = line.style_solid, force_overlay = true)
-    ln4  := line.new(bar_index, t4,    x2, t4,    color = cTP, style = line.style_solid, force_overlay = true)
-    for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
-        array.push(histLines, l)
-    while array.size(closedLbs) > 0   // xoá nhãn xám của lệnh đã đóng trước đó
-        label.delete(array.pop(closedLbs))
-    lbE  := label.new(x2, entry, "", style = label.style_none, force_overlay = true)   // không vẽ nhãn ENTRY: giá vào đã ghi ở nhãn MUA/BÁN, số lot xem ở bảng
-    lbSL := label.new(x2, sl,    "SL  " + fmtP(sl) + (trailMode ? "  ·  kéo theo giá " + str.tostring(trailAtr) + " ATR, chạm thì đóng hết" : "  ·  chạm thì đóng hết"),  style = label.style_label_left, color = cSL, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
-    lb1  := label.new(x2, t1,    "TP1  " + fmtP(t1) + (trailMode ? "  ·  tham khảo" : "  ·  chốt 1/4, kéo SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")"), style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
-    lb2  := label.new(x2, t2,    "TP2  " + fmtP(t2) + (trailMode ? "  ·  tham khảo" : "  ·  chốt 1/4, kéo SL về TP1 (" + fmtP(t1) + ")"), style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
-    lb3  := label.new(x2, t3,    "TP3  " + fmtP(t3) + (trailMode ? "  ·  tham khảo" : "  ·  chốt 1/4, giữ SL ở TP1"), style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
-    lb4  := label.new(x2, t4,    "TP4  " + fmtP(t4) + (trailMode ? "  ·  tham khảo" : "  ·  chốt hết"), style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
-
-    string side = isBounce ? "MUA bật đáy" + (patName != "" ? " · " + patName : "") + " · KL " + str.tostring(volXMax, "#.#") + "x" : dir == 1 ? "MUA" : "BÁN"
-    if isVNStock and tfSecAll < 86400 and not na(vnRef)   // TP vượt trần/sàn hôm nay
-        float lim = dir == 1 ? vnCeil : vnFloor
-        array<float> tps = array.from(t1, t2, t3, t4)
-        for [i, lbT] in array.from(lb1, lb2, lb3, lb4)
-            float tp = array.get(tps, i)
-            if dir == 1 ? tp > lim : tp < lim
-                label.set_text(lbT, label.get_text(lbT) + "  ·  ⚠ vượt " + (dir == 1 ? "trần " : "sàn ") + fmtP(lim) + " hôm nay")
-    // Nhãn vào lệnh: chữ đậm ghi giá, mũi tên chéo chỉ đúng giá vào (chữ nằm phía TP để không chồng nhãn SL)
-    bool hrsOn = tfSecAll < 86400
-    string hrsName = hrsNow == 3 ? "giờ giao dịch mạnh nhất" : hrsNow == 2 ? "giờ giao dịch mạnh" : hrsNow == 1 ? "giờ giao dịch không mạnh" : "giờ nghỉ"
-    color sigC = color.new(isBounce ? cBounce : dir == 1 ? cEntry : cSellLb, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
-    [sigLb, sigLn] = f_mark(bar_index, entry, -dir, side + " " + fmtP(entry) + " · " + f_ft(time) + (hrsOn ? " · " + hrsName : "") + (na(sellFrom) ? "" : " · bán từ " + f_t2Txt(sellFrom) + " (T+2)"), sigC, side + " " + fmtP(entry) + (na(sellFrom) ? "" : "\nT+2: bán được từ phiên " + f_t2Txt(sellFrom)) + (isVNStock ? "\nSàn " + vnEx + " · biên độ ±" + str.tostring(vnBand * 100, "#") + "% · trần " + fmtP(vnCeil) + " · sàn " + fmtP(vnFloor) : "") + "\nSL " + fmtP(sl) + "\nTP1 " + fmtP(t1) + " · TP2 " + fmtP(t2) + "\nTP3 " + fmtP(t3) + " · TP4 " + fmtP(t4) + "\nĐiểm setup " + str.tostring(sc) + "/100\n" + lotTxt + (hrsOn ? "\nTín hiệu trong " + hrsName + (hrsNow <= 1 ? ": kiểm thử cho kết quả kém hơn" : "") : ""), true, 3 + labelGap, 1.8)
-    if hrsOn and hrsNow <= 1
-        label.set_textcolor(sigLb, cText)
-    line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSellLb)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
-    array.push(markLines, sigLn)
-    f_cntMk()
-    warned := false
-    mkEntry := sigLb
-    mkEntryLn := sigLn
-    mkTp1 := na
-    array.clear(actTpLb)
-    array.clear(actTpLn)
-    array.push(histLabels, sigLb)
-    f_cntLb()
-    array.push(tSum, sigLb)
-    array.push(tArr, sigLn)
-    array.push(tEb, bar_index)
-    array.push(tEp, entry)
-    array.push(tId, tradeSeq)
-    alert("secPhan: " + side + " " + syminfo.ticker + " " + fmtP(entry) + " | SL " + fmtP(sl) + " | TP1 " + fmtP(t1) + " | TP2 " + fmtP(t2) + " | Điểm " + str.tostring(sc) + " | " + lotTxt, alert.freq_once_per_bar_close)
-
-// Chỉ giữ hình vẽ của vài lệnh gần nhất cho đỡ rối: xoá trọn từng lệnh cũ (nhãn, mũi tên, khung màu, đường) để lệnh nào còn nhãn thì còn khung màu
-while array.size(tLbN) > keepN
-    int nLb = array.shift(tLbN)
-    int nMk = array.shift(tMkN)
-    if array.size(tSum) > 0
-        array.shift(tSum)
-        array.shift(tArr)
-        array.shift(tEb)
-        array.shift(tEp)
-        array.shift(tId)
-    for q = 1 to nLb
-        if array.size(histLabels) > 0
-            label.delete(array.shift(histLabels))
-    for q = 1 to nMk
-        if array.size(markLines) > 0
-            line.delete(array.shift(markLines))
-    for q = 1 to 6
-        if array.size(histLines) > 0
-            line.delete(array.shift(histLines))
-    if showZones
-        for q = 1 to 5
-            if array.size(histBoxes) > 0
-                box.delete(array.shift(histBoxes))
-while array.size(histSkip) > keepN * 3
-    label.delete(array.shift(histSkip))
-while array.size(skipLines) > keepN * 3
-    line.delete(array.shift(skipLines))
-
-// Lệnh đang chạy: 2 điểm ẩn (chỉ ở vài nến cuối) tại TP4 và SL gốc để thang giá tự giãn, khung nào (5m … 1D) cũng thấy đủ SL, giá vào, TP1-TP4
-plot(dir != 0 and bar_index >= last_bar_index - 2 ? t4 : na, "Giữ TP4 trong khung nhìn", color = color.new(color.gray, 100), display = display.pane, editable = false)
-plot(dir != 0 and bar_index >= last_bar_index - 2 ? entry - dir * risk : na, "Giữ SL trong khung nhìn", color = color.new(color.gray, 100), display = display.pane, editable = false)
-
-// ---------- Sau khi chạm TP: dấu hiệu đảo chiều (chỉ tham khảo, KHÔNG đổi kế hoạch) ----------
-// Kiểm thử 08/12/2026 (NGHIEN-CUU.md): đóng sớm theo các dấu hiệu này không cải thiện lời lỗ, nên chỉ báo hiện để biết.
-revHi5 = ta.highest(high, 5)
-revLo5 = ta.lowest(low, 5)
-if dir != 0 and stage >= 1 and stage < 4 and barstate.isconfirmed and not warned and bar_index > startBar
-    float rngW = high - low
-    float bpW  = rngW > 0 ? math.abs(close - open) / rngW * 100 : 0.0
-    bool revE = dir == 1 ? close < emaF : close > emaF
-    bool revK = dir == 1 ? (close < open and bpW >= 50 and close < low[1]) : (close > open and bpW >= 50 and close > high[1])
-    bool revD = dir == 1 ? diMinus > diPlus : diPlus > diMinus
-    if revE or revK or revD
-        warned := true
-        string why = (revE ? "đóng qua EMA" + str.tostring(emaFastLen) + " " : "") + (revK ? "nến ngược mạnh " : "") + (revD ? "DMI đổi chiều" : "")
-        // nhãn đặt xa nến và ra ngoài khung màu của lệnh (ngoài TP4 / SL gốc), mũi tên tím chỉ thẳng vào nến
-        float boxHi = math.max(t4, entry - dir * risk)
-        float boxLo = math.min(t4, entry - dir * risk)
-        float yW  = dir == 1 ? math.max(revHi5 + 1.5 * atr, boxHi + 0.6 * atr) : math.min(revLo5 - 1.5 * atr, boxLo - 0.6 * atr)
-        float gW  = math.max(math.abs(close - open), 0.15 * atr)   // đầu mũi tên cách râu nến 1 thân nến, không che nến
-        float yW0 = dir == 1 ? high + gW : low - gW
-        line wLn = line.new(bar_index, yW, bar_index, yW0, color = cRev, width = 1, style = line.style_arrow_right, force_overlay = true)
-        array.push(markLines, wLn)
-        f_cntMk()
-        wLb = label.new(bar_index, yW, "⚠ Đảo chiều trong khuyến nghị", style = dir == 1 ? label.style_label_down : label.style_label_up, color = cRev, textcolor = color.white, text_formatting = text.format_bold, size = size.small, tooltip = "Dấu hiệu đảo chiều của lệnh đang khuyến nghị (không phải đảo chiều xu hướng chung): " + str.trim(why) + "\nChỉ để tham khảo. Kế hoạch giữ nguyên: SL đã bảo vệ phần còn lại.", force_overlay = true)
-        array.push(histLabels, wLb)
-        f_cntLb()
-        alert("secPhan: " + syminfo.ticker + " ⚠ dấu hiệu đảo chiều sau TP (" + str.trim(why) + "), kế hoạch giữ nguyên, SL " + fmtP(sl), alert.freq_once_per_bar_close)
-
-// Nền nhấp nháy ở nến chạm TP và nến kế tiếp (thời gian thực: đổi màu mỗi giây theo nhịp giá)
-flashOn = barstate.isrealtime and flashBar >= 0 and bar_index - flashBar <= 1   // chỉ nhấp nháy lúc giá đang chạy, không tô trên lịch sử
-blink   = barstate.isrealtime and math.floor(timenow / 1000) % 2 == 0
-bgcolor(flashOn ? color.new(cTP, blink ? 95 : 80) : na, title = "Nhấp nháy khi chạm TP", force_overlay = true)
-
-alertcondition(buySig,  "secPhan: tín hiệu MUA", "secPhan: MUA {{ticker}} giá {{close}}")
-alertcondition(sellSig, "secPhan: tín hiệu BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
-alertcondition(bounceSig, "secPhan: tín hiệu MUA bật đáy", "secPhan: MUA bật đáy {{ticker}} giá {{close}}")
+    risk := slAtr * atr14
+    sl := entry - dir * risk
+    eBar := bar_index
+    halfDone := false
+    banked := 0.0
+    openedNow := true
+    float qty = accBal > 0 ? math.floor(accBal * riskPct / 100 / (risk * contractSize) / lotStep) * lotStep : na
+    string qtyTxt = accBal > 0 ? "\nKhối lượng " + str.tostring(qty, qtyFmt) + " " + unitName : ""
+    string side = dir == 1 ? "MUA" : "BÁN"
+    label lb = label.new(bar_index, dir == 1 ? low : high, side + " " + fmtP(entry) + "\nSL " + fmtP(sl) + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = dir == 1 ? cBuyLb : cSellLb, textcolor = color.white, size = size.small, tooltip = side + " lúc " + str.format_time(time, "dd/MM HH:mm", "Asia/Ho_Chi_Minh") + "\nThoát khi nến đóng qua đường Supertrend, hoặc chạm SL bảo hiểm.")
+    array.push(lbs, lb)
+    alert("secPhan: " + side + " " + syminfo.ticker + " " + fmtP(entry) + " | SL bảo hiểm " + fmtP(sl) + qtyTxt, alert.freq_once_per_bar_close)
+f_keep()
+if closedNow
+    alert("secPhan: đóng lệnh " + syminfo.ticker + " " + fmtR(closeR) + " (" + closeWhy + ")", alert.freq_once_per_bar_close)
 
 // ============================================================
-// 5. HIỂN THỊ
+// 5. VẼ
 // ============================================================
-plot(showEma ? emaF : na, "EMA nhanh",    cEmaF, 1, force_overlay = true)
-plot(showEma ? emaS : na, "EMA chậm",     cEmaS, 1, force_overlay = true)
-plot(showEma ? emaT : na, "EMA xu hướng", cEmaT, 2, force_overlay = true)
+plot(showSt ? stLine : na, "Supertrend", color = stUp ? color.new(cBuyLb, 30) : color.new(cSellLb, 30), linewidth = 1, style = plot.style_linebr)
+plot(dir != 0 ? sl : na, "SL bảo hiểm", color = cSL, linewidth = 1, style = plot.style_linebr)
+plot(dir != 0 ? entry : na, "Giá vào", color = color.new(cText, 60), linewidth = 1, style = plot.style_linebr)
 
-// ---------- Mô hình giá + vùng cản/hỗ trợ (chỉ vẽ tham khảo, không đổi tín hiệu) ----------
-// Kiểm thử 08/12/2026 (NGHIEN-CUU.md, kiem-thu/pat.py): đạt mục tiêu ~60% nhưng R:R < 1, gần hoà vốn.
-pvK = 5
-var array<int>   phI = array.new<int>()
-var array<float> phP = array.new<float>()
-var array<int>   plI = array.new<int>()
-var array<float> plP = array.new<float>()
-float pvH = ta.pivothigh(high, pvK, pvK)
-float pvL = ta.pivotlow(low, pvK, pvK)
-if not na(pvH)
-    array.push(phI, bar_index - pvK)
-    array.push(phP, pvH)
-    if array.size(phI) > 80
-        array.shift(phI)
-        array.shift(phP)
-if not na(pvL)
-    array.push(plI, bar_index - pvK)
-    array.push(plP, pvL)
-    if array.size(plI) > 80
-        array.shift(plI)
-        array.shift(plP)
+alertcondition(buySig, "secPhan: MUA", "secPhan: MUA {{ticker}} giá {{close}}")
+alertcondition(sellSig, "secPhan: BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
 
-// giá cao nhất (d = 1) / thấp nhất (d = -1) của các đỉnh/đáy kia nằm giữa hai mốc
-f_between(array<int> bi, array<float> bp, int a, int b, int d) =>
-    float r = na
-    int n = array.size(bi)
-    if n > 0
-        for q = 0 to n - 1
-            int iq = array.get(bi, q)
-            if iq > a and iq < b
-                float pq = array.get(bp, q)
-                r := na(r) ? pq : d == 1 ? math.max(r, pq) : math.min(r, pq)
-    r
-
-// 2-3 đáy (d = 1) hoặc 2-3 đỉnh (d = -1): trả về [số đáy/đỉnh, đường cổ, đáy/đỉnh, mốc đầu, mốc cuối]
-f_multi(int d, float a) =>
-    array<int>   ai = d == 1 ? plI : phI
-    array<float> ap = d == 1 ? plP : phP
-    int   nF = 0
-    float nk = na
-    float ex = na
-    int   i0 = na
-    int   iL = na
-    int sz = array.size(ai)
-    if sz >= 2 and not na(a)
-        for nb = 3 to 2
-            if nF == 0 and sz >= nb
-                int s0 = array.get(ai, sz - nb)
-                int sL = array.get(ai, sz - 1)
-                float mx = array.max(array.slice(ap, sz - nb, sz))
-                float mn = array.min(array.slice(ap, sz - nb, sz))
-                if sL - s0 >= 10 and sL - s0 <= 120 and mx - mn <= 0.5 * a and bar_index - sL <= 40
-                    float k = f_between(d == 1 ? phI : plI, d == 1 ? phP : plP, s0, sL, d)
-                    float e = d == 1 ? mn : mx
-                    if not na(k) and math.abs(k - e) >= a
-                        nF := nb
-                        nk := k
-                        ex := e
-                        i0 := s0
-                        iL := sL
-    [nF, nk, ex, i0, iL]
-
-// vai-đầu-vai (d = -1, đỉnh) hoặc vai-đầu-vai ngược (d = 1, đáy): [có, đường cổ, đầu, vai trái, vai phải]
-f_hs(int d, float a) =>
-    array<int>   ai = d == 1 ? plI : phI
-    array<float> ap = d == 1 ? plP : phP
-    bool  ok = false
-    float nk = na
-    float hdP = na
-    int   s1 = na
-    int   s2 = na
-    int sz = array.size(ai)
-    if sz >= 3 and not na(a)
-        int i1 = array.get(ai, sz - 3)
-        int iH = array.get(ai, sz - 2)
-        int i2 = array.get(ai, sz - 1)
-        float p1 = array.get(ap, sz - 3)
-        float pH = array.get(ap, sz - 2)
-        float p2 = array.get(ap, sz - 1)
-        bool headOk = d == -1 ? pH > math.max(p1, p2) + 0.5 * a : pH < math.min(p1, p2) - 0.5 * a
-        if i2 - i1 <= 150 and headOk and math.abs(p1 - p2) <= 1.5 * a and bar_index - i2 <= 40
-            float n1 = f_between(d == 1 ? phI : plI, d == 1 ? phP : plP, i1, iH, -d)
-            float n2 = f_between(d == 1 ? phI : plI, d == 1 ? phP : plP, iH, i2, -d)
-            if not na(n1) and not na(n2)
-                ok := true
-                nk := d == -1 ? math.min(n1, n2) : math.max(n1, n2)
-                hdP := pH
-                s1 := i1
-                s2 := i2
-    [ok, nk, hdP, s1, s2]
-
-var array<line>  patLn = array.new<line>()
-var array<label> patLb = array.new<label>()
-var array<label> patTg = array.new<label>()   // nhãn mục tiêu
-var array<line>  patCn = array.new<line>()    // nét chấm nối mũi tên → nhãn mục tiêu
-var array<int>   patNl = array.new<int>()   // số nhãn của từng mô hình (để xoá đúng khi giữ 2 mô hình gần nhất)
-var int usedPat = -1
-cPatUp = color.new(cEntry, 20)
-cPatDn = color.new(cSell, 20)
-cPatPt = color.rgb(120, 123, 134)   // nhãn Đáy/Đỉnh/Vai/Đầu
-// Vẽ mô hình để tự giải thích: tên từng đáy/đỉnh, đường cổ, chiều cao (mũi tên 2 đầu), mũi tên thẳng đứng cùng chiều cao từ đường cổ tới mục tiêu.
-// pI/pP/pN: vị trí, giá, tên các đáy/đỉnh; xH/pH: điểm đo chiều cao (đáy/đỉnh xa đường cổ nhất, hoặc đầu)
-f_patDraw(int x0, float nk, int xH, float pH, float tgt, int d, string nm, array<int> pI, array<float> pP, array<string> pN) =>
-    color c = d == 1 ? cPatUp : cPatDn
-    float h = math.abs(nk - pH)
-    int xT = bar_index + 6
-    string tip = nm + ": giá " + (d == 1 ? "chạm đáy" : "chạm đỉnh") + " nhiều lần rồi nến đóng " + (d == 1 ? "vượt lên trên" : "xuống dưới") + " đường cổ " + fmtP(nk) + ".\nMục tiêu = đường cổ " + (d == 1 ? "+ " : "− ") + "chiều cao mô hình (" + fmtP(h) + ") = " + fmtP(tgt) + ".\nChỉ tham khảo, không phải tín hiệu vào lệnh. Kiểm thử vàng 1 giờ 2 năm: đạt mục tiêu khoảng 60%, gần hoà vốn."
-    int nL = 0
-    // tên từng đáy/đỉnh: màu xám trung tính, chữ nhỏ, nằm ngoài thân nến (dưới đáy / trên đỉnh)
-    for q = 0 to array.size(pI) - 1
-        array.push(patLb, label.new(array.get(pI, q), array.get(pP, q), array.get(pN, q), style = d == 1 ? label.style_label_up : label.style_label_down, color = cPatPt, textcolor = color.white, size = size.tiny, tooltip = tip, force_overlay = true))
-        nL += 1
-    // chỉ có đường, không chữ giữa vùng nến: đường cổ, chiều cao (mũi tên 2 đầu), phần đi thêm bằng chiều cao (mũi tên)
-    array.push(patLn, line.new(x0, nk, xT, nk, color = c, style = line.style_solid, width = 1, force_overlay = true))
-    array.push(patLn, line.new(xH, pH, xH, nk, color = c, style = line.style_arrow_both, width = 1, force_overlay = true))
-    array.push(patLn, line.new(xT, nk, xT, tgt, color = c, style = line.style_arrow_right, width = 2, force_overlay = true))
-    // một nhãn duy nhất gom đủ giải thích; nối bằng nét chấm từ đầu mũi tên, cuối mỗi nến dời ra bên phải nến mới nhất để không đè nến
-    array.push(patCn, line.new(xT, tgt, xT, tgt, color = c, style = line.style_dotted, width = 1, force_overlay = true))
-    array.push(patTg, label.new(xT, tgt, nm + " · mục tiêu " + fmtP(tgt) + " (tham khảo)\nđường cổ " + fmtP(nk) + (d == 1 ? " + " : " − ") + "chiều cao " + fmtP(h), style = label.style_label_left, color = c, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, tooltip = tip, force_overlay = true))
-    array.push(patNl, nL)
-    while array.size(patNl) > 2
-        int k = array.shift(patNl)
-        for q = 1 to k
-            label.delete(array.shift(patLb))
-        for q = 1 to 3
-            line.delete(array.shift(patLn))
-        label.delete(array.shift(patTg))
-        line.delete(array.shift(patCn))
-
-if showPat and barstate.isconfirmed
-    bool done = false
-    for d in array.from(1, -1)
-        if not done
-            [hsOk, hsNk, hsHd, hsS1, hsS2] = f_hs(d, atr)
-            bool hsX = hsOk and (d == 1 ? close > hsNk and close[1] <= hsNk : close < hsNk and close[1] >= hsNk)
-            if hsX and hsS2 != usedPat
-                usedPat := hsS2
-                done := true
-                array<int>   ai = d == 1 ? plI : phI
-                array<float> ap = d == 1 ? plP : phP
-                int sz = array.size(ai)
-                f_patDraw(hsS1, hsNk, array.get(ai, sz - 2), hsHd, hsNk + d * math.abs(hsHd - hsNk), d, d == 1 ? "Vai-đầu-vai ngược" : "Vai-đầu-vai", array.slice(ai, sz - 3, sz), array.slice(ap, sz - 3, sz), array.from("Vai trái", "Đầu", "Vai phải"))
-    for d in array.from(1, -1)
-        if not done
-            [mN, mNk, mEx, mI0, mIL] = f_multi(d, atr)
-            bool mX = mN > 0 and (d == 1 ? close > mNk and close[1] <= mNk : close < mNk and close[1] >= mNk)
-            if mX and mIL != usedPat
-                usedPat := mIL
-                done := true
-                array<int>   ai = d == 1 ? plI : phI
-                array<float> ap = d == 1 ? plP : phP
-                int sz = array.size(ai)
-                array<int>    qi = array.slice(ai, sz - mN, sz)
-                array<float>  qp = array.slice(ap, sz - mN, sz)
-                array<string> qn = array.new<string>()
-                int xH = mIL
-                for q = 0 to mN - 1
-                    array.push(qn, (d == 1 ? "Đáy " : "Đỉnh ") + str.tostring(q + 1))
-                    if array.get(qp, q) == mEx
-                        xH := array.get(qi, q)
-                f_patDraw(mI0, mNk, xH, mEx, mNk + d * math.abs(mNk - mEx), d, str.tostring(mN) + (d == 1 ? " đáy" : " đỉnh"), qi, qp, qn)
-
-if barstate.islast and array.size(patTg) > 0
-    for q = 0 to array.size(patTg) - 1
-        label lt = array.get(patTg, q)
-        int xr = math.max(label.get_x(lt), bar_index + 3)
-        label.set_x(lt, xr)
-        line.set_x2(array.get(patCn, q), xr)
-
-// Vùng cản/hỗ trợ: gom đỉnh/đáy trong 300 nến gần nhất, cách nhau ≤ 0,5 ATR; vẽ 2 vùng gần giá nhất mỗi phía.
-// Độ dài vùng = từ lần chạm ĐẦU TIÊN tới hiện tại: mức mới hình thành thì ngắn, mức được tôn trọng lâu thì dài.
-var array<box> srBx = array.new<box>()
-if barstate.islast
-    while array.size(srBx) > 0
-        box.delete(array.pop(srBx))
-    if showPat and not na(atr)
-        array<float> px = array.new<float>()
-        array<int>   ix = array.new<int>()
-        if array.size(phI) > 0
-            for q = 0 to array.size(phI) - 1
-                if array.get(phI, q) > bar_index - 300
-                    array.push(px, array.get(phP, q))
-                    array.push(ix, array.get(phI, q))
-        if array.size(plI) > 0
-            for q = 0 to array.size(plI) - 1
-                if array.get(plI, q) > bar_index - 300
-                    array.push(px, array.get(plP, q))
-                    array.push(ix, array.get(plI, q))
-        if array.size(px) >= 2
-            array<int> ord = array.sort_indices(px)
-            array<float> zP = array.new<float>()
-            array<int>   zN = array.new<int>()
-            array<int>   zX = array.new<int>()
-            float cS = na
-            float cSum = 0.0
-            int   cN = 0
-            int   cX = bar_index
-            for q = 0 to array.size(ord) - 1
-                int o = array.get(ord, q)
-                float p = array.get(px, o)
-                if not na(cS) and p - cS > 0.5 * atr
-                    if cN >= 2
-                        array.push(zP, cSum / cN)
-                        array.push(zN, cN)
-                        array.push(zX, cX)
-                    cS := na
-                if na(cS)
-                    cS := p
-                    cSum := 0.0
-                    cN := 0
-                    cX := bar_index
-                cSum += p
-                cN += 1
-                cX := math.min(cX, array.get(ix, o))
-            if cN >= 2
-                array.push(zP, cSum / cN)
-                array.push(zN, cN)
-                array.push(zX, cX)
-            int nUp = 0
-            int nDn = 0
-            int nz = array.size(zP)
-            if nz > 0
-                // phía trên: duyệt từ thấp lên; phía dưới: duyệt từ cao xuống (zP đã tăng dần)
-                for q = 0 to nz - 1
-                    float zp = array.get(zP, q)
-                    if zp > close and nUp < 2
-                        nUp += 1
-                        array.push(srBx, box.new(array.get(zX, q), zp + 0.2 * atr, bar_index + 8, zp - 0.2 * atr, border_color = color.new(cSL, 50), bgcolor = color.new(cSL, 85), text = "Cản " + fmtP(zp) + " · " + str.tostring(array.get(zN, q)) + " lần", text_color = cSL, text_size = size.tiny, text_halign = text.align_right, force_overlay = true))
-                for q = nz - 1 to 0
-                    float zp = array.get(zP, q)
-                    if zp <= close and nDn < 2
-                        nDn += 1
-                        array.push(srBx, box.new(array.get(zX, q), zp + 0.2 * atr, bar_index + 8, zp - 0.2 * atr, border_color = color.new(cTP, 50), bgcolor = color.new(cTP, 85), text = "Hỗ trợ " + fmtP(zp) + " · " + str.tostring(array.get(zN, q)) + " lần", text_color = cTP, text_size = size.tiny, text_halign = text.align_right, force_overlay = true))
-
-// ---------- Bảng trạng thái ----------
-// ---------- Lưu ý theo từng mã: tự đổi khi chọn mã khác ----------
-
-f_symNotes() =>
-    string vnTz = "Asia/Ho_Chi_Minh"
-    int hv = hour(timenow, vnTz)
-    int mv = minute(timenow, vnTz)
-    int dw = dayofweek(timenow, vnTz)
-    bool weekday = dw != dayofweek.saturday and dw != dayofweek.sunday
-    string hrs = "-"
-    string note = "-"
-    bool isOpen = true
-    bool strong = false
-    if isMetal or isFx or (isCfd and not isStock)
-        hrs := "24/5 · giao dịch mạnh " + str.substring(sessionStr, 0, 2) + ":" + str.substring(sessionStr, 2, 4) + "–" + str.substring(sessionStr, 5, 7) + ":" + str.substring(sessionStr, 7, 9) + " (nhất 19–23h)"
-        note := isMetal ? ("1 lot = " + (str.contains(syminfo.ticker, "XAG") ? "5.000" : "100") + " oz · qua đêm tính swap · tin Mỹ 19:30/20:30") : isFx ? "1 lot = 100.000 tiền gốc · qua đêm tính swap" : "CFD · qua đêm tính swap"
-        isOpen := weekday or (dw == dayofweek.saturday and hv < 4)
-        strong := isOpen and f_inHm(hv, mv, 19, 0, 23, 0)
-    else if isStock and isVN
-        string ex = str.replace(syminfo.prefix, "_DLY", "")
-        bool hose = str.contains(ex, "HOSE")
-        bool hnx = str.contains(ex, "HNX")
-        hrs := hose ? "9:00–11:30, 13:00–14:45 · ATO 9:00, ATC 14:30" : hnx ? "9:00–11:30, 13:00–15:00 · ATC 14:30" : "9:00–11:30, 13:00–15:00"
-        note := "Biên độ " + (hose ? "±7%" : hnx ? "±10%" : "±15%") + " (" + ex + ") · bước giá " + (hose ? "10/50/100đ" : "100đ") + " · lô 100 · MUA T+2 mới bán"
-        isOpen := weekday and (f_inHm(hv, mv, 9, 0, 11, 30) or f_inHm(hv, mv, 13, 0, hose ? 14 : 15, hose ? 45 : 0))
-        strong := isOpen and (f_inHm(hv, mv, 9, 0, 9, 45) or f_inHm(hv, mv, 14, 15, 15, 0))
-    else if isStock
-        string nyTz = "America/New_York"
-        int o = timestamp(nyTz, year(timenow, nyTz), month(timenow, nyTz), dayofmonth(timenow, nyTz), 9, 30)
-        int c = timestamp(nyTz, year(timenow, nyTz), month(timenow, nyTz), dayofmonth(timenow, nyTz), 16, 0)
-        int hn = hour(timenow, nyTz)
-        int mn = minute(timenow, nyTz)
-        int dn = dayofweek(timenow, nyTz)
-        bool wdN = dn != dayofweek.saturday and dn != dayofweek.sunday
-        hrs := f_hm(o, vnTz) + "–" + f_hm(c, vnTz) + " (theo giờ Mỹ)"
-        note := "Không biên độ · 30 phút đầu/cuối mạnh · xem lịch KQKD"
-        isOpen := wdN and f_inHm(hn, mn, 9, 30, 16, 0)
-        strong := isOpen and (f_inHm(hn, mn, 9, 30, 10, 0) or f_inHm(hn, mn, 15, 30, 16, 0))
-    else if isCrypto
-        hrs := "24/7 · mạnh nhất 19–23h"
-        note := "Biến động rất mạnh · chạy cả cuối tuần"
-        strong := f_inHm(hv, mv, 19, 0, 23, 0)
-    [hrs, note, isOpen, strong]
-
-var table tb = table.new(f_pos(tablePosStr), 5, 17, bgcolor = cPanel, frame_color = cBrand, frame_width = 3, border_color = cBorder, border_width = 1, force_overlay = true)
-f_row(table t, int r, string k, string v, color vc) =>
-    table.cell(t, 0, r, k, text_color = cText, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left)
-    table.cell(t, 1, r, v, text_color = vc, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_right)
-
-if showTable and barstate.isfirst and not isPhone
-    for r = 0 to 16
-        if r != 15
-            table.merge_cells(tb, 1, r, 4, r)
-if showTable and barstate.islast and not isPhone
-    string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
-    color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.1.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
-    table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
-    f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
-    f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
-    tfSec = timeframe.in_seconds(timeframe.period)
-    f_row(tb, 11, "Khung đang xem", tfSec < 900 ? "< 15 phút: kiểm thử KHÔNG có lời" : tfSec <= 3600 ? "Đã kiểm thử (15 phút - 1 giờ)" : "Chưa kiểm thử khung này", tfSec < 900 ? cSell : tfSec <= 3600 ? cBuy : cText)
-    f_row(tb, 10, "Bỏ qua vì vượt rủi ro", str.tostring(nSkipRisk) + (nSkipRisk > 0 and nTrades == 0 ? " · kiểm tra Vốn ở mục 2" : ""), nSkipRisk > 0 and nTrades == 0 ? cSell : cText)
-    f_row(tb, 2, "Hôm nay", str.tostring(tradesToday) + " lệnh · " + str.tostring(dayR, "+0.0;-0.0") + "R" + (hasCap ? " (" + str.tostring(dayR * riskPct, "+0.0;-0.0") + "% vốn" + (dayLossPct > 0 ? " · dừng ở −" + str.tostring(dayLossPct) + "%" : "") + ")" : ""), dayR < 0 ? cSell : cText)
-    f_row(tb, 3, "Rủi ro mỗi lệnh", hasCap ? str.tostring(riskUsd, "#,##0.##") + " " + ccy + " (" + str.tostring(riskPct) + "%)" : "Chưa nhập vốn · Cài đặt mục 2", hasCap ? cText : color.rgb(255, 152, 0))
-    f_row(tb, 4, "Lệnh đang chạy", dir == 0 ? "-" : lotTxt, cText)
-    f_row(tb, 5, "Quá khứ: số lệnh · chạm TP1", str.tostring(nTrades) + " · " + (nTrades > 0 ? str.tostring(nWins * 100.0 / nTrades, "#.#") + "%" : "-"), cText)
-    f_row(tb, 6, "Tổng R · TB mỗi lệnh", str.tostring(sumR, "+0.0;-0.0") + "R · " + (nTrades > 0 ? str.tostring(sumR / nTrades, "+0.00;-0.00") : "-") + "R", sumR >= 0 ? cBuy : cSell)
-    f_row(tb, 7, "Sụt giảm lớn nhất", str.tostring(maxDD, "0.0") + "R", cText)
-    f_row(tb, 8, "Lãi/lỗ ước tính", hasCap ? str.tostring(sumR * riskUsd, "+#,##0;-#,##0") + " " + ccy : "- (nhập vốn để tính)", not hasCap ? cText : sumR >= 0 ? cBuy : cSell)
-    if isLotSize
-        float mlAtSl = hasCap and marginUsed > 0 ? (accBal - slLossAmt) / marginUsed * 100 : na
-        f_row(tb, 12, "Ký quỹ lệnh gần nhất (1:" + str.tostring(leverage) + ")", na(marginUsed) ? "-" : str.tostring(marginUsed, "#,##0.##") + " " + ccy + (hasCap ? " (" + str.tostring(marginUsed / accBal * 100, "#.#") + "% vốn)" : ""), cText)
-        f_row(tb, 13, "Mức ký quỹ nếu chạm SL", na(mlAtSl) ? "-" : str.tostring(mlAtSl, "#,##0") + "% · stop out " + str.tostring(stopOutPct) + "%", na(mlAtSl) ? cText : mlAtSl <= stopOutPct ? cSell : mlAtSl < 100 ? color.rgb(255, 152, 0) : cBuy)
-    [hrsTxt, noteTxt, openNow, strongNow] = f_symNotes()
-    int hsNow = f_hrState(timenow)
-    table.cell(tb, 0, 15, "Giờ giao dịch", text_color = cText, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, tooltip = "Giờ VN: " + hrsTxt + "\nDải ô vuông dưới đáy biểu đồ tô màu theo từng nến, khớp trục thời gian của biểu đồ.")
-    string[] hsName = array.from("nghỉ", "không mạnh", "mạnh", "mạnh nhất")
-    for k = 0 to 3
-        table.cell(tb, 1 + k, 15, (k == hsNow ? "▶ " : "") + array.get(hsName, k), text_color = k == 1 ? cText : color.white, bgcolor = f_hrColor(k), text_size = txtSize, text_formatting = k == hsNow ? text.format_bold : text.format_none, tooltip = "Giờ VN: " + hrsTxt)
-    f_row(tb, 16, "Lưu ý " + syminfo.ticker, noteTxt, cText)
-    bool overRisk = hasCap and not na(slLossAmt) and slLossAmt > riskUsd * 1.001
-    string lossTxt = na(slLossAmt) ? "-" : str.tostring(slLossAmt, "#,##0.##") + " " + ccy + (hasCap ? " (" + str.tostring(slLossAmt / accBal * 100, "#.#") + "% vốn)" : " (lot nhỏ nhất)")
-    f_row(tb, 14, overRisk ? "⚠ SL vượt rủi ro" : "Lỗ nếu chạm SL", lossTxt, overRisk ? cSell : cText)
-    if overRisk
-        table.cell_set_text_color(tb, 0, 14, cSell)
-        table.cell_set_text_formatting(tb, 0, 14, text.format_bold)
-        table.cell_set_text_formatting(tb, 1, 14, text.format_bold)
-
-// ---------- Bảng chú thích ----------
-var table lg = table.new(f_pos(legendPosStr), 2, 17, bgcolor = cPanel, frame_color = cBorder, frame_width = 1, border_color = cBorder, border_width = 1, force_overlay = true)
-f_leg(table t, int r, color sw, string swTxt, string desc) =>
-    table.cell(t, 0, r, swTxt, text_color = color.white, bgcolor = sw, text_size = legSize)
-    table.cell(t, 1, r, desc, text_color = cText, bgcolor = cPanel, text_size = legSize, text_halign = text.align_left)
-
-if showLegend and barstate.isfirst
-    table.cell(lg, 0, 0, "CHÚ THÍCH", text_color = cText, bgcolor = cPanel, text_size = legSize)
-    table.merge_cells(lg, 0, 0, 1, 0)
-if showLegend and barstate.islast
-    f_leg(lg, 1,  cEntry, "MUA",     "Nhãn xanh dương bên phải, đậm/nhạt theo giờ giao dịch như dải màu dưới đáy, mũi tên ngang chỉ đúng giá vào · số lot xem ở bảng · rê chuột xem SL/TP, điểm setup (≥" + str.tostring(minScore) + ")")
-    f_leg(lg, 2,  cSellLb,  "BÁN",     allowSell ? "Nhãn đỏ bên phải, mũi tên ngang chỉ đúng giá vào" : "Bán: TẮT (đã chọn Không trong Cài đặt)")
-    f_leg(lg, 3,  cSL,    "SL",      "Nhãn đỏ bên trái khi chạm SL · chạm TP1 thì SL về hoà vốn, chạm TP2 thì SL lên TP1")
-    f_leg(lg, 4,  cTP,    "TP1-TP4", (trailMode ? "Mức tham khảo (chốt lời bằng SL kéo " + str.tostring(trailAtr) + " ATR): " : "Nhãn xanh lá bên trái khi chạm, kèm việc cần làm · chốt 1/4 mỗi mức: ") + str.tostring(tp1R) + "R · " + str.tostring(tp2R) + "R · " + str.tostring(tp3R) + "R · " + str.tostring(tp4R) + "R · nền nhấp nháy khi giá đang chạy chạm TP")
-    f_leg(lg, 5,  color.new(cSL, 60), "",  "Vùng rủi ro: giá vào → SL")
-    f_leg(lg, 6,  color.new(cTP, 60), "",  "Vùng mục tiêu 4 dải: TP1 nhạt → TP4 đậm")
-    f_leg(lg, 7,  cEmaF,  "EMA " + str.tostring(emaFastLen),  "Nhanh · giá hồi về đây tìm điểm vào")
-    f_leg(lg, 8,  cEmaS,  "EMA " + str.tostring(emaSlowLen),  "Chậm · nhanh trên chậm = ưu tiên mua")
-    f_leg(lg, 9,  cEmaT,  "EMA " + str.tostring(emaTrendLen), "Xu hướng chính · giá trên = tăng")
-    f_leg(lg, 10, color.rgb(120, 123, 134), "+1.25R", "Kết quả · 1R = khoảng giá vào → SL" + (hasCap ? " = " + str.tostring(riskUsd, "#,##0.##") + " " + ccy : ""))
-    f_leg(lg, 11, color.rgb(120, 123, 134), "Giờ", (useSession ? "Chỉ báo trong giờ VN " + sessionStr : "Báo mọi giờ · màu giờ giao dịch xem dải ô vuông dưới đáy biểu đồ") + (hasCap and dayLossPct > 0 ? " · lỗ ngày chạm −" + str.tostring(dayLossPct) + "% vốn thì dừng" : ""))
-    f_leg(lg, 12, color.rgb(120, 123, 134), "DMI", useDmi ? "Chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI" : "Lọc hướng DMI: TẮT")
-    f_leg(lg, 13, cSkip, "bỏ qua", "Nhãn xám: tín hiệu vượt rủi ro, không vào · rê chuột xem số tiền")
-    f_leg(lg, 14, color.rgb(120, 123, 134), "1:" + str.tostring(leverage), "Đòn bẩy: chỉ đổi tiền ký quỹ, không đổi số tiền lỗ khi chạm SL")
-    f_leg(lg, 16, cBounce, "MUA bật đáy", bounceOn ? "Nhãn xanh ngọc: hết vùng hoảng loạn (Williams VIX Fix) + khối lượng ≥ " + str.tostring(bounceVolX) + "x trung bình, ghi kèm mẫu nến nếu có" : "MUA bật đáy: TẮT")
-    f_leg(lg, 15, cRev, "⚠", "Đảo chiều trong khuyến nghị (lệnh đang chạy, sau TP): chỉ tham khảo, kế hoạch và SL giữ nguyên")
-
-// ---------- Giao diện điện thoại: dùng chung bảng tb, chỉ giữ 4 dòng (0, 4, 14, 15), chữ nhỏ ----------
-if barstate.islast and isPhone
-    table.clear(tb, 0, 0, 4, 16)
-    if showTable
-        string stP = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : "CHỜ TÍN HIỆU") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
-        // chỉ dùng cột 0, không gộp ô (gộp ô chồng nhau làm bảng không hiện)
-        table.cell(tb, 0, 0, "secPhan · " + stP, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : color.rgb(120, 123, 134), text_size = size.small, text_halign = text.align_left, text_formatting = text.format_bold)
-        if dir != 0
-            // cùng nội dung với nhãn trên biểu đồ, xếp từ trên xuống như trên giá: lệnh MUA thì TP4 trên cùng, SL dưới cùng
-            array<label> rowsP = dir == 1 ? array.from(lb4, lb3, lb2, lb1, mkEntry, lbSL) : array.from(lbSL, mkEntry, lb1, lb2, lb3, lb4)
-            for k = 0 to 5
-                label lbk = array.get(rowsP, k)
-                if not na(lbk)
-                    bool isE = dir == 1 ? k == 4 : k == 1
-                    bool isS = dir == 1 ? k == 5 : k == 0
-                    table.cell(tb, 0, k + 1, label.get_text(lbk), text_color = color.white, bgcolor = isE ? (dir == 1 ? cEntry : cSellLb) : isS ? cSL : cTP, text_size = size.small, text_halign = text.align_left, text_formatting = text.format_bold)
-if barstate.islast
-    // điện thoại: chữ nhãn lệnh đang chạy nhỏ lại (khoảng cách 6 nến đặt ở phần "Kéo dài kế hoạch")
-    if dir != 0
-        string szL = isPhone ? size.small : txtSize
-        for l in array.from(lbSL, lb1, lb2, lb3, lb4, mkEntry)
-            if not na(l)
-                label.set_size(l, szL)
-
-
-// ---------- Bản quyền ----------
-// Hàng trống (cao 4% khung) đẩy dòng chữ tránh hàng giá OHLC ở trên / biểu tượng sự kiện của TradingView ở dưới
-var table cpr = table.new(f_pos(cprPosStr), 1, 2, frame_width = 0, border_width = 0)
-if barstate.islast
-    bool cprTop = str.startswith(cprPosStr, "Trên")
-    int  rTxt = cprTop ? 1 : 0
-    table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.1.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
-
-// ---------- Lệnh đang chạy: nhãn SL, MUA/BÁN, TP1-TP4 nằm thẳng hàng đúng mức giá (như cũ) ----------
-// TP đã chạm ghi luôn ngày chạm + việc đã làm vào nhãn TP đó (màu xám xanh), không vẽ nhãn riêng ở nến chạm nữa.
-if barstate.islast
-    while array.size(tpArrows) > 0
-        line.delete(array.pop(tpArrows))
-if barstate.islast and dir != 0
-    // Mũi tên mảnh từ nhãn TP: TP chưa chạm chỉ vào mép phải khung màu; TP đã chạm chỉ thẳng ngang vào đúng điểm chạm
-    int colXa = bar_index + 3 + (isPhone ? 6 : labelGap)
-    array<float> tpsA = array.from(t1, t2, t3, t4)
-    array<int>   bHs  = array.from(bH1, bH2, bH3, bH4)
-    for k = 0 to 3
-        float tp = array.get(tpsA, k)
-        int   bh = array.get(bHs, k)
-        if stage >= k + 1 and not na(bh)
-            array.push(tpArrows, line.new(colXa, tp, bh, tp, color = cHit, width = 1, style = line.style_arrow_right, force_overlay = true))   // thẳng ngang tới đúng điểm chạm
-        else
-            array.push(tpArrows, line.new(colXa, tp, bar_index + 3, tp, color = cTP, width = 1, style = line.style_arrow_right, force_overlay = true))
-    for l in actTpLb
-        label.set_text(l, "")
-        label.set_style(l, label.style_none)
-        label.set_color(l, color.new(cClosed, 100))
-    for l in actTpLn
-        line.set_color(l, color.new(cClosed, 100))
-
-// ---------- Lệnh đã qua: mỗi lệnh chỉ còn MỘT nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào ----------
-// Nhãn TP/SL/đảo chiều của lệnh đã qua ẩn đi (thông tin đã có trong nhãn tóm tắt, rê chuột vào nhãn tóm tắt để xem). Khung màu giữ nguyên.
-// TradingView không cho đo kích thước nhãn, nên ước lượng theo vùng giá và số nến đang hiện trên màn hình.
-if barstate.islast
-    while array.size(elbows) > 0
-        line.delete(array.pop(elbows))
-    int nAct  = dir != 0 and array.size(tLbN) > 0 ? array.last(tLbN) : 0   // lệnh đang chạy giữ nguyên
-    int nActM = dir != 0 and array.size(tMkN) > 0 ? array.last(tMkN) : 0
-    int nPast = array.size(tSum) - (dir != 0 ? 1 : 0)
-    array<string> sumTx = array.new<string>()   // giữ chữ của nhãn tóm tắt trước khi ẩn các nhãn lẻ
-    if nPast > 0
-        for q = 0 to nPast - 1
-            array.push(sumTx, label.get_text(array.get(tSum, q)))
-    int nL = array.size(histLabels) - nAct
-    if nL > 0
-        for q = 0 to nL - 1
-            label lq = array.get(histLabels, q)
-            label.set_text(lq, "")
-            label.set_color(lq, color.new(cClosed, 100))
-            label.set_style(lq, label.style_none)
-    int nM = array.size(markLines) - nActM
-    if nM > 0
-        for q = 0 to nM - 1
-            line.set_color(array.get(markLines, q), color.new(cClosed, 100))
-    if nPast > 0
-        // Vùng giá màn hình đang hiện: nến nhìn thấy + mức SL/TP4 của lệnh đang chạy (thang giá tự giãn theo 2 mức này), cộng lề ~8%
-        float vTop0 = nz(vHi, high)
-        float vBot0 = nz(vLo, low)
-        if dir != 0
-            vTop0 := math.max(vTop0, t4, entry - dir * risk)
-            vBot0 := math.min(vBot0, t4, entry - dir * risk)
-        float rng0  = math.max(vTop0 - vBot0, atr)
-        float vTop  = vTop0 + rng0 * 0.08
-        float vBot  = vBot0 - rng0 * 0.08
-        float rng   = vTop - vBot
-        float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
-        float yHiLim = vTop - rng * 0.07                          // chừa dòng bản quyền trên cùng
-        float yLoLim = vBot + rng * 0.03                          // chừa logo/biểu tượng sự kiện dưới cùng
-        float lbH   = rowH * 2.0                                   // nhãn tóm tắt 2 dòng chữ nhỏ
-        float gapY  = rowH * 0.6
-        // số ô nến trên màn hình = nến thật đang hiện + khoảng trống tương lai bên phải (quy đổi theo tỉ lệ nến thật / thời gian, bỏ ngày nghỉ)
-        float calPast = math.max(1.0, (time - nz(vT0, time)) / (tfSecAll * 1000.0))
-        float slots   = vCnt + math.max(0.0, (chart.right_visible_bar_time - time) / (tfSecAll * 1000.0)) * math.min(1.0, vCnt / calPast)
-        float lbWc  = math.max(6.0, slots * (isPhone ? 0.6 : 0.3))    // ước lượng bề rộng cột nhãn lệnh đang chạy (số nến)
-        float chW   = slots * (isPhone ? 0.0095 : 0.0048)              // bề rộng 1 ký tự chữ nhỏ (số nến), đo trên biểu đồ ≈ 5 px
-        array<float> pX1 = array.new<float>()
-        array<float> pX2 = array.new<float>()
-        array<float> pY1 = array.new<float>()
-        array<float> pY2 = array.new<float>()
-        array<int>   pW  = array.new<int>()     // mức tránh: khung màu 1, che nến 5, cột nhãn lệnh đang chạy và nhãn lệnh đã qua khác 1000 (gần như cấm)
-        // Vật cản: khung màu (vùng rủi ro/mục tiêu) của mọi lệnh còn vẽ, và cột nhãn của lệnh đang chạy
-        for bx in histBoxes
-            array.push(pX1, box.get_left(bx))
-            array.push(pW, 1)
-            array.push(pX2, box.get_right(bx))
-            array.push(pY1, box.get_bottom(bx))
-            array.push(pY2, box.get_top(bx))
-        if dir != 0
-            int cx = bar_index + 3 + (isPhone ? 6 : labelGap)
-            array.push(pX1, cx)
-            array.push(pW, 1000)
-            array.push(pX2, cx + lbWc)
-            array.push(pY1, math.min(sl, t4, entry - dir * risk) - rowH)
-            array.push(pY2, math.max(sl, t4, entry - dir * risk) + rowH)
-        for q = 0 to nPast - 1
-            label sq  = array.get(tSum, q)
-            int   eb  = array.get(tEb, q)
-            float ep  = array.get(tEp, q)
-            int   lx  = label.get_x(sq)
-            int   nCh = 0                                  // số ký tự của dòng dài nhất -> bề rộng nhãn
-            for ln in str.split(array.get(sumTx, q), "\n")
-                nCh := math.max(nCh, str.length(ln))
-            float lbW = math.max(6.0, (nCh + 3) * chW)
-            // Nến nằm dưới bề rộng nhãn: nhãn đặt hẳn trên đỉnh hoặc dưới đáy của đoạn nến này
-            float cHi = na
-            float cLo = na
-            int k1 = bar_index - math.min(int(lx + lbW), bar_index)
-            int k2 = bar_index - lx
-            if k2 >= 0 and k2 < 4900
-                for k = math.max(k1, 0) to k2
-                    cHi := na(cHi) ? high[k] : math.max(cHi, high[k])
-                    cLo := na(cLo) ? low[k] : math.min(cLo, low[k])
-            float upBase = na(cHi) ? ep + lbH / 2 + gapY : cHi + gapY + lbH / 2
-            float dnBase = na(cLo) ? ep - lbH / 2 - gapY : cLo - gapY - lbH / 2
-            bool upFirst = math.abs(upBase - ep) <= math.abs(dnBase - ep)
-            float best = na
-            // Lượt 1: trên đỉnh / dưới đáy đoạn nến, né khung màu và nhãn khác
-            for t = 0 to 23
-                int   step = int(t / 2)
-                bool  goUp = (t % 2 == 0) == upFirst
-                float cand = goUp ? upBase + step * (lbH + gapY) : dnBase - step * (lbH + gapY)
-                if cand + lbH / 2 > yHiLim or cand - lbH / 2 < yLoLim   // chỉ đặt trong vùng nhìn thấy (chừa dòng bản quyền ở trên, logo ở dưới)
-                    continue
-                bool hit = false
-                if array.size(pX1) > 0
-                    for u = 0 to array.size(pX1) - 1
-                        if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
-                            hit := true
-                            break
-                if not hit
-                    best := cand
-                    break
-            // Lượt 2 (không còn chỗ trống ngoài nến): đặt gần giá vào, chỉ né khung màu và nhãn khác
-            // Luôn nằm trong vùng nhìn thấy: nhãn ra ngoài sẽ làm thang giá tự giãn, nến bị ép nhỏ. Hết chỗ trống thì chọn chỗ ít chồng nhất.
-            if na(best)
-                float c0 = math.max(yLoLim + lbH / 2, math.min(yHiLim - lbH / 2, ep))
-                best := c0
-                int fewest = 99999
-                for t = 0 to 47
-                    float cand = c0 + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY) / 2
-                    if cand + lbH / 2 > yHiLim or cand - lbH / 2 < yLoLim
-                        continue
-                    int nHit = not na(cHi) and cand - lbH / 2 < cHi and cand + lbH / 2 > cLo ? 5 : 0
-                    if array.size(pX1) > 0
-                        for u = 0 to array.size(pX1) - 1
-                            if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
-                                nHit += array.get(pW, u)
-                    if nHit < fewest
-                        fewest := nHit
-                        best := cand
-                    if nHit == 0
-                        break
-            array.push(pX1, lx)
-            array.push(pW, 1000)
-            array.push(pX2, lx + lbW)
-            array.push(pY1, best - lbH / 2)
-            array.push(pY2, best + lbH / 2)
-            label.set_text(sq, array.get(sumTx, q))
-            label.set_y(sq, best)
-            label.set_style(sq, label.style_label_left)
-            // mỗi lệnh một màu (nhãn + đường dẫn cùng màu) để dễ nhìn lệnh nào chỉ về đâu
-            color pc = switch array.get(tId, q) % 6
-                0 => color.rgb(41, 98, 255)
-                1 => color.rgb(156, 39, 176)
-                2 => color.rgb(0, 137, 123)
-                3 => color.rgb(121, 85, 72)
-                4 => color.rgb(216, 27, 96)
-                => color.rgb(57, 73, 171)
-            label.set_color(sq, color.new(pc, 88))
-            label.set_textcolor(sq, color.new(pc, 15))
-            line la = array.get(tArr, q)
-            color cL = color.new(pc, 35)
-            if math.abs(best - ep) < rowH * 0.5
-                line.set_xy1(la, lx, ep)
-                line.set_xy2(la, eb, ep)
-                line.set_style(la, line.style_arrow_right)
-                line.set_color(la, cL)
-            else   // gấp vuông: ngang từ nhãn về nến vào lệnh, rồi dọc chỉ đúng giá vào
-                line.set_xy1(la, lx, best)
-                line.set_xy2(la, eb, best)
-                line.set_style(la, line.style_solid)
-                line.set_color(la, cL)
-                array.push(elbows, line.new(eb, best, eb, ep, color = cL, width = 1, style = line.style_arrow_right, force_overlay = true))
-
-// Cảnh báo khung nhỏ (1.1.0): kiểm thử vàng 2020–11/2026, khung dưới 1 giờ không có lợi thế sau phí
-var table tfWarnTb = table.new(position.bottom_left, 1, 1)
-if barstate.islast and isLotAsset and tfSecAll < 3600
-    table.cell(tfWarnTb, 0, 0, "⚠ Khung dưới 1 giờ: kiểm thử vàng 2020-2026 không có lợi thế sau phí · nên dùng H4", text_color = color.white, bgcolor = color.new(cSL, 15), text_size = size.small)
+// ============================================================
+// 6. BẢNG
+// ============================================================
+tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
+var table tb = table.new(tblPos, 1, 6, bgcolor = cPanel, frame_width = 0, border_width = 0)
+if showTable and barstate.islast
+    string trendTxt = not useDaily ? "Không lọc xu hướng ngày" : dUp ? "Xu hướng ngày: TĂNG (chỉ MUA)" : dDn ? "Xu hướng ngày: GIẢM (chỉ BÁN)" : "Xu hướng ngày: chưa rõ"
+    string tradeTxt = dir == 0 ? "Chưa có lệnh. Chờ Supertrend đổi chiều theo xu hướng ngày." : (dir == 1 ? "Đang MUA " : "Đang BÁN ") + fmtP(entry) + " · tạm " + fmtR(banked + (halfDone ? 0.5 : 1.0) * (close - entry) * dir / risk) + "\nThoát khi nến đóng qua " + fmtP(stLine) + " · SL bảo hiểm " + fmtP(sl)
+    string statTxt = nTrades == 0 ? "Chưa có lệnh đóng trên các nến đã tải" : str.tostring(nTrades) + " lệnh đã đóng · thắng " + str.tostring(100.0 * nWins / nTrades, "#") + "% · TB " + fmtR(sumR / nTrades) + " · tổng " + fmtR(sumR) + " (chưa trừ phí)"
+    table.cell(tb, 0, 0, "secPhan v2.0.0 · Supertrend + xu hướng ngày", text_color = cBuyLb, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 1, trendTxt, text_color = cText, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 2, tradeTxt, text_color = cText, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 3, statTxt, text_color = cText, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 4, tfSec < 3600 ? "⚠ Khung dưới 1 giờ: kiểm thử không có lợi thế sau phí · nên dùng 1 giờ hoặc 4 giờ" : "", text_color = cSL, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 5, tfSec >= 86400 and useDaily ? "⚠ Khung ngày trở lên: bộ lọc xu hướng ngày không còn ý nghĩa" : "", text_color = cSL, text_size = size.small, text_halign = text.align_left)
