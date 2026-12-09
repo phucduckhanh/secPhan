@@ -359,6 +359,8 @@ var array<int>   tEb        = array.new<int>()   // nến vào lệnh
 var array<float> tEp        = array.new<float>() // giá vào lệnh
 var array<int>   tId        = array.new<int>()   // số thứ tự lệnh (chọn màu)
 var array<line>  elbows     = array.new<line>()  // đường gấp vuông nối nhãn tóm tắt về điểm vào (vẽ lại ở nến cuối)
+max_bars_back(high, 5000)   // nhãn lệnh đã qua cần đọc đỉnh/đáy nến cũ để né
+max_bars_back(low, 5000)
 var float vHi = na
 var float vLo = na
 if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
