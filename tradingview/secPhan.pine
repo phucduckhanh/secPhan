@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
+// Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
 // Phiên bản 1.1.2 — 09/12/2026 — lệnh đã qua: nhãn thông tin và mũi tên mờ bớt để không che nến, khung màu giữ nguyên.
@@ -29,7 +30,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.1.4", shorttitle = "secPhan v1.1.4", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.1.5", shorttitle = "secPhan v1.1.5", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -1101,7 +1102,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.1.4", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.1.5", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1193,7 +1194,7 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.1.4 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.1.5 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
 
 // ---------- Lệnh đã qua: mỗi lệnh chỉ còn MỘT nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào ----------
 // Nhãn TP/SL/đảo chiều của lệnh đã qua ẩn đi (thông tin đã có trong nhãn tóm tắt, rê chuột vào nhãn tóm tắt để xem). Khung màu giữ nguyên.
@@ -1229,14 +1230,40 @@ if barstate.islast
         array<float> pX2 = array.new<float>()
         array<float> pY1 = array.new<float>()
         array<float> pY2 = array.new<float>()
+        // Vật cản: khung màu (vùng rủi ro/mục tiêu) của mọi lệnh còn vẽ, và cột nhãn của lệnh đang chạy
+        for bx in histBoxes
+            array.push(pX1, box.get_left(bx))
+            array.push(pX2, box.get_right(bx))
+            array.push(pY1, box.get_bottom(bx))
+            array.push(pY2, box.get_top(bx))
+        if dir != 0
+            int cx = bar_index + 3 + (isPhone ? 6 : labelGap)
+            array.push(pX1, cx)
+            array.push(pX2, cx + lbW)
+            array.push(pY1, math.min(sl, t4, entry - dir * risk) - rowH)
+            array.push(pY2, math.max(sl, t4, entry - dir * risk) + rowH)
         for q = 0 to nPast - 1
             label sq  = array.get(tSum, q)
             int   eb  = array.get(tEb, q)
             float ep  = array.get(tEp, q)
             int   lx  = label.get_x(sq)
-            float best = ep
-            for t = 0 to 16
-                float cand = ep + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY)
+            // Nến nằm dưới bề rộng nhãn: nhãn đặt hẳn trên đỉnh hoặc dưới đáy của đoạn nến này
+            float cHi = na
+            float cLo = na
+            int k1 = bar_index - math.min(int(lx + lbW), bar_index)
+            int k2 = bar_index - lx
+            if k2 >= 0 and k2 < 4900
+                for k = math.max(k1, 0) to k2
+                    cHi := na(cHi) ? high[k] : math.max(cHi, high[k])
+                    cLo := na(cLo) ? low[k] : math.min(cLo, low[k])
+            float upBase = na(cHi) ? ep + lbH / 2 + gapY : cHi + gapY + lbH / 2
+            float dnBase = na(cLo) ? ep - lbH / 2 - gapY : cLo - gapY - lbH / 2
+            bool upFirst = math.abs(upBase - ep) <= math.abs(dnBase - ep)
+            float best = upFirst ? upBase : dnBase
+            for t = 0 to 23
+                int   step = int(t / 2)
+                bool  goUp = (t % 2 == 0) == upFirst
+                float cand = goUp ? upBase + step * (lbH + gapY) : dnBase - step * (lbH + gapY)
                 bool hit = false
                 if array.size(pX1) > 0
                     for u = 0 to array.size(pX1) - 1

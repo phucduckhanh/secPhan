@@ -57,6 +57,7 @@ Giới hạn: chưa tính spread, trượt giá, phí; nến chạm cả SL và 
 - **2.8.6** (08/12/2026): khi SL đã kéo về giá MUA/BÁN (sau TP1) hoặc về TP1 (sau TP2), nhãn SL treo ngay dưới (lệnh mua) / trên (lệnh bán) nhãn trùng giá, không còn bị che.
 - **2.8.7** (08/12/2026): bỏ lặp TP: nhãn bên trái (lúc chạm) ghi việc cần làm theo câu đã thống nhất "chốt 1/4, kéo SL về giá MUA (…)" / "kéo SL về TP1 (…)"; nhãn bên phải sau khi chạm chỉ còn "✓ TPx giá · đã chạm".
 - **2.8.8** (08/12/2026): SL trùng giá MUA/BÁN (sau TP1) hoặc TP1 (sau TP2): nhãn SL lệch xuống (mua) / lên (bán) 1 ATR, nối về đúng mức SL bằng đường gấp khúc vuông góc màu đỏ.
+- **1.1.5** (09/12/2026): nhãn tóm tắt lệnh đã qua né cả nến, khung màu và nhãn khác: đặt trên đỉnh hoặc dưới đáy đoạn nến nằm dưới nhãn, chọn phía gần giá vào hơn. Robot chỉ đổi số phiên bản.
 - **1.1.4** (09/12/2026): SL màu cam (không trùng đỏ của BÁN), nhãn "đảo chiều" màu tím; nhãn tóm tắt lệnh đã qua ghi ngày vào → đóng, mỗi lệnh một màu (nhãn và đường dẫn cùng màu). Robot chỉ đổi số phiên bản.
 - **1.1.3** (09/12/2026): lệnh đã qua chỉ còn một nhãn tóm tắt mờ (ẩn nhãn TP/SL/đảo chiều lẻ), tự xếp lên/xuống để không chồng nhau, đường gấp vuông (ngang rồi dọc) chỉ về đúng điểm vào. Robot chỉ đổi số phiên bản.
 - **1.1.2** (09/12/2026): lệnh đã qua: nhãn thông tin và mũi tên mờ bớt để không che nến; khung màu giữ nguyên. Robot chỉ đổi số phiên bản.
