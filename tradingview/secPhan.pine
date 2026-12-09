@@ -72,10 +72,10 @@ unitName = isLotSize ? "lot" : isStock ? "cp" : "đv"
 qtyFmt   = isLotSize ? "#.##" : isStock ? "#,###" : "#.####"
 feePct   = feeAuto ? (isMetal ? 0.012 : isCrypto ? 0.06 : isFx ? 0.01 : isVNStock ? 0.3 : 0.05) : feeIn
 assetName = isMetal ? "Vàng/bạc" : isCrypto ? "Crypto" : isFx ? "Ngoại tệ" : isVNStock ? "Cổ phiếu VN" : isStock ? "Cổ phiếu" : isIndex ? "Chỉ số" : "CFD/khác"
-tested   = isMetal or isCrypto
+tested   = isMetal or isCrypto or isStock or isIndex
 
-sideStr = sideIn == "Tự động" ? (isStock ? "Chỉ MUA" : "Cả hai") : sideIn
-longMode = pairMode == "Dài: Tuần → Ngày" or (pairMode == "Tự động theo mã" and isStock)
+sideStr = sideIn == "Tự động" ? (isStock or isIndex ? "Chỉ MUA" : "Cả hai") : sideIn
+longMode = pairMode == "Dài: Tuần → Ngày" or (pairMode == "Tự động theo mã" and (isStock or isIndex))
 trendTf = pairMode == "Tự chọn" ? trendTfIn : longMode ? "W" : "D"
 decTf   = use15 ? "15" : pairMode == "Tự chọn" ? decTfIn : longMode ? "D" : "60"
 tfSec   = timeframe.in_seconds(timeframe.period)
@@ -83,7 +83,7 @@ decSec  = timeframe.in_seconds(decTf)
 pMetal  = autoPar and isMetal
 pCr1h   = autoPar and isCrypto and decSec == 3600
 pCr4h   = autoPar and isCrypto and decSec == 14400
-pStk    = autoPar and isStock and decSec == 86400
+pStk    = autoPar and (isStock or isIndex) and decSec == 86400
 fac     = pCr1h ? 2.0 : pCr4h ? 2.5 : pStk ? 3.5 : stFactor
 emaN    = pMetal ? 100 : tEmaLen
 slX     = pCr4h or pStk ? 2.0 : slAtr
