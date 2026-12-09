@@ -387,8 +387,6 @@ if showTable and barstate.islast
     if isLower
         f_kv(r, "Lưu ý", "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf), cSL, na)
         r += 1
-    table.cell(tb, 0, r, "© 2026 phucduckhanh", text_color = cMuted, text_size = tSzFt, text_halign = text.align_left)
-    table.cell(tb, 1, r, "t.me/phucduckhanh · công cụ phân tích, không phải lời khuyên đầu tư", text_color = cMuted, text_size = tSzFt, text_halign = text.align_right)
 
 // ============================================================
 // 7. BẢN QUYỀN: dòng riêng, rõ, màu thương hiệu; hàng trống đẩy chữ tránh hàng giá OHLC / biểu tượng sự kiện
