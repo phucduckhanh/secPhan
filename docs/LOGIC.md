@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v2.3.0 (09/12/2026: hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
+Phiên bản: v2.4.0 (09/12/2026: bản TradingView; robot MT5 đang làm lại theo logic v2.x, tới khi xong robot cũ vẫn chạy logic v1.1.0 ở phần dưới).
 
 ## Logic v2.x (TradingView)
 
@@ -27,6 +27,13 @@ Kết quả kiểm thử (lời TB mỗi lệnh 2020–23 / 2024–26): vàng 1 
 ### Bổ sung v2.2.0
 12. Lệnh ngược xu hướng ngày (tùy chọn "Tự động/Bật/Tắt", Tự động = chỉ crypto khi khung quyết định 4 giờ và cặp khung Ngày → …): cho MUA khi ngày dưới EMA50 nếu Supertrend(10,3) nến ngày ĐÃ ĐÓNG đang TĂNG; cho BÁN ngược lại. Kiểm thử s10: BTC 4 giờ lệnh ngược +0,32R/+0,51R, tổng +75,6R/+25,9R (gốc +67,8R/+14,8R); vàng lệnh ngược lỗ. s11: bộ lọc nhanh hơn (EMA20/EMA10 ngày, Supertrend 4 giờ/ngày) không hơn EMA50 ngày.
 
+### Bổ sung v2.3.0
+13. Tham số tối ưu theo mã (mặc định bật): vàng/bạc lọc EMA100 ngày; crypto khung 1 giờ Supertrend hệ số 2; crypto khung 4 giờ hệ số 2,5, SL 2 ATR, không lọc ngày; cổ phiếu và chỉ số nến ngày (Tuần → Ngày) hệ số 3,5, SL 2 ATR, không lọc tuần, chỉ MUA.
+
+### Bổ sung v2.4.0: quản lý vốn cho tài khoản ký quỹ
+14. Cỡ lệnh = vốn × % rủi ro / (1R × hợp đồng 1 lot), làm tròn xuống theo bước khối lượng. Nếu nhỏ hơn lô nhỏ nhất: rủi ro của lô nhỏ nhất ≤ `minLotX` (mặc định 2) lần mức đặt thì vào lô nhỏ nhất (báo vượt mức), quá thì bỏ lệnh.
+15. Mặc định 1% vốn HIỆN CÓ mỗi lệnh (lãi kép), tối đa 12 lệnh mở trên mọi mã (robot đếm; TradingView chỉ ghi chú), dừng vào lệnh mới khi lỗ ngày 3%. Ký quỹ ước = khối lượng × hợp đồng × giá / đòn bẩy (Pepperstone SCB: vàng, chỉ số, ngoại tệ 1:200; crypto 1:10; cổ phiếu 1:20).
+16. Căn cứ (kiem-thu/2026-12 s15–s18, 01/2020–11/2026, đã trừ phí qua đêm ước tính): rổ vàng 1 giờ + BTC 1 giờ + 17 cổ phiếu Mỹ, 1%/lệnh, tối đa 12 lệnh: +62%/năm, sụt vốn 24%; 1,5%: +97%/năm, sụt 33%; 2%: sụt 55%; 3%: sụt 78%. Nhồi lệnh khi đang lời và vào lại khi xu hướng tiếp diễn không tốt hơn nên không dùng.
 
 ## Logic v1.x (robot MT5 hiện tại, sẽ thay)
 
