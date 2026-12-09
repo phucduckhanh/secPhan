@@ -1191,6 +1191,11 @@ if barstate.islast
         line.delete(array.pop(elbows))
     int nAct  = dir != 0 and array.size(tLbN) > 0 ? array.last(tLbN) : 0   // lệnh đang chạy giữ nguyên
     int nActM = dir != 0 and array.size(tMkN) > 0 ? array.last(tMkN) : 0
+    int nPast = array.size(tSum) - (dir != 0 ? 1 : 0)
+    array<string> sumTx = array.new<string>()   // giữ chữ của nhãn tóm tắt trước khi ẩn các nhãn lẻ
+    if nPast > 0
+        for q = 0 to nPast - 1
+            array.push(sumTx, label.get_text(array.get(tSum, q)))
     int nL = array.size(histLabels) - nAct
     if nL > 0
         for q = 0 to nL - 1
@@ -1202,7 +1207,6 @@ if barstate.islast
     if nM > 0
         for q = 0 to nM - 1
             line.set_color(array.get(markLines, q), color.new(cClosed, 100))
-    int nPast = array.size(tSum) - (dir != 0 ? 1 : 0)
     if nPast > 0
         float rng   = nz(vHi - vLo, 20 * atr)
         float rowH  = rng / 32.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
@@ -1234,6 +1238,7 @@ if barstate.islast
             array.push(pX2, lx + lbW)
             array.push(pY1, best - lbH / 2)
             array.push(pY2, best + lbH / 2)
+            label.set_text(sq, array.get(sumTx, q))
             label.set_y(sq, best)
             label.set_style(sq, label.style_label_left)
             label.set_color(sq, color.new(cClosed, 85))
