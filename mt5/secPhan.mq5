@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v1.0.0 - robot MT5                                        |
+//| secPhan v1.1.0 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md, khớp chỉ báo secPhan trên TradingView.  |
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "1.0.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "1.00"
+#define SECPHAN_VER "1.1.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "1.10"
 
 #include <Trade/Trade.mqh>
 
@@ -19,6 +19,7 @@ input int    InpEmaTrend    = 200;   // EMA xu hướng
 input bool   InpHtfAuto     = true;  // Tự chọn khung lớn
 input ENUM_TIMEFRAMES InpHtfManual = PERIOD_H1; // Khung lớn (khi tắt tự chọn)
 input int    InpHtfEma      = 50;    // EMA khung lớn
+input bool   InpHtfStack    = true;  // Khung dưới H4: chỉ vào khi H4 và D1 cùng hướng (EMA50)
 input int    InpPullback    = 5;     // Số nến tìm nhịp hồi
 input int    InpRsiLen      = 14;    // Độ dài RSI
 input double InpRsiBuyMin   = 45;    // RSI thấp nhất khi MUA (BÁN đối xứng)
@@ -41,7 +42,9 @@ input double InpTp1R        = 1.0;   // TP1 (bội số R)
 input double InpTp2R        = 1.5;   // TP2 (bội số R)
 input double InpTp3R        = 2.0;   // TP3 (bội số R)
 input double InpTp4R        = 3.0;   // TP4 (bội số R)
-input bool   InpTrailSL     = true;  // Dời SL: TP1 về giá vào, TP2 lên TP1
+input bool   InpTrailSL     = true;  // 4 TP: dời SL (TP1 về giá vào, TP2 lên TP1)
+input bool   InpExitTrail   = true;  // Chốt lời bằng SL kéo theo ATR (tắt = chia 4 TP)
+input double InpTrailAtr    = 3.0;   // SL kéo: cách giá tốt nhất (x ATR)
 
 input group "3. Quản lý vốn (tự đọc số dư)"
 input double InpRiskPct     = 1.0;   // Rủi ro mỗi lệnh (% equity)
@@ -64,6 +67,7 @@ input bool   InpDraw        = true;  // Vẽ SL/TP trên biểu đồ
 CTrade  trade;
 int     dir = 0;            // 0 không lệnh, 1 MUA, -1 BÁN
 double  entryPx = 0, risk = 0, curSL = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+double  bestPx = 0;          // SL kéo: giá tốt nhất từ lúc vào (MUA cao nhất, BÁN thấp nhất)
 int     stage = 0;
 datetime lastSigTime = 0, lastBarTime = 0, tradeOpenTime = 0;
 int     dayKey = -1;
@@ -98,12 +102,14 @@ void SaveState()
    GVSet("dir", dir); GVSet("entryPx", entryPx); GVSet("risk", risk); GVSet("curSL", curSL);
    GVSet("t1", t1); GVSet("t2", t2); GVSet("t3", t3); GVSet("t4", t4);
    GVSet("stage", stage); GVSet("lastSig", (double)lastSigTime); GVSet("open", (double)tradeOpenTime);
+   GVSet("best", bestPx);
 }
 void LoadState()
 {
    dir = (int)GVGet("dir", 0); entryPx = GVGet("entryPx", 0); risk = GVGet("risk", 0); curSL = GVGet("curSL", 0);
    t1 = GVGet("t1", 0); t2 = GVGet("t2", 0); t3 = GVGet("t3", 0); t4 = GVGet("t4", 0);
    stage = (int)GVGet("stage", 0); lastSigTime = (datetime)GVGet("lastSig", 0); tradeOpenTime = (datetime)GVGet("open", 0);
+   bestPx = GVGet("best", entryPx);
 }
 
 int CountMyPositions()
@@ -153,6 +159,7 @@ void OnTick()
    if(t0 != lastBarTime)
    {
       lastBarTime = t0;
+      TrailOnNewBar();
       CheckSignal();
    }
    ShowStatus();
@@ -209,6 +216,7 @@ struct Sig
    double close, open, high, low, prevHigh, prevLow;
    double lowWin, highWin, swingLo, swingHi;
    bool   htfUp, htfDn;
+   bool   stkUp, stkDn;   // khung dưới H4: H4 và D1 cùng hướng
    bool   bounce;      // MUA bật đáy: VIX Fix hết vùng hoảng loạn + nến tăng + khối lượng
    double volX;        // khối lượng lớn nhất (nến này / nến trước) so với TB 20 nến
 };
@@ -292,8 +300,29 @@ bool BuildSig(Sig &g)
    CalcEma(hc, hn, InpHtfEma, he);
    g.htfUp = hc[hn - 1] > he[hn - 1];
    g.htfDn = hc[hn - 1] < he[hn - 1];
+   g.stkUp = true; g.stkDn = true;
+   if(InpHtfStack && PeriodSeconds(_Period) < 14400)
+   {
+      int a = TfTrend(PERIOD_H4, r[k].time), b = TfTrend(PERIOD_D1, r[k].time);
+      g.stkUp = a == 1 && b == 1;
+      g.stkDn = a == -1 && b == -1;
+   }
    g.ok = true;
    return true;
+}
+
+// Hướng của khung tf: nến đã đóng trước thời điểm t so với EMA50 (1 tăng, -1 giảm, 0 chưa đủ dữ liệu)
+int TfTrend(ENUM_TIMEFRAMES tf, datetime t)
+{
+   int sh = iBarShift(_Symbol, tf, t, false);
+   if(sh < 0) return 0;
+   double hc[];
+   ArraySetAsSeries(hc, false);
+   int hn = CopyClose(_Symbol, tf, sh + 1, 600, hc);
+   if(hn < 60) return 0;
+   double he[];
+   CalcEma(hc, hn, 50, he);
+   return hc[hn - 1] > he[hn - 1] ? 1 : hc[hn - 1] < he[hn - 1] ? -1 : 0;
 }
 
 bool WvfSpike(const double &w[], int i)
@@ -357,8 +386,8 @@ void CheckSignal()
    bool dmiB = !InpUseDmi || g.diP > g.diM;
    bool dmiS = !InpUseDmi || g.diM > g.diP;
 
-   bool buy  = touchBuy && trigBuy && g.emaF > g.emaS && scB >= InpMinScore && dmiB;
-   bool sell = !buy && InpAllowSell && touchSell && trigSell && g.emaF < g.emaS && scS >= InpMinScore && dmiS;
+   bool buy  = touchBuy && trigBuy && g.emaF > g.emaS && scB >= InpMinScore && dmiB && g.stkUp;
+   bool sell = !buy && InpAllowSell && touchSell && trigSell && g.emaF < g.emaS && scS >= InpMinScore && dmiS && g.stkDn;
    bool bounce = !buy && !sell && InpBounce && g.bounce;
    if(!buy && !sell && !bounce) return;
 
@@ -423,6 +452,20 @@ void OpenTrade(int d, double ref, double dist, double atr, int score, string sid
       { Notify("secPhan " + _Symbol + ": bỏ qua " + side + ", ký quỹ cần " + DoubleToString(margin, 2) + " quá lớn"); return; }
    }
 
+   if(InpExitTrail)
+   {
+      bool ok1 = d == 1 ? trade.Buy(lot, _Symbol, 0, s, 0, "secPhan") : trade.Sell(lot, _Symbol, 0, s, 0, "secPhan");
+      if(!(ok1 && (trade.ResultRetcode() == TRADE_RETCODE_DONE || trade.ResultRetcode() == TRADE_RETCODE_PLACED)))
+      { Print("secPhan: lỗi vào lệnh mã ", trade.ResultRetcode(), " ", trade.ResultRetcodeDescription()); return; }
+      dir = d; entryPx = e; risk = dist; curSL = s; t1 = p1; t2 = p2; t3 = p3; t4 = p4; stage = 0; bestPx = e;
+      tradeOpenTime = TimeTradeServer();
+      SaveState();
+      DrawLevels();
+      Notify("secPhan " + _Symbol + ": " + side + " " + DoubleToString(e, _Digits) + " | SL " + DoubleToString(s, _Digits) +
+             " (kéo " + DoubleToString(InpTrailAtr, 1) + " ATR) | " + DoubleToString(lot, 2) + " lot | điểm " + IntegerToString(score));
+      return;
+   }
+
    // Chia 4 phần, mỗi phần một TP
    long units = (long)MathRound(lot / step);
    long minUnits = (long)MathRound(vmin / step);
@@ -452,7 +495,7 @@ void OpenTrade(int d, double ref, double dist, double atr, int score, string sid
    }
    if(opened == 0) return;
 
-   dir = d; entryPx = e; risk = dist; curSL = s; t1 = p1; t2 = p2; t3 = p3; t4 = p4; stage = 0;
+   dir = d; entryPx = e; risk = dist; curSL = s; t1 = p1; t2 = p2; t3 = p3; t4 = p4; stage = 0; bestPx = e;
    tradeOpenTime = TimeTradeServer();
    SaveState();
    DrawLevels();
@@ -482,7 +525,7 @@ void ManageTrade()
    if(dir == 0) return;
    if(CountMyPositions() == 0)
    {
-      Notify("secPhan " + _Symbol + ": lệnh đã đóng (đã chạm TP" + IntegerToString(stage) + ")");
+      Notify("secPhan " + _Symbol + ": lệnh đã đóng" + (InpExitTrail ? " (SL kéo " + DoubleToString(curSL, _Digits) + ")" : " (đã chạm TP" + IntegerToString(stage) + ")"));
       dir = 0; stage = 0; SaveState(); DeleteLevels();
       return;
    }
@@ -494,15 +537,47 @@ void ManageTrade()
    if(ns > stage)
    {
       stage = ns;
-      if(InpTrailSL)
+      if(InpTrailSL && !InpExitTrail)
       {
          if(stage == 1) MoveSL(entryPx);
          else MoveSL(t1);
       }
       SaveState();
       DrawLevels();
-      Notify("secPhan " + _Symbol + ": chạm TP" + IntegerToString(stage) + ", SL dời về " + DoubleToString(curSL, _Digits));
+      Notify("secPhan " + _Symbol + ": chạm TP" + IntegerToString(stage) + (InpExitTrail ? " (tham khảo), SL kéo " : ", SL dời về ") + DoubleToString(curSL, _Digits));
    }
+}
+
+//+------------------------------------------------------------------+
+//| SL kéo theo ATR: mỗi nến đóng, SL = giá tốt nhất từ lúc vào trừ   |
+//| InpTrailAtr x ATR (RMA 14, như ta.atr của TradingView); chỉ kéo  |
+//| theo hướng có lợi.                                                |
+//+------------------------------------------------------------------+
+void TrailOnNewBar()
+{
+   if(dir == 0 || !InpExitTrail) return;
+   if(CountMyPositions() == 0) return;
+   MqlRates r[];
+   ArraySetAsSeries(r, false);
+   int n = CopyRates(_Symbol, _Period, 1, 500, r);   // cũ -> mới, phần tử cuối = nến vừa đóng
+   if(n < InpAtrLen + 2) return;
+   double tr[];
+   ArrayResize(tr, n);
+   for(int i = 0; i < n; i++)
+      tr[i] = i == 0 ? r[i].high - r[i].low : MathMax(r[i].high - r[i].low, MathMax(MathAbs(r[i].high - r[i - 1].close), MathAbs(r[i].low - r[i - 1].close)));
+   double atr[];
+   CalcRma(tr, n, InpAtrLen, atr);
+   int k = n - 1;
+   if(atr[k] == EMPTY_VALUE) return;
+   if(r[k].time < tradeOpenTime - PeriodSeconds(_Period)) return;   // nến vừa đóng phải thuộc thời gian giữ lệnh
+   bestPx = dir == 1 ? MathMax(bestPx, r[k].high) : MathMin(bestPx, r[k].low);
+   double ns = bestPx - dir * InpTrailAtr * atr[k];
+   if(dir == 1 ? ns > curSL + _Point / 2 : ns < curSL - _Point / 2)
+   {
+      MoveSL(ns);
+      DrawLevels();
+   }
+   SaveState();
 }
 
 //+------------------------------------------------------------------+
@@ -537,7 +612,7 @@ void ShowStatus()
    string s = "secPhan v" + SECPHAN_VER + " · " + st +
               "\nHôm nay: " + DoubleToString(dayPct, 2) + "% (dừng ở -" + DoubleToString(InpDayLossPct, 1) + "%)" +
               "\nRủi ro mỗi lệnh: " + DoubleToString(InpRiskPct, 2) + "% equity" +
-              (dir != 0 ? "\nVào " + DoubleToString(entryPx, _Digits) + " · SL " + DoubleToString(curSL, _Digits) + " · TP4 " + DoubleToString(t4, _Digits) : "");
+              (dir != 0 ? "\nVào " + DoubleToString(entryPx, _Digits) + " · SL " + DoubleToString(curSL, _Digits) + (InpExitTrail ? " (kéo " + DoubleToString(InpTrailAtr, 1) + " ATR)" : " · TP4 " + DoubleToString(t4, _Digits)) : "");
    if(s != lastStatus) { Comment(s); lastStatus = s; }
 }
 //+------------------------------------------------------------------+

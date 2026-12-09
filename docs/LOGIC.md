@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v1.0.0 (09/12/2026, đánh số lại, gồm mọi thay đổi tới 1.1.6; tiếp nối secPhan 2.8.9).
+Phiên bản: v1.1.0 (09/12/2026: chốt lời bằng SL kéo theo ATR, lọc H4 + ngày cho khung dưới 4 giờ; trước đó v1.0.0 đánh số lại, tiếp nối secPhan 2.8.9).
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |
@@ -27,7 +27,8 @@ Phiên bản: v1.0.0 (09/12/2026, đánh số lại, gồm mọi thay đổi t�
 3. `EMA21 > EMA50`.
 4. Điểm setup ≥ 60 (mục 3).
 5. Lọc DMI (bật mặc định): `+DI > −DI`.
-6. Không có lệnh đang chạy; đã qua > 3 nến kể từ tín hiệu trước; chưa chạm giới hạn lỗ ngày; trong phiên nếu bật lọc phiên (mặc định tắt).
+6. Khung dưới 4 giờ (từ v1.1.0, bật mặc định): nến H4 và nến ngày ĐÃ ĐÓNG gần nhất đều có `close > EMA50` của khung đó (BÁN: đều `<`).
+7. Không có lệnh đang chạy; đã qua > 3 nến kể từ tín hiệu trước; chưa chạm giới hạn lỗ ngày; trong phiên nếu bật lọc phiên (mặc định tắt).
 - BÁN: `highWin ≥ EMA21 − 0,1 ATR`; nến giảm, `close < EMA21`, `close < low[1]`; `EMA21 < EMA50`; `−DI > +DI`. Nếu cùng nến có cả MUA và BÁN thì lấy MUA.
 - Cổ phiếu VN: mặc định báo cả MUA và BÁN như sàn quốc tế (nhãn "BÁN"); lệnh MUA vẫn theo T+2 (chỉ TradingView).
 
@@ -53,7 +54,9 @@ Phiên bản: v1.0.0 (09/12/2026, đánh số lại, gồm mọi thay đổi t�
 - Giá vào = close nến tín hiệu (MT5: vào lệnh thị trường ngay khi nến mới mở; SL/TP vẫn tính từ close nến tín hiệu).
 - SL thô: MUA `swingLo − 0,2 ATR`, BÁN `swingHi + 0,2 ATR`. Khoảng cách `R = |close − SL thô|`, kẹp trong [0,7 ATR; 2,5 ATR].
 - TP1..TP4 = giá vào ± 1R / 1,5R / 2R / 3R.
-- Chốt 1/4 khối lượng ở mỗi TP. Chạm TP1: dời SL về giá vào. Chạm TP2: dời SL lên TP1. TP3 giữ SL ở TP1. TP4 đóng hết.
+- **Cách chốt lời mặc định (từ v1.1.0): SL kéo theo ATR.** Giữ cả lệnh. Sau mỗi nến đóng kể từ nến sau nến tín hiệu: `best` = giá cao nhất (MUA) / thấp nhất (BÁN) từ lúc vào; `SL = max(SL, best − 3 × ATR)` (BÁN: `min(SL, best + 3 × ATR)`), ATR của chính nến vừa đóng; SL mới có hiệu lực từ nến sau. Chạm SL thì đóng hết. TP1..TP4 chỉ để tham khảo (vẫn ghi đã chạm). Kết quả lệnh = (giá SL − giá vào) / R.
+- Cách cũ "4 TP" (chọn được): chốt 1/4 khối lượng ở mỗi TP. Chạm TP1: dời SL về giá vào. Chạm TP2: dời SL lên TP1. TP3 giữ SL ở TP1. TP4 đóng hết.
+- Kiểm thử vàng nến 1 phút 01/2020–11/2026, phí 0,3 USD/oz: khung 15 phút không có lợi thế (−0,05R/lệnh 2020–23); H4 SL kéo +0,20R (2020–23) / +0,35R (2024–26); H1 có lọc H4 + ngày, SL kéo +0,10R / +0,20R. Khuyên dùng vàng ở H4.
 - Trong một nến chạm cả SL và TP thì tính SL trước (thận trọng).
 
 ## 5. Quản lý vốn (người dùng chốt 09/12/2026)
@@ -67,4 +70,5 @@ Phiên bản: v1.0.0 (09/12/2026, đánh số lại, gồm mọi thay đổi t�
 - Tự đọc equity để tính khối lượng; nạp/rút tiền tự tính lại.
 - Dừng hẳn khi equity sụt quá X% từ đỉnh (mặc định 15%, 0 = tắt).
 - Bỏ qua tín hiệu khi spread > 0,15 ATR hoặc ký quỹ cần > 50% ký quỹ trống.
-- Chia lệnh thành tối đa 4 lệnh con (mỗi lệnh một TP). Nếu khối lượng ít hơn 4 bước thì chỉ mở cho các TP đầu.
+- SL kéo: một lệnh duy nhất không đặt TP; robot sửa SL khi có nến mới (ATR tính RMA 14 như TradingView).
+- Cách 4 TP: chia lệnh thành tối đa 4 lệnh con (mỗi lệnh một TP). Nếu khối lượng ít hơn 4 bước thì chỉ mở cho các TP đầu.
