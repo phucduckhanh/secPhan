@@ -1235,7 +1235,7 @@ if barstate.islast
         float aTop  = aTop0 + aRng0 * 0.08
         float aBot  = aBot0 - aRng0 * 0.08
         float aRow  = (aTop - aBot) / 38.0
-        float lbH1  = aRow * (isPhone ? 1.25 : 1.45)          // ước lượng chiều cao 1 nhãn một dòng
+        float lbH1  = aRow * (isPhone ? 1.05 : 1.2)          // ước lượng chiều cao 1 nhãn một dòng
         float pitch = lbH1 * 2                                 // nhãn + khoảng trống bằng đúng 1 nhãn
         array<label> col = dir == 1 ? array.from(lb4, lb3, lb2, lb1, mkEntry, lbSL) : array.from(lbSL, mkEntry, lb1, lb2, lb3, lb4)
         array<line>  cLn = dir == 1 ? array.from(ln4, ln3, ln2, ln1, lnE, lnSL) : array.from(lnSL, lnE, ln1, ln2, ln3, ln4)
