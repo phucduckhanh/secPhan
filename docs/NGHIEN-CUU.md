@@ -1,16 +1,37 @@
-# Nghiên cứu cải tiến secPhan — 08/12/2026
+# Nghiên cứu cải tiến secPhan
+
+## Kiểm thử 09/12/2026: vàng nến 1 phút 01/2020–11/2026 (dẫn tới v1.1.0)
+- Dữ liệu: XAUUSD nến 1 phút 02/01/2020–11/11/2026 (~2,4 triệu nến, kho dữ liệu công khai trên GitHub), gộp thành 15 phút, H1, H4, D1. Không phải giá OANDA/Pepperstone.
+- Mô phỏng logic secPhan v1.0.0 bằng Python (`kiem-thu/2026-12/`), phí 0,3 USD/oz mỗi lệnh, nến chạm cả SL và TP tính SL trước. Chọn trên 2020–2023, kiểm chứng trên 2024–2026.
+
+| Biến thể | 2020–23: TB/lệnh · số lệnh/năm | 2024–26: TB/lệnh · số lệnh/năm | Kết luận |
+|---|---|---|---|
+| v1.0.0, 15 phút | −0,045R · 596 (sụt 137R) | +0,001R · 663 | Không có lợi thế sau phí |
+| v1.0.0, H1 | −0,042R · 167 | −0,024R · 179 | Không có lợi thế |
+| v1.0.0, H4 (4 TP) | +0,179R · 42 | +0,272R · 43 | Có lời, mọi năm dương |
+| **H4 + SL kéo 3 ATR** | **+0,195R · 42** | **+0,349R · 46** | **Mặc định từ v1.1.0** |
+| **H1 + lọc H4 & ngày + SL kéo 3 ATR** | **+0,096R · 120** | **+0,204R · 123** | **Lọc H4 & ngày đưa vào v1.1.0** |
+| 15 phút + lọc H4/ngày/độ xu hướng | −0,08 đến +0,04R | +0,03 đến +0,16R | Vẫn âm giai đoạn đầu |
+| Quét SL rồi đánh ngược (15 phút/H1/H4) | −0,04 đến −0,22R | −0,16 đến +0,20R | Lỗ, không dùng |
+| Phá đỉnh/đáy Donchian H4 | −0,02 đến +0,24R | +0,36 đến +0,43R | Chỉ tốt khi vàng tăng mạnh, không dùng |
+
+- Trên H4, đổi điểm tối thiểu (50/60/70), SL tối thiểu (0,7/1,0/1,5 ATR), đệm SL (0,2/0,5 ATR), bật/tắt DMI: kết quả gần như không đổi (ổn định).
+- Phí 0,8 USD: H4 vẫn +0,17 / +0,34R; H1 còn +0,04 / +0,17R.
+- Giới hạn: dữ liệu nguồn công khai; chưa mô phỏng giới hạn lỗ ngày, trượt giá lúc ra tin; mới thử vàng.
+
+## Kiểm thử 08/12/2026 (Yahoo GC=F, 60 ngày 15 phút, 2 năm 1 giờ)
 
 ## Cách làm
 - Dữ liệu: hợp đồng tương lai vàng GC=F (Yahoo Finance), khung 5 phút và 15 phút (29/09–08/12/2026, ~60 ngày), khung 1 giờ (~2 năm, 13.762 nến). Giá tương lai sát giá vàng giao ngay, dùng để so sánh tương đối giữa các biến thể.
-- Mô phỏng đúng logic secPhan 2.0.0 bằng Python (`kiem-thu/bt.py`): vào lệnh khi nến đóng, chốt 1/4 ở mỗi TP, dời SL, giới hạn lệnh/ngày, lọc phiên; **trừ spread 0,3 USD mỗi lệnh**; nến chạm cả SL và TP tính SL.
+- Mô phỏng logic secPhan (khi chưa có lọc DMI) bằng Python (`kiem-thu/bt.py`): vào lệnh khi nến đóng, chốt 1/4 ở mỗi TP, dời SL, giới hạn lệnh/ngày, lọc phiên; **trừ spread 0,3 USD mỗi lệnh**; nến chạm cả SL và TP tính SL.
 - Chống "chỉnh cho đẹp số liệu": khung 15 phút chia 60% đầu (dùng để chọn) và 40% sau (kiểm chứng); khung 1 giờ chia 3 giai đoạn, cải tiến phải tốt ở cả 3.
 - Đơn vị: R (1R = số tiền rủi ro mỗi lệnh). "TB/lệnh" là lời/lỗ trung bình mỗi lệnh sau spread.
 
 ## Kết quả chính
 | Biến thể | 15 phút (60 ngày): số lệnh · TB/lệnh | 1 giờ (2 năm): số lệnh · TB/lệnh · 3 giai đoạn | Kết luận |
 |---|---|---|---|
-| secPhan 2.0.0 (gốc) | 82 · +0,14R | 263 · +0,14R · 0,00 / 0,21 / 0,17 | Có lời nhẹ ở 15 phút và 1 giờ |
-| **+ Lọc hướng DMI** (+DI > −DI khi mua) | 74 · **+0,16R** | 243 · **+0,19R** · 0,13 / 0,22 / 0,20; sụt giảm 6,3R thay vì 10,5R | **Đưa vào 2.1.0** (tốt ở cả 3 giai đoạn) |
+| Logic gốc (chưa có DMI) | 82 · +0,14R | 263 · +0,14R · 0,00 / 0,21 / 0,17 | Có lời nhẹ ở 15 phút và 1 giờ |
+| **+ Lọc hướng DMI** (+DI > −DI khi mua) | 74 · **+0,16R** | 243 · **+0,19R** · 0,13 / 0,22 / 0,20; sụt giảm 6,3R thay vì 10,5R | **Đã đưa vào** (tốt ở cả 3 giai đoạn) |
 | + ADX ≥ 20 | 58 · +0,11R | 213 · +0,11R | Không đưa vào (giảm số lệnh, không tăng lời) |
 | + ADX ≥ 25 | 35 · +0,16R | 165 · +0,05R | Không đưa vào |
 | + VWAP | 81 · +0,14R | 254 · +0,13R | Không khác biệt |
@@ -23,7 +44,7 @@
 
 ## Kết luận
 1. Logic gốc có lời nhẹ trên dữ liệu đã thử ở khung 15 phút và 1 giờ, sau spread. Mẫu 15 phút còn nhỏ (82 lệnh), cần theo dõi thêm.
-2. Lọc hướng DMI (quy tắc của Wilder, Schaap nhấn mạnh trong "ADXcellence") là cải tiến duy nhất tốt ổn định → bật mặc định ở 2.1.0.
+2. Lọc hướng DMI (quy tắc của Wilder, Schaap nhấn mạnh trong "ADXcellence") là cải tiến duy nhất tốt ổn định → bật mặc định.
 3. Lọc phiên 14:00–02:00 giờ VN và dời SL là hai thành phần quan trọng nhất, không nên tắt.
 4. Không dùng secPhan ở khung dưới 15 phút.
 5. Với vốn 1.000 USD, rủi ro 1%: phần lớn setup vàng có SL xa hơn 10 USD nên bị bỏ qua (15 phút: còn ~1/25 setup; 1 giờ: gần như không còn). Đây là giới hạn về vốn, không phải về tín hiệu.

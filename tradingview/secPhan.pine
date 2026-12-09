@@ -1,30 +1,7 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
 // Phiên bản 1.1.0 — 09/12/2026 — theo kiểm thử vàng 1 phút 2020–11/2026: thêm cách chốt lời "SL kéo theo ATR" (mặc định, 3 ATR, cả lệnh đóng một lần khi chạm SL kéo; TP1-TP4 chỉ để tham khảo); khung nhỏ hơn 4 giờ chỉ vào lệnh khi H4 và khung ngày cùng hướng (EMA50); cảnh báo khi xem vàng/ngoại tệ/CFD ở khung dưới 1 giờ (kiểm thử không có lợi thế sau phí, nên dùng H4).
-// Phiên bản 1.0.0 — 09/12/2026 — ĐÁNH SỐ LẠI theo yêu cầu người dùng: gồm toàn bộ thay đổi 1.0.1 → 1.1.6 bên dưới, cộng thêm: TP xanh lá cây như bảng giá (xanh lơ trùng màu giá sàn), khung mục tiêu TP1 đậm nhất nhạt dần tới TP4, TP đã chạm xanh lá sẫm, mặc định vẽ 20 lệnh cũ.
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu, TP đã chạm chỉ kẻ từ nến chạm (đường, mũi tên cùng màu xám xanh); màu khuyến nghị khác màu nến (BÁN hồng sẫm, TP xanh lơ, vùng rủi ro cam); nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
-// Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
-// Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
-// Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
-// Phiên bản 1.1.2 — 09/12/2026 — lệnh đã qua: nhãn thông tin và mũi tên mờ bớt để không che nến, khung màu giữ nguyên.
-// Phiên bản 1.1.1 — 09/12/2026 — MUA bật đáy mặc định TẮT (đang nghiên cứu); lệnh cũ còn nhãn thì còn khung màu rủi ro/mục tiêu (xoá trọn từng lệnh cũ), lệnh đóng nhanh khung rộng ít nhất 3 nến.
-// Phiên bản 1.1.0 — 09/12/2026 — thêm tín hiệu MUA bật đáy (Williams VIX Fix + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc, ghi kèm mẫu nến.
-// Phiên bản 1.0.1 — 09/12/2026 — cổ phiếu VN báo MUA và BÁN như sàn quốc tế (nhãn "BÁN").
-// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
-// 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau
-// 2.3.4 — bỏ khung phụ RSI/Stochastic/CCI/MACD/Volume (dùng chỉ báo có sẵn của TradingView), trở lại vẽ thẳng trên biểu đồ giá
-// 2.3.3 — mũi tên kẻ ngang, mỗi TP chỉ đúng mức (dải) TP của nó
-// 2.3.2 — chỉ báo phụ (RSI/CCI...) mặc định Tắt
-// 2.3.1 — mỗi mũi tên tách riêng, chỉ đúng điểm tương ứng (giá vào, từng TP, SL)
-// 2.3.0 — nhãn chữ đậm + mũi tên chéo ghi giá (MUA/BÁN/TP/SL), hướng dẫn việc cần làm khi chạm TP,
-//   nền nhấp nháy khi chạm TP, cảnh báo đảo chiều (tham khảo), khung phụ RSI/Stochastic/CCI/MACD/Volume có ngưỡng,
-//   bảng trạng thái mặc định hiện, ô bật/tắt bảng đưa lên đầu Cài đặt
-// 2.2.0 — mũi tên MUA/BÁN/TP/SL, tín hiệu bị bỏ qua hiện mờ, vùng mục tiêu 4 dải,
-//   ký quỹ theo đòn bẩy, dòng tên kèm số phiên bản, bảng mặc định ẩn (trạng thái dưới trái, chú thích trên phải)
-// 2.1.2 — dòng tên chỉ báo gọn (không in các thông số)
-// 2.1.1 — chú thích chữ to hơn, thêm vị trí bảng (Pine không cho kéo bảng bằng chuột)
-// 2.1.0 — thêm lọc hướng DMI (Wilder/Schaap), cảnh báo khung quá nhỏ; dựa trên kiểm thử dữ liệu vàng
-// 2.0.0 — đổi tên từ PDK Scalp XAU 1.1.0, dùng chung cho vàng, ngoại tệ, cổ phiếu, crypto
+// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên: tín hiệu MUA/BÁN theo xu hướng (EMA 21/50/200, khung lớn, nhịp hồi, nến xác nhận, RSI, lọc DMI, điểm setup), SL theo đỉnh/đáy, 4 TP; dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn, T+2); giới hạn lỗ ngày theo %; MUA bật đáy (mặc định tắt); nhãn lệnh đã qua ghi ngày, màu khuyến nghị khác màu nến.
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 //
 // HƯỚNG DẪN NHANH
@@ -1475,4 +1452,4 @@ if barstate.islast
 // Cảnh báo khung nhỏ (1.1.0): kiểm thử vàng 2020–11/2026, khung dưới 1 giờ không có lợi thế sau phí
 var table tfWarnTb = table.new(position.bottom_left, 1, 1)
 if barstate.islast and isLotAsset and tfSecAll < 3600
-    table.cell(tfWarnTb, 0, 0, "⚠ Khung dưới 1 giờ: kiểm thử vàng 2020–2026 không có lợi thế sau phí · nên dùng H4", text_color = color.white, bgcolor = color.new(cSL, 15), text_size = size.small)
+    table.cell(tfWarnTb, 0, 0, "⚠ Khung dưới 1 giờ: kiểm thử vàng 2020-2026 không có lợi thế sau phí · nên dùng H4", text_color = color.white, bgcolor = color.new(cSL, 15), text_size = size.small)
