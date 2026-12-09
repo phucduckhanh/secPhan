@@ -238,11 +238,11 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
         array.push(pastBx, box.new(eBar, math.max(entry, entry + dir * 3 * risk), bar_index, math.min(entry, entry + dir * 3 * risk), border_color = na, bgcolor = color.new(cTP, 92)))
         while array.size(pastBx) > (showHist ? keepN * 2 : 2)
             box.delete(array.shift(pastBx))
-        f_push(label.new(bar_index, yL, (g > 0 ? "✓ " : "✕ ") + fmtR(g) + tpTxt + "\n" + closeWhy, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(g > 0 ? cWin : cLoss, 20), textcolor = color.white, size = size.small, tooltip = "Vào " + fmtT(eTime) + " giá " + fmtP(entry) + "\nĐóng " + fmtT(time) + " giá " + fmtP(px) + "\nGiữ " + str.tostring(bar_index - eBar) + " nến · lời cao nhất đã đạt " + fmtR(mfe) + "\nSau phí ước tính " + fmtR(n)))
+        f_push(label.new(bar_index, yL, (g > 0 ? "✓ " : "✕ ") + fmtR(g) + " · đóng " + fmtP(px) + " · " + fmtT(time) + "\n" + closeWhy + tpTxt, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(g > 0 ? cWin : cLoss, 20), textcolor = color.white, size = size.small, tooltip = "Vào " + fmtT(eTime) + " giá " + fmtP(entry) + "\nĐóng " + fmtT(time) + " giá " + fmtP(px) + "\nGiữ " + str.tostring(bar_index - eBar) + " nến · lời cao nhất đã đạt " + fmtR(mfe) + "\nSau phí ước tính " + fmtR(n)))
         dir := 0
     else if tpNow > 0
         float tpPx = entry + dir * tpNow * risk
-        f_push(label.new(bar_index, tpPx, "TP" + str.tostring(tpNow) + " ✓", style = dir == 1 ? label.style_label_lower_left : label.style_label_upper_left, color = color.new(cTP, 20), textcolor = color.white, size = size.tiny, tooltip = "Chạm TP" + str.tostring(tpNow) + " " + fmtP(tpPx) + " lúc " + fmtT(time) + (halfTp2 and tpNow >= 2 ? "\nĐã chốt một nửa, SL dời về giá vào" : "\nTham khảo: vẫn giữ lệnh tới khi Supertrend đổi chiều")))
+        f_push(label.new(bar_index, tpPx, "TP" + str.tostring(tpNow) + " ✓ " + fmtP(tpPx) + " · " + fmtT(time), style = dir == 1 ? label.style_label_lower_left : label.style_label_upper_left, color = color.new(cTP, 20), textcolor = color.white, size = size.small, tooltip = "Chạm TP" + str.tostring(tpNow) + " " + fmtP(tpPx) + " lúc " + fmtT(time) + (halfTp2 and tpNow >= 2 ? "\nĐã chốt một nửa, SL dời về giá vào" : "\nTham khảo: vẫn giữ lệnh tới khi Supertrend đổi chiều")))
 
 var int curStars = 0
 if buySig or sellSig
@@ -265,7 +265,7 @@ if buySig or sellSig
     int stars = dir == 1 ? starBuy : starSell
     curStars := stars
     string head = (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + "   " + (stars == 2 ? "★★" : stars == 1 ? "★" : "·")
-    f_push(label.new(bar_index, dir == 1 ? low - 0.6 * atrDec : high + 0.6 * atrDec, head + "\nSL " + fmtP(sl) + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = color.new(dir == 1 ? cBuyLb : cSellLb, 5), textcolor = color.white, size = size.small, tooltip = side + " lúc " + fmtT(time) + " (nến " + f_tfName(decTf) + " đóng) · độ mạnh " + f_stars(stars) + "\n" + tps + " (tham khảo)\nThoát khi nến " + f_tfName(decTf) + " đóng qua đường Supertrend, hoặc chạm SL.\n★ khối lượng > TB 20 nến · ★ gần/vượt " + (dir == 1 ? "đỉnh" : "đáy") + " 50 nến"))
+    f_push(label.new(bar_index, dir == 1 ? low - 0.6 * atrDec : high + 0.6 * atrDec, head + " · " + fmtT(time) + "\nSL " + fmtP(sl) + " · " + tps + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = color.new(dir == 1 ? cBuyLb : cSellLb, 5), textcolor = color.white, size = size.small, tooltip = side + " lúc " + fmtT(time) + " (nến " + f_tfName(decTf) + " đóng) · độ mạnh " + f_stars(stars) + "\n" + tps + " (tham khảo)\nThoát khi nến " + f_tfName(decTf) + " đóng qua đường Supertrend, hoặc chạm SL.\n★ khối lượng > TB 20 nến · ★ gần/vượt " + (dir == 1 ? "đỉnh" : "đáy") + " 50 nến"))
     alert("secPhan: " + side + " " + f_stars(stars) + " " + syminfo.ticker + " " + fmtP(entry) + " | SL " + fmtP(sl) + " | " + tps + qtyTxt, alert.freq_once_per_bar)
 
 if showSkip and (skipBuy or skipSell)
