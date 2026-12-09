@@ -44,7 +44,7 @@ showSkip  = input.bool(true, "Hiện tín hiệu bị bỏ vì ngược xu hư�
 showBg    = input.bool(true, "Tô nền theo xu hướng khung lớn", group = grpD, display = display.none)
 showSt    = input.bool(true, "Hiện đường Supertrend (khung quyết định)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng", group = grpD, display = display.none)
-tablePosStr = input.string("Trên phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
+tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
 tblSizeStr = input.string("Vừa", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
 showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + mũi tên bên phải)", group = grpD, display = display.none)
 planGap = input.int(6, "Khoảng cách cột nhãn (nến)", minval = 2, maxval = 30, group = grpD, display = display.none)
@@ -339,7 +339,7 @@ f_dirCol(float d) => d < 0 ? cBuyLb : d > 0 ? cSellLb : cMuted
 f_dirTxt(float d) => d < 0 ? "● TĂNG" : d > 0 ? "● GIẢM" : "○ -"
 f_mark(string tf) => timeframe.in_seconds(tf) == timeframe.in_seconds(trendTf) ? "  ◆ xu hướng" : timeframe.in_seconds(tf) == decSec ? "  ◆ quyết định" : ""
 tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
-var table tb = table.new(tblPos, 2, 13, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
+var table tb = table.new(tblPos, 2, 15, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzHd = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzFt = tblSizeStr == "Nhỏ" ? size.tiny : tblSizeStr == "Vừa" ? size.small : size.normal
@@ -352,7 +352,7 @@ f_kv(int r, string k, string v, color vc, color bg) =>
     table.cell(tb, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
     table.cell(tb, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 if showTable and barstate.islast
-    table.clear(tb, 0, 0, 1, 12)
+    table.clear(tb, 0, 0, 1, 14)
     float trendDir = tUp ? -1 : tDn ? 1 : 0
     table.cell(tb, 0, 0, "secPhan v2.1.1", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, assetName + " · " + f_tfName(trendTf) + " → " + f_tfName(decTf) + (tested ? "" : " · chưa kiểm thử"), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
@@ -390,6 +390,8 @@ if showTable and barstate.islast
     if isLower
         f_kv(r, "Lưu ý", "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf), cSL, na)
         r += 1
+    if str.startswith(tablePosStr, "Dưới")
+        table.cell(tb, 0, r, "", height = 3, bgcolor = color.new(color.white, 100))
 
 // ============================================================
 // 7. BẢN QUYỀN: dòng riêng, rõ, màu thương hiệu; hàng trống đẩy chữ tránh hàng giá OHLC / biểu tượng sự kiện
