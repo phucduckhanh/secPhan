@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; nhãn đảo chiều đặt xa nến, mũi tên tím chỉ thẳng vào nến.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -825,13 +825,15 @@ if dir != 0 and stage >= 1 and stage < 4 and barstate.isconfirmed and not warned
     if revE or revK or revD
         warned := true
         string why = (revE ? "đóng qua EMA" + str.tostring(emaFastLen) + " " : "") + (revK ? "nến ngược mạnh " : "") + (revD ? "DMI đổi chiều" : "")
-        // nhãn đặt xa nến (ngoài đỉnh/đáy 5 nến gần nhất thêm 1,5 ATR), mũi tên tím chỉ thẳng vào nến
-        float yW  = dir == 1 ? revHi5 + 1.5 * atr : revLo5 - 1.5 * atr
+        // nhãn đặt xa nến và ra ngoài khung màu của lệnh (ngoài TP4 / SL gốc), mũi tên tím chỉ thẳng vào nến
+        float boxHi = math.max(t4, entry - dir * risk)
+        float boxLo = math.min(t4, entry - dir * risk)
+        float yW  = dir == 1 ? math.max(revHi5 + 1.5 * atr, boxHi + 0.6 * atr) : math.min(revLo5 - 1.5 * atr, boxLo - 0.6 * atr)
         float yW0 = dir == 1 ? high : low
         line wLn = line.new(bar_index, yW, bar_index, yW0, color = cRev, width = 2, style = line.style_arrow_right, force_overlay = true)
         array.push(markLines, wLn)
         f_cntMk()
-        wLb = label.new(bar_index, yW, "⚠ đảo chiều", style = dir == 1 ? label.style_label_down : label.style_label_up, color = cRev, textcolor = color.white, text_formatting = text.format_bold, size = size.small, tooltip = "Dấu hiệu đảo chiều: " + str.trim(why) + "\nChỉ để tham khảo. Kế hoạch giữ nguyên: SL đã bảo vệ phần còn lại.", force_overlay = true)
+        wLb = label.new(bar_index, yW, "⚠ Đảo chiều trong khuyến nghị", style = dir == 1 ? label.style_label_down : label.style_label_up, color = cRev, textcolor = color.white, text_formatting = text.format_bold, size = size.small, tooltip = "Dấu hiệu đảo chiều của lệnh đang khuyến nghị (không phải đảo chiều xu hướng chung): " + str.trim(why) + "\nChỉ để tham khảo. Kế hoạch giữ nguyên: SL đã bảo vệ phần còn lại.", force_overlay = true)
         array.push(histLabels, wLb)
         f_cntLb()
         alert("secPhan: " + syminfo.ticker + " ⚠ dấu hiệu đảo chiều sau TP (" + str.trim(why) + "), kế hoạch giữ nguyên, SL " + fmtP(sl), alert.freq_once_per_bar_close)
@@ -1200,7 +1202,7 @@ if showLegend and barstate.islast
     f_leg(lg, 13, cSkip, "bỏ qua", "Nhãn xám: tín hiệu vượt rủi ro, không vào · rê chuột xem số tiền")
     f_leg(lg, 14, color.rgb(120, 123, 134), "1:" + str.tostring(leverage), "Đòn bẩy: chỉ đổi tiền ký quỹ, không đổi số tiền lỗ khi chạm SL")
     f_leg(lg, 16, cBounce, "MUA bật đáy", bounceOn ? "Nhãn xanh ngọc: hết vùng hoảng loạn (Williams VIX Fix) + khối lượng ≥ " + str.tostring(bounceVolX) + "x trung bình, ghi kèm mẫu nến nếu có" : "MUA bật đáy: TẮT")
-    f_leg(lg, 15, cRev, "⚠", "Dấu hiệu đảo chiều sau TP: chỉ tham khảo, kế hoạch và SL giữ nguyên")
+    f_leg(lg, 15, cRev, "⚠", "Đảo chiều trong khuyến nghị (lệnh đang chạy, sau TP): chỉ tham khảo, kế hoạch và SL giữ nguyên")
 
 // ---------- Giao diện điện thoại: dùng chung bảng tb, chỉ giữ 4 dòng (0, 4, 14, 15), chữ nhỏ ----------
 if barstate.islast and isPhone
