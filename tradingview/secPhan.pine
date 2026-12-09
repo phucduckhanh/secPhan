@@ -856,7 +856,8 @@ if dir != 0 and stage >= 1 and stage < 4 and barstate.isconfirmed and not warned
         float boxHi = math.max(t4, entry - dir * risk)
         float boxLo = math.min(t4, entry - dir * risk)
         float yW  = dir == 1 ? math.max(revHi5 + 1.5 * atr, boxHi + 0.6 * atr) : math.min(revLo5 - 1.5 * atr, boxLo - 0.6 * atr)
-        float yW0 = dir == 1 ? high : low
+        float gW  = math.max(math.abs(close - open), 0.15 * atr)   // đầu mũi tên cách râu nến 1 thân nến, không che nến
+        float yW0 = dir == 1 ? high + gW : low - gW
         line wLn = line.new(bar_index, yW, bar_index, yW0, color = cRev, width = 1, style = line.style_arrow_right, force_overlay = true)
         array.push(markLines, wLn)
         f_cntMk()
