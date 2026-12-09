@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.0.1 — 09/12/2026 — TP và khung mục tiêu đổi sang xanh lá cây (xanh lơ trùng màu giá sàn trên bảng giá VN).
+// Phiên bản 1.0.1 — 09/12/2026 — TP và khung mục tiêu đổi sang xanh lá cây (xanh lơ trùng màu giá sàn trên bảng giá VN); TP đã chạm xanh lá sẫm.
 // Phiên bản 1.0.0 — 09/12/2026 — ĐÁNH SỐ LẠI theo yêu cầu người dùng: gồm toàn bộ thay đổi 1.0.1 → 1.1.6 bên dưới.
 // Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu, TP đã chạm chỉ kẻ từ nến chạm (đường, mũi tên cùng màu xám xanh); màu khuyến nghị khác màu nến (BÁN hồng sẫm, TP xanh lơ, vùng rủi ro cam); nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
@@ -173,7 +173,7 @@ cBounce = color.rgb(0, 150, 136)   // MUA bật đáy
 cSL     = color.rgb(245, 124, 0)    // SL màu cam (khác màu đỏ của BÁN)
 cRev    = color.rgb(186, 104, 200)  // nhãn đảo chiều trong khuyến nghị: tím nhạt
 cTP     = color.rgb(67, 160, 71)    // TP chưa chạm: xanh lá cây như bảng giá (xanh lơ trùng màu giá sàn), khác màu nến tăng
-cHit    = color.rgb(96, 125, 139)   // TP đã chạm: xám xanh, khác màu TP chưa chạm
+cHit    = color.rgb(27, 94, 32)     // TP đã chạm: xanh lá sẫm (cùng gam TP chưa chạm, sẫm hơn để phân biệt)
 cEmaF   = color.rgb(255, 152, 0)
 cEmaS   = color.rgb(156, 39, 176)
 cEmaT   = color.rgb(120, 123, 134)
