@@ -1277,7 +1277,7 @@ if barstate.islast
             float yk = array.get(ys, k)
             float d  = yk - pk
             int tpN = dir == 1 ? 4 - k : k - 1             // số TP của dòng này (<= 0: SL hoặc giá vào)
-            color ck = tpN >= 1 and tpN <= 4 and stage >= tpN ? cHit : line.get_color(pl)
+            color ck = tpN >= 1 and tpN <= 4 and stage >= tpN ? cHit : tpN >= 1 ? cTP : (dir == 1 ? k == 4 : k == 1) ? (isBounce ? cBounce : dir == 1 ? cEntry : cSell) : cSL
             label.set_xy(lk, xL, yk)
             if d < -aRow * 0.3
                 int xv = xL - 1 - jDn * stp
