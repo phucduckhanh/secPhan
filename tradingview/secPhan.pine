@@ -263,14 +263,14 @@ alertcondition(sellSig, "secPhan: BÁN", "secPhan: BÁN {{ticker}} giá {{close}
 // ============================================================
 // 6. BẢNG
 // ============================================================
-f_dirTxt(int d) => d < 0 ? "TĂNG" : d > 0 ? "GIẢM" : "-"
-f_row(string tf, int d) =>
+f_dirTxt(float d) => d < 0 ? "TĂNG" : d > 0 ? "GIẢM" : "-"
+f_row(string tf, float d) =>
     string mark = timeframe.in_seconds(tf) == timeframe.in_seconds(trendTf) ? "  ← xu hướng" : timeframe.in_seconds(tf) == decSec ? "  ← quyết định" : ""
     f_tfName(tf) + ": " + f_dirTxt(d) + mark
 tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
 var table tb = table.new(tblPos, 1, 12, bgcolor = cPanel, frame_width = 0, border_width = 0)
 if showTable and barstate.islast
-    int trendDir = tUp ? -1 : tDn ? 1 : 0
+    float trendDir = tUp ? -1 : tDn ? 1 : 0
     string hdr = "secPhan v2.1.0 · " + assetName + ": xu hướng " + f_tfName(trendTf) + ", quyết định " + f_tfName(decTf) + (tested ? "" : " (chưa kiểm thử mã này)")
     string tradeTxt = isHigher ? "Khung đang xem lớn hơn khung quyết định: mở " + f_tfName(decTf) + " hoặc nhỏ hơn để xem lệnh" : dir == 0 ? "Chưa có lệnh. Chờ Supertrend " + f_tfName(decTf) + " đổi chiều theo xu hướng." : (dir == 1 ? "Đang MUA " : "Đang BÁN ") + fmtP(entry) + " · tạm " + fmtR(banked + (halfDone ? 0.5 : 1.0) * (close - entry) * dir / risk) + "\nSL " + fmtP(sl) + " · TP1 " + fmtP(entry + dir * risk) + " · TP2 " + fmtP(entry + dir * 2 * risk) + " · TP3 " + fmtP(entry + dir * 3 * risk) + "\nThoát khi nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec)
     string st1 = nT == 0 ? "Chưa có lệnh đóng trên các nến đã tải" : str.tostring(nT) + " lệnh · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · TB " + fmtR(sumG / nT) + " · tổng " + fmtR(sumG) + " · sau phí " + fmtR(sumN)
