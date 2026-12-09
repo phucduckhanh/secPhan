@@ -1261,11 +1261,15 @@ if barstate.islast
             float upBase = na(cHi) ? ep + lbH / 2 + gapY : cHi + gapY + lbH / 2
             float dnBase = na(cLo) ? ep - lbH / 2 - gapY : cLo - gapY - lbH / 2
             bool upFirst = math.abs(upBase - ep) <= math.abs(dnBase - ep)
-            float best = upFirst ? upBase : dnBase
+            float best = na
+            float pad  = rng * 0.06   // chỉ đặt nhãn trong vùng giá đang nhìn thấy (cộng chút lề), không đẩy ra ngoài màn hình
+            // Lượt 1: trên đỉnh / dưới đáy đoạn nến, né khung màu và nhãn khác
             for t = 0 to 23
                 int   step = int(t / 2)
                 bool  goUp = (t % 2 == 0) == upFirst
                 float cand = goUp ? upBase + step * (lbH + gapY) : dnBase - step * (lbH + gapY)
+                if cand + lbH / 2 > nz(vHi, cand) + pad or cand - lbH / 2 < nz(vLo, cand) - pad
+                    continue
                 bool hit = false
                 if array.size(pX1) > 0
                     for u = 0 to array.size(pX1) - 1
@@ -1275,6 +1279,20 @@ if barstate.islast
                 if not hit
                     best := cand
                     break
+            // Lượt 2 (không còn chỗ trống ngoài nến): đặt gần giá vào, chỉ né khung màu và nhãn khác
+            if na(best)
+                best := ep
+                for t = 0 to 23
+                    float cand = ep + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY)
+                    bool hit = false
+                    if array.size(pX1) > 0
+                        for u = 0 to array.size(pX1) - 1
+                            if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
+                                hit := true
+                                break
+                    if not hit
+                        best := cand
+                        break
             array.push(pX1, lx)
             array.push(pX2, lx + lbW)
             array.push(pY1, best - lbH / 2)
