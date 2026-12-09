@@ -1336,6 +1336,8 @@ if barstate.islast
         float vBot  = vBot0 - rng0 * 0.08
         float rng   = vTop - vBot
         float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
+        float yHiLim = vTop - rng * 0.07                          // chừa dòng bản quyền trên cùng
+        float yLoLim = vBot + rng * 0.03                          // chừa logo/biểu tượng sự kiện dưới cùng
         float lbH   = rowH * 7.8                                   // nhãn tóm tắt 7 dòng
         float gapY  = rowH * 0.6
         float lbW   = math.max(6.0, visBars * (isPhone ? 0.45 : 0.24)) // ước lượng bề rộng nhãn (số nến)
@@ -1378,7 +1380,7 @@ if barstate.islast
                 int   step = int(t / 2)
                 bool  goUp = (t % 2 == 0) == upFirst
                 float cand = goUp ? upBase + step * (lbH + gapY) : dnBase - step * (lbH + gapY)
-                if cand + lbH / 2 > vTop or cand - lbH / 2 < vBot   // chỉ đặt trong vùng nhìn thấy
+                if cand + lbH / 2 > yHiLim or cand - lbH / 2 < yLoLim   // chỉ đặt trong vùng nhìn thấy (chừa dòng bản quyền ở trên, logo ở dưới)
                     continue
                 bool hit = false
                 if array.size(pX1) > 0
@@ -1390,18 +1392,24 @@ if barstate.islast
                     best := cand
                     break
             // Lượt 2 (không còn chỗ trống ngoài nến): đặt gần giá vào, chỉ né khung màu và nhãn khác
+            // Luôn nằm trong vùng nhìn thấy: nhãn ra ngoài sẽ làm thang giá tự giãn, nến bị ép nhỏ. Hết chỗ trống thì chọn chỗ ít chồng nhất.
             if na(best)
-                best := ep
-                for t = 0 to 23
-                    float cand = ep + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY)
-                    bool hit = false
+                float c0 = math.max(yLoLim + lbH / 2, math.min(yHiLim - lbH / 2, ep))
+                best := c0
+                int fewest = 999
+                for t = 0 to 47
+                    float cand = c0 + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY) / 2
+                    if cand + lbH / 2 > yHiLim or cand - lbH / 2 < yLoLim
+                        continue
+                    int nHit = 0
                     if array.size(pX1) > 0
                         for u = 0 to array.size(pX1) - 1
                             if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
-                                hit := true
-                                break
-                    if not hit
+                                nHit += 1
+                    if nHit < fewest
+                        fewest := nHit
                         best := cand
+                    if nHit == 0
                         break
             array.push(pX1, lx)
             array.push(pX2, lx + lbW)
