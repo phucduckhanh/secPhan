@@ -1223,8 +1223,17 @@ if barstate.islast
         for q = 0 to nM - 1
             line.set_color(array.get(markLines, q), color.new(cClosed, 100))
     if nPast > 0
-        float rng   = nz(vHi - vLo, 20 * atr)
-        float rowH  = rng / 32.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
+        // Vùng giá màn hình đang hiện: nến nhìn thấy + mức SL/TP4 của lệnh đang chạy (thang giá tự giãn theo 2 mức này), cộng lề ~8%
+        float vTop0 = nz(vHi, high)
+        float vBot0 = nz(vLo, low)
+        if dir != 0
+            vTop0 := math.max(vTop0, t4, entry - dir * risk)
+            vBot0 := math.min(vBot0, t4, entry - dir * risk)
+        float rng0  = math.max(vTop0 - vBot0, atr)
+        float vTop  = vTop0 + rng0 * 0.08
+        float vBot  = vBot0 - rng0 * 0.08
+        float rng   = vTop - vBot
+        float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
         float lbH   = rowH * 7.8                                   // nhãn tóm tắt 7 dòng
         float gapY  = rowH * 0.6
         float lbW   = math.max(6.0, visBars * (isPhone ? 0.45 : 0.24)) // ước lượng bề rộng nhãn (số nến)
@@ -1262,13 +1271,12 @@ if barstate.islast
             float dnBase = na(cLo) ? ep - lbH / 2 - gapY : cLo - gapY - lbH / 2
             bool upFirst = math.abs(upBase - ep) <= math.abs(dnBase - ep)
             float best = na
-            float pad  = rng * 0.06   // chỉ đặt nhãn trong vùng giá đang nhìn thấy (cộng chút lề), không đẩy ra ngoài màn hình
             // Lượt 1: trên đỉnh / dưới đáy đoạn nến, né khung màu và nhãn khác
             for t = 0 to 23
                 int   step = int(t / 2)
                 bool  goUp = (t % 2 == 0) == upFirst
                 float cand = goUp ? upBase + step * (lbH + gapY) : dnBase - step * (lbH + gapY)
-                if cand + lbH / 2 > nz(vHi, cand) + pad or cand - lbH / 2 < nz(vLo, cand) - pad
+                if cand + lbH / 2 > vTop or cand - lbH / 2 < vBot   // chỉ đặt trong vùng nhìn thấy
                     continue
                 bool hit = false
                 if array.size(pX1) > 0
