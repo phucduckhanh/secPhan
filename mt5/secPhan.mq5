@@ -60,7 +60,7 @@ input bool   InpDraw        = true;  // Vẽ SL/TP trên biểu đồ
 //--- trạng thái
 CTrade  trade;
 int     dir = 0;            // 0 không lệnh, 1 MUA, -1 BÁN
-double  entry = 0, risk = 0, sl = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+double  entryPx = 0, risk = 0, curSL = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
 int     stage = 0;
 datetime lastSigTime = 0, lastBarTime = 0, tradeOpenTime = 0;
 int     dayKey = -1;
@@ -92,13 +92,13 @@ ENUM_TIMEFRAMES HtfTf()
 
 void SaveState()
 {
-   GVSet("dir", dir); GVSet("entry", entry); GVSet("risk", risk); GVSet("sl", sl);
+   GVSet("dir", dir); GVSet("entryPx", entryPx); GVSet("risk", risk); GVSet("curSL", curSL);
    GVSet("t1", t1); GVSet("t2", t2); GVSet("t3", t3); GVSet("t4", t4);
    GVSet("stage", stage); GVSet("lastSig", (double)lastSigTime); GVSet("open", (double)tradeOpenTime);
 }
 void LoadState()
 {
-   dir = (int)GVGet("dir", 0); entry = GVGet("entry", 0); risk = GVGet("risk", 0); sl = GVGet("sl", 0);
+   dir = (int)GVGet("dir", 0); entryPx = GVGet("entryPx", 0); risk = GVGet("risk", 0); curSL = GVGet("curSL", 0);
    t1 = GVGet("t1", 0); t2 = GVGet("t2", 0); t3 = GVGet("t3", 0); t4 = GVGet("t4", 0);
    stage = (int)GVGet("stage", 0); lastSigTime = (datetime)GVGet("lastSig", 0); tradeOpenTime = (datetime)GVGet("open", 0);
 }
@@ -412,7 +412,7 @@ void OpenTrade(int d, double ref, double dist, double atr, int score)
    }
    if(opened == 0) return;
 
-   dir = d; entry = e; risk = dist; sl = s; t1 = p1; t2 = p2; t3 = p3; t4 = p4; stage = 0;
+   dir = d; entryPx = e; risk = dist; curSL = s; t1 = p1; t2 = p2; t3 = p3; t4 = p4; stage = 0;
    tradeOpenTime = TimeTradeServer();
    SaveState();
    DrawLevels();
@@ -434,7 +434,7 @@ void MoveSL(double newSl)
       bool better = dir == 1 ? newSl > cur + _Point / 2 : (cur == 0 || newSl < cur - _Point / 2);
       if(better) trade.PositionModify(tk, newSl, PositionGetDouble(POSITION_TP));
    }
-   sl = newSl;
+   curSL = newSl;
 }
 
 void ManageTrade()
@@ -456,12 +456,12 @@ void ManageTrade()
       stage = ns;
       if(InpTrailSL)
       {
-         if(stage == 1) MoveSL(entry);
+         if(stage == 1) MoveSL(entryPx);
          else MoveSL(t1);
       }
       SaveState();
       DrawLevels();
-      Notify("secPhan " + _Symbol + ": chạm TP" + IntegerToString(stage) + ", SL dời về " + DoubleToString(sl, _Digits));
+      Notify("secPhan " + _Symbol + ": chạm TP" + IntegerToString(stage) + ", SL dời về " + DoubleToString(curSL, _Digits));
    }
 }
 
@@ -477,8 +477,8 @@ void HLine(string name, double price, color c, ENUM_LINE_STYLE st)
 void DrawLevels()
 {
    if(!InpDraw || dir == 0) return;
-   HLine("secPhan_VAO", entry, clrDodgerBlue, STYLE_SOLID);
-   HLine("secPhan_SL", sl, clrRed, STYLE_SOLID);
+   HLine("secPhan_VAO", entryPx, clrDodgerBlue, STYLE_SOLID);
+   HLine("secPhan_SL", curSL, clrRed, STYLE_SOLID);
    HLine("secPhan_TP1", t1, clrSeaGreen, stage >= 1 ? STYLE_DOT : STYLE_SOLID);
    HLine("secPhan_TP2", t2, clrSeaGreen, stage >= 2 ? STYLE_DOT : STYLE_SOLID);
    HLine("secPhan_TP3", t3, clrSeaGreen, stage >= 3 ? STYLE_DOT : STYLE_SOLID);
@@ -497,7 +497,7 @@ void ShowStatus()
    string s = "secPhan v1.0.0 · " + st +
               "\nHôm nay: " + DoubleToString(dayPct, 2) + "% (dừng ở -" + DoubleToString(InpDayLossPct, 1) + "%)" +
               "\nRủi ro mỗi lệnh: " + DoubleToString(InpRiskPct, 2) + "% equity" +
-              (dir != 0 ? "\nVào " + DoubleToString(entry, _Digits) + " · SL " + DoubleToString(sl, _Digits) + " · TP4 " + DoubleToString(t4, _Digits) : "");
+              (dir != 0 ? "\nVào " + DoubleToString(entryPx, _Digits) + " · SL " + DoubleToString(curSL, _Digits) + " · TP4 " + DoubleToString(t4, _Digits) : "");
    if(s != lastStatus) { Comment(s); lastStatus = s; }
 }
 //+------------------------------------------------------------------+
