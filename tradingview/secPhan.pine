@@ -368,6 +368,11 @@ var float vLo = na
 if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
     vHi := na(vHi) ? high : math.max(vHi, high)
     vLo := na(vLo) ? low : math.min(vLo, low)
+var int vCnt = 0              // số nến thật đang hiện (không tính ngày nghỉ)
+var int vT0  = na             // thời điểm nến đầu tiên đang hiện
+if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
+    vCnt += 1
+    vT0 := na(vT0) ? time : vT0
 f_cntLb() =>
     if array.size(tLbN) > 0
         array.set(tLbN, array.size(tLbN) - 1, array.last(tLbN) + 1)
@@ -1279,9 +1284,12 @@ if barstate.islast
         float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
         float yHiLim = vTop - rng * 0.07                          // chừa dòng bản quyền trên cùng
         float yLoLim = vBot + rng * 0.03                          // chừa logo/biểu tượng sự kiện dưới cùng
-        float lbH   = rowH * 7.8                                   // nhãn tóm tắt 7 dòng
+        float lbH   = rowH * 5.2                                   // nhãn tóm tắt 7 dòng chữ nhỏ (đo trên biểu đồ ≈ 13% chiều cao khung)
         float gapY  = rowH * 0.6
-        float lbW   = math.max(6.0, visBars * (isPhone ? 0.45 : 0.24)) // ước lượng bề rộng nhãn (số nến)
+        // số ô nến trên màn hình = nến thật đang hiện + khoảng trống tương lai bên phải (quy đổi theo tỉ lệ nến thật / thời gian, bỏ ngày nghỉ)
+        float calPast = math.max(1.0, (time - nz(vT0, time)) / (tfSecAll * 1000.0))
+        float slots   = vCnt + math.max(0.0, (chart.right_visible_bar_time - time) / (tfSecAll * 1000.0)) * math.min(1.0, vCnt / calPast)
+        float lbW   = math.max(6.0, slots * (isPhone ? 0.45 : 0.22))  // ước lượng bề rộng nhãn (số nến)
         array<float> pX1 = array.new<float>()
         array<float> pX2 = array.new<float>()
         array<float> pY1 = array.new<float>()
