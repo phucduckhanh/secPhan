@@ -168,7 +168,7 @@ cSell   = color.rgb(242, 54, 69)
 cEntry  = color.rgb(41, 98, 255)
 cBounce = color.rgb(0, 150, 136)   // MUA bật đáy
 cSL     = color.rgb(245, 124, 0)    // SL màu cam (khác màu đỏ của BÁN)
-cRev    = color.rgb(156, 39, 176)   // nhãn đảo chiều: tím
+cRev    = color.rgb(186, 104, 200)  // nhãn đảo chiều trong khuyến nghị: tím nhạt
 cTP     = color.rgb(8, 153, 129)
 cHit    = color.rgb(96, 125, 139)   // TP đã chạm: xám xanh, khác màu TP chưa chạm
 cEmaF   = color.rgb(255, 152, 0)
@@ -840,7 +840,7 @@ if dir != 0 and stage >= 1 and stage < 4 and barstate.isconfirmed and not warned
         float boxLo = math.min(t4, entry - dir * risk)
         float yW  = dir == 1 ? math.max(revHi5 + 1.5 * atr, boxHi + 0.6 * atr) : math.min(revLo5 - 1.5 * atr, boxLo - 0.6 * atr)
         float yW0 = dir == 1 ? high : low
-        line wLn = line.new(bar_index, yW, bar_index, yW0, color = cRev, width = 2, style = line.style_arrow_right, force_overlay = true)
+        line wLn = line.new(bar_index, yW, bar_index, yW0, color = cRev, width = 1, style = line.style_arrow_right, force_overlay = true)
         array.push(markLines, wLn)
         f_cntMk()
         wLb = label.new(bar_index, yW, "⚠ Đảo chiều trong khuyến nghị", style = dir == 1 ? label.style_label_down : label.style_label_up, color = cRev, textcolor = color.white, text_formatting = text.format_bold, size = size.small, tooltip = "Dấu hiệu đảo chiều của lệnh đang khuyến nghị (không phải đảo chiều xu hướng chung): " + str.trim(why) + "\nChỉ để tham khảo. Kế hoạch giữ nguyên: SL đã bảo vệ phần còn lại.", force_overlay = true)
