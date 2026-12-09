@@ -59,28 +59,36 @@ jobs:
           path: |
             out/secPhan.ex5
             build.log
-      - name: Đưa bản mới nhất lên Releases (link tải cố định)
+      - name: Đưa lên Releases theo phiên bản (secPhan vX.Y.Z)
         if: success() && github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Copy-Item tradingview\secPhan.pine out\secPhan.pine
-          Copy-Item tradingview\secPhan.pine out\secPhan-tradingview.txt
-          Copy-Item mt5\secPhan.mq5 out\secPhan.mq5
-          Copy-Item docs\LOGIC.md out\LOGIC.md
-          $files = @("out/secPhan.ex5", "out/secPhan.pine", "out/secPhan-tradingview.txt", "out/secPhan.mq5", "out/LOGIC.md")
+          $m = Select-String -Path tradingview\secPhan.pine -Pattern 'indicator\("secPhan v([0-9.]+)"' | Select-Object -First 1
+          $ver = $m.Matches[0].Groups[1].Value
+          $tag = "v$ver"
+          Write-Host "Phiên bản: $tag"
+          $b = "secPhan-$tag"
+          Copy-Item out\secPhan.ex5 "out\$b-MT5.ex5"
+          Copy-Item tradingview\secPhan.pine "out\$b-TradingView.txt"
+          Copy-Item mt5\secPhan.mq5 "out\$b-MT5-ma-nguon.mq5"
+          Copy-Item docs\LOGIC.md "out\$b-LOGIC.md"
+          $files = @("out/$b-MT5.ex5", "out/$b-TradingView.txt", "out/$b-MT5-ma-nguon.mq5", "out/$b-LOGIC.md")
           $notes = @"
-          secPhan mới nhất, tự cập nhật từ commit ${{ github.sha }}.
+          **secPhan $tag** gồm 2 sản phẩm dùng chung một logic, tự build từ commit ${{ github.sha }}.
 
-          - **secPhan.ex5**: robot MT5. Chép vào MT5: File > Open Data Folder > MQL5 > Experts, khởi động lại MT5, kéo robot vào biểu đồ, bật Algo Trading.
-          - **secPhan-tradingview.txt** (hoặc secPhan.pine): chỉ báo TradingView. Mở, chọn hết, chép, dán vào Pine Editor trên TradingView, bấm Save rồi Add to chart.
-          - **secPhan.mq5**: mã nguồn robot. **LOGIC.md**: mô tả logic chung.
+          | Tệp | Dùng cho | Cách cài |
+          |---|---|---|
+          | **$b-TradingView.txt** | TradingView (chỉ báo) | Mở tệp, chọn hết, chép, dán vào Pine Editor trên TradingView, Save rồi Add to chart |
+          | **$b-MT5.ex5** | MetaTrader 5 (robot tự giao dịch) | MT5: File > Open Data Folder > MQL5 > Experts, chép tệp vào, khởi động lại MT5, kéo robot vào biểu đồ, bật Algo Trading |
+          | $b-MT5-ma-nguon.mq5 | Mã nguồn robot (không cần tải) | Chỉ dùng khi muốn tự sửa trong MetaEditor |
+          | $b-LOGIC.md | Mô tả logic chung | Đọc để hiểu điều kiện vào lệnh, SL, TP |
           "@
-          gh release view robot-moi-nhat 2>$null
+          gh release view $tag 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create robot-moi-nhat @files --title "secPhan mới nhất (TradingView + MT5)" --notes "$notes" --latest
+            gh release create $tag @files --title "secPhan $tag" --notes "$notes" --latest
           } else {
-            gh release upload robot-moi-nhat @files --clobber
-            gh release edit robot-moi-nhat --title "secPhan mới nhất (TradingView + MT5)" --notes "$notes"
+            gh release upload $tag @files --clobber
+            gh release edit $tag --title "secPhan $tag" --notes "$notes" --latest
           }

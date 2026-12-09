@@ -1,7 +1,23 @@
 # secPhan
 
-Bộ công cụ giao dịch riêng tư của @phucduckhanh. Kho này để riêng tư, không công khai mã.
+Bộ công cụ giao dịch của @phucduckhanh, gồm **2 sản phẩm dùng chung một logic**:
 
+| Sản phẩm | Dùng cho | Tệp cần tải (trong Releases → Assets) |
+|---|---|---|
+| **Chỉ báo secPhan** | **TradingView** (xem tín hiệu, giao dịch tay) | `secPhan-vX.Y.Z-TradingView.txt` |
+| **Robot secPhan** | **MetaTrader 5** (tự giao dịch trên máy Windows) | `secPhan-vX.Y.Z-MT5.ex5` |
+
+👉 **Tải bản mới nhất: [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan/releases/latest)**
+
+### Cài vào TradingView
+Mở tệp `...-TradingView.txt`, chọn hết, chép. Trên TradingView mở **Pine Editor**, dán đè, bấm **Save**, rồi **Add to chart**. Nếu biểu đồ đang có bản cũ thì gỡ bản cũ.
+
+### Cài vào MT5 (Windows)
+Trong MT5: **File → Open Data Folder → MQL5 → Experts**, chép tệp `...-MT5.ex5` vào. Khởi động lại MT5 (hoặc chuột phải Expert Advisors → Refresh), kéo robot vào biểu đồ, tích **Allow Algo Trading** và bật nút **Algo Trading**. Chạy thử trên tài khoản demo trước.
+
+---
+
+## Cấu trúc kho
 | Thư mục | Nội dung |
 |---|---|
 | `tradingview/secPhan.pine` | Chỉ báo secPhan v1.0.0 (Pine Script v6) đang chạy trên TradingView |
@@ -14,10 +30,3 @@ Bộ công cụ giao dịch riêng tư của @phucduckhanh. Kho này để riên
 - Sửa **logic** (điều kiện vào lệnh, SL, TP, dời SL, bộ lọc, quản lý vốn): sửa `docs/LOGIC.md`, `tradingview/` và `mt5/` trong **cùng một commit**.
 - Kiểm tra tự động trên GitHub chặn commit đổi `tradingview/` mà không đổi `mt5/`, trừ khi tên commit có `[hiển thị]`.
 - Phiên bản bắt đầu lại từ 1.0.0 (09/12/2026, tiếp nối bản 2.8.9 cũ). Số A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi; chỉ đổi số khi người dùng bảo.
-
-## Lấy robot đã build
-Mọi bản mới nhất ở **[Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan/releases/latest)**, mục Assets (GitHub tự cập nhật mỗi lần sửa):
-- Robot MT5: [secPhan.ex5](https://github.com/phucduckhanh/secPhan/releases/download/robot-moi-nhat/secPhan.ex5)
-- Chỉ báo TradingView: [secPhan-tradingview.txt](https://github.com/phucduckhanh/secPhan/releases/download/robot-moi-nhat/secPhan-tradingview.txt) (mở, chép hết, dán vào Pine Editor, Save, Add to chart)
-
-Cài vào MT5 trên Windows: File → Open Data Folder → MQL5 → Experts, chép `secPhan.ex5` vào, khởi động lại MT5 (hoặc bấm chuột phải Expert Advisors → Refresh), kéo "secPhan" vào biểu đồ, tích "Allow Algo Trading" và bật nút Algo Trading trên thanh công cụ.
