@@ -3,6 +3,8 @@ on:
   push:
     paths: ['mt5/**', '.github/workflows/build-mt5.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -57,3 +59,17 @@ jobs:
           path: |
             out/secPhan.ex5
             build.log
+      - name: Đưa robot lên Releases (link tải cố định)
+        if: success() && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = "Robot secPhan cho MT5, build tự động từ commit ${{ github.sha }}. Tải secPhan.ex5, chép vào MT5: File > Open Data Folder > MQL5 > Experts, khởi động lại MT5, kéo robot vào biểu đồ và bật Algo Trading."
+          gh release view robot-moi-nhat 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create robot-moi-nhat out/secPhan.ex5 --title "Robot secPhan mới nhất" --notes "$notes" --latest
+          } else {
+            gh release upload robot-moi-nhat out/secPhan.ex5 --clobber
+            gh release edit robot-moi-nhat --notes "$notes"
+          }

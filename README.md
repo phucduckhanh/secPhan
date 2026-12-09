@@ -16,4 +16,6 @@ Bộ công cụ giao dịch riêng tư của @phucduckhanh. Kho này để riên
 - Phiên bản bắt đầu lại từ 1.0.0 (09/12/2026, tiếp nối bản 2.8.9 cũ). Số A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi; chỉ đổi số khi người dùng bảo.
 
 ## Lấy robot đã build
-Mỗi lần sửa `mt5/`, GitHub tự dịch ra `secPhan.ex5`: vào tab **Actions** → lần chạy "Build robot MT5" mới nhất → mục **Artifacts** → tải `secPhan-mt5`. Chép `secPhan.ex5` vào MT5: File → Open Data Folder → MQL5 → Experts, rồi khởi động lại MT5 và kéo robot vào biểu đồ (bật Algo Trading).
+Tải thẳng: **https://github.com/phucduckhanh/secPhan/releases/download/robot-moi-nhat/secPhan.ex5** (luôn là bản mới nhất, GitHub tự cập nhật mỗi lần sửa `mt5/`).
+
+Cài vào MT5 trên Windows: File → Open Data Folder → MQL5 → Experts, chép `secPhan.ex5` vào, khởi động lại MT5 (hoặc bấm chuột phải Expert Advisors → Refresh), kéo "secPhan" vào biểu đồ, tích "Allow Algo Trading" và bật nút Algo Trading trên thanh công cụ.
