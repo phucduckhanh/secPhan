@@ -127,7 +127,7 @@ if barstate.isconfirmed and dir != 0 and bar_index > eBar
         nTrades += 1
         nWins += closeR > 0 ? 1 : 0
         sumR += closeR
-        float yL = dir == 1 ? high : low
+        float yL = dir == 1 ? high + 0.5 * atr14 : low - 0.5 * atr14   // cách nến, không che nến
         label lb = label.new(bar_index, yL, "Đóng " + fmtR(closeR) + "\n" + closeWhy, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(closeR > 0 ? cWin : cLoss, 15), textcolor = color.white, size = size.small, tooltip = "Giá đóng " + fmtP(px) + " · " + str.format_time(time, "dd/MM HH:mm", "Asia/Ho_Chi_Minh"))
         array.push(lbs, lb)
         dir := 0
@@ -145,7 +145,7 @@ if buySig or sellSig
     float qty = accBal > 0 ? math.floor(accBal * riskPct / 100 / (risk * contractSize) / lotStep) * lotStep : na
     string qtyTxt = accBal > 0 ? "\nKhối lượng " + str.tostring(qty, qtyFmt) + " " + unitName : ""
     string side = dir == 1 ? "MUA" : "BÁN"
-    label lb = label.new(bar_index, dir == 1 ? low : high, side + " " + fmtP(entry) + "\nSL " + fmtP(sl) + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = dir == 1 ? cBuyLb : cSellLb, textcolor = color.white, size = size.small, tooltip = side + " lúc " + str.format_time(time, "dd/MM HH:mm", "Asia/Ho_Chi_Minh") + "\nThoát khi nến đóng qua đường Supertrend, hoặc chạm SL bảo hiểm.")
+    label lb = label.new(bar_index, dir == 1 ? low - 0.5 * atr14 : high + 0.5 * atr14, side + " " + fmtP(entry) + "\nSL " + fmtP(sl) + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = dir == 1 ? cBuyLb : cSellLb, textcolor = color.white, size = size.small, tooltip = side + " lúc " + str.format_time(time, "dd/MM HH:mm", "Asia/Ho_Chi_Minh") + "\nThoát khi nến đóng qua đường Supertrend, hoặc chạm SL bảo hiểm.")
     array.push(lbs, lb)
     alert("secPhan: " + side + " " + syminfo.ticker + " " + fmtP(entry) + " | SL bảo hiểm " + fmtP(sl) + qtyTxt, alert.freq_once_per_bar_close)
 f_keep()
