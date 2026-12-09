@@ -45,7 +45,7 @@ showBg    = input.bool(true, "Tô nền theo xu hướng khung lớn", group = g
 showSt    = input.bool(true, "Hiện đường Supertrend (khung quyết định)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng", group = grpD, display = display.none)
 tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
-tblSizeStr = input.string("Lớn", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
+tblSizeStr = input.string("Vừa", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
 showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + mũi tên bên phải)", group = grpD, display = display.none)
 planGap = input.int(6, "Khoảng cách cột nhãn (nến)", minval = 2, maxval = 30, group = grpD, display = display.none)
 planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
@@ -337,7 +337,7 @@ f_mark(string tf) => timeframe.in_seconds(tf) == timeframe.in_seconds(trendTf) ?
 tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
 var table tb = table.new(tblPos, 2, 13, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
-tSzHd = tblSizeStr == "Nhỏ" ? size.normal : tblSizeStr == "Vừa" ? size.large : size.huge
+tSzHd = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzFt = tblSizeStr == "Nhỏ" ? size.tiny : tblSizeStr == "Vừa" ? size.small : size.normal
 f_kv(int r, string k, string v, color vc, color bg) =>
     table.cell(tb, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
@@ -345,7 +345,7 @@ f_kv(int r, string k, string v, color vc, color bg) =>
 if showTable and barstate.islast
     table.clear(tb, 0, 0, 1, 12)
     float trendDir = tUp ? -1 : tDn ? 1 : 0
-    table.cell(tb, 0, 0, "secPhan v2.1.1", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead)
+    table.cell(tb, 0, 0, "secPhan v2.1.1", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, assetName + " · " + f_tfName(trendTf) + " → " + f_tfName(decTf) + (tested ? "" : " · chưa kiểm thử"), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     string[] tfs = trendTf == "W" ? array.from("W", "D", "240", "60") : array.from("D", "240", "60", "15")
     float[] dirs = trendTf == "W" ? array.from(trendDir, dirDst, dir4h, dir1h) : array.from(dirD, dir4h, dir1h, dir15)
