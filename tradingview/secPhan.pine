@@ -1296,7 +1296,7 @@ if barstate.islast
         array<float> pX2 = array.new<float>()
         array<float> pY1 = array.new<float>()
         array<float> pY2 = array.new<float>()
-        array<int>   pW  = array.new<int>()     // mức tránh: khung màu 1, cột nhãn lệnh đang chạy 20, nhãn lệnh đã qua khác 20
+        array<int>   pW  = array.new<int>()     // mức tránh: khung màu 1, che nến 5, cột nhãn lệnh đang chạy và nhãn lệnh đã qua khác 1000 (gần như cấm)
         // Vật cản: khung màu (vùng rủi ro/mục tiêu) của mọi lệnh còn vẽ, và cột nhãn của lệnh đang chạy
         for bx in histBoxes
             array.push(pX1, box.get_left(bx))
@@ -1307,7 +1307,7 @@ if barstate.islast
         if dir != 0
             int cx = bar_index + 3 + (isPhone ? 6 : labelGap)
             array.push(pX1, cx)
-            array.push(pW, 20)
+            array.push(pW, 1000)
             array.push(pX2, cx + lbW)
             array.push(pY1, math.min(sl, t4, entry - dir * risk) - rowH)
             array.push(pY2, math.max(sl, t4, entry - dir * risk) + rowH)
@@ -1355,7 +1355,7 @@ if barstate.islast
                     float cand = c0 + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY) / 2
                     if cand + lbH / 2 > yHiLim or cand - lbH / 2 < yLoLim
                         continue
-                    int nHit = 0
+                    int nHit = not na(cHi) and cand - lbH / 2 < cHi and cand + lbH / 2 > cLo ? 5 : 0
                     if array.size(pX1) > 0
                         for u = 0 to array.size(pX1) - 1
                             if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
@@ -1366,7 +1366,7 @@ if barstate.islast
                     if nHit == 0
                         break
             array.push(pX1, lx)
-            array.push(pW, 20)
+            array.push(pW, 1000)
             array.push(pX2, lx + lbW)
             array.push(pY1, best - lbH / 2)
             array.push(pY2, best + lbH / 2)
