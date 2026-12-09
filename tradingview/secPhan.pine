@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm gấp vuông chỉ đúng nến ngày chạm, đầu mũi tên cách râu nến 1 thân nến; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm gấp vuông chỉ đúng nến ngày chạm, đầu mũi tên cách râu nến 1 thân nến; TP chưa chạm không kẻ xuyên khung màu; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -588,6 +588,7 @@ if doClose
             label.set_tooltip(mkTp1, resTip)
     alert("secPhan: đóng lệnh " + exitTxt + " " + str.tostring(realized, "+0.00;-0.00") + "R", alert.freq_once_per_bar)
     for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
+        line.set_x1(l, startBar)
         line.set_x2(l, bar_index)
     for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
         box.set_right(b, math.max(bar_index, startBar + 3))   // lệnh đóng nhanh vẫn giữ khung màu rộng ít nhất 3 nến để nhìn thấy
@@ -630,6 +631,9 @@ if dir != 0
     int colX = bar_index + 3 + (isPhone ? 6 : labelGap)   // cột nhãn MUA/BÁN, TP, SL: cách mép phải vùng lệnh đúng labelGap nến
     for l in array.from(lnE, lnSL, ln1, ln2, ln3, ln4)
         line.set_x2(l, colX)
+    // TP chưa chạm: không kẻ xuyên qua khung màu, chỉ kẻ từ mép phải khung tới nhãn
+    for [k, l] in array.from(ln1, ln2, ln3, ln4)
+        line.set_x1(l, stage >= k + 1 ? startBar : bar_index + 3)
     for b in array.from(bxRisk, bxRew1, bxRew2, bxRew3, bxRew4)
         box.set_right(b, bar_index + 3)
     for b in array.from(lbE, lbSL, lb1, lb2, lb3, lb4)
