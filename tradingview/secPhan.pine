@@ -5,7 +5,7 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v2.1.0", shorttitle = "secPhan v2.1.0", overlay = true, max_labels_count = 500, max_lines_count = 50)
+indicator("secPhan v2.1.1", shorttitle = "secPhan v2.1.1", overlay = true, max_labels_count = 500, max_lines_count = 50)
 
 // ============================================================
 // 1. THÔNG SỐ
@@ -45,6 +45,7 @@ showBg    = input.bool(true, "Tô nền theo xu hướng khung lớn", group = g
 showSt    = input.bool(true, "Hiện đường Supertrend (khung quyết định)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng", group = grpD, display = display.none)
 tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
+tblSizeStr = input.string("Lớn", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
 
 // ============================================================
 // 2. LOẠI MÃ, KHUNG, MÀU
@@ -290,13 +291,17 @@ f_dirTxt(float d) => d < 0 ? "● TĂNG" : d > 0 ? "● GIẢM" : "○ -"
 f_mark(string tf) => timeframe.in_seconds(tf) == timeframe.in_seconds(trendTf) ? "  ◆ xu hướng" : timeframe.in_seconds(tf) == decSec ? "  ◆ quyết định" : ""
 tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
 var table tb = table.new(tblPos, 2, 13, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
+tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
+tSzHd = tblSizeStr == "Nhỏ" ? size.normal : tblSizeStr == "Vừa" ? size.large : size.huge
+tSzFt = tblSizeStr == "Nhỏ" ? size.tiny : tblSizeStr == "Vừa" ? size.small : size.normal
 f_kv(int r, string k, string v, color vc, color bg) =>
-    table.cell(tb, 0, r, k, text_color = cMuted, text_size = size.small, text_halign = text.align_left, bgcolor = bg)
-    table.cell(tb, 1, r, v, text_color = vc, text_size = size.small, text_halign = text.align_left, bgcolor = bg)
+    table.cell(tb, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
+    table.cell(tb, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 if showTable and barstate.islast
+    table.clear(tb, 0, 0, 1, 12)
     float trendDir = tUp ? -1 : tDn ? 1 : 0
-    table.cell(tb, 0, 0, "secPhan v2.1.0", text_color = color.white, text_size = size.normal, text_halign = text.align_left, bgcolor = cHead)
-    table.cell(tb, 1, 0, assetName + " · " + f_tfName(trendTf) + " → " + f_tfName(decTf) + (tested ? "" : " · chưa kiểm thử"), text_color = color.white, text_size = size.small, text_halign = text.align_right, bgcolor = cHead)
+    table.cell(tb, 0, 0, "secPhan v2.1.1", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead)
+    table.cell(tb, 1, 0, assetName + " · " + f_tfName(trendTf) + " → " + f_tfName(decTf) + (tested ? "" : " · chưa kiểm thử"), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     string[] tfs = trendTf == "W" ? array.from("W", "D", "240", "60") : array.from("D", "240", "60", "15")
     float[] dirs = trendTf == "W" ? array.from(trendDir, dirDst, dir4h, dir1h) : array.from(dirD, dir4h, dir1h, dir15)
     for k = 0 to 3
@@ -304,27 +309,29 @@ if showTable and barstate.islast
         float d = array.get(dirs, k)
         bool key = f_mark(tf) != ""
         f_kv(1 + k, f_tfName(tf), f_dirTxt(d) + f_mark(tf), f_dirCol(d), key ? cRowA : na)
+    int r = 5
     if isHigher
-        f_kv(5, "Lệnh", "Mở khung " + f_tfName(decTf) + " hoặc nhỏ hơn để xem lệnh", cSL, na)
-        f_kv(6, "", "", cText, na)
-        f_kv(7, "", "", cText, na)
+        f_kv(r, "Lệnh", "Mở khung " + f_tfName(decTf) + " hoặc nhỏ hơn để xem lệnh", cSL, na)
+        r += 1
     else if dir == 0
-        f_kv(5, "Lệnh", "Chưa có · chờ Supertrend " + f_tfName(decTf) + " đổi chiều theo xu hướng", cText, na)
-        f_kv(6, "", "", cText, na)
-        f_kv(7, "", "", cText, na)
+        f_kv(r, "Lệnh", "Chưa có · chờ Supertrend " + f_tfName(decTf) + " đổi chiều theo xu hướng", cText, na)
+        r += 1
     else
         float pnl = banked + (halfDone ? 0.5 : 1.0) * (close - entry) * dir / risk
-        f_kv(5, "Lệnh", (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · " + f_stars(curStars) + " · đang " + fmtR(pnl), dir == 1 ? cBuyLb : cSellLb, na)
-        f_kv(6, "SL · TP", fmtP(sl) + " · " + fmtP(entry + dir * risk) + " / " + fmtP(entry + dir * 2 * risk) + " / " + fmtP(entry + dir * 3 * risk), cText, na)
-        f_kv(7, "Thoát khi", "nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec), cText, na)
+        f_kv(r, "Lệnh", (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · " + f_stars(curStars) + " · đang " + fmtR(pnl), dir == 1 ? cBuyLb : cSellLb, na)
+        f_kv(r + 1, "SL · TP", fmtP(sl) + " · " + fmtP(entry + dir * risk) + " / " + fmtP(entry + dir * 2 * risk) + " / " + fmtP(entry + dir * 3 * risk), cText, na)
+        f_kv(r + 2, "Thoát khi", "nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec), cText, na)
+        r += 3
     if nT == 0
-        f_kv(8, "Thống kê", "Chưa có lệnh đóng trên các nến đã tải", cMuted, na)
-        f_kv(9, "", "", cText, na)
-        f_kv(10, "", "", cText, na)
+        f_kv(r, "Thống kê", "Chưa có lệnh đóng trên các nến đã tải", cMuted, na)
+        r += 1
     else
-        f_kv(8, "Thống kê", str.tostring(nT) + " lệnh · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · TB " + fmtR(sumG / nT), cText, na)
-        f_kv(9, "Tổng", fmtR(sumG) + " · sau phí " + fmtR(sumN) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumN >= 0 ? cWin : cSellLb, na)
-        f_kv(10, "MUA · BÁN", str.tostring(nB) + " lệnh " + fmtR(sumB) + " · " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền " + str.tostring(maxStreak), cText, na)
-    f_kv(11, isLower ? "Lưu ý" : "", isLower ? "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf) : "", cSL, na)
-    table.cell(tb, 0, 12, "© 2026 phucduckhanh", text_color = cMuted, text_size = size.tiny, text_halign = text.align_left)
-    table.cell(tb, 1, 12, "t.me/phucduckhanh · công cụ phân tích, không phải lời khuyên đầu tư", text_color = cMuted, text_size = size.tiny, text_halign = text.align_right)
+        f_kv(r, "Thống kê", str.tostring(nT) + " lệnh · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · TB " + fmtR(sumG / nT), cText, na)
+        f_kv(r + 1, "Tổng", fmtR(sumG) + " · sau phí " + fmtR(sumN) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumN >= 0 ? cWin : cSellLb, na)
+        f_kv(r + 2, "MUA · BÁN", str.tostring(nB) + " lệnh " + fmtR(sumB) + " · " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền " + str.tostring(maxStreak), cText, na)
+        r += 3
+    if isLower
+        f_kv(r, "Lưu ý", "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf), cSL, na)
+        r += 1
+    table.cell(tb, 0, r, "© 2026 phucduckhanh", text_color = cMuted, text_size = tSzFt, text_halign = text.align_left)
+    table.cell(tb, 1, r, "t.me/phucduckhanh · công cụ phân tích, không phải lời khuyên đầu tư", text_color = cMuted, text_size = tSzFt, text_halign = text.align_right)
