@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm gấp vuông chỉ đúng nến ngày chạm; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -464,6 +464,11 @@ var int tH1 = na              // thời điểm chạm TP1-TP4 của lệnh đan
 var int tH2 = na
 var int tH3 = na
 var int tH4 = na
+var int bH1 = na              // nến chạm TP1-TP4 (để mũi tên chỉ đúng ngày chạm)
+var int bH2 = na
+var int bH3 = na
+var int bH4 = na
+var array<line> tpArrows = array.new<line>()
 
 // ---------- Theo dõi lệnh đang chạy ----------
 bool   doClose = false
@@ -488,6 +493,7 @@ if dir != 0 and bar_index > startBar
         if stage == 0 and (dir == 1 ? high >= t1 : low <= t1)
             stage := 1
             tH1 := time
+            bH1 := bar_index
             realized += tp1R / 4
             line.set_style(ln1, line.style_solid)
             label.set_text(lb1, "✓ TP1  " + fmtP(t1) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : ""))
@@ -500,6 +506,7 @@ if dir != 0 and bar_index > startBar
         if stage == 1 and (dir == 1 ? high >= t2 : low <= t2)
             stage := 2
             tH2 := time
+            bH2 := bar_index
             realized += tp2R / 4
             line.set_style(ln2, line.style_solid)
             label.set_text(lb2, "✓ TP2  " + fmtP(t2) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về TP1 (" + fmtP(t1) + ")" : ""))
@@ -512,6 +519,7 @@ if dir != 0 and bar_index > startBar
         if stage == 2 and (dir == 1 ? high >= t3 : low <= t3)
             stage := 3
             tH3 := time
+            bH3 := bar_index
             realized += tp3R / 4
             line.set_style(ln3, line.style_solid)
             label.set_text(lb3, "✓ TP3  " + fmtP(t3) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4, còn 1/4 chờ TP4")
@@ -522,6 +530,7 @@ if dir != 0 and bar_index > startBar
         if stage == 3 and (dir == 1 ? high >= t4 : low <= t4)
             stage := 4
             tH4 := time
+            bH4 := bar_index
             realized += tp4R / 4
             tpTxt += (tpTxt == "" ? "" : "\n") + "TP4 " + fmtP(t4) + " · chốt hết"
             array.push(tpPx, t4)
@@ -720,6 +729,10 @@ if buySig or sellSig or bounceSig
     tH2 := na
     tH3 := na
     tH4 := na
+    bH1 := na
+    bH2 := na
+    bH3 := na
+    bH4 := na
     tradeSeq += 1
     lastSigBar := bar_index
 
@@ -1250,7 +1263,27 @@ if barstate.islast
 
 // ---------- Lệnh đang chạy: nhãn SL, MUA/BÁN, TP1-TP4 nằm thẳng hàng đúng mức giá (như cũ) ----------
 // TP đã chạm ghi luôn ngày chạm + việc đã làm vào nhãn TP đó (màu xám xanh), không vẽ nhãn riêng ở nến chạm nữa.
+if barstate.islast
+    while array.size(tpArrows) > 0
+        line.delete(array.pop(tpArrows))
 if barstate.islast and dir != 0
+    // Mũi tên mảnh từ nhãn TP: TP chưa chạm chỉ vào mép phải khung màu; TP đã chạm gấp vuông chỉ vào đúng nến ngày chạm
+    int colXa = bar_index + 3 + (isPhone ? 6 : labelGap)
+    array<float> tpsA = array.from(t1, t2, t3, t4)
+    array<int>   bHs  = array.from(bH1, bH2, bH3, bH4)
+    for k = 0 to 3
+        float tp = array.get(tpsA, k)
+        int   bh = array.get(bHs, k)
+        if stage >= k + 1 and not na(bh)
+            int   off = bar_index - bh
+            float ext = off >= 0 and off < 4900 ? (dir == 1 ? high[off] : low[off]) : tp   // đầu râu nến đã chạm TP
+            if math.abs(ext - tp) > syminfo.mintick
+                array.push(tpArrows, line.new(colXa, tp, bh, tp, color = cHit, width = 1, force_overlay = true))
+                array.push(tpArrows, line.new(bh, tp, bh, ext, color = cHit, width = 1, style = line.style_arrow_right, force_overlay = true))
+            else
+                array.push(tpArrows, line.new(colXa, tp, bh, tp, color = cHit, width = 1, style = line.style_arrow_right, force_overlay = true))
+        else
+            array.push(tpArrows, line.new(colXa, tp, bar_index + 3, tp, color = cTP, width = 1, style = line.style_arrow_right, force_overlay = true))
     for l in actTpLb
         label.set_text(l, "")
         label.set_style(l, label.style_none)
