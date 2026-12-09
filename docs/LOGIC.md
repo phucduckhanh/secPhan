@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v2.1.1 (09/12/2026: hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
+Phiên bản: v2.2.0 (09/12/2026: hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
 
 ## Logic v2.x (TradingView)
 
@@ -24,7 +24,9 @@ Kết quả kiểm thử (lời TB mỗi lệnh 2020–23 / 2024–26): vàng 1 
 10. Chiều lệnh "Tự động": cổ phiếu chỉ MUA (BÁN lỗ ở 8/9 mã cổ phiếu khi thử), mã khác cả hai.
 11. Độ mạnh tín hiệu (chỉ chấm, không đổi lệnh trừ khi bật "Chỉ vào lệnh MẠNH"): ★ nếu khối lượng nến tín hiệu > SMA20 khối lượng; ★ nếu MUA có `đỉnh 50 nến trước − giá vào < 2 ATR` (BÁN: `giá vào − đáy 50 nến < 2 ATR`). ★★ MẠNH, ★ VỪA, · YẾU. Kiểm thử (s8, s9): ★★ tốt nhất ở vàng/BTC 1 giờ và 4 giờ (vàng 1 giờ +0,13R/+0,73R, BTC 4 giờ +1,40R/+0,65R mỗi lệnh), không sao kém nhất; né lệnh gần kháng cự lại làm kém đi. Mặc định vẫn vào mọi lệnh vì tổng R cao nhất.
 
----
+### Bổ sung v2.2.0
+12. Lệnh ngược xu hướng ngày (tùy chọn "Tự động/Bật/Tắt", Tự động = chỉ crypto khi khung quyết định 4 giờ và cặp khung Ngày → …): cho MUA khi ngày dưới EMA50 nếu Supertrend(10,3) nến ngày ĐÃ ĐÓNG đang TĂNG; cho BÁN ngược lại. Kiểm thử s10: BTC 4 giờ lệnh ngược +0,32R/+0,51R, tổng +75,6R/+25,9R (gốc +67,8R/+14,8R); vàng lệnh ngược lỗ. s11: bộ lọc nhanh hơn (EMA20/EMA10 ngày, Supertrend 4 giờ/ngày) không hơn EMA50 ngày.
+
 
 ## Logic v1.x (robot MT5 hiện tại, sẽ thay)
 
