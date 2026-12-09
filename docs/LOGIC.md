@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v2.8.9 (tên giữ cố định).
+Phiên bản: v1.0.0 (09/12/2026, tiếp nối secPhan 2.8.9).
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |

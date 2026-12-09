@@ -1,12 +1,12 @@
 //+------------------------------------------------------------------+
-//| secPhan v2.8.9 - robot MT5                                        |
+//| secPhan v1.0.0 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md, khớp chỉ báo secPhan trên TradingView.  |
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#property version   "2.89"
+#property version   "1.00"
 
 #include <Trade/Trade.mqh>
 
@@ -494,7 +494,7 @@ void ShowStatus()
    string st = ddLocked ? "DỪNG HẲN (sụt vốn quá " + DoubleToString(InpMaxDDPct, 1) + "%)" :
                dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" :
                dir == 0 ? "CHỜ TÍN HIỆU" : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + IntegerToString(stage) : "");
-   string s = "secPhan v2.8.9 · " + st +
+   string s = "secPhan v1.0.0 · " + st +
               "\nHôm nay: " + DoubleToString(dayPct, 2) + "% (dừng ở -" + DoubleToString(InpDayLossPct, 1) + "%)" +
               "\nRủi ro mỗi lệnh: " + DoubleToString(InpRiskPct, 2) + "% equity" +
               (dir != 0 ? "\nVào " + DoubleToString(entry, _Digits) + " · SL " + DoubleToString(sl, _Digits) + " · TP4 " + DoubleToString(t4, _Digits) : "");

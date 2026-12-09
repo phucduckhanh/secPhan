@@ -1,6 +1,7 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau; 09/12: cổ phiếu VN (bước giá và trần/sàn theo HOSE/HNX/UPCoM, BÁN hàng có sẵn, T+2 cho lệnh MUA), crypto CFD của sàn (Pepperstone...) tính theo lot; bỏ giới hạn số lệnh/ngày và dừng theo số lệnh thua, thay bằng giới hạn lỗ ngày % (mặc định 3%)
+// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, BÁN hàng có sẵn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
+// 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau
 // 2.3.4 — bỏ khung phụ RSI/Stochastic/CCI/MACD/Volume (dùng chỉ báo có sẵn của TradingView), trở lại vẽ thẳng trên biểu đồ giá
 // 2.3.3 — mũi tên kẻ ngang, mỗi TP chỉ đúng mức (dải) TP của nó
 // 2.3.2 — chỉ báo phụ (RSI/CCI...) mặc định Tắt
@@ -22,7 +23,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v2.8.9", shorttitle = "secPhan v2.8.9", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.0.0", shorttitle = "secPhan v1.0.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -1008,7 +1009,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v2.8.9", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.0.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1099,4 +1100,4 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v2.8.9 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.0.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
