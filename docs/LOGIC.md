@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v1.0.0 (09/12/2026, tiếp nối secPhan 2.8.9).
+Phiên bản: v1.0.1 (09/12/2026, tiếp nối secPhan 2.8.9).
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |
@@ -29,7 +29,7 @@ Phiên bản: v1.0.0 (09/12/2026, tiếp nối secPhan 2.8.9).
 5. Lọc DMI (bật mặc định): `+DI > −DI`.
 6. Không có lệnh đang chạy; đã qua > 3 nến kể từ tín hiệu trước; chưa chạm giới hạn lỗ ngày; trong phiên nếu bật lọc phiên (mặc định tắt).
 - BÁN: `highWin ≥ EMA21 − 0,1 ATR`; nến giảm, `close < EMA21`, `close < low[1]`; `EMA21 < EMA50`; `−DI > +DI`. Nếu cùng nến có cả MUA và BÁN thì lấy MUA.
-- Cổ phiếu VN (chỉ TradingView): BÁN = bán hàng có sẵn.
+- Cổ phiếu VN: mặc định báo cả MUA và BÁN như sàn quốc tế (nhãn "BÁN"); lệnh MUA vẫn theo T+2 (chỉ TradingView).
 
 ## 3. Điểm setup (0–100)
 | Thành phần | Điểm |

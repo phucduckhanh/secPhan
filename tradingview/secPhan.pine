@@ -1,6 +1,7 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, BÁN hàng có sẵn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
+// Phiên bản 1.0.1 — 09/12/2026 — cổ phiếu VN báo MUA và BÁN như sàn quốc tế (nhãn "BÁN").
+// Phiên bản 1.0.0 — 09/12/2026 — bản đầu tiên trên GitHub (đánh số lại từ 1.0.0, tiếp nối 2.8.9): dùng chung logic với robot MT5 (docs/LOGIC.md); cổ phiếu VN (bước giá, trần/sàn theo sàn, T+2); crypto CFD tính theo lot; giới hạn lỗ ngày % thay cho giới hạn số lệnh
 // 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau
 // 2.3.4 — bỏ khung phụ RSI/Stochastic/CCI/MACD/Volume (dùng chỉ báo có sẵn của TradingView), trở lại vẽ thẳng trên biểu đồ giá
 // 2.3.3 — mũi tên kẻ ngang, mỗi TP chỉ đúng mức (dải) TP của nó
@@ -23,7 +24,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.0.0", shorttitle = "secPhan v1.0.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.0.1", shorttitle = "secPhan v1.0.1", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -46,8 +47,8 @@ minBodyPct   = input.float(50, "Thân nến xác nhận tối thiểu (%)", minv
 minScore     = input.int(60, "Điểm setup tối thiểu (0-100)", minval = 0, maxval = 100, group = grpE, tooltip = "Chỉ báo tín hiệu khi đủ điểm. Tăng lên 70-80 để ít tín hiệu nhưng chắc hơn. Cách tính điểm xem bảng chú thích / README.", display = display.none)
 cooldownBars = input.int(3, "Số nến nghỉ giữa 2 tín hiệu", minval = 0, group = grpE, tooltip = "Tránh vào lệnh dồn dập ngay sau lệnh vừa đóng.", display = display.none)
 useDmi       = input.bool(true, "Lọc hướng DMI", group = grpE, tooltip = "Quy tắc hướng DMI (Wilder; Schaap, ADXcellence): chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI. Kiểm thử vàng 08/12/2026: cải thiện kết quả ở khung 15 phút và 1 giờ (2 năm dữ liệu, cả 3 giai đoạn), không giúp ở khung 5 phút.", display = display.none)
-sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự động", "Cho phép", "Không"], group = grpE, tooltip = "Tự động/Cho phép: mọi mã đều báo BÁN. Cổ phiếu Việt Nam: BÁN = bán hàng có sẵn (cần cổ phiếu đã về tài khoản, bán rồi mua lại), không phải bán khống. Không: chỉ báo MUA.", display = display.none)
-vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN hàng có sẵn rồi mua lại không vướng T+2.", display = display.none)
+sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự động", "Cho phép", "Không"], group = grpE, tooltip = "Tự động/Cho phép (mặc định): mọi mã, kể cả cổ phiếu Việt Nam, đều báo cả MUA và BÁN như sàn quốc tế. Không: chỉ báo MUA.", display = display.none)
+vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN không vướng T+2.", display = display.none)
 
 grpM = "2. Quản lý vốn"
 accBal       = input.float(0, "Vốn tài khoản (0 = chưa nhập)", minval = 0, group = grpM, tooltip = "Để 0 (mặc định): dùng được ở mọi khung (M5, M15, H1, H4, D…), lot nhỏ nhất. Nhập vốn (vàng/ngoại tệ = USD, ví dụ 1000; cổ phiếu VN = VND): áp giới hạn lỗ trong ngày (%), tính lot theo % rủi ro và cảnh báo vượt rủi ro. Lọc giờ 14:00-02:00 chỉ áp cho khung ≤ 1 giờ.", display = display.none)
@@ -647,7 +648,7 @@ if buySig or sellSig
     lb3  := label.new(x2, t3,    "TP3  " + fmtP(t3) + "  ·  chốt 1/4, giữ SL ở TP1", style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
     lb4  := label.new(x2, t4,    "TP4  " + fmtP(t4) + "  ·  chốt hết", style = label.style_label_left, color = cTP, textcolor = color.white, size = txtSize, text_formatting = text.format_bold, force_overlay = true)
 
-    string side = dir == 1 ? "MUA" : isVNStock ? "BÁN hàng có sẵn" : "BÁN"
+    string side = dir == 1 ? "MUA" : "BÁN"
     if isVNStock and tfSecAll < 86400 and not na(vnRef)   // TP vượt trần/sàn hôm nay
         float lim = dir == 1 ? vnCeil : vnFloor
         array<float> tps = array.from(t1, t2, t3, t4)
@@ -976,7 +977,7 @@ f_symNotes() =>
         bool hose = str.contains(ex, "HOSE")
         bool hnx = str.contains(ex, "HNX")
         hrs := hose ? "9:00–11:30, 13:00–14:45 · ATO 9:00, ATC 14:30" : hnx ? "9:00–11:30, 13:00–15:00 · ATC 14:30" : "9:00–11:30, 13:00–15:00"
-        note := "Biên độ " + (hose ? "±7%" : hnx ? "±10%" : "±15%") + " (" + ex + ") · bước giá " + (hose ? "10/50/100đ" : "100đ") + " · lô 100 · BÁN = hàng có sẵn · MUA T+2 mới bán"
+        note := "Biên độ " + (hose ? "±7%" : hnx ? "±10%" : "±15%") + " (" + ex + ") · bước giá " + (hose ? "10/50/100đ" : "100đ") + " · lô 100 · MUA T+2 mới bán"
         isOpen := weekday and (f_inHm(hv, mv, 9, 0, 11, 30) or f_inHm(hv, mv, 13, 0, hose ? 14 : 15, hose ? 45 : 0))
         strong := isOpen and (f_inHm(hv, mv, 9, 0, 9, 45) or f_inHm(hv, mv, 14, 15, 15, 0))
     else if isStock
@@ -1009,7 +1010,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.0.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.0.1", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1100,4 +1101,4 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.0.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.0.1 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
