@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm gấp vuông (vòng ngoài nến) chỉ đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -1272,7 +1272,7 @@ if barstate.islast
     while array.size(tpArrows) > 0
         line.delete(array.pop(tpArrows))
 if barstate.islast and dir != 0
-    // Mũi tên mảnh từ nhãn TP: TP chưa chạm chỉ vào mép phải khung màu; TP đã chạm gấp vuông chỉ vào đúng nến ngày chạm
+    // Mũi tên mảnh từ nhãn TP: TP chưa chạm chỉ vào mép phải khung màu; TP đã chạm chỉ thẳng ngang vào đúng điểm chạm
     int colXa = bar_index + 3 + (isPhone ? 6 : labelGap)
     array<float> tpsA = array.from(t1, t2, t3, t4)
     array<int>   bHs  = array.from(bH1, bH2, bH3, bH4)
@@ -1280,20 +1280,7 @@ if barstate.islast and dir != 0
         float tp = array.get(tpsA, k)
         int   bh = array.get(bHs, k)
         if stage >= k + 1 and not na(bh)
-            int   off = math.min(bar_index - bh, 4900)
-            float ext = dir == 1 ? high[off] : low[off]                                     // đầu râu nến đã chạm TP
-            float gap = math.max(math.abs(close[off] - open[off]), 0.15 * atr)              // cách đầu râu đúng 1 thân nến
-            float rng2 = ext
-            for j = 0 to off
-                rng2 := dir == 1 ? math.max(rng2, high[j]) : math.min(rng2, low[j])          // đường đi vòng ngoài các nến từ ngày chạm tới nay
-            float yR  = dir == 1 ? math.max(rng2, ext + gap) + gap : math.min(rng2, ext - gap) - gap
-            float tip = tp                                     // đầu mũi tên chỉ đúng điểm chạm TP
-            int xv = colXa - 1 - k                       // mỗi TP một cột dọc riêng để các đường không đè nhau
-            yR := dir == 1 ? yR + k * gap : yR - k * gap
-            array.push(tpArrows, line.new(colXa, tp, xv, tp, color = cHit, width = 1, force_overlay = true))
-            array.push(tpArrows, line.new(xv, tp, xv, yR, color = cHit, width = 1, force_overlay = true))
-            array.push(tpArrows, line.new(xv, yR, bh, yR, color = cHit, width = 1, force_overlay = true))
-            array.push(tpArrows, line.new(bh, yR, bh, tip, color = cHit, width = 1, style = line.style_arrow_right, force_overlay = true))
+            array.push(tpArrows, line.new(colXa, tp, bh, tp, color = cHit, width = 1, style = line.style_arrow_right, force_overlay = true))   // thẳng ngang tới đúng điểm chạm
         else
             array.push(tpArrows, line.new(colXa, tp, bar_index + 3, tp, color = cTP, width = 1, style = line.style_arrow_right, force_overlay = true))
     for l in actTpLb
