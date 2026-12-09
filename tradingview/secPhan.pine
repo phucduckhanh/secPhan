@@ -155,9 +155,9 @@ if closedNow
 // ============================================================
 // 5. VẼ
 // ============================================================
-plot(showSt ? stLine : na, "Supertrend", color = stUp ? color.new(cBuyLb, 30) : color.new(cSellLb, 30), linewidth = 1, style = plot.style_linebr)
-plot(dir != 0 ? sl : na, "SL bảo hiểm", color = cSL, linewidth = 1, style = plot.style_linebr)
-plot(dir != 0 ? entry : na, "Giá vào", color = color.new(cText, 60), linewidth = 1, style = plot.style_linebr)
+plot(showSt ? stLine : na, "Supertrend", color = stUp ? color.new(cBuyLb, 30) : color.new(cSellLb, 30), linewidth = 1, style = plot.style_linebr, display = display.pane)
+plot(dir != 0 ? sl : na, "SL bảo hiểm", color = cSL, linewidth = 1, style = plot.style_linebr, display = display.pane)
+plot(dir != 0 ? entry : na, "Giá vào", color = color.new(cText, 60), linewidth = 1, style = plot.style_linebr, display = display.pane)
 
 alertcondition(buySig, "secPhan: MUA", "secPhan: MUA {{ticker}} giá {{close}}")
 alertcondition(sellSig, "secPhan: BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
