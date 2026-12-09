@@ -598,7 +598,17 @@ if doClose
         string fmtD = tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm"
         string sD = "Vào " + str.format_time(entryTime, fmtD, TZ) + "  →  đóng " + str.format_time(time, fmtD, TZ)
         string sumTxt = (dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4)
-        label.set_text(mkEntry, sumTxt)
+        // Trên biểu đồ chỉ 2 dòng gọn (nhãn nhỏ thì dễ xếp không chồng nhau, không che nến); rê chuột xem đủ 6 dòng
+        string hitTx = ""
+        array<int> tHs = array.from(tH1, tH2, tH3, tH4)
+        for k = 0 to 3
+            if stage >= k + 1
+                hitTx += (hitTx == "" ? "✓ " : "  ·  ") + "TP" + str.tostring(k + 1) + " " + f_ft(array.get(tHs, k))
+        if exitTxt != "TP4"
+            hitTx += (hitTx == "" ? "" : "  ·  ") + (sl != slOrig ? "SL dời " + fmtP(sl) : "✕ SL " + fmtP(sl)) + " " + f_ft(time)
+        string shortTxt = (isBounce ? "MUA bật đáy " : dir == 1 ? "MUA " : "BÁN ") + fmtP(entry) + " · " + f_ft(entryTime) + "  →  " + resTxt + "\n" + hitTx
+        label.set_text(mkEntry, shortTxt)
+        label.set_tooltip(mkEntry, sumTxt)
         label.set_color(mkEntry, cClosed)
         label.set_textcolor(mkEntry, color.white)
         label.set_textalign(mkEntry, text.align_left)
@@ -1286,7 +1296,7 @@ if barstate.islast
         float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
         float yHiLim = vTop - rng * 0.07                          // chừa dòng bản quyền trên cùng
         float yLoLim = vBot + rng * 0.03                          // chừa logo/biểu tượng sự kiện dưới cùng
-        float lbH   = rowH * 4.5                                   // nhãn tóm tắt 6 dòng chữ nhỏ (đo trên biểu đồ ≈ 12% chiều cao khung)
+        float lbH   = rowH * 2.0                                   // nhãn tóm tắt 2 dòng chữ nhỏ
         float gapY  = rowH * 0.6
         // số ô nến trên màn hình = nến thật đang hiện + khoảng trống tương lai bên phải (quy đổi theo tỉ lệ nến thật / thời gian, bỏ ngày nghỉ)
         float calPast = math.max(1.0, (time - nz(vT0, time)) / (tfSecAll * 1000.0))
