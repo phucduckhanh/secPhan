@@ -1,7 +1,7 @@
-name: Build robot MT5
+name: Build secPhan (TradingView + MT5)
 on:
   push:
-    paths: ['mt5/**', '.github/workflows/build-mt5.yml']
+    paths: ['mt5/**', 'tradingview/**', 'docs/LOGIC.md', '.github/workflows/build-mt5.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -59,17 +59,28 @@ jobs:
           path: |
             out/secPhan.ex5
             build.log
-      - name: Đưa robot lên Releases (link tải cố định)
+      - name: Đưa bản mới nhất lên Releases (link tải cố định)
         if: success() && github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $notes = "Robot secPhan cho MT5, build tự động từ commit ${{ github.sha }}. Tải secPhan.ex5, chép vào MT5: File > Open Data Folder > MQL5 > Experts, khởi động lại MT5, kéo robot vào biểu đồ và bật Algo Trading."
+          Copy-Item tradingview\secPhan.pine out\secPhan.pine
+          Copy-Item tradingview\secPhan.pine out\secPhan-tradingview.txt
+          Copy-Item mt5\secPhan.mq5 out\secPhan.mq5
+          Copy-Item docs\LOGIC.md out\LOGIC.md
+          $files = @("out/secPhan.ex5", "out/secPhan.pine", "out/secPhan-tradingview.txt", "out/secPhan.mq5", "out/LOGIC.md")
+          $notes = @"
+          secPhan mới nhất, tự cập nhật từ commit ${{ github.sha }}.
+
+          - **secPhan.ex5**: robot MT5. Chép vào MT5: File > Open Data Folder > MQL5 > Experts, khởi động lại MT5, kéo robot vào biểu đồ, bật Algo Trading.
+          - **secPhan-tradingview.txt** (hoặc secPhan.pine): chỉ báo TradingView. Mở, chọn hết, chép, dán vào Pine Editor trên TradingView, bấm Save rồi Add to chart.
+          - **secPhan.mq5**: mã nguồn robot. **LOGIC.md**: mô tả logic chung.
+          "@
           gh release view robot-moi-nhat 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create robot-moi-nhat out/secPhan.ex5 --title "Robot secPhan mới nhất" --notes "$notes" --latest
+            gh release create robot-moi-nhat @files --title "secPhan mới nhất (TradingView + MT5)" --notes "$notes" --latest
           } else {
-            gh release upload robot-moi-nhat out/secPhan.ex5 --clobber
-            gh release edit robot-moi-nhat --notes "$notes"
+            gh release upload robot-moi-nhat @files --clobber
+            gh release edit robot-moi-nhat --title "secPhan mới nhất (TradingView + MT5)" --notes "$notes"
           }
