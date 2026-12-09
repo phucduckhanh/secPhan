@@ -236,8 +236,11 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
         float yL = entry + dir * 3 * risk
         string tpTxt = tpLvl > 0 ? " · đã chạm TP" + str.tostring(tpLvl) : ""
         array.push(pastBx, box.new(eBar, math.max(entry, entry - dir * risk), bar_index, math.min(entry, entry - dir * risk), border_color = na, bgcolor = color.new(cSL, 88)))
-        array.push(pastBx, box.new(eBar, math.max(entry, entry + dir * 3 * risk), bar_index, math.min(entry, entry + dir * 3 * risk), border_color = na, bgcolor = color.new(cTP, 86)))
-        while array.size(pastBx) > (showHist ? keepN * 2 : 2)
+        for k = 0 to 2
+            float yA = entry + dir * k * risk
+            float yB = entry + dir * (k + 1) * risk
+            array.push(pastBx, box.new(eBar, math.max(yA, yB), bar_index, math.min(yA, yB), border_color = na, bgcolor = color.new(cTP, 85 + 3 * k)))
+        while array.size(pastBx) > (showHist ? keepN * 4 : 4)
             box.delete(array.shift(pastBx))
         f_push(label.new(bar_index, yL, (g > 0 ? "✓ " : "✕ ") + fmtR(g) + "  đóng " + fmtP(px) + "\n" + fmtT(time) + " · " + closeWhy + tpTxt, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(g > 0 ? cWin : cLoss, 20), textcolor = color.white, size = size.small, tooltip = "Vào " + fmtT(eTime) + " giá " + fmtP(entry) + "\nĐóng " + fmtT(time) + " giá " + fmtP(px) + "\nGiữ " + str.tostring(bar_index - eBar) + " nến · lời cao nhất đã đạt " + fmtR(mfe) + "\nSau phí ước tính " + fmtR(n)))
         dir := 0
@@ -311,9 +314,9 @@ if barstate.islast
         float t2 = entry + dir * 2 * risk
         float t3 = entry + dir * 3 * risk
         array.push(planBx, box.new(eBar, math.max(entry, entry - dir * risk), xR, math.min(entry, entry - dir * risk), border_color = na, bgcolor = color.new(cSL, 82)))
-        array.push(planBx, box.new(eBar, math.max(entry, t1), xR, math.min(entry, t1), border_color = na, bgcolor = color.new(cTP, 90)))
-        array.push(planBx, box.new(eBar, math.max(t1, t2), xR, math.min(t1, t2), border_color = na, bgcolor = color.new(cTP, 87)))
-        array.push(planBx, box.new(eBar, math.max(t2, t3), xR, math.min(t2, t3), border_color = na, bgcolor = color.new(cTP, 84)))
+        array.push(planBx, box.new(eBar, math.max(entry, t1), xR, math.min(entry, t1), border_color = na, bgcolor = color.new(cTP, 80)))
+        array.push(planBx, box.new(eBar, math.max(t1, t2), xR, math.min(t1, t2), border_color = na, bgcolor = color.new(cTP, 85)))
+        array.push(planBx, box.new(eBar, math.max(t2, t3), xR, math.min(t2, t3), border_color = na, bgcolor = color.new(cTP, 90)))
         for k = 0 to 2
             float tp = entry + dir * (k + 1) * risk
             bool hit = tpLvl >= k + 1
