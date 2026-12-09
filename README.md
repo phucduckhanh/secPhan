@@ -5,15 +5,53 @@ Bộ công cụ giao dịch của @phucduckhanh, gồm **2 sản phẩm dùng ch
 | Sản phẩm | Dùng cho | Tệp cần tải (trong Releases → Assets) |
 |---|---|---|
 | **Chỉ báo secPhan** | **TradingView** (xem tín hiệu, giao dịch tay) | `secPhan-vX.Y.Z-TradingView.txt` |
-| **Robot secPhan** | **MetaTrader 5** (tự giao dịch trên máy Windows) | `secPhan-vX.Y.Z-MT5.ex5` |
+| **Robot secPhan** | **MetaTrader 5** (tự giao dịch, máy tính Windows hoặc macOS) | `secPhan-vX.Y.Z-MT5.ex5` |
 
 👉 **Tải bản mới nhất: [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan/releases/latest)**
 
 ### Cài vào TradingView
 Mở tệp `...-TradingView.txt`, chọn hết, chép. Trên TradingView mở **Pine Editor**, dán đè, bấm **Save**, rồi **Add to chart**. Nếu biểu đồ đang có bản cũ thì gỡ bản cũ.
 
-### Cài vào MT5 (Windows)
-Trong MT5: **File → Open Data Folder → MQL5 → Experts**, chép tệp `...-MT5.ex5` vào. Khởi động lại MT5 (hoặc chuột phải Expert Advisors → Refresh), kéo robot vào biểu đồ, tích **Allow Algo Trading** và bật nút **Algo Trading**. Chạy thử trên tài khoản demo trước.
+## Cài robot secPhan (MT5)
+
+Robot chạy trong **MetaTrader 5 bản máy tính** (Windows hoặc macOS). Bản MT5 trên điện thoại, iPad và bản tải từ App Store **không chạy được robot**.
+
+Robot chỉ giao dịch khi MT5 đang mở và máy có mạng. Máy tắt hoặc ngủ là robot dừng. Muốn chạy liên tục thì dùng một máy luôn bật hoặc VPS.
+
+**Luôn chạy thử trên tài khoản demo trước khi dùng tiền thật.**
+
+### Bước 1: Tải tệp robot
+Vào [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan/releases/latest), tải tệp `secPhan-vX.Y.Z-MT5.ex5` trong mục Assets.
+
+### Bước 2a: Cài MT5 trên Windows
+1. Tải MT5 từ trang của sàn bạn dùng (Pepperstone, Exness…) hoặc từ [metatrader5.com](https://www.metatrader5.com), rồi cài như phần mềm bình thường.
+2. Mở MT5 và đăng nhập tài khoản: **File → Login to Trade Account**, chọn đúng máy chủ (server) của sàn.
+
+### Bước 2b: Cài MT5 trên macOS
+1. Tải bộ cài **MetaTrader 5 cho Mac** (tệp `MetaTrader5.pkg`) từ [metatrader5.com](https://www.metatrader5.com/en/terminal/help/start_advanced/install_mac) hoặc từ trang của sàn. **Không dùng bản trên App Store.** Bộ cài tự cài kèm Wine, là lớp giả lập để chạy bản Windows nên robot vẫn chạy được.
+2. Cần macOS 10.15.7 trở lên, máy chip Intel hay Apple M1/M2/M3… đều được.
+3. Mở MT5 và đăng nhập tài khoản như trên Windows.
+4. Cách khác: chạy bản Windows của MT5 trong máy ảo Windows (Parallels), rồi làm như Bước 2a.
+
+### Bước 3: Chép robot vào MT5 (Windows và macOS giống nhau)
+1. Trong MT5 chọn **File → Open Data Folder**, rồi mở thư mục **MQL5 → Experts**.
+2. Chép tệp `secPhan-vX.Y.Z-MT5.ex5` vào thư mục đó.
+   - Trên Mac, thư mục này nằm trong `~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Experts`. Trong Finder chọn **Go → Go to Folder** rồi dán đường dẫn.
+3. Trong MT5, cửa sổ **Navigator** (Ctrl+N, trên Mac ⌘N): chuột phải **Expert Advisors → Refresh**. Robot **secPhan** sẽ hiện ra.
+
+### Bước 4: Bật robot
+1. **Tools → Options → Expert Advisors**: tích **Allow algorithmic trading**.
+2. Mở biểu đồ mã cần chạy (ví dụ XAUUSD), chọn khung thời gian (đã kiểm thử 15 phút đến 1 giờ).
+3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Ở tab **Common** tích **Allow Algo Trading**. Ở tab **Inputs** chỉnh theo nhu cầu:
+   - **Rủi ro mỗi lệnh (% equity)**: mặc định 1%. Robot tự đọc số dư để tính khối lượng.
+   - **Giới hạn lỗ trong ngày**: mặc định 3%. Chạm mức này thì robot dừng tới hôm sau.
+   - **Dừng hẳn khi sụt từ đỉnh**: mặc định 15%.
+   - **MUA bật đáy**: mặc định tắt (còn đang nghiên cứu).
+4. Bấm **OK**, rồi bật nút **Algo Trading** trên thanh công cụ (nút xanh).
+5. Góc phải trên biểu đồ hiện tên robot và biểu tượng mũ là robot đang chạy. Mở tab **Experts** ở cửa sổ Toolbox để xem nhật ký.
+
+### Cập nhật bản mới
+Tải tệp `.ex5` mới, chép đè vào **MQL5 → Experts**, gỡ robot khỏi biểu đồ rồi kéo vào lại. Robot và chỉ báo TradingView luôn cùng số phiên bản.
 
 ---
 
