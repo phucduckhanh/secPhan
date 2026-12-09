@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v1.1.5 - robot MT5                                        |
+//| secPhan v1.1.6 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md, khớp chỉ báo secPhan trên TradingView.  |
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "1.1.5"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "1.15"
+#define SECPHAN_VER "1.1.6"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "1.16"
 
 #include <Trade/Trade.mqh>
 
