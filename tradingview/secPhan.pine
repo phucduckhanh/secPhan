@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — cột kiến nghị lệnh đang chạy (SL, MUA/BÁN, TP1-TP4) xếp sát nhau, cách đều đúng 1 chiều cao nhãn, nối về mức giá bằng đường gấp vuông; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; cột kiến nghị lệnh đang chạy (SL, MUA/BÁN, TP1-TP4) xếp sát nhau, cách đều đúng 1 chiều cao nhãn, nối về mức giá bằng đường gấp vuông; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -457,7 +457,12 @@ var array<line>  actConn = array.new<line>()    // đường gấp vuông nối 
 float actTop = na             // phạm vi cột kiến nghị của lệnh đang chạy (để nhãn lệnh đã qua né)
 float actBot = na
 int   actX2  = na
-hitD = str.format_time(time, tfSecAll >= 86400 ? "dd/MM" : "dd/MM HH:mm", TZ)
+f_ft(int t) => str.format_time(t, tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm", TZ)   // khung ngày: ngày; khung trong ngày: ngày + giờ
+hitD = f_ft(time)
+var int tH1 = na              // thời điểm chạm TP1-TP4 của lệnh đang chạy
+var int tH2 = na
+var int tH3 = na
+var int tH4 = na
 
 // ---------- Theo dõi lệnh đang chạy ----------
 bool   doClose = false
@@ -481,6 +486,7 @@ if dir != 0 and bar_index > startBar
     else
         if stage == 0 and (dir == 1 ? high >= t1 : low <= t1)
             stage := 1
+            tH1 := time
             realized += tp1R / 4
             line.set_style(ln1, line.style_solid)
             label.set_text(lb1, "✓ TP1  " + fmtP(t1) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : ""))
@@ -492,6 +498,7 @@ if dir != 0 and bar_index > startBar
                 sl := entry
         if stage == 1 and (dir == 1 ? high >= t2 : low <= t2)
             stage := 2
+            tH2 := time
             realized += tp2R / 4
             line.set_style(ln2, line.style_solid)
             label.set_text(lb2, "✓ TP2  " + fmtP(t2) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về TP1 (" + fmtP(t1) + ")" : ""))
@@ -503,6 +510,7 @@ if dir != 0 and bar_index > startBar
                 sl := t1
         if stage == 2 and (dir == 1 ? high >= t3 : low <= t3)
             stage := 3
+            tH3 := time
             realized += tp3R / 4
             line.set_style(ln3, line.style_solid)
             label.set_text(lb3, "✓ TP3  " + fmtP(t3) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4, còn 1/4 chờ TP4")
@@ -512,6 +520,7 @@ if dir != 0 and bar_index > startBar
             array.push(tpTx, "TP3 " + fmtP(t3) + " · chốt 1/4, còn 1/4 chờ TP4")
         if stage == 3 and (dir == 1 ? high >= t4 : low <= t4)
             stage := 4
+            tH4 := time
             realized += tp4R / 4
             tpTxt += (tpTxt == "" ? "" : "\n") + "TP4 " + fmtP(t4) + " · chốt hết"
             array.push(tpPx, t4)
@@ -579,12 +588,12 @@ if doClose
         label.delete(b)
     if not na(mkEntry)
         float slOrig = entry - dir * risk
-        string s4 = "TP4  " + fmtP(t4) + (stage >= 4 ? "  ✓ đã chạm" : "  · chưa chạm")
-        string s3 = "TP3  " + fmtP(t3) + (stage >= 3 ? "  ✓ đã chạm" : "  · chưa chạm")
-        string s2 = "TP2  " + fmtP(t2) + (stage >= 2 ? "  ✓ đã chạm" : "  · chưa chạm")
-        string s1 = "TP1  " + fmtP(t1) + (stage >= 1 ? "  ✓ đã chạm" : "  · chưa chạm")
-        string sM = (isBounce ? "MUA bật đáy  " : dir == 1 ? "MUA  " : "BÁN  ") + fmtP(entry) + "  ·  ĐÃ ĐÓNG (" + resTxt + ")"
-        string sS = "SL  " + fmtP(slOrig) + (exitTxt == "TP4" ? "" : sl != slOrig ? "  · đóng ở SL đã dời " + fmtP(sl) : "  ✕ đã chạm")
+        string s4 = "TP4  " + fmtP(t4) + (stage >= 4 ? "  ✓ đã chạm " + f_ft(tH4) : "  · chưa chạm")
+        string s3 = "TP3  " + fmtP(t3) + (stage >= 3 ? "  ✓ đã chạm " + f_ft(tH3) : "  · chưa chạm")
+        string s2 = "TP2  " + fmtP(t2) + (stage >= 2 ? "  ✓ đã chạm " + f_ft(tH2) : "  · chưa chạm")
+        string s1 = "TP1  " + fmtP(t1) + (stage >= 1 ? "  ✓ đã chạm " + f_ft(tH1) : "  · chưa chạm")
+        string sM = (isBounce ? "MUA bật đáy  " : dir == 1 ? "MUA  " : "BÁN  ") + fmtP(entry) + "  ·  vào " + f_ft(entryTime) + "  ·  ĐÃ ĐÓNG (" + resTxt + ")"
+        string sS = "SL  " + fmtP(slOrig) + (exitTxt == "TP4" ? "" : sl != slOrig ? "  · đóng ở SL đã dời " + fmtP(sl) + " lúc " + f_ft(time) : "  ✕ đã chạm " + f_ft(time))
         string fmtD = tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm"
         string sD = "Vào " + str.format_time(entryTime, fmtD, TZ) + "  →  đóng " + str.format_time(time, fmtD, TZ)
         string sumTxt = sD + "\n" + (dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4)
@@ -696,6 +705,10 @@ if buySig or sellSig or bounceSig
     realized := 0.0
     startBar := bar_index
     entryTime := time
+    tH1 := na
+    tH2 := na
+    tH3 := na
+    tH4 := na
     tradeSeq += 1
     lastSigBar := bar_index
 
@@ -745,7 +758,7 @@ if buySig or sellSig or bounceSig
     bool hrsOn = tfSecAll < 86400
     string hrsName = hrsNow == 3 ? "giờ giao dịch mạnh nhất" : hrsNow == 2 ? "giờ giao dịch mạnh" : hrsNow == 1 ? "giờ giao dịch không mạnh" : "giờ nghỉ"
     color sigC = color.new(isBounce ? cBounce : dir == 1 ? cEntry : cSell, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
-    [sigLb, sigLn] = f_mark(bar_index, entry, -dir, side + " " + fmtP(entry) + (hrsOn ? " · " + hrsName : "") + (na(sellFrom) ? "" : " · bán từ " + f_t2Txt(sellFrom) + " (T+2)"), sigC, side + " " + fmtP(entry) + (na(sellFrom) ? "" : "\nT+2: bán được từ phiên " + f_t2Txt(sellFrom)) + (isVNStock ? "\nSàn " + vnEx + " · biên độ ±" + str.tostring(vnBand * 100, "#") + "% · trần " + fmtP(vnCeil) + " · sàn " + fmtP(vnFloor) : "") + "\nSL " + fmtP(sl) + "\nTP1 " + fmtP(t1) + " · TP2 " + fmtP(t2) + "\nTP3 " + fmtP(t3) + " · TP4 " + fmtP(t4) + "\nĐiểm setup " + str.tostring(sc) + "/100\n" + lotTxt + (hrsOn ? "\nTín hiệu trong " + hrsName + (hrsNow <= 1 ? ": kiểm thử cho kết quả kém hơn" : "") : ""), true, 3 + labelGap, 1.8)
+    [sigLb, sigLn] = f_mark(bar_index, entry, -dir, side + " " + fmtP(entry) + " · " + f_ft(time) + (hrsOn ? " · " + hrsName : "") + (na(sellFrom) ? "" : " · bán từ " + f_t2Txt(sellFrom) + " (T+2)"), sigC, side + " " + fmtP(entry) + (na(sellFrom) ? "" : "\nT+2: bán được từ phiên " + f_t2Txt(sellFrom)) + (isVNStock ? "\nSàn " + vnEx + " · biên độ ±" + str.tostring(vnBand * 100, "#") + "% · trần " + fmtP(vnCeil) + " · sàn " + fmtP(vnFloor) : "") + "\nSL " + fmtP(sl) + "\nTP1 " + fmtP(t1) + " · TP2 " + fmtP(t2) + "\nTP3 " + fmtP(t3) + " · TP4 " + fmtP(t4) + "\nĐiểm setup " + str.tostring(sc) + "/100\n" + lotTxt + (hrsOn ? "\nTín hiệu trong " + hrsName + (hrsNow <= 1 ? ": kiểm thử cho kết quả kém hơn" : "") : ""), true, 3 + labelGap, 1.8)
     if hrsOn and hrsNow <= 1
         label.set_textcolor(sigLb, cText)
     line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSell)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
