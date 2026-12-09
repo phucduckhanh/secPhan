@@ -597,7 +597,7 @@ if doClose
         string sS = "SL  " + fmtP(slOrig) + (exitTxt == "TP4" ? "" : sl != slOrig ? "  · đóng ở SL đã dời " + fmtP(sl) + " lúc " + f_ft(time) : "  ✕ đã chạm " + f_ft(time))
         string fmtD = tfSecAll >= 86400 ? "dd/MM/yy" : "dd/MM HH:mm"
         string sD = "Vào " + str.format_time(entryTime, fmtD, TZ) + "  →  đóng " + str.format_time(time, fmtD, TZ)
-        string sumTxt = sD + "\n" + (dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4)
+        string sumTxt = (dir == 1 ? s4 + "\n" + s3 + "\n" + s2 + "\n" + s1 + "\n" + sM + "\n" + sS : sS + "\n" + sM + "\n" + s1 + "\n" + s2 + "\n" + s3 + "\n" + s4)
         label.set_text(mkEntry, sumTxt)
         label.set_color(mkEntry, cClosed)
         label.set_textcolor(mkEntry, color.white)
@@ -1284,7 +1284,7 @@ if barstate.islast
         float rowH  = rng / 38.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
         float yHiLim = vTop - rng * 0.07                          // chừa dòng bản quyền trên cùng
         float yLoLim = vBot + rng * 0.03                          // chừa logo/biểu tượng sự kiện dưới cùng
-        float lbH   = rowH * 5.2                                   // nhãn tóm tắt 7 dòng chữ nhỏ (đo trên biểu đồ ≈ 13% chiều cao khung)
+        float lbH   = rowH * 4.5                                   // nhãn tóm tắt 6 dòng chữ nhỏ (đo trên biểu đồ ≈ 12% chiều cao khung)
         float gapY  = rowH * 0.6
         // số ô nến trên màn hình = nến thật đang hiện + khoảng trống tương lai bên phải (quy đổi theo tỉ lệ nến thật / thời gian, bỏ ngày nghỉ)
         float calPast = math.max(1.0, (time - nz(vT0, time)) / (tfSecAll * 1000.0))
