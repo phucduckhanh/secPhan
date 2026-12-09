@@ -5,7 +5,7 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v2.1.1", shorttitle = "secPhan v2.1.1", overlay = true, max_labels_count = 500, max_lines_count = 50)
+indicator("secPhan v2.1.1", shorttitle = "secPhan v2.1.1", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
 
 // ============================================================
 // 1. THÔNG SỐ
@@ -46,6 +46,10 @@ showSt    = input.bool(true, "Hiện đường Supertrend (khung quyết định
 showTable = input.bool(true, "Hiện bảng", group = grpD, display = display.none)
 tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
 tblSizeStr = input.string("Lớn", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
+showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + mũi tên bên phải)", group = grpD, display = display.none)
+planGap = input.int(6, "Khoảng cách cột nhãn (nến)", minval = 2, maxval = 30, group = grpD, display = display.none)
+planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
+planSz = planSzStr == "Nhỏ" ? size.small : planSzStr == "Vừa" ? size.normal : size.large
 
 // ============================================================
 // 2. LOẠI MÃ, KHUNG, MÀU
@@ -182,6 +186,9 @@ closedNow = false
 closeR = 0.0
 closeWhy = ""
 tpNow = 0
+var array<box> pastBx = array.new<box>()
+var array<int> hitB = array.from(0, 0, 0)
+var array<int> hitT = array.from(0, 0, 0)
 if dir != 0 and bar_index > eBar and barstate.isconfirmed
     bool hitSl = dir == 1 ? low <= sl : high >= sl
     float px = na
@@ -192,6 +199,9 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
         mfe := math.max(mfe, dir == 1 ? (high - entry) / risk : (entry - low) / risk)
         int lv = math.min(3, int(math.floor(mfe)))
         if lv > tpLvl
+            for k = tpLvl + 1 to lv
+                array.set(hitB, k - 1, bar_index)
+                array.set(hitT, k - 1, time)
             tpLvl := lv
             tpNow := lv
         if halfTp2 and not halfDone and mfe >= 2
@@ -224,6 +234,10 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
         maxDD := math.max(maxDD, peak - eq)
         float yL = dir == 1 ? high + 0.6 * atrDec : low - 0.6 * atrDec
         string tpTxt = tpLvl > 0 ? " · đã chạm TP" + str.tostring(tpLvl) : ""
+        array.push(pastBx, box.new(eBar, math.max(entry, entry - dir * risk), bar_index, math.min(entry, entry - dir * risk), border_color = na, bgcolor = color.new(cSL, 91)))
+        array.push(pastBx, box.new(eBar, math.max(entry, entry + dir * 3 * risk), bar_index, math.min(entry, entry + dir * 3 * risk), border_color = na, bgcolor = color.new(cTP, 92)))
+        while array.size(pastBx) > (showHist ? keepN * 2 : 2)
+            box.delete(array.shift(pastBx))
         f_push(label.new(bar_index, yL, (g > 0 ? "✓ " : "✕ ") + fmtR(g) + tpTxt + "\n" + closeWhy, style = dir == 1 ? label.style_label_down : label.style_label_up, color = color.new(g > 0 ? cWin : cLoss, 20), textcolor = color.white, size = size.small, tooltip = "Vào " + fmtT(eTime) + " giá " + fmtP(entry) + "\nĐóng " + fmtT(time) + " giá " + fmtP(px) + "\nGiữ " + str.tostring(bar_index - eBar) + " nến · lời cao nhất đã đạt " + fmtR(mfe) + "\nSau phí ước tính " + fmtR(n)))
         dir := 0
     else if tpNow > 0
@@ -240,6 +254,8 @@ if buySig or sellSig
     eTime := time
     mfe := 0.0
     tpLvl := 0
+    hitB := array.from(0, 0, 0)
+    hitT := array.from(0, 0, 0)
     halfDone := false
     banked := 0.0
     float qty = accBal > 0 ? math.floor(accBal * riskPct / 100 / (risk * contractSize) / lotStep) * lotStep : na
@@ -262,23 +278,52 @@ if tpNow > 0 and not closedNow
     alert("secPhan: " + syminfo.ticker + " chạm TP" + str.tostring(tpNow) + (halfTp2 and tpNow >= 2 ? ", chốt một nửa, SL về giá vào" : ", vẫn giữ lệnh"), alert.freq_once_per_bar)
 
 // ============================================================
-// 5. VẼ: vùng lệnh tô màu nhạt (rủi ro cam, mục tiêu xanh lá), đường Supertrend
+// 5. VẼ: nền xu hướng, đường Supertrend. Lệnh đã qua: khung mờ từ lúc vào tới lúc thoát (rủi ro cam, mục tiêu tới TP3 xanh lá)
 // ============================================================
 inTrade = dir != 0
 bgcolor(showBg and useTrend ? (tUp ? color.new(cBuyLb, 95) : tDn ? color.new(cSellLb, 95) : na) : na, title = "Nền xu hướng")
 plot(showSt and not isHigher ? lineDec : na, "Supertrend", color = upDec ? color.new(cBuyLb, 20) : color.new(cSellLb, 20), linewidth = 2, style = plot.style_linebr, display = display.pane)
-pE  = plot(inTrade ? entry : na, "Giá vào", color = color.new(cText, 55), linewidth = 1, style = plot.style_linebr, display = display.pane)
-pSL = plot(inTrade ? sl : na, "SL", color = cSL, linewidth = 1, style = plot.style_linebr, display = display.pane)
-pT1 = plot(inTrade ? entry + dir * risk : na, "TP1", color = color.new(cTP, 60), linewidth = 1, style = plot.style_linebr, display = display.pane)
-pT2 = plot(inTrade ? entry + dir * 2 * risk : na, "TP2", color = color.new(cTP, 45), linewidth = 1, style = plot.style_linebr, display = display.pane)
-pT3 = plot(inTrade ? entry + dir * 3 * risk : na, "TP3", color = color.new(cTP, 25), linewidth = 1, style = plot.style_linebr, display = display.pane)
-fill(pE, pSL, color = color.new(cSL, 88), title = "Vùng rủi ro")
-fill(pE, pT1, color = color.new(cTP, 92), title = "Vùng TP1")
-fill(pT1, pT2, color = color.new(cTP, 89), title = "Vùng TP2")
-fill(pT2, pT3, color = color.new(cTP, 86), title = "Vùng TP3")
 
 alertcondition(buySig, "secPhan: MUA", "secPhan: MUA {{ticker}} giá {{close}}")
 alertcondition(sellSig, "secPhan: BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
+
+// ============================================================
+// 5b. KHUNG KHUYẾN NGHỊ của lệnh đang chạy (như bản 1.0.0): khung màu kéo dài 3 nến bên phải,
+//     cột nhãn TP3/TP2/TP1, MUA/BÁN, SL thẳng hàng đúng mức giá, mũi tên ngang chỉ vào khung.
+//     TP đã chạm: nhãn xanh lá sẫm ghi giờ chạm, mũi tên chỉ thẳng vào nến chạm.
+// ============================================================
+var array<label> planLb = array.new<label>()
+var array<line>  planLn = array.new<line>()
+var array<box>   planBx = array.new<box>()
+cHitTp = color.rgb(27, 94, 32)
+if barstate.islast
+    while array.size(planLb) > 0
+        label.delete(array.pop(planLb))
+    while array.size(planLn) > 0
+        line.delete(array.pop(planLn))
+    while array.size(planBx) > 0
+        box.delete(array.pop(planBx))
+    if dir != 0 and showPlan and not isHigher
+        int xR = bar_index + 3
+        int xL = bar_index + 3 + planGap
+        float t1 = entry + dir * risk
+        float t2 = entry + dir * 2 * risk
+        float t3 = entry + dir * 3 * risk
+        array.push(planBx, box.new(eBar, math.max(entry, entry - dir * risk), xR, math.min(entry, entry - dir * risk), border_color = na, bgcolor = color.new(cSL, 82)))
+        array.push(planBx, box.new(eBar, math.max(entry, t1), xR, math.min(entry, t1), border_color = na, bgcolor = color.new(cTP, 90)))
+        array.push(planBx, box.new(eBar, math.max(t1, t2), xR, math.min(t1, t2), border_color = na, bgcolor = color.new(cTP, 87)))
+        array.push(planBx, box.new(eBar, math.max(t2, t3), xR, math.min(t2, t3), border_color = na, bgcolor = color.new(cTP, 84)))
+        for k = 0 to 2
+            float tp = entry + dir * (k + 1) * risk
+            bool hit = tpLvl >= k + 1
+            string tTxt = "TP" + str.tostring(k + 1) + "  " + fmtP(tp) + "  (+" + str.tostring(k + 1) + "R)" + (hit ? "  ✓ " + fmtT(array.get(hitT, k)) : "")
+            array.push(planLb, label.new(xL, tp, tTxt, style = label.style_label_left, color = hit ? cHitTp : color.new(cTP, k == 0 ? 0 : k == 1 ? 15 : 30), textcolor = color.white, size = planSz, tooltip = hit ? "Đã chạm TP" + str.tostring(k + 1) + " lúc " + fmtT(array.get(hitT, k)) + (halfTp2 and k == 1 ? ": chốt một nửa, SL dời về giá vào" : ": vẫn giữ lệnh tới khi Supertrend đổi chiều") : "Mục tiêu tham khảo " + str.tostring(k + 1) + "R"))
+            array.push(planLn, line.new(xL, tp, hit ? array.get(hitB, k) : xR, tp, color = hit ? cHitTp : cTP, width = 1, style = line.style_arrow_right))
+        string eTxt = (dir == 1 ? "▲ MUA  " : "▼ BÁN  ") + fmtP(entry) + "  " + f_stars(curStars)
+        array.push(planLb, label.new(xL, entry, eTxt, style = label.style_label_left, color = dir == 1 ? cBuyLb : cSellLb, textcolor = color.white, size = planSz, tooltip = "Vào lúc " + fmtT(eTime) + "\nThoát khi nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec)))
+        array.push(planLn, line.new(xL, entry, eBar, entry, color = color.new(dir == 1 ? cBuyLb : cSellLb, 30), width = 1, style = line.style_arrow_right))
+        array.push(planLb, label.new(xL, sl, "SL  " + fmtP(sl) + "  (−1R)", style = label.style_label_left, color = cSL, textcolor = color.white, size = planSz, tooltip = "Cắt lỗ bảo hiểm 3 ATR"))
+        array.push(planLn, line.new(xL, sl, xR, sl, color = cSL, width = 1, style = line.style_arrow_right))
 
 // ============================================================
 // 6. BẢNG: 2 cột, nhãn xám bên trái, giá trị bên phải; dòng bản quyền cuối bảng
