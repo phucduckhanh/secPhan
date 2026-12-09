@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
+// Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
 // Phiên bản 1.1.2 — 09/12/2026 — lệnh đã qua: nhãn thông tin và mũi tên mờ bớt để không che nến, khung màu giữ nguyên.
 // Phiên bản 1.1.1 — 09/12/2026 — MUA bật đáy mặc định TẮT (đang nghiên cứu); lệnh cũ còn nhãn thì còn khung màu rủi ro/mục tiêu (xoá trọn từng lệnh cũ), lệnh đóng nhanh khung rộng ít nhất 3 nến.
 // Phiên bản 1.1.0 — 09/12/2026 — thêm tín hiệu MUA bật đáy (Williams VIX Fix + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc, ghi kèm mẫu nến.
@@ -27,7 +28,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.1.2", shorttitle = "secPhan v1.1.2", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.1.3", shorttitle = "secPhan v1.1.3", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -345,6 +346,16 @@ var array<box>   histBoxes  = array.new<box>()
 var array<label> histLabels = array.new<label>()
 var array<int>   tLbN       = array.new<int>()   // số nhãn của từng lệnh (để xoá cả lệnh cũ một lượt: nhãn, khung màu, đường)
 var array<int>   tMkN       = array.new<int>()   // số mũi tên của từng lệnh
+var array<label> tSum       = array.new<label>() // nhãn chính (sau khi đóng là nhãn tóm tắt) của từng lệnh
+var array<line>  tArr       = array.new<line>()  // mũi tên của nhãn chính
+var array<int>   tEb        = array.new<int>()   // nến vào lệnh
+var array<float> tEp        = array.new<float>() // giá vào lệnh
+var array<line>  elbows     = array.new<line>()  // đường gấp vuông nối nhãn tóm tắt về điểm vào (vẽ lại ở nến cuối)
+var float vHi = na
+var float vLo = na
+if time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
+    vHi := na(vHi) ? high : math.max(vHi, high)
+    vLo := na(vLo) ? low : math.min(vLo, low)
 f_cntLb() =>
     if array.size(tLbN) > 0
         array.set(tLbN, array.size(tLbN) - 1, array.last(tLbN) + 1)
@@ -624,6 +635,10 @@ if (buySig or sellSig or bounceSig) and not showHist
         line.delete(array.shift(skipLines))
     array.clear(tLbN)
     array.clear(tMkN)
+    array.clear(tSum)
+    array.clear(tArr)
+    array.clear(tEb)
+    array.clear(tEp)
 if buySig or sellSig or bounceSig
     array.push(tLbN, 0)
     array.push(tMkN, 0)
@@ -713,12 +728,21 @@ if buySig or sellSig or bounceSig
     mkTp1 := na
     array.push(histLabels, sigLb)
     f_cntLb()
+    array.push(tSum, sigLb)
+    array.push(tArr, sigLn)
+    array.push(tEb, bar_index)
+    array.push(tEp, entry)
     alert("secPhan: " + side + " " + syminfo.ticker + " " + fmtP(entry) + " | SL " + fmtP(sl) + " | TP1 " + fmtP(t1) + " | TP2 " + fmtP(t2) + " | Điểm " + str.tostring(sc) + " | " + lotTxt, alert.freq_once_per_bar_close)
 
 // Chỉ giữ hình vẽ của vài lệnh gần nhất cho đỡ rối: xoá trọn từng lệnh cũ (nhãn, mũi tên, khung màu, đường) để lệnh nào còn nhãn thì còn khung màu
 while array.size(tLbN) > keepN
     int nLb = array.shift(tLbN)
     int nMk = array.shift(tMkN)
+    if array.size(tSum) > 0
+        array.shift(tSum)
+        array.shift(tArr)
+        array.shift(tEb)
+        array.shift(tEp)
     for q = 1 to nLb
         if array.size(histLabels) > 0
             label.delete(array.shift(histLabels))
@@ -1063,7 +1087,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.1.2", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.1.3", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1155,19 +1179,73 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.1.2 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.1.3 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
 
-// ---------- Lệnh đã qua: nhãn và mũi tên mờ bớt để không che nến (khung màu giữ nguyên) ----------
+// ---------- Lệnh đã qua: mỗi lệnh chỉ còn MỘT nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào ----------
+// Nhãn TP/SL/đảo chiều của lệnh đã qua ẩn đi (thông tin đã có trong nhãn tóm tắt, rê chuột vào nhãn tóm tắt để xem). Khung màu giữ nguyên.
+// TradingView không cho đo kích thước nhãn, nên ước lượng theo vùng giá và số nến đang hiện trên màn hình.
 if barstate.islast
-    int nAct  = dir != 0 and array.size(tLbN) > 0 ? array.last(tLbN) : 0   // nhãn của lệnh đang chạy giữ nguyên
+    while array.size(elbows) > 0
+        line.delete(array.pop(elbows))
+    int nAct  = dir != 0 and array.size(tLbN) > 0 ? array.last(tLbN) : 0   // lệnh đang chạy giữ nguyên
     int nActM = dir != 0 and array.size(tMkN) > 0 ? array.last(tMkN) : 0
     int nL = array.size(histLabels) - nAct
     if nL > 0
         for q = 0 to nL - 1
             label lq = array.get(histLabels, q)
-            label.set_color(lq, color.new(cClosed, 88))
-            label.set_textcolor(lq, color.new(cClosed, 25))
+            label.set_text(lq, "")
+            label.set_color(lq, color.new(cClosed, 100))
+            label.set_style(lq, label.style_none)
     int nM = array.size(markLines) - nActM
     if nM > 0
         for q = 0 to nM - 1
-            line.set_color(array.get(markLines, q), color.new(cClosed, 75))
+            line.set_color(array.get(markLines, q), color.new(cClosed, 100))
+    int nPast = array.size(tSum) - (dir != 0 ? 1 : 0)
+    if nPast > 0
+        float rng   = nz(vHi - vLo, 20 * atr)
+        float rowH  = rng / 32.0                                   // ước lượng chiều cao 1 dòng chữ (giá)
+        float lbH   = rowH * 6.8                                   // nhãn tóm tắt 6 dòng
+        float gapY  = rowH * 0.6
+        float lbW   = math.max(6.0, visBars * (isPhone ? 0.45 : 0.24)) // ước lượng bề rộng nhãn (số nến)
+        array<float> pX1 = array.new<float>()
+        array<float> pX2 = array.new<float>()
+        array<float> pY1 = array.new<float>()
+        array<float> pY2 = array.new<float>()
+        for q = 0 to nPast - 1
+            label sq  = array.get(tSum, q)
+            int   eb  = array.get(tEb, q)
+            float ep  = array.get(tEp, q)
+            int   lx  = label.get_x(sq)
+            float best = ep
+            for t = 0 to 16
+                float cand = ep + (t % 2 == 1 ? 1 : -1) * math.ceil(t / 2.0) * (lbH + gapY)
+                bool hit = false
+                if array.size(pX1) > 0
+                    for u = 0 to array.size(pX1) - 1
+                        if lx < array.get(pX2, u) and lx + lbW > array.get(pX1, u) and cand - lbH / 2 < array.get(pY2, u) and cand + lbH / 2 > array.get(pY1, u)
+                            hit := true
+                            break
+                if not hit
+                    best := cand
+                    break
+            array.push(pX1, lx)
+            array.push(pX2, lx + lbW)
+            array.push(pY1, best - lbH / 2)
+            array.push(pY2, best + lbH / 2)
+            label.set_y(sq, best)
+            label.set_style(sq, label.style_label_left)
+            label.set_color(sq, color.new(cClosed, 85))
+            label.set_textcolor(sq, color.new(cClosed, 15))
+            line la = array.get(tArr, q)
+            color cL = color.new(cClosed, 55)
+            if math.abs(best - ep) < rowH * 0.5
+                line.set_xy1(la, lx, ep)
+                line.set_xy2(la, eb, ep)
+                line.set_style(la, line.style_arrow_right)
+                line.set_color(la, cL)
+            else   // gấp vuông: ngang từ nhãn về nến vào lệnh, rồi dọc chỉ đúng giá vào
+                line.set_xy1(la, lx, best)
+                line.set_xy2(la, eb, best)
+                line.set_style(la, line.style_solid)
+                line.set_color(la, cL)
+                array.push(elbows, line.new(eb, best, eb, ep, color = cL, width = 1, style = line.style_arrow_right, force_overlay = true))
