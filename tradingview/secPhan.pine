@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu, TP đã chạm chỉ kẻ từ nến chạm; nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
+// Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu, TP đã chạm chỉ kẻ từ nến chạm (đường, mũi tên cùng màu xám xanh); màu khuyến nghị khác màu nến (BÁN hồng sẫm, TP xanh lơ, vùng rủi ro cam); nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
 // Phiên bản 1.1.3 — 09/12/2026 — lệnh đã qua chỉ còn một nhãn tóm tắt mờ, tự xếp không chồng nhau, đường gấp vuông chỉ về điểm vào.
@@ -165,16 +165,17 @@ cPanel  = isLight ? color.new(color.white, 8) : color.new(color.rgb(19, 23, 34),
 cBorder = isLight ? color.rgb(209, 212, 220) : color.rgb(67, 70, 81)
 cBuy    = color.rgb(8, 153, 129)
 cSell   = color.rgb(242, 54, 69)
+cSellLb = color.rgb(194, 24, 91)    // nhãn/mũi tên BÁN: hồng sẫm, khác màu nến giảm
 cEntry  = color.rgb(41, 98, 255)
 cBounce = color.rgb(0, 150, 136)   // MUA bật đáy
 cSL     = color.rgb(245, 124, 0)    // SL màu cam (khác màu đỏ của BÁN)
 cRev    = color.rgb(186, 104, 200)  // nhãn đảo chiều trong khuyến nghị: tím nhạt
-cTP     = color.rgb(8, 153, 129)
+cTP     = color.rgb(0, 172, 193)    // TP chưa chạm: xanh lơ, khác màu nến tăng
 cHit    = color.rgb(96, 125, 139)   // TP đã chạm: xám xanh, khác màu TP chưa chạm
 cEmaF   = color.rgb(255, 152, 0)
 cEmaS   = color.rgb(156, 39, 176)
 cEmaT   = color.rgb(120, 123, 134)
-cRiskZ  = color.new(color.rgb(242, 54, 69), 85)   // vùng rủi ro giữ màu đỏ nhạt
+cRiskZ  = color.new(color.rgb(245, 124, 0), 85)   // vùng rủi ro: cam nhạt (cùng màu SL), khác màu nến giảm
 // Vùng mục tiêu chia 4 dải, càng xa giá vào càng đậm
 cRew1   = color.new(cTP, 92)
 cRew2   = color.new(cTP, 87)
@@ -498,6 +499,7 @@ if dir != 0 and bar_index > startBar
             line.set_style(ln1, line.style_solid)
             label.set_text(lb1, "✓ TP1  " + fmtP(t1) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : ""))
             label.set_color(lb1, cHit)
+            line.set_color(ln1, cHit)
             tpTxt += "TP1 " + fmtP(t1) + (trailSL ? " · chốt 1/4, kéo SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : " · chốt 1/4")
             array.push(tpPx, t1)
             array.push(tpTx, "TP1 " + fmtP(t1) + (trailSL ? " · chốt 1/4, kéo SL về giá " + (dir == 1 ? "MUA" : "BÁN") + " (" + fmtP(entry) + ")" : " · chốt 1/4"))
@@ -511,6 +513,7 @@ if dir != 0 and bar_index > startBar
             line.set_style(ln2, line.style_solid)
             label.set_text(lb2, "✓ TP2  " + fmtP(t2) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4" + (trailSL ? ", SL về TP1 (" + fmtP(t1) + ")" : ""))
             label.set_color(lb2, cHit)
+            line.set_color(ln2, cHit)
             tpTxt += (tpTxt == "" ? "" : "\n") + "TP2 " + fmtP(t2) + (trailSL ? " · chốt 1/4, kéo SL về TP1 (" + fmtP(t1) + ")" : " · chốt 1/4")
             array.push(tpPx, t2)
             array.push(tpTx, "TP2 " + fmtP(t2) + (trailSL ? " · chốt 1/4, kéo SL về TP1 (" + fmtP(t1) + ")" : " · chốt 1/4"))
@@ -524,6 +527,7 @@ if dir != 0 and bar_index > startBar
             line.set_style(ln3, line.style_solid)
             label.set_text(lb3, "✓ TP3  " + fmtP(t3) + "  ·  đã chạm " + hitD + "  ·  đã chốt 1/4, còn 1/4 chờ TP4")
             label.set_color(lb3, cHit)
+            line.set_color(ln3, cHit)
             tpTxt += (tpTxt == "" ? "" : "\n") + "TP3 " + fmtP(t3) + " · chốt 1/4, còn 1/4 chờ TP4"
             array.push(tpPx, t3)
             array.push(tpTx, "TP3 " + fmtP(t3) + " · chốt 1/4, còn 1/4 chờ TP4")
@@ -787,11 +791,11 @@ if buySig or sellSig or bounceSig
     // Nhãn vào lệnh: chữ đậm ghi giá, mũi tên chéo chỉ đúng giá vào (chữ nằm phía TP để không chồng nhãn SL)
     bool hrsOn = tfSecAll < 86400
     string hrsName = hrsNow == 3 ? "giờ giao dịch mạnh nhất" : hrsNow == 2 ? "giờ giao dịch mạnh" : hrsNow == 1 ? "giờ giao dịch không mạnh" : "giờ nghỉ"
-    color sigC = color.new(isBounce ? cBounce : dir == 1 ? cEntry : cSell, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
+    color sigC = color.new(isBounce ? cBounce : dir == 1 ? cEntry : cSellLb, not hrsOn or hrsNow == 3 ? 0 : hrsNow == 2 ? 45 : 80)
     [sigLb, sigLn] = f_mark(bar_index, entry, -dir, side + " " + fmtP(entry) + " · " + f_ft(time) + (hrsOn ? " · " + hrsName : "") + (na(sellFrom) ? "" : " · bán từ " + f_t2Txt(sellFrom) + " (T+2)"), sigC, side + " " + fmtP(entry) + (na(sellFrom) ? "" : "\nT+2: bán được từ phiên " + f_t2Txt(sellFrom)) + (isVNStock ? "\nSàn " + vnEx + " · biên độ ±" + str.tostring(vnBand * 100, "#") + "% · trần " + fmtP(vnCeil) + " · sàn " + fmtP(vnFloor) : "") + "\nSL " + fmtP(sl) + "\nTP1 " + fmtP(t1) + " · TP2 " + fmtP(t2) + "\nTP3 " + fmtP(t3) + " · TP4 " + fmtP(t4) + "\nĐiểm setup " + str.tostring(sc) + "/100\n" + lotTxt + (hrsOn ? "\nTín hiệu trong " + hrsName + (hrsNow <= 1 ? ": kiểm thử cho kết quả kém hơn" : "") : ""), true, 3 + labelGap, 1.8)
     if hrsOn and hrsNow <= 1
         label.set_textcolor(sigLb, cText)
-    line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSell)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
+    line.set_color(sigLn, isBounce ? cBounce : dir == 1 ? cEntry : cSellLb)   // mũi tên MUA xanh, BÁN đỏ (cùng màu nhãn)
     array.push(markLines, sigLn)
     f_cntMk()
     warned := false
@@ -1218,7 +1222,7 @@ if showLegend and barstate.isfirst
     table.merge_cells(lg, 0, 0, 1, 0)
 if showLegend and barstate.islast
     f_leg(lg, 1,  cEntry, "MUA",     "Nhãn xanh dương bên phải, đậm/nhạt theo giờ giao dịch như dải màu dưới đáy, mũi tên ngang chỉ đúng giá vào · số lot xem ở bảng · rê chuột xem SL/TP, điểm setup (≥" + str.tostring(minScore) + ")")
-    f_leg(lg, 2,  cSell,  "BÁN",     allowSell ? "Nhãn đỏ bên phải, mũi tên ngang chỉ đúng giá vào" : "Bán: TẮT (đã chọn Không trong Cài đặt)")
+    f_leg(lg, 2,  cSellLb,  "BÁN",     allowSell ? "Nhãn đỏ bên phải, mũi tên ngang chỉ đúng giá vào" : "Bán: TẮT (đã chọn Không trong Cài đặt)")
     f_leg(lg, 3,  cSL,    "SL",      "Nhãn đỏ bên trái khi chạm SL · chạm TP1 thì SL về hoà vốn, chạm TP2 thì SL lên TP1")
     f_leg(lg, 4,  cTP,    "TP1-TP4", "Nhãn xanh lá bên trái khi chạm, kèm việc cần làm · chốt 1/4 mỗi mức: " + str.tostring(tp1R) + "R · " + str.tostring(tp2R) + "R · " + str.tostring(tp3R) + "R · " + str.tostring(tp4R) + "R · nền nhấp nháy khi giá đang chạy chạm TP")
     f_leg(lg, 5,  color.new(cSL, 60), "",  "Vùng rủi ro: giá vào → SL")
@@ -1249,7 +1253,7 @@ if barstate.islast and isPhone
                 if not na(lbk)
                     bool isE = dir == 1 ? k == 4 : k == 1
                     bool isS = dir == 1 ? k == 5 : k == 0
-                    table.cell(tb, 0, k + 1, label.get_text(lbk), text_color = color.white, bgcolor = isE ? (dir == 1 ? cEntry : cSell) : isS ? cSL : cTP, text_size = size.small, text_halign = text.align_left, text_formatting = text.format_bold)
+                    table.cell(tb, 0, k + 1, label.get_text(lbk), text_color = color.white, bgcolor = isE ? (dir == 1 ? cEntry : cSellLb) : isS ? cSL : cTP, text_size = size.small, text_halign = text.align_left, text_formatting = text.format_bold)
 if barstate.islast
     // điện thoại: chữ nhãn lệnh đang chạy nhỏ lại (khoảng cách 6 nến đặt ở phần "Kéo dài kế hoạch")
     if dir != 0
