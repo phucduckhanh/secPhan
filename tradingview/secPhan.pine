@@ -1,7 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 1.0.1 — 09/12/2026 — TP và khung mục tiêu đổi sang xanh lá cây (xanh lơ trùng màu giá sàn trên bảng giá VN); TP đã chạm xanh lá sẫm.
-// Phiên bản 1.0.0 — 09/12/2026 — ĐÁNH SỐ LẠI theo yêu cầu người dùng: gồm toàn bộ thay đổi 1.0.1 → 1.1.6 bên dưới.
+// Phiên bản 1.0.0 — 09/12/2026 — ĐÁNH SỐ LẠI theo yêu cầu người dùng: gồm toàn bộ thay đổi 1.0.1 → 1.1.6 bên dưới, cộng thêm: TP xanh lá cây như bảng giá (xanh lơ trùng màu giá sàn), khung mục tiêu TP1 đậm nhất nhạt dần tới TP4, TP đã chạm xanh lá sẫm, mặc định vẽ 20 lệnh cũ.
 // Phiên bản 1.1.6 — 09/12/2026 — nhãn MUA/BÁN và nhãn lệnh đã qua ghi ngày (khung trong ngày ghi cả giờ) cho giá vào, từng TP/SL đã chạm; TP đã chạm ghi ngày + việc đã làm ngay trong nhãn TP, màu xám xanh; mũi tên mảnh từ nhãn TP: chưa chạm chỉ mép phải khung màu, đã chạm chỉ thẳng vào đúng điểm chạm; TP chưa chạm không kẻ xuyên khung màu, TP đã chạm chỉ kẻ từ nến chạm (đường, mũi tên cùng màu xám xanh); màu khuyến nghị khác màu nến (BÁN hồng sẫm, TP xanh lơ, vùng rủi ro cam); nhãn "Đảo chiều trong khuyến nghị" đặt ngoài khung màu, mũi tên tím chỉ thẳng vào nến.
 // Phiên bản 1.1.5 — 09/12/2026 — nhãn lệnh đã qua né cả nến, khung màu và nhãn khác (đặt trên đỉnh/dưới đáy đoạn nến bên dưới nhãn).
 // Phiên bản 1.1.4 — 09/12/2026 — SL màu cam (khác đỏ của BÁN), nhãn đảo chiều màu tím; nhãn lệnh đã qua ghi ngày vào/đóng, mỗi lệnh một màu đường dẫn.
@@ -33,7 +32,7 @@
 // - Rê chuột vào dấu (i) cạnh mỗi thông số trong Cài đặt để đọc ghi chú.
 // - Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ.
 //@version=6
-indicator("secPhan v1.0.1", shorttitle = "secPhan v1.0.1", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+indicator("secPhan v1.0.0", shorttitle = "secPhan v1.0.0", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // BẬT/TẮT NHANH (nằm đầu tiên trong Cài đặt)
@@ -132,7 +131,7 @@ grpD = "6. Hiển thị"
 showEma     = input.bool(true, "Hiện các đường EMA", group = grpD, display = display.none)
 showZones   = input.bool(true, "Tô vùng rủi ro (đỏ) và mục tiêu (xanh, 4 dải TP1-TP4)", group = grpD, display = display.none)
 showSkipped = input.bool(true, "Hiện mờ tín hiệu bị bỏ qua vì vượt rủi ro", group = grpD, tooltip = "Mũi tên xám tại tín hiệu không đủ điều kiện vốn. Rê chuột xem giá vào/SL/TP và số tiền rủi ro thật nếu vào 1 đơn vị nhỏ nhất. Không tính vào thống kê.", display = display.none)
-keepTrades  = input.int(8, "Số lệnh cũ giữ lại trên biểu đồ", minval = 1, maxval = 60, group = grpD, tooltip = "Dùng khi bật \"Hiện các tín hiệu đã xảy ra\" ở mục 0. Chỉ ảnh hưởng hình vẽ. Thống kê vẫn tính toàn bộ lịch sử.", display = display.none)
+keepTrades  = input.int(20, "Số lệnh cũ giữ lại trên biểu đồ", minval = 1, maxval = 60, group = grpD, tooltip = "Dùng khi bật \"Hiện các tín hiệu đã xảy ra\" ở mục 0. Chỉ ảnh hưởng hình vẽ. Thống kê vẫn tính toàn bộ lịch sử.", display = display.none)
 keepN = showHist ? keepTrades : 1
 tablePosStr = input.string("Dưới phải", "Vị trí bảng trạng thái", options = ["Trên phải", "Trên giữa", "Trên trái", "Giữa phải", "Giữa trái", "Dưới phải", "Dưới giữa", "Dưới trái"], group = grpD, display = display.none)
 legendPosStr = input.string("Trên phải", "Vị trí bảng chú thích", options = ["Trên phải", "Trên giữa", "Trên trái", "Giữa phải", "Giữa trái", "Dưới phải", "Dưới giữa", "Dưới trái"], group = grpD, display = display.none)
@@ -179,10 +178,10 @@ cEmaS   = color.rgb(156, 39, 176)
 cEmaT   = color.rgb(120, 123, 134)
 cRiskZ  = color.new(color.rgb(245, 124, 0), 85)   // vùng rủi ro: cam nhạt (cùng màu SL), khác màu nến giảm
 // Vùng mục tiêu chia 4 dải, càng xa giá vào càng đậm
-cRew1   = color.new(cTP, 92)
-cRew2   = color.new(cTP, 87)
-cRew3   = color.new(cTP, 82)
-cRew4   = color.new(cTP, 76)
+cRew1   = color.new(cTP, 78)   // khung mục tiêu: TP1 đậm nhất, nhạt dần tới TP4 (người dùng chọn)
+cRew2   = color.new(cTP, 83)
+cRew3   = color.new(cTP, 87)
+cRew4   = color.new(cTP, 91)
 cSkip   = color.rgb(150, 153, 163)
 cBrand  = color.rgb(41, 98, 255)   // xanh giống nút MUA của TradingView
 cArrow  = color.new(color.rgb(100, 181, 246), 25)   // mũi tên chỉ điểm: xanh dương nhạt, nét mảnh, không lẫn với nến
@@ -1180,7 +1179,7 @@ if showTable and barstate.isfirst and not isPhone
 if showTable and barstate.islast and not isPhone
     string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
-    table.cell(tb, 0, 0, "secPhan v1.0.1", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v1.0.0", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
     f_row(tb, 1, "Mã · khung lớn", assetName + " · " + htfTf + (useSession ? " · có lọc phiên" : "") + (allowSell ? "" : " · chỉ MUA"), cText)
     f_row(tb, 9, "Xu hướng khung lớn", htfUp ? "TĂNG ▲" : htfDn ? "GIẢM ▼" : "-", htfUp ? cBuy : htfDn ? cSell : cText)
@@ -1272,7 +1271,7 @@ if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     int  rTxt = cprTop ? 1 : 0
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, rTxt, "secPhan v1.0.1 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
+    table.cell(cpr, 0, rTxt, "secPhan v1.0.0 · © @phucduckhanh", text_color = cBrand, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "Telegram: t.me/phucduckhanh  ·  © 2026 phucduckhanh, bảo lưu mọi quyền")
 
 // ---------- Lệnh đang chạy: nhãn SL, MUA/BÁN, TP1-TP4 nằm thẳng hàng đúng mức giá (như cũ) ----------
 // TP đã chạm ghi luôn ngày chạm + việc đã làm vào nhãn TP đó (màu xám xanh), không vẽ nhãn riêng ở nến chạm nữa.
