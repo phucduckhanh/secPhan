@@ -50,6 +50,7 @@ showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + 
 planGap = input.int(6, "Khoảng cách cột nhãn (nến)", minval = 2, maxval = 30, group = grpD, display = display.none)
 planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 planSz = planSzStr == "Nhỏ" ? size.small : planSzStr == "Vừa" ? size.normal : size.large
+cprPosStr = input.string("Dưới giữa", "Vị trí dòng bản quyền", options = ["Trên giữa", "Dưới giữa", "Trên trái", "Dưới trái", "Trên phải", "Dưới phải"], group = grpD, display = display.none)
 
 // ============================================================
 // 2. LOẠI MÃ, KHUNG, MÀU
@@ -339,6 +340,11 @@ var table tb = table.new(tblPos, 2, 13, bgcolor = cPanel, frame_color = color.ne
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzHd = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzFt = tblSizeStr == "Nhỏ" ? size.tiny : tblSizeStr == "Vừa" ? size.small : size.normal
+// Cặp khung khuyên dùng theo kiểm thử (lời trung bình mỗi lệnh 2020–23 / 2024–26 hoặc trên TradingView)
+recT = isMetal ? "D" : isCrypto ? "D" : (isStock or isVNStock or isIndex) ? "W" : "D"
+recD = isMetal ? "240" : isCrypto ? "240" : (isStock or isVNStock or isIndex) ? "D" : "60"
+recWhy = isMetal ? "vàng 4 giờ +0,20R/+0,60R mỗi lệnh; 1 giờ +0,10R/+0,39R nhưng nhiều lệnh hơn" : isCrypto ? "BTC 4 giờ +0,65R/+0,24R; 1 giờ +0,30R/+0,14R" : (isStock or isVNStock) ? "khung 1 giờ lỗ ở đa số mã; nến ngày NVDA +0,41R, AMGN +0,32R, VN SSI +0,65R" : isIndex ? "NAS100 nến ngày +0,36R, khung 1 giờ ≈ 0" : "chưa kiểm thử đủ"
+recOn = timeframe.in_seconds(recT) == timeframe.in_seconds(trendTf) and timeframe.in_seconds(recD) == decSec
 f_kv(int r, string k, string v, color vc, color bg) =>
     table.cell(tb, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
     table.cell(tb, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
@@ -375,8 +381,21 @@ if showTable and barstate.islast
         f_kv(r + 1, "Tổng", fmtR(sumG) + " · sau phí " + fmtR(sumN) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumN >= 0 ? cWin : cSellLb, na)
         f_kv(r + 2, "MUA · BÁN", str.tostring(nB) + " lệnh " + fmtR(sumB) + " · " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền " + str.tostring(maxStreak), cText, na)
         r += 3
+    f_kv(r, "Khuyên dùng", f_tfName(recT) + " → " + f_tfName(recD) + (recOn ? "  ✓ đang dùng" : "  (Cài đặt › Cặp khung › Tự chọn)"), recOn ? cWin : cSL, na)
+    table.cell_set_tooltip(tb, 1, r, "Theo kiểm thử: " + recWhy)
+    r += 1
     if isLower
         f_kv(r, "Lưu ý", "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf), cSL, na)
         r += 1
     table.cell(tb, 0, r, "© 2026 phucduckhanh", text_color = cMuted, text_size = tSzFt, text_halign = text.align_left)
     table.cell(tb, 1, r, "t.me/phucduckhanh · công cụ phân tích, không phải lời khuyên đầu tư", text_color = cMuted, text_size = tSzFt, text_halign = text.align_right)
+
+// ============================================================
+// 7. BẢN QUYỀN: dòng riêng, rõ, màu thương hiệu; hàng trống đẩy chữ tránh hàng giá OHLC / biểu tượng sự kiện
+// ============================================================
+cprPos = cprPosStr == "Trên giữa" ? position.top_center : cprPosStr == "Dưới giữa" ? position.bottom_center : cprPosStr == "Trên trái" ? position.top_left : cprPosStr == "Dưới trái" ? position.bottom_left : cprPosStr == "Trên phải" ? position.top_right : position.bottom_right
+var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0)
+if barstate.islast
+    bool cprTop = str.startswith(cprPosStr, "Trên")
+    table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
+    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v2.1.1  ·  © 2026 phucduckhanh  ·  t.me/phucduckhanh", text_color = cBuyLb, bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 phucduckhanh. Bảo lưu mọi quyền. Liên hệ Telegram: t.me/phucduckhanh. Công cụ phân tích, không phải lời khuyên đầu tư.")
