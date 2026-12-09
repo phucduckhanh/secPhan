@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v2.4.0 (09/12/2026: bản TradingView; robot MT5 đang làm lại theo logic v2.x, tới khi xong robot cũ vẫn chạy logic v1.1.0 ở phần dưới).
+Phiên bản: v2.4.0 (09/12/2026: TradingView và robot MT5 cùng chạy logic v2.x. Phần "Logic v1.x" bên dưới chỉ để tham khảo).
 
 ## Logic v2.x (TradingView)
 

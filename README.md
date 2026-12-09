@@ -41,14 +41,15 @@ Vào [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan
 
 ### Bước 4: Bật robot
 1. **Tools → Options → Expert Advisors**: tích **Allow algorithmic trading**.
-2. Mở biểu đồ mã cần chạy (ví dụ XAUUSD), chọn khung thời gian (đã kiểm thử 15 phút đến 1 giờ).
-3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Ở tab **Common** tích **Allow Algo Trading**. Ở tab **Inputs** chỉnh theo nhu cầu:
-   - **Rủi ro mỗi lệnh (% equity)**: mặc định 1%. Robot tự đọc số dư để tính khối lượng.
-   - **Giới hạn lỗ trong ngày**: mặc định 3%. Chạm mức này thì robot dừng tới hôm sau.
-   - **Dừng hẳn khi sụt từ đỉnh**: mặc định 15%.
-   - **MUA bật đáy**: mặc định tắt (còn đang nghiên cứu).
+2. Mở biểu đồ từng mã cần chạy (vàng, BTC, cổ phiếu Mỹ…). Khung biểu đồ không quan trọng: robot tự dùng cặp khung theo loại mã (vàng/crypto: xu hướng Ngày, quyết định 1 giờ; cổ phiếu/chỉ số: Tuần → Ngày, chỉ MUA), giống chỉ báo TradingView.
+3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Ở tab **Common** tích **Allow Algo Trading**. Ở tab **Inputs**:
+   - **Rủi ro mỗi lệnh**: mặc định 1% vốn hiện có (khuyên 1%, không quá 1,5%). Robot tự đọc vốn để tính khối lượng theo khoảng SL.
+   - **Tối đa số lệnh mở**: mặc định 12 trên mọi mã. Mọi biểu đồ phải dùng cùng **Mã nhận diện** để robot đếm chung.
+   - **Lô nhỏ nhất rủi ro quá … lần**: mặc định 2. Vốn nhỏ (vd vàng 0,01 lot khi vốn 1.000 USD rủi ro ~5%) thì robot bỏ lệnh và báo.
+   - **Lỗ trong ngày**: mặc định 3%. Chạm mức này thì robot không vào lệnh mới tới hôm sau (lệnh đang mở vẫn chạy theo SL và Supertrend).
+   - **Cho phép đặt lệnh**: tắt để robot chỉ báo tín hiệu.
 4. Bấm **OK**, rồi bật nút **Algo Trading** trên thanh công cụ (nút xanh).
-5. Góc phải trên biểu đồ hiện tên robot và biểu tượng mũ là robot đang chạy. Mở tab **Experts** ở cửa sổ Toolbox để xem nhật ký.
+5. Góc trái trên biểu đồ hiện trạng thái robot. Mở tab **Experts** ở cửa sổ Toolbox để xem nhật ký. Bật thông báo về điện thoại: **Tools → Options → Notifications**, nhập MetaQuotes ID của app MT5 trên điện thoại.
 
 ### Cập nhật bản mới
 Tải tệp `.ex5` mới, chép đè vào **MQL5 → Experts**, gỡ robot khỏi biểu đồ rồi kéo vào lại. Robot và chỉ báo TradingView luôn cùng số phiên bản.
@@ -58,7 +59,7 @@ Tải tệp `.ex5` mới, chép đè vào **MQL5 → Experts**, gỡ robot khỏ
 ## Cấu trúc kho
 | Thư mục | Nội dung |
 |---|---|
-| `tradingview/secPhan.pine` | Chỉ báo secPhan v1.0.0 (Pine Script v6) đang chạy trên TradingView |
+| `tradingview/secPhan.pine` | Chỉ báo secPhan (Pine Script v6) đang chạy trên TradingView |
 | `mt5/secPhan.mq5` | Robot secPhan cho MT5 (MQL5), dùng chung logic với bản TradingView |
 | `docs/LOGIC.md` | Đặc tả logic giao dịch chung, là "nguồn gốc" cho cả hai bản |
 | `docs/` | Lịch sử phiên bản, danh sách chờ, kết quả nghiên cứu |
