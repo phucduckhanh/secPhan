@@ -41,7 +41,7 @@ grpD = "5. Hiển thị"
 showHist  = input.bool(true, "Hiện các lệnh đã qua", group = grpD, tooltip = "Bật (mặc định) để nghiên cứu. Tắt: chỉ vẽ lệnh gần nhất.", display = display.none)
 keepN     = input.int(60, "Số lệnh cũ giữ lại", minval = 1, maxval = 100, group = grpD, display = display.none)
 showSkip  = input.bool(true, "Hiện tín hiệu bị bỏ vì ngược xu hướng", group = grpD, tooltip = "Chấm xám nhỏ tại nến Supertrend đổi chiều nhưng ngược xu hướng khung lớn. Không tính vào thống kê.", display = display.none)
-showBg    = input.bool(true, "Tô nền theo xu hướng khung lớn", group = grpD, display = display.none)
+showBg    = input.bool(false, "Tô nền theo xu hướng khung lớn", group = grpD, display = display.none)
 showSt    = input.bool(true, "Hiện đường Supertrend (khung quyết định)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng", group = grpD, display = display.none)
 tablePosStr = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
