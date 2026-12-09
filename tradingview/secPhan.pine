@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo theo xu hướng: xem xu hướng ở khung lớn, quyết định vào/ra ở khung nhỏ hơn
-// Phiên bản 2.1.0 — 09/12/2026 — cặp khung theo loại mã (vàng, crypto, ngoại tệ, chỉ số, cổ phiếu: xu hướng Ngày, quyết định 1 giờ; cổ phiếu VN: Tuần/Ngày); tín hiệu luôn tính ở khung quyết định nên xem khung nhỏ hơn vẫn ra cùng lệnh; bảng xu hướng các khung; TP1-TP3 (1R/2R/3R) để tham khảo, tuỳ chọn chốt nửa ở TP2; bật sẵn hiển thị để nghiên cứu (lệnh đã qua, tín hiệu bị lọc, nền xu hướng, thống kê chi tiết có phí ước tính).
+// Phiên bản 2.1.0 — 09/12/2026 — cặp khung theo loại mã (vàng, crypto, ngoại tệ, chỉ số: xu hướng Ngày, quyết định 1 giờ; cổ phiếu Mỹ và VN: Tuần/Ngày, chỉ MUA), chế độ Dài Tuần → Ngày cho mọi mã; tín hiệu luôn tính ở khung quyết định nên xem khung nhỏ hơn vẫn ra cùng lệnh; bảng xu hướng các khung; TP1-TP3 (1R/2R/3R) để tham khảo, tuỳ chọn chốt nửa ở TP2; bật sẵn hiển thị để nghiên cứu (lệnh đã qua, tín hiệu bị lọc, nền xu hướng, thống kê chi tiết có phí ước tính).
 // Phiên bản 2.0.0 — 09/12/2026 — làm lại từ đầu theo kiểm thử vàng 2020–11/2026 và BTC 2018–12/2026: Supertrend (10, 3) đổi chiều theo xu hướng ngày (EMA 50 ngày), thoát khi Supertrend đổi chiều hoặc chạm SL bảo hiểm 3 ATR.
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
@@ -11,7 +11,7 @@ indicator("secPhan v2.1.0", shorttitle = "secPhan v2.1.0", overlay = true, max_l
 // 1. THÔNG SỐ
 // ============================================================
 grpK = "1. Cặp khung"
-pairMode = input.string("Tự động theo mã", "Chọn khung", options = ["Tự động theo mã", "Tự chọn"], group = grpK, tooltip = "Tự động: vàng, crypto, ngoại tệ, chỉ số, cổ phiếu nước ngoài: xu hướng ở khung Ngày, quyết định ở 1 giờ. Cổ phiếu VN: xu hướng Tuần, quyết định Ngày. Tín hiệu luôn tính ở khung quyết định: xem khung nhỏ hơn vẫn ra cùng lệnh; xem khung lớn hơn thì chỉ hiện bảng.", display = display.none)
+pairMode = input.string("Tự động theo mã", "Chọn khung", options = ["Tự động theo mã", "Ngắn: Ngày → 1 giờ", "Dài: Tuần → Ngày", "Tự chọn"], group = grpK, tooltip = "Tự động: vàng, crypto, ngoại tệ, chỉ số: xu hướng ở khung Ngày, quyết định ở 1 giờ (nhiều lệnh). Cổ phiếu (Mỹ và VN): xu hướng Tuần, quyết định Ngày (kiểm thử trên TradingView: khung 1 giờ lỗ, khung Ngày có lời). Dài: Tuần → Ngày cho mọi mã, ít lệnh (vài lệnh đến vài chục lệnh mỗi năm), lời mỗi lệnh lớn hơn nhiều. Tín hiệu luôn tính ở khung quyết định: xem khung nhỏ hơn vẫn ra cùng lệnh; xem khung lớn hơn thì chỉ hiện bảng.", display = display.none)
 trendTfIn = input.timeframe("D", "Khung xu hướng (khi tự chọn)", group = grpK, display = display.none)
 decTfIn   = input.timeframe("60", "Khung quyết định (khi tự chọn)", group = grpK, display = display.none)
 use15     = input.bool(false, "Quyết định ở 15 phút khi 4 giờ và 1 giờ cùng chiều (thử cho BTC)", group = grpK, tooltip = "Tắt (mặc định). Bật: khung quyết định là 15 phút, chỉ vào khi Supertrend 4 giờ và 1 giờ cùng chiều với lệnh. Kiểm thử BTC 2018–2026: nhiều lệnh và nhiều R mỗi năm hơn khung 1 giờ nhưng sụt vốn gần gấp đôi, nhạy với phí. Vàng 15 phút gần như hoà vốn sau phí, không nên dùng.", display = display.none)
@@ -21,7 +21,7 @@ stLen    = input.int(10, "Supertrend: độ dài ATR", minval = 1, group = grpS,
 stFactor = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Mặc định 3. Kiểm thử: 2,5 đến 3 đều có lời ở vàng và BTC.", display = display.none)
 useTrend = input.bool(true, "Chỉ vào lệnh theo xu hướng khung lớn", group = grpS, tooltip = "Bật (mặc định): chỉ MUA khi nến khung xu hướng ĐÃ ĐÓNG gần nhất nằm trên EMA bên dưới, chỉ BÁN khi nằm dưới.", display = display.none)
 tEmaLen  = input.int(50, "EMA khung xu hướng", minval = 2, group = grpS, tooltip = "Mặc định 50. Kiểm thử 20, 50, 100 đều có lời.", display = display.none)
-sideStr  = input.string("Cả hai", "Chiều lệnh", options = ["Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, display = display.none)
+sideIn   = input.string("Tự động", "Chiều lệnh", options = ["Tự động", "Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Tự động: cổ phiếu chỉ MUA (kiểm thử 9 mã Mỹ và VN: chiều BÁN lỗ ở 8 mã; cổ phiếu VN không bán khống được), mã khác cả hai chiều.", display = display.none)
 
 grpR = "3. Cắt lỗ, chốt lãi"
 slAtr    = input.float(3.0, "SL (x ATR 14 của khung quyết định)", minval = 0.5, step = 0.5, group = grpR, tooltip = "SL cố định tính từ giá vào. 1R = khoảng này. Kiểm thử: 3 ATR tốt nhất; 2 ATR hay bị quét rồi giá quay lại.", display = display.none)
@@ -65,8 +65,10 @@ feePct   = feeAuto ? (isMetal ? 0.012 : isCrypto ? 0.06 : isFx ? 0.01 : isVNStoc
 assetName = isMetal ? "Vàng/bạc" : isCrypto ? "Crypto" : isFx ? "Ngoại tệ" : isVNStock ? "Cổ phiếu VN" : isStock ? "Cổ phiếu" : isIndex ? "Chỉ số" : "CFD/khác"
 tested   = isMetal or isCrypto
 
-trendTf = pairMode == "Tự chọn" ? trendTfIn : isVNStock ? "W" : "D"
-decTf   = use15 ? "15" : pairMode == "Tự chọn" ? decTfIn : isVNStock ? "D" : "60"
+sideStr = sideIn == "Tự động" ? (isStock ? "Chỉ MUA" : "Cả hai") : sideIn
+longMode = pairMode == "Dài: Tuần → Ngày" or (pairMode == "Tự động theo mã" and isStock)
+trendTf = pairMode == "Tự chọn" ? trendTfIn : longMode ? "W" : "D"
+decTf   = use15 ? "15" : pairMode == "Tự chọn" ? decTfIn : longMode ? "D" : "60"
 tfSec   = timeframe.in_seconds(timeframe.period)
 decSec  = timeframe.in_seconds(decTf)
 isSame  = tfSec == decSec
@@ -106,6 +108,7 @@ atr0 = ta.atr(14)
 [stL1, stD1, stD2, cD, aD] = request.security(syminfo.tickerid, decTf, f_closed(), lookahead = barmerge.lookahead_on)
 [tC, tE] = request.security(syminfo.tickerid, trendTf, [close[1], ta.ema(close, tEmaLen)[1]], lookahead = barmerge.lookahead_on)
 dirD   = request.security(syminfo.tickerid, "D", close[1] > ta.ema(close, tEmaLen)[1] ? -1 : 1, lookahead = barmerge.lookahead_on)
+dirDst = request.security(syminfo.tickerid, "D", f_dir1(), lookahead = barmerge.lookahead_on)
 dir4h  = request.security(syminfo.tickerid, "240", f_dir1(), lookahead = barmerge.lookahead_on)
 dir1h  = request.security(syminfo.tickerid, "60", f_dir1(), lookahead = barmerge.lookahead_on)
 dir15  = request.security(syminfo.tickerid, "15", f_dir1(), lookahead = barmerge.lookahead_on)
@@ -277,7 +280,7 @@ if showTable and barstate.islast
     string st2 = nT == 0 ? "" : "MUA " + str.tostring(nB) + " lệnh " + fmtR(sumB) + " · BÁN " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền nhiều nhất " + str.tostring(maxStreak) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R"
     table.cell(tb, 0, 0, hdr, text_color = cBuyLb, text_size = size.small, text_halign = text.align_left)
     table.cell(tb, 0, 1, f_row(trendTf == "W" ? "W" : "D", trendTf == "W" ? trendDir : dirD), text_color = cText, text_size = size.small, text_halign = text.align_left)
-    table.cell(tb, 0, 2, trendTf == "W" ? f_row("D", dirD) : f_row("240", dir4h), text_color = cText, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, 2, trendTf == "W" ? f_row("D", dirDst) : f_row("240", dir4h), text_color = cText, text_size = size.small, text_halign = text.align_left)
     table.cell(tb, 0, 3, trendTf == "W" ? f_row("240", dir4h) : f_row("60", dir1h), text_color = cText, text_size = size.small, text_halign = text.align_left)
     table.cell(tb, 0, 4, trendTf == "W" ? f_row("60", dir1h) : f_row("15", dir15), text_color = cText, text_size = size.small, text_halign = text.align_left)
     table.cell(tb, 0, 5, tradeTxt, text_color = cText, text_size = size.small, text_halign = text.align_left)
