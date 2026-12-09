@@ -5,7 +5,7 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v2.2.0", shorttitle = "secPhan v2.2.0", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
+indicator("secPhan v2.3.0", shorttitle = "secPhan v2.3.0", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
 
 // ============================================================
 // 1. THÔNG SỐ
@@ -21,6 +21,7 @@ stLen    = input.int(10, "Supertrend: độ dài ATR", minval = 1, group = grpS,
 stFactor = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Mặc định 3. Kiểm thử: 2,5 đến 3 đều có lời ở vàng và BTC.", display = display.none)
 useTrend = input.bool(true, "Chỉ vào lệnh theo xu hướng khung lớn", group = grpS, tooltip = "Bật (mặc định): chỉ MUA khi nến khung xu hướng ĐÃ ĐÓNG gần nhất nằm trên EMA bên dưới, chỉ BÁN khi nằm dưới.", display = display.none)
 tEmaLen  = input.int(50, "EMA khung xu hướng", minval = 2, group = grpS, tooltip = "Mặc định 50. Kiểm thử 20, 50, 100 đều có lời.", display = display.none)
+autoPar  = input.bool(true, "Tham số tối ưu theo mã (tự động)", group = grpS, tooltip = "Bật (mặc định): bỏ qua 4 ô Supertrend/xu hướng/EMA/SL và dùng bộ tham số tốt nhất theo kiểm thử 2018–2026 cho từng loại mã. Vàng/bạc: lọc EMA100 ngày. Crypto khung 1 giờ: hệ số 2. Crypto khung 4 giờ: hệ số 2,5, SL 2 ATR, không lọc xu hướng ngày. Cổ phiếu (khung ngày): hệ số 3,5, SL 2 ATR, không lọc tuần, chỉ MUA. Mã khác: giữ như ô nhập. Tắt để tự chỉnh.", display = display.none)
 onlyStrong = input.bool(false, "Chỉ vào lệnh MẠNH (★★)", group = grpS, tooltip = "Mỗi tín hiệu được chấm độ mạnh: ★ khối lượng nến đổi chiều cao hơn trung bình 20 nến; ★ giá đang ở gần (trong 2 ATR) hoặc đã vượt đỉnh 50 nến (MUA) / đáy 50 nến (BÁN). Kiểm thử vàng và BTC 1 giờ, 4 giờ 2018–2026: lệnh ★★ tốt nhất ở mọi trường hợp (vàng 1 giờ +0,13R/+0,73R, BTC 4 giờ +1,40R/+0,65R mỗi lệnh); lệnh không sao kém nhất. Tắt (mặc định) vẫn vào mọi lệnh vì tổng lời cao nhất; bật để ít lệnh hơn, chắc hơn.", display = display.none)
 ctrIn    = input.string("Tự động", "Lệnh ngược xu hướng ngày khi Supertrend ngày đã đổi chiều", options = ["Tự động", "Bật", "Tắt"], group = grpS, tooltip = "Cho MUA khi ngày còn GIẢM (giá dưới EMA50 ngày) nếu Supertrend ngày đã chuyển TĂNG, và ngược lại cho BÁN. Tự động: chỉ bật cho crypto khi khung quyết định 4 giờ. Kiểm thử BTC 4 giờ: lệnh ngược +0,32R/+0,51R mỗi lệnh (2018–23 / 2024–26), tổng lời tăng từ +67,8R/+14,8R lên +75,6R/+25,9R, sụt vốn tương đương. Vàng 1 giờ và 4 giờ: lệnh ngược lỗ nên tắt.", display = display.none)
 sideIn   = input.string("Tự động", "Chiều lệnh", options = ["Tự động", "Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Tự động: cổ phiếu chỉ MUA (kiểm thử 9 mã Mỹ và VN: chiều BÁN lỗ ở 8 mã; cổ phiếu VN không bán khống được), mã khác cả hai chiều.", display = display.none)
@@ -79,6 +80,14 @@ trendTf = pairMode == "Tự chọn" ? trendTfIn : longMode ? "W" : "D"
 decTf   = use15 ? "15" : pairMode == "Tự chọn" ? decTfIn : longMode ? "D" : "60"
 tfSec   = timeframe.in_seconds(timeframe.period)
 decSec  = timeframe.in_seconds(decTf)
+pMetal  = autoPar and isMetal
+pCr1h   = autoPar and isCrypto and decSec == 3600
+pCr4h   = autoPar and isCrypto and decSec == 14400
+pStk    = autoPar and isStock and decSec == 86400
+fac     = pCr1h ? 2.0 : pCr4h ? 2.5 : pStk ? 3.5 : stFactor
+emaN    = pMetal ? 100 : tEmaLen
+slX     = pCr4h or pStk ? 2.0 : slAtr
+trendOn = (pCr4h or pStk) ? false : useTrend
 isSame  = tfSec == decSec
 isLower = tfSec < decSec
 isHigher = tfSec > decSec
@@ -106,16 +115,16 @@ fmtT(int t) => str.format_time(t, "dd/MM HH:mm", "Asia/Ho_Chi_Minh")
 // 3. DỮ LIỆU CÁC KHUNG (chỉ dùng nến ĐÃ ĐÓNG, không nhìn trước)
 // ============================================================
 f_closed() =>
-    [l, d] = ta.supertrend(stFactor, stLen)
+    [l, d] = ta.supertrend(fac, stLen)
     [l[1], d[1], d[2], close[1], ta.atr(14)[1], volume[1] / ta.sma(volume, 20)[1], ta.highest(high, 50)[2], ta.lowest(low, 50)[2]]
 f_dir1() =>
-    [l, d] = ta.supertrend(stFactor, stLen)
+    [l, d] = ta.supertrend(fac, stLen)
     d[1]
-[stL0, stD0] = ta.supertrend(stFactor, stLen)
+[stL0, stD0] = ta.supertrend(fac, stLen)
 atr0 = ta.atr(14)
 [stL1, stD1, stD2, cD, aD, vrD, hhD, llD] = request.security(syminfo.tickerid, decTf, f_closed(), lookahead = barmerge.lookahead_on)
-[tC, tE] = request.security(syminfo.tickerid, trendTf, [close[1], ta.ema(close, tEmaLen)[1]], lookahead = barmerge.lookahead_on)
-dirD   = request.security(syminfo.tickerid, "D", close[1] > ta.ema(close, tEmaLen)[1] ? -1 : 1, lookahead = barmerge.lookahead_on)
+[tC, tE] = request.security(syminfo.tickerid, trendTf, [close[1], ta.ema(close, emaN)[1]], lookahead = barmerge.lookahead_on)
+dirD   = request.security(syminfo.tickerid, "D", close[1] > ta.ema(close, emaN)[1] ? -1 : 1, lookahead = barmerge.lookahead_on)
 dirDst = request.security(syminfo.tickerid, "D", f_dir1(), lookahead = barmerge.lookahead_on)
 dir4h  = request.security(syminfo.tickerid, "240", f_dir1(), lookahead = barmerge.lookahead_on)
 dir1h  = request.security(syminfo.tickerid, "60", f_dir1(), lookahead = barmerge.lookahead_on)
@@ -141,8 +150,8 @@ starSell = (starVol ? 1 : 0) + (pxDec - llDec < 2 * atrDec ? 1 : 0)
 ctrOn   = trendTf == "D" and (ctrIn == "Bật" or (ctrIn == "Tự động" and isCrypto and decSec == 14400))
 ctrBuy  = ctrOn and tDn and dirDst < 0
 ctrSell = ctrOn and tUp and dirDst > 0
-okBuy   = sideStr != "Chỉ BÁN" and (not useTrend or tUp or ctrBuy) and extraOk(1) and (not onlyStrong or starBuy == 2)
-okSell  = sideStr != "Chỉ MUA" and (not useTrend or tDn or ctrSell) and extraOk(-1) and (not onlyStrong or starSell == 2)
+okBuy   = sideStr != "Chỉ BÁN" and (not trendOn or tUp or ctrBuy) and extraOk(1) and (not onlyStrong or starBuy == 2)
+okSell  = sideStr != "Chỉ MUA" and (not trendOn or tDn or ctrSell) and extraOk(-1) and (not onlyStrong or starSell == 2)
 buySig  = flipUp and okBuy
 sellSig = flipDn and okSell
 skipBuy  = flipUp and not okBuy and sideStr != "Chỉ BÁN"
@@ -256,7 +265,7 @@ var int curStars = 0
 if buySig or sellSig
     dir := buySig ? 1 : -1
     entry := pxDec
-    risk := slAtr * atrDec
+    risk := slX * atrDec
     sl := entry - dir * risk
     eBar := bar_index
     eTime := time
@@ -289,7 +298,7 @@ if tpNow > 0 and not closedNow
 // 5. VẼ: nền xu hướng, đường Supertrend. Lệnh đã qua: khung mờ từ lúc vào tới lúc thoát (rủi ro cam, mục tiêu tới TP3 xanh lá)
 // ============================================================
 inTrade = dir != 0
-bgcolor(showBg and useTrend ? (tUp ? color.new(cBuyLb, 95) : tDn ? color.new(cSellLb, 95) : na) : na, title = "Nền xu hướng")
+bgcolor(showBg and trendOn ? (tUp ? color.new(cBuyLb, 95) : tDn ? color.new(cSellLb, 95) : na) : na, title = "Nền xu hướng")
 plot(showSt and not isHigher ? lineDec : na, "Supertrend", color = upDec ? color.new(cBuyLb, 20) : color.new(cSellLb, 20), linewidth = 2, style = plot.style_linebr, display = display.pane)
 
 alertcondition(buySig, "secPhan: MUA", "secPhan: MUA {{ticker}} giá {{close}}")
@@ -343,22 +352,22 @@ f_dirCol(float d) => d < 0 ? cBuyLb : d > 0 ? cSellLb : cMuted
 f_dirTxt(float d) => d < 0 ? "● TĂNG" : d > 0 ? "● GIẢM" : "○ -"
 f_mark(string tf) => timeframe.in_seconds(tf) == timeframe.in_seconds(trendTf) ? "  ◆ xu hướng" : timeframe.in_seconds(tf) == decSec ? "  ◆ quyết định" : ""
 tblPos = tablePosStr == "Trên phải" ? position.top_right : tablePosStr == "Trên trái" ? position.top_left : tablePosStr == "Dưới trái" ? position.bottom_left : position.bottom_right
-var table tb = table.new(tblPos, 2, 15, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
+var table tb = table.new(tblPos, 2, 17, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzHd = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 tSzFt = tblSizeStr == "Nhỏ" ? size.tiny : tblSizeStr == "Vừa" ? size.small : size.normal
 // Cặp khung khuyên dùng theo kiểm thử (lời trung bình mỗi lệnh 2020–23 / 2024–26 hoặc trên TradingView)
 recT = isMetal ? "D" : isCrypto ? "D" : (isStock or isVNStock or isIndex) ? "W" : "D"
 recD = isMetal ? "240" : isCrypto ? "240" : (isStock or isVNStock or isIndex) ? "D" : "60"
-recWhy = isMetal ? "vàng 4 giờ +0,20R/+0,60R mỗi lệnh; 1 giờ +0,10R/+0,39R nhưng nhiều lệnh hơn" : isCrypto ? "BTC 4 giờ +0,65R/+0,24R; 1 giờ +0,30R/+0,14R" : (isStock or isVNStock) ? "khung 1 giờ lỗ ở đa số mã; nến ngày NVDA +0,41R, AMGN +0,32R, VN SSI +0,65R" : isIndex ? "NAS100 nến ngày +0,36R, khung 1 giờ ≈ 0" : "chưa kiểm thử đủ"
+recWhy = isMetal ? "vàng 4 giờ +0,20R/+0,60R mỗi lệnh; 1 giờ +0,10R/+0,39R nhưng nhiều lệnh hơn" : isCrypto ? "BTC 4 giờ (hệ số 2,5, SL 2 ATR, không lọc) +214R/+32R tổng 2018–23 / 2024–26; 1 giờ (hệ số 2) +143R/+71R" : (isStock or isVNStock) ? "17 cổ phiếu lớn Mỹ nến ngày 2010–2026, chỉ MUA, hệ số 3,5, SL 2 ATR: +2,2R mỗi năm mỗi mã, 94% mã có lời; khung 1 giờ lỗ ở đa số mã" : isIndex ? "NAS100 nến ngày +0,36R, khung 1 giờ ≈ 0" : "chưa kiểm thử đủ"
 recOn = timeframe.in_seconds(recT) == timeframe.in_seconds(trendTf) and timeframe.in_seconds(recD) == decSec
 f_kv(int r, string k, string v, color vc, color bg) =>
     table.cell(tb, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
     table.cell(tb, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 if showTable and barstate.islast
-    table.clear(tb, 0, 0, 1, 14)
+    table.clear(tb, 0, 0, 1, 16)
     float trendDir = tUp ? -1 : tDn ? 1 : 0
-    table.cell(tb, 0, 0, "secPhan v2.2.0", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+    table.cell(tb, 0, 0, "secPhan v2.3.0", text_color = color.white, text_size = tSzHd, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, assetName + " · " + f_tfName(trendTf) + " → " + f_tfName(decTf) + (tested ? "" : " · chưa kiểm thử"), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     string[] tfs = trendTf == "W" ? array.from("W", "D", "240", "60") : array.from("D", "240", "60", "15")
     float[] dirs = trendTf == "W" ? array.from(trendDir, dirDst, dir4h, dir1h) : array.from(dirD, dir4h, dir1h, dir15)
@@ -388,6 +397,8 @@ if showTable and barstate.islast
         f_kv(r + 1, "Tổng", fmtR(sumG) + " · sau phí " + fmtR(sumN) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumN >= 0 ? cWin : cSellLb, na)
         f_kv(r + 2, "MUA · BÁN", str.tostring(nB) + " lệnh " + fmtR(sumB) + " · " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền " + str.tostring(maxStreak), cText, na)
         r += 3
+    f_kv(r, "Tham số", "Supertrend " + str.tostring(stLen) + "/" + str.tostring(fac) + " · SL " + str.tostring(slX) + " ATR · lọc " + (trendOn ? "EMA" + str.tostring(emaN) + " " + f_tfName(trendTf) : "không") + (autoPar and (pMetal or pCr1h or pCr4h or pStk) ? " (tối ưu theo mã)" : ""), cText, na)
+    r += 1
     f_kv(r, "Khuyên dùng", f_tfName(recT) + " → " + f_tfName(recD) + (recOn ? "  ✓ đang dùng" : "  (Cài đặt › Cặp khung › Tự chọn)"), recOn ? cWin : cSL, na)
     table.cell_set_tooltip(tb, 1, r, "Theo kiểm thử: " + recWhy)
     r += 1
@@ -405,4 +416,4 @@ var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0)
 if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v2.2.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
+    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v2.3.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
