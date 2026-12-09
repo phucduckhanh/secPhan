@@ -2,9 +2,9 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v2.0.0 (09/12/2026: làm lại từ đầu, hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
+Phiên bản: v2.1.0 (09/12/2026: hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
 
-## Logic v2.0.0 (TradingView)
+## Logic v2.x (TradingView)
 
 Căn cứ: kiểm thử vàng 1 phút 2020–11/2026 và BTC/USD Bitstamp 1 phút 06/2018–12/2026, có phí (vàng 0,3 USD/oz, BTC 0,06%), mã ở kiem-thu/2026-12 (s1–s6, lib2). Báo cáo: docs/NGHIEN-CUU.md.
 
@@ -18,6 +18,11 @@ Căn cứ: kiểm thử vàng 1 phút 2020–11/2026 và BTC/USD Bitstamp 1 phú
 8. Chỉ một lệnh mỗi lúc. Thống kê bảng = mọi lệnh đã đóng trên các nến đã tải, chưa trừ phí.
 
 Kết quả kiểm thử (lời TB mỗi lệnh 2020–23 / 2024–26): vàng 1 giờ +0,10R / +0,39R (~60 lệnh/năm), BTC 1 giờ +0,29R / +0,13R (~80–100 lệnh/năm), vàng 4 giờ +0,20R / +0,60R, BTC 4 giờ +0,65R / +0,24R. Tỷ lệ thắng 32–52%. Khung 15 phút không có lợi thế.
+
+### Bổ sung v2.1.0
+9. Cặp khung (mục "Cặp khung"): "Tự động theo mã" = cổ phiếu dùng Tuần → Ngày (xu hướng tuần = Supertrend tuần, quyết định nến ngày), mọi mã khác Ngày → 1 giờ; chọn tay được "Ngắn: Ngày → 1 giờ", "Dài: Tuần → Ngày", "Tự chọn". Tín hiệu luôn tính trên nến khung QUYẾT ĐỊNH đã đóng (`request.security(..., lookahead_on)` với `[1]`): xem khung nhỏ hơn thì tín hiệu hiện khi nến khung quyết định đóng; xem khung lớn hơn chỉ có bảng. Tùy chọn 15 phút (mặc định tắt): quyết định nến 15 phút, cần 4 giờ và 1 giờ cùng chiều.
+10. Chiều lệnh "Tự động": cổ phiếu chỉ MUA (BÁN lỗ ở 8/9 mã cổ phiếu khi thử), mã khác cả hai.
+11. Độ mạnh tín hiệu (chỉ chấm, không đổi lệnh trừ khi bật "Chỉ vào lệnh MẠNH"): ★ nếu khối lượng nến tín hiệu > SMA20 khối lượng; ★ nếu MUA có `đỉnh 50 nến trước − giá vào < 2 ATR` (BÁN: `giá vào − đáy 50 nến < 2 ATR`). ★★ MẠNH, ★ VỪA, · YẾU. Kiểm thử (s8, s9): ★★ tốt nhất ở vàng/BTC 1 giờ và 4 giờ (vàng 1 giờ +0,13R/+0,73R, BTC 4 giờ +1,40R/+0,65R mỗi lệnh), không sao kém nhất; né lệnh gần kháng cự lại làm kém đi. Mặc định vẫn vào mọi lệnh vì tổng R cao nhất.
 
 ---
 
