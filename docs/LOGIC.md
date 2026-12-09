@@ -2,7 +2,26 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v1.1.0 (09/12/2026: chốt lời bằng SL kéo theo ATR, lọc H4 + ngày cho khung dưới 4 giờ; bản đầu tiên v1.0.0 cùng ngày).
+Phiên bản: v2.0.0 (09/12/2026: làm lại từ đầu, hiện chỉ có bản TradingView; robot MT5 vẫn chạy logic v1.1.0 ở phần dưới, sẽ làm lại khi bản TradingView ổn).
+
+## Logic v2.0.0 (TradingView)
+
+Căn cứ: kiểm thử vàng 1 phút 2020–11/2026 và BTC/USD Bitstamp 1 phút 06/2018–12/2026, có phí (vàng 0,3 USD/oz, BTC 0,06%), mã ở kiem-thu/2026-12 (s1–s6, lib2). Báo cáo: docs/NGHIEN-CUU.md.
+
+1. Xu hướng ngày: nến ngày ĐÃ ĐÓNG gần nhất `close > EMA50(ngày)` thì chỉ MUA, `<` thì chỉ BÁN (`request.security(..., "D", close[1] / ta.ema(close, 50)[1], lookahead_on)`). Tắt được.
+2. Supertrend `ta.supertrend(3, 10)` trên khung biểu đồ (khuyên 1 giờ, hoặc 4 giờ).
+3. MUA: nến đóng làm Supertrend chuyển từ giảm sang tăng và xu hướng ngày tăng. BÁN ngược lại. Vào ở giá đóng nến tín hiệu.
+4. SL bảo hiểm: `giá vào ∓ 3 × ATR(14)` của nến tín hiệu; 1R = khoảng này. Chạm trong nến thì đóng ở SL (nến mở vượt SL thì đóng ở giá mở).
+5. Thoát chính: nến đóng làm Supertrend đổi chiều ngược lệnh, đóng ở giá đóng nến đó. Cùng nến có tín hiệu ngược chiều thì vào lệnh mới.
+6. Tùy chọn (mặc định tắt): chạm 1R thì chốt 1/2 và dời SL về giá vào.
+7. Khối lượng: vốn × % rủi ro / (1R × hợp đồng 1 lot), làm tròn xuống theo bước khối lượng.
+8. Chỉ một lệnh mỗi lúc. Thống kê bảng = mọi lệnh đã đóng trên các nến đã tải, chưa trừ phí.
+
+Kết quả kiểm thử (lời TB mỗi lệnh 2020–23 / 2024–26): vàng 1 giờ +0,10R / +0,39R (~60 lệnh/năm), BTC 1 giờ +0,29R / +0,13R (~80–100 lệnh/năm), vàng 4 giờ +0,20R / +0,60R, BTC 4 giờ +0,65R / +0,24R. Tỷ lệ thắng 32–52%. Khung 15 phút không có lợi thế.
+
+---
+
+## Logic v1.x (robot MT5 hiện tại, sẽ thay)
 
 ## 1. Chỉ báo (tính trên nến đã đóng)
 | Tên | Công thức | Mặc định |
