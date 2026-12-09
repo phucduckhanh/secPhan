@@ -254,7 +254,9 @@ f_score(bool htfOk, bool stackFull, bool stackPart, bool sideOk, bool deep, floa
 // MUA bật đáy: Williams VIX Fix (Larry Williams) hết vùng hoảng loạn + khối lượng lớn
 wvfHc    = ta.highest(close, 22)
 wvf      = (wvfHc - low) / wvfHc * 100
-wvfSpike = wvf >= ta.sma(wvf, 20) + 2 * ta.stdev(wvf, 20) or wvf >= ta.highest(wvf, 50) * 0.85
+wvfUb    = ta.sma(wvf, 20) + 2 * ta.stdev(wvf, 20)   // tính riêng mỗi nến (không đặt trong "or") để chuỗi giá trị đúng
+wvfRh    = ta.highest(wvf, 50) * 0.85
+wvfSpike = wvf >= wvfUb or wvf >= wvfRh
 volAvg20 = ta.sma(volume, 20)
 volXNow  = volume / volAvg20[1]
 volXPrev = volume[1] / volAvg20[2]
