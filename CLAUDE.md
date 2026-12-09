@@ -1,6 +1,6 @@
 # Hướng dẫn cho Claude khi sửa kho secPhan
 - Người dùng viết tiếng Việt; trả lời tiếng Việt.
-- Phiên bản hiện tại v1.0.0 (đánh số lại 09/12/2026). Chỉ đổi số phiên bản khi người dùng bảo. Không xuất bản script lên TradingView (luôn riêng tư).
+- Phiên bản hiện tại v1.0.0 (đánh số lại 09/12/2026). Mỗi lần sửa ra một BỘ cùng số phiên bản cho cả TradingView và MT5 (người dùng chốt 09/12): sửa lỗi/chỉnh nhỏ tăng C, thêm chức năng tăng B, đổi nền lớn tăng A. Đổi số ở 3 chỗ: indicator("secPhan vX.Y.Z") và các chữ "secPhan vX.Y.Z" trong Pine, SECPHAN_VER và #property version (dạng A.BC) trong mq5, dòng Phiên bản trong docs/LOGIC.md; thêm một dòng vào docs/LICH-SU.md. GitHub tự tạo Release "secPhan vX.Y.Z". Không xuất bản script lên TradingView (luôn riêng tư).
 - Mỗi thay đổi LOGIC phải sửa cùng lúc: docs/LOGIC.md, tradingview/secPhan.pine, mt5/secPhan.mq5 (khi đã có). Sau khi sửa, so tín hiệu hai bản trên cùng dữ liệu (PEPPERSTONE) trước khi báo xong.
 - Thay đổi chỉ hiển thị: ghi "[hiển thị]" trong tên commit.
 - Sau khi sửa Pine: lưu lên TradingView (Pine Editor, Add to chart, gỡ bản cũ, lưu bố cục) và chép bản sao vào OneDrive > Claude > secPhan.

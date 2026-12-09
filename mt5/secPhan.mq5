@@ -6,6 +6,7 @@
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
+#define SECPHAN_VER "1.0.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
 #property version   "1.00"
 
 #include <Trade/Trade.mqh>
@@ -494,7 +495,7 @@ void ShowStatus()
    string st = ddLocked ? "DỪNG HẲN (sụt vốn quá " + DoubleToString(InpMaxDDPct, 1) + "%)" :
                dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" :
                dir == 0 ? "CHỜ TÍN HIỆU" : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + IntegerToString(stage) : "");
-   string s = "secPhan v1.0.0 · " + st +
+   string s = "secPhan v" + SECPHAN_VER + " · " + st +
               "\nHôm nay: " + DoubleToString(dayPct, 2) + "% (dừng ở -" + DoubleToString(InpDayLossPct, 1) + "%)" +
               "\nRủi ro mỗi lệnh: " + DoubleToString(InpRiskPct, 2) + "% equity" +
               (dir != 0 ? "\nVào " + DoubleToString(entryPx, _Digits) + " · SL " + DoubleToString(curSL, _Digits) + " · TP4 " + DoubleToString(t4, _Digits) : "");

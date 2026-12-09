@@ -29,4 +29,4 @@ Trong MT5: **File → Open Data Folder → MQL5 → Experts**, chép tệp `...-
 - Sửa **hiển thị** (nhãn, màu, bảng): chỉ sửa `tradingview/`, ghi `[hiển thị]` trong tên commit.
 - Sửa **logic** (điều kiện vào lệnh, SL, TP, dời SL, bộ lọc, quản lý vốn): sửa `docs/LOGIC.md`, `tradingview/` và `mt5/` trong **cùng một commit**.
 - Kiểm tra tự động trên GitHub chặn commit đổi `tradingview/` mà không đổi `mt5/`, trừ khi tên commit có `[hiển thị]`.
-- Phiên bản bắt đầu lại từ 1.0.0 (09/12/2026, tiếp nối bản 2.8.9 cũ). Số A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi; chỉ đổi số khi người dùng bảo.
+- Phiên bản bắt đầu từ 1.0.0 (09/12/2026, tiếp nối bản 2.8.9 cũ). Mỗi lần sửa ra một bộ cùng số phiên bản cho cả TradingView và MT5 (A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi), mỗi phiên bản một Release "secPhan vX.Y.Z". GitHub kiểm tra hai bản phải cùng số.
