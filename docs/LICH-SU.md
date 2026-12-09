@@ -57,6 +57,7 @@ Giới hạn: chưa tính spread, trượt giá, phí; nến chạm cả SL và 
 - **2.8.6** (08/12/2026): khi SL đã kéo về giá MUA/BÁN (sau TP1) hoặc về TP1 (sau TP2), nhãn SL treo ngay dưới (lệnh mua) / trên (lệnh bán) nhãn trùng giá, không còn bị che.
 - **2.8.7** (08/12/2026): bỏ lặp TP: nhãn bên trái (lúc chạm) ghi việc cần làm theo câu đã thống nhất "chốt 1/4, kéo SL về giá MUA (…)" / "kéo SL về TP1 (…)"; nhãn bên phải sau khi chạm chỉ còn "✓ TPx giá · đã chạm".
 - **2.8.8** (08/12/2026): SL trùng giá MUA/BÁN (sau TP1) hoặc TP1 (sau TP2): nhãn SL lệch xuống (mua) / lên (bán) 1 ATR, nối về đúng mức SL bằng đường gấp khúc vuông góc màu đỏ.
+- **1.1.2** (09/12/2026): lệnh đã qua: nhãn thông tin và mũi tên mờ bớt để không che nến; khung màu giữ nguyên. Robot chỉ đổi số phiên bản.
 - **1.1.1** (09/12/2026): MUA bật đáy mặc định TẮT ở cả TradingView và robot (đang nghiên cứu). Sửa thiếu khung màu ở lệnh cũ: xoá trọn từng lệnh cũ (nhãn, mũi tên, khung, đường) theo số lệnh giữ lại; lệnh đóng nhanh khung rộng ít nhất 3 nến.
 - **1.1.0** (09/12/2026): thêm tín hiệu MUA bật đáy (Williams VIX Fix hết vùng hoảng loạn + nến tăng + khối lượng ≥ 1,5x TB 20 nến), nhãn xanh ngọc ghi kèm mẫu nến. TradingView bật mặc định, robot MT5 tắt mặc định (InpBounce) tới khi chạy thử demo. Lệnh BÁN giữ nguyên.
 - **1.0.1** (09/12/2026): cổ phiếu VN mặc định báo cả MUA và BÁN như sàn quốc tế (nhãn "BÁN" thay cho "BÁN hàng có sẵn"); MUA vẫn theo T+2. Robot không đổi logic, chỉ đổi số phiên bản.
