@@ -1301,7 +1301,8 @@ if barstate.islast
         // số ô nến trên màn hình = nến thật đang hiện + khoảng trống tương lai bên phải (quy đổi theo tỉ lệ nến thật / thời gian, bỏ ngày nghỉ)
         float calPast = math.max(1.0, (time - nz(vT0, time)) / (tfSecAll * 1000.0))
         float slots   = vCnt + math.max(0.0, (chart.right_visible_bar_time - time) / (tfSecAll * 1000.0)) * math.min(1.0, vCnt / calPast)
-        float lbW   = math.max(6.0, slots * (isPhone ? 0.45 : 0.22))  // ước lượng bề rộng nhãn (số nến)
+        float lbWc  = math.max(6.0, slots * (isPhone ? 0.6 : 0.3))    // ước lượng bề rộng cột nhãn lệnh đang chạy (số nến)
+        float chW   = slots * (isPhone ? 0.0095 : 0.0048)              // bề rộng 1 ký tự chữ nhỏ (số nến), đo trên biểu đồ ≈ 5 px
         array<float> pX1 = array.new<float>()
         array<float> pX2 = array.new<float>()
         array<float> pY1 = array.new<float>()
@@ -1318,7 +1319,7 @@ if barstate.islast
             int cx = bar_index + 3 + (isPhone ? 6 : labelGap)
             array.push(pX1, cx)
             array.push(pW, 1000)
-            array.push(pX2, cx + lbW)
+            array.push(pX2, cx + lbWc)
             array.push(pY1, math.min(sl, t4, entry - dir * risk) - rowH)
             array.push(pY2, math.max(sl, t4, entry - dir * risk) + rowH)
         for q = 0 to nPast - 1
@@ -1326,6 +1327,10 @@ if barstate.islast
             int   eb  = array.get(tEb, q)
             float ep  = array.get(tEp, q)
             int   lx  = label.get_x(sq)
+            int   nCh = 0                                  // số ký tự của dòng dài nhất -> bề rộng nhãn
+            for ln in str.split(array.get(sumTx, q), "\n")
+                nCh := math.max(nCh, str.length(ln))
+            float lbW = math.max(6.0, (nCh + 3) * chW)
             // Nến nằm dưới bề rộng nhãn: nhãn đặt hẳn trên đỉnh hoặc dưới đáy của đoạn nến này
             float cHi = na
             float cLo = na
