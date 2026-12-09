@@ -1,0 +1,59 @@
+name: Build robot MT5
+on:
+  push:
+    paths: ['mt5/**', '.github/workflows/build-mt5.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài MetaTrader 5 (có MetaEditor)
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest -Uri "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe" -OutFile mt5setup.exe
+          $p = Start-Process .\mt5setup.exe -ArgumentList "/auto" -PassThru
+          $dir = "C:\Program Files\MetaTrader 5"
+          for ($i = 0; $i -lt 120; $i++) {
+            if (Test-Path "$dir\metaeditor64.exe") { break }
+            Start-Sleep -Seconds 5
+          }
+          Start-Sleep -Seconds 20
+          Get-Process terminal64, mt5setup -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (!(Test-Path "$dir\metaeditor64.exe")) { Write-Error "Không cài được MetaEditor"; exit 1 }
+          Get-ChildItem $dir | Select-Object Name
+      - name: Dịch secPhan.mq5
+        shell: pwsh
+        run: |
+          $dir = "C:\Program Files\MetaTrader 5"
+          # Tìm thư mục MQL5 có thư viện chuẩn (Include\Trade\Trade.mqh)
+          $inc = Get-ChildItem -Path "$dir", "$env:APPDATA\MetaQuotes" -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$inc) {
+            Start-Process "$dir\terminal64.exe" -ArgumentList "/portable"
+            Start-Sleep -Seconds 40
+            Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
+            $inc = Get-ChildItem -Path "$dir", "$env:APPDATA\MetaQuotes" -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
+          }
+          if (!$inc) { Write-Error "Không tìm thấy thư viện chuẩn MQL5"; exit 1 }
+          $mql5 = $inc.Directory.Parent.Parent.FullName
+          Write-Host "Thư mục MQL5: $mql5"
+          New-Item -ItemType Directory -Force "$mql5\Experts\secPhan" | Out-Null
+          Copy-Item mt5\secPhan.mq5 "$mql5\Experts\secPhan\secPhan.mq5"
+          $p = Start-Process "$dir\metaeditor64.exe" -ArgumentList "/compile:`"$mql5\Experts\secPhan\secPhan.mq5`"", "/inc:`"$mql5`"", "/log:`"$PWD\build.log`"" -Wait -PassThru
+          $log = Get-Content build.log -Encoding Unicode -ErrorAction SilentlyContinue
+          if (!$log) { $log = Get-Content build.log }
+          $log | Write-Host
+          New-Item -ItemType Directory -Force out | Out-Null
+          if (Test-Path "$mql5\Experts\secPhan\secPhan.ex5") { Copy-Item "$mql5\Experts\secPhan\secPhan.ex5" out\ }
+          $last = ($log | Select-String -Pattern "result" | Select-Object -Last 1).Line
+          Write-Host "Kết quả: $last"
+          if (!(Test-Path out\secPhan.ex5) -or ($last -notmatch "\b0 errors?")) { Write-Error "Dịch lỗi"; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: secPhan-mt5
+          path: |
+            out/secPhan.ex5
+            build.log

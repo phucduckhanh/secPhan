@@ -1,0 +1,63 @@
+# Đặc tả logic secPhan (dùng chung TradingView và MT5)
+
+Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
+
+Phiên bản: v2.8.9 (tên giữ cố định).
+
+## 1. Chỉ báo (tính trên nến đã đóng)
+| Tên | Công thức | Mặc định |
+|---|---|---|
+| EMA nhanh / chậm / xu hướng | EMA(close) | 21 / 50 / 200 |
+| ATR | RMA (Wilder) của True Range | 14 |
+| ATR trung bình | SMA(ATR, 100) | |
+| RSI | Wilder (RMA) | 14 |
+| DMI | +DI, −DI kiểu Wilder (RMA) | 14 |
+| Khung lớn | ≤15m → H1; ≤1h → H4; ≤4h → D1; ≤1D → W1; còn lại MN1 | tự chọn |
+| EMA khung lớn | EMA(close, 50) của khung lớn, lấy nến khung lớn ĐÃ ĐÓNG trước nến hiện tại | 50 |
+
+- `htfUp` = close khung lớn (nến đã đóng) > EMA khung lớn; `htfDn` ngược lại.
+- `bodyPct` = |close − open| / (high − low) × 100.
+- `volOk` = 0,7 × ATRtb < ATR < 2,0 × ATRtb.
+- `lowWin` / `highWin` = đáy thấp nhất / đỉnh cao nhất của 5 nến gần nhất (tính cả nến tín hiệu).
+- `swingLo` / `swingHi` = đáy / đỉnh của 10 nến gần nhất.
+
+## 2. Điều kiện tín hiệu MUA (BÁN đối xứng)
+1. Nhịp hồi: `lowWin ≤ EMA21 + 0,1 ATR`.
+2. Nến xác nhận: nến tăng, `close > EMA21`, `close > high[1]`, `bodyPct ≥ 50`.
+3. `EMA21 > EMA50`.
+4. Điểm setup ≥ 60 (mục 3).
+5. Lọc DMI (bật mặc định): `+DI > −DI`.
+6. Không có lệnh đang chạy; đã qua > 3 nến kể từ tín hiệu trước; chưa chạm giới hạn lỗ ngày; trong phiên nếu bật lọc phiên (mặc định tắt).
+- BÁN: `highWin ≥ EMA21 − 0,1 ATR`; nến giảm, `close < EMA21`, `close < low[1]`; `EMA21 < EMA50`; `−DI > +DI`. Nếu cùng nến có cả MUA và BÁN thì lấy MUA.
+- Cổ phiếu VN (chỉ TradingView): BÁN = bán hàng có sẵn.
+
+## 3. Điểm setup (0–100)
+| Thành phần | Điểm |
+|---|---|
+| Xu hướng khung lớn cùng chiều | 25 |
+| EMA xếp đủ 21 > 50 > 200 (BÁN ngược) / chỉ 21 > 50 | 20 / 10 |
+| Giá cùng phía EMA200 | 10 |
+| Nhịp hồi sâu chạm EMA50 / chỉ chạm EMA21 | 10 / 5 |
+| Thân nến ≥ 70% / ≥ 50% | 15 / 10 |
+| RSI trong vùng (MUA 45–70, BÁN 30–55) | 10 |
+| `volOk` | 10 |
+
+## 4. Vào lệnh, SL, TP
+- Giá vào = close nến tín hiệu (MT5: vào lệnh thị trường ngay khi nến mới mở; SL/TP vẫn tính từ close nến tín hiệu).
+- SL thô: MUA `swingLo − 0,2 ATR`, BÁN `swingHi + 0,2 ATR`. Khoảng cách `R = |close − SL thô|`, kẹp trong [0,7 ATR; 2,5 ATR].
+- TP1..TP4 = giá vào ± 1R / 1,5R / 2R / 3R.
+- Chốt 1/4 khối lượng ở mỗi TP. Chạm TP1: dời SL về giá vào. Chạm TP2: dời SL lên TP1. TP3 giữ SL ở TP1. TP4 đóng hết.
+- Trong một nến chạm cả SL và TP thì tính SL trước (thận trọng).
+
+## 5. Quản lý vốn (người dùng chốt 09/12/2026)
+- Rủi ro mỗi lệnh: 1% vốn (chỉnh được). Khối lượng = tiền rủi ro / tiền lỗ của 1 lot khi chạm SL, làm tròn xuống theo bước khối lượng.
+- Lot nhỏ nhất vẫn vượt rủi ro: TradingView mặc định vẫn báo (có cảnh báo); MT5 mặc định bỏ qua lệnh đó (tiền thật).
+- **Giới hạn lỗ trong ngày (giờ VN): mặc định 3% vốn, chỉnh được, 0 = tắt.** Chạm thì ngừng vào lệnh mới tới hết ngày.
+- **Không giới hạn số lệnh mỗi ngày, không dừng theo số lệnh thua.**
+- TradingView tính lỗ ngày theo R đã chốt × % rủi ro; MT5 tính theo số dư thực (equity so với đầu ngày).
+
+## 6. Chỉ có ở MT5
+- Tự đọc equity để tính khối lượng; nạp/rút tiền tự tính lại.
+- Dừng hẳn khi equity sụt quá X% từ đỉnh (mặc định 15%, 0 = tắt).
+- Bỏ qua tín hiệu khi spread > 0,15 ATR hoặc ký quỹ cần > 50% ký quỹ trống.
+- Chia lệnh thành tối đa 4 lệnh con (mỗi lệnh một TP). Nếu khối lượng ít hơn 4 bước thì chỉ mở cho các TP đầu.

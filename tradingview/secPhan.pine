@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo lướt sóng / giao dịch ngắn hạn cá nhân, dùng chung cho mọi mã
-// Phiên bản 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau; 09/12: cổ phiếu VN (bước giá và trần/sàn theo HOSE/HNX/UPCoM, BÁN hàng có sẵn, T+2 cho lệnh MUA), crypto CFD của sàn (Pepperstone...) tính theo lot
+// Phiên bản 2.8.9 — 08/12/2026 — thông tin bản quyền (trên giữa, chữ đậm xanh, rê chuột hiện Telegram); lệnh đã đóng: SL, giá vào, TP1-TP4 gom vào một nhãn xám nhiều dòng (đã chạm/chưa chạm), nhãn ghi "ĐÃ ĐÓNG (kết quả)" — mọi khung thời gian giống nhau; 09/12: cổ phiếu VN (bước giá và trần/sàn theo HOSE/HNX/UPCoM, BÁN hàng có sẵn, T+2 cho lệnh MUA), crypto CFD của sàn (Pepperstone...) tính theo lot; bỏ giới hạn số lệnh/ngày và dừng theo số lệnh thua, thay bằng giới hạn lỗ ngày % (mặc định 3%)
 // 2.3.4 — bỏ khung phụ RSI/Stochastic/CCI/MACD/Volume (dùng chỉ báo có sẵn của TradingView), trở lại vẽ thẳng trên biểu đồ giá
 // 2.3.3 — mũi tên kẻ ngang, mỗi TP chỉ đúng mức (dải) TP của nó
 // 2.3.2 — chỉ báo phụ (RSI/CCI...) mặc định Tắt
@@ -49,7 +49,7 @@ sellModeStr  = input.string("Tự động", "Tín hiệu BÁN", options = ["Tự
 vnT2         = input.bool(true, "Cổ phiếu VN: lệnh MUA theo T+2", group = grpE, tooltip = "Bật (mặc định): mua hôm nay thì phải tới phiên T+2 mới bán được. Trước đó giá có chạm SL/TP cũng chưa đóng lệnh (nhãn SL ghi ngày bán được và cảnh báo nếu đã thủng SL); tới T+2 nếu giá đã dưới SL thì đóng ở giá mở cửa. Chưa trừ ngày nghỉ lễ. Lệnh BÁN hàng có sẵn rồi mua lại không vướng T+2.", display = display.none)
 
 grpM = "2. Quản lý vốn"
-accBal       = input.float(0, "Vốn tài khoản (0 = chưa nhập)", minval = 0, group = grpM, tooltip = "Để 0 (mặc định): dùng được ở mọi khung (M5, M15, H1, H4, D…), không giới hạn số lệnh/ngày, lot nhỏ nhất. Nhập vốn (vàng/ngoại tệ = USD, ví dụ 1000; cổ phiếu VN = VND): giới hạn lệnh/ngày, dừng sau số lệnh thua, tính lot theo % rủi ro và cảnh báo vượt rủi ro. Lọc giờ 14:00-02:00 chỉ áp cho khung ≤ 1 giờ.", display = display.none)
+accBal       = input.float(0, "Vốn tài khoản (0 = chưa nhập)", minval = 0, group = grpM, tooltip = "Để 0 (mặc định): dùng được ở mọi khung (M5, M15, H1, H4, D…), lot nhỏ nhất. Nhập vốn (vàng/ngoại tệ = USD, ví dụ 1000; cổ phiếu VN = VND): áp giới hạn lỗ trong ngày (%), tính lot theo % rủi ro và cảnh báo vượt rủi ro. Lọc giờ 14:00-02:00 chỉ áp cho khung ≤ 1 giờ.", display = display.none)
 riskPct      = input.float(1.0, "Rủi ro mỗi lệnh (% vốn)", minval = 0.1, step = 0.25, group = grpM, tooltip = "Nếu dính SL thì mất bấy nhiêu % vốn. Mặc định 1%, không nên quá 2%.", display = display.none)
 skipOverRisk = input.bool(false, "Bỏ qua lệnh vượt rủi ro", group = grpM, tooltip = "Mặc định TẮT: vẫn báo tín hiệu khi SL xa, bảng hiện dòng đỏ cảnh báo số tiền lỗ thật nếu chạm SL. Bật: nếu khối lượng nhỏ nhất (vd 0,01 lot) vẫn lỗ quá số tiền rủi ro ở trên thì KHÔNG báo tín hiệu đó (hiện nhãn xám bỏ qua).", display = display.none)
 sizeAuto     = input.bool(true, "Tự nhận đơn vị khối lượng", group = grpM, tooltip = "Bật: vàng 1 lot = 100 oz, bạc 5000 oz, ngoại tệ 100.000, bước 0,01 lot; cổ phiếu VN bước 100 cp; cổ phiếu nước ngoài 1 cp; crypto 0,0001. Tắt: dùng 2 ô bên dưới.", display = display.none)
@@ -57,8 +57,7 @@ contractManual = input.float(100, "Hợp đồng 1 lot (khi tắt tự nhận)",
 stepManual   = input.float(0.01, "Khối lượng nhỏ nhất (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
 leverage     = input.int(200, "Đòn bẩy tài khoản (1:x)", minval = 1, group = grpM, tooltip = "Chỉ dùng cho vàng/ngoại tệ/CFD. Xem trong Exness: Tài khoản → Cài đặt → Đòn bẩy. Đòn bẩy chỉ ảnh hưởng tiền ký quỹ cần để mở lệnh, KHÔNG đổi số tiền lỗ khi chạm SL.", display = display.none)
 stopOutPct   = input.float(0, "Mức stop out của sàn (%)", minval = 0, group = grpM, tooltip = "Exness tài khoản Standard: gọi ký quỹ 60%, stop out 0% (kiểm tra lại với loại tài khoản của bạn). Mức ký quỹ = vốn còn lại / ký quỹ đang dùng × 100%.", display = display.none)
-maxTradesDay = input.int(4, "Tối đa số lệnh mỗi ngày", minval = 1, group = grpM, tooltip = "Đủ số lệnh thì ngừng báo tín hiệu tới hết ngày (giờ VN).", display = display.none)
-maxLossDay   = input.int(2, "Dừng trong ngày sau số lệnh thua", minval = 1, group = grpM, tooltip = "Thua liên tiếp dễ dẫn tới gỡ gạc. Đủ số lệnh thua thì nghỉ hết ngày.", display = display.none)
+dayLossPct   = input.float(3.0, "Giới hạn lỗ trong ngày (% vốn, 0 = tắt)", minval = 0, step = 0.5, group = grpM, tooltip = "Lỗ đã chốt trong ngày (giờ VN) chạm mức này thì ngừng báo tín hiệu tới hết ngày. Mặc định 3%, chỉnh tuỳ ý, 0 = không giới hạn. Không giới hạn số lệnh, không dừng theo số lệnh thua. Chỉ áp dụng khi đã nhập Vốn.", display = display.none)
 
 // ============================================================
 // 0. NHẬN DIỆN LOẠI MÃ
@@ -290,7 +289,7 @@ var float peakR   = 0.0
 var float maxDD   = 0.0
 
 var int tradesToday = 0
-var int lossesToday = 0
+var float dayR = 0.0      // R đã chốt trong ngày (giờ VN)
 
 // Hình vẽ của lệnh đang chạy
 var line  lnE  = na
@@ -324,7 +323,7 @@ var array<label> histSkip   = array.new<label>()
 dayVN = dayofmonth(time, TZ)
 if dayVN != dayVN[1]
     tradesToday := 0
-    lossesToday := 0
+    dayR := 0.0
 
 riskUsd = accBal * riskPct / 100
 fmtP(float p) => str.tostring(p, format.mintick)
@@ -476,8 +475,7 @@ if doClose
     tradesToday += 1
     if stage >= 1
         nWins += 1
-    if realized < 0
-        lossesToday += 1
+    dayR += realized
     sumR += realized
     peakR := math.max(peakR, sumR)
     maxDD := math.max(maxDD, peakR - sumR)
@@ -548,7 +546,7 @@ if dir != 0
         label.set_y(lbSL, sl)
 
 // ---------- Tín hiệu mới ----------
-dayLocked = hasCap and (tradesToday >= maxTradesDay or lossesToday >= maxLossDay)
+dayLocked = hasCap and dayLossPct > 0 and -dayR * riskPct >= dayLossPct
 canSignal = dir == 0 and inSession and not dayLocked and bar_index - lastSigBar > cooldownBars and barstate.isconfirmed and not na(atr) and not na(emaT)
 
 distBuy  = f_dist(swingLo - slBufAtr * atr)
@@ -1008,7 +1006,7 @@ if showTable and barstate.isfirst and not isPhone
         if r != 15
             table.merge_cells(tb, 1, r, 4, r)
 if showTable and barstate.islast and not isPhone
-    string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
+    string st = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : inSession ? "CHỜ TÍN HIỆU" : "NGOÀI PHIÊN") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
     color stC = dir == 1 ? cBuy : dir == -1 ? cSell : dayLocked ? cSell : cText
     table.cell(tb, 0, 0, "secPhan v2.8.9", text_color = cBrand, bgcolor = cPanel, text_size = txtSize, text_halign = text.align_left, text_formatting = text.format_bold)
     table.cell(tb, 1, 0, st, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : dayLocked ? cSell : color.rgb(120, 123, 134), text_size = txtSize)
@@ -1017,7 +1015,7 @@ if showTable and barstate.islast and not isPhone
     tfSec = timeframe.in_seconds(timeframe.period)
     f_row(tb, 11, "Khung đang xem", tfSec < 900 ? "< 15 phút: kiểm thử KHÔNG có lời" : tfSec <= 3600 ? "Đã kiểm thử (15 phút - 1 giờ)" : "Chưa kiểm thử khung này", tfSec < 900 ? cSell : tfSec <= 3600 ? cBuy : cText)
     f_row(tb, 10, "Bỏ qua vì vượt rủi ro", str.tostring(nSkipRisk) + (nSkipRisk > 0 and nTrades == 0 ? " · kiểm tra Vốn ở mục 2" : ""), nSkipRisk > 0 and nTrades == 0 ? cSell : cText)
-    f_row(tb, 2, "Hôm nay", hasCap ? str.tostring(tradesToday) + "/" + str.tostring(maxTradesDay) + " lệnh · thua " + str.tostring(lossesToday) + "/" + str.tostring(maxLossDay) : str.tostring(tradesToday) + " lệnh · thua " + str.tostring(lossesToday) + " · không giới hạn", cText)
+    f_row(tb, 2, "Hôm nay", str.tostring(tradesToday) + " lệnh · " + str.tostring(dayR, "+0.0;-0.0") + "R" + (hasCap ? " (" + str.tostring(dayR * riskPct, "+0.0;-0.0") + "% vốn" + (dayLossPct > 0 ? " · dừng ở −" + str.tostring(dayLossPct) + "%" : "") + ")" : ""), dayR < 0 ? cSell : cText)
     f_row(tb, 3, "Rủi ro mỗi lệnh", hasCap ? str.tostring(riskUsd, "#,##0.##") + " " + ccy + " (" + str.tostring(riskPct) + "%)" : "Chưa nhập vốn · Cài đặt mục 2", hasCap ? cText : color.rgb(255, 152, 0))
     f_row(tb, 4, "Lệnh đang chạy", dir == 0 ? "-" : lotTxt, cText)
     f_row(tb, 5, "Quá khứ: số lệnh · chạm TP1", str.tostring(nTrades) + " · " + (nTrades > 0 ? str.tostring(nWins * 100.0 / nTrades, "#.#") + "%" : "-"), cText)
@@ -1063,7 +1061,7 @@ if showLegend and barstate.islast
     f_leg(lg, 8,  cEmaS,  "EMA " + str.tostring(emaSlowLen),  "Chậm · nhanh trên chậm = ưu tiên mua")
     f_leg(lg, 9,  cEmaT,  "EMA " + str.tostring(emaTrendLen), "Xu hướng chính · giá trên = tăng")
     f_leg(lg, 10, color.rgb(120, 123, 134), "+1.25R", "Kết quả · 1R = khoảng giá vào → SL" + (hasCap ? " = " + str.tostring(riskUsd, "#,##0.##") + " " + ccy : ""))
-    f_leg(lg, 11, color.rgb(120, 123, 134), "Giờ", (useSession ? "Chỉ báo trong giờ VN " + sessionStr : "Báo mọi giờ · màu giờ giao dịch xem dải ô vuông dưới đáy biểu đồ") + (hasCap ? " · ≤" + str.tostring(maxTradesDay) + " lệnh/ngày · dừng sau " + str.tostring(maxLossDay) + " thua" : ""))
+    f_leg(lg, 11, color.rgb(120, 123, 134), "Giờ", (useSession ? "Chỉ báo trong giờ VN " + sessionStr : "Báo mọi giờ · màu giờ giao dịch xem dải ô vuông dưới đáy biểu đồ") + (hasCap and dayLossPct > 0 ? " · lỗ ngày chạm −" + str.tostring(dayLossPct) + "% vốn thì dừng" : ""))
     f_leg(lg, 12, color.rgb(120, 123, 134), "DMI", useDmi ? "Chỉ MUA khi +DI > -DI, chỉ BÁN khi -DI > +DI" : "Lọc hướng DMI: TẮT")
     f_leg(lg, 13, cSkip, "bỏ qua", "Nhãn xám: tín hiệu vượt rủi ro, không vào · rê chuột xem số tiền")
     f_leg(lg, 14, color.rgb(120, 123, 134), "1:" + str.tostring(leverage), "Đòn bẩy: chỉ đổi tiền ký quỹ, không đổi số tiền lỗ khi chạm SL")
@@ -1073,7 +1071,7 @@ if showLegend and barstate.islast
 if barstate.islast and isPhone
     table.clear(tb, 0, 0, 4, 16)
     if showTable
-        string stP = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY" : "CHỜ TÍN HIỆU") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
+        string stP = dir == 0 ? (dayLocked ? "DỪNG HÔM NAY (chạm lỗ ngày)" : "CHỜ TÍN HIỆU") : (dir == 1 ? "ĐANG MUA" : "ĐANG BÁN") + (stage > 0 ? " · đã TP" + str.tostring(stage) : "") + (not na(sellFrom) and time < sellFrom ? " · chờ T+2" : "")
         // chỉ dùng cột 0, không gộp ô (gộp ô chồng nhau làm bảng không hiện)
         table.cell(tb, 0, 0, "secPhan · " + stP, text_color = color.white, bgcolor = dir == 1 ? cEntry : dir == -1 ? cSell : color.rgb(120, 123, 134), text_size = size.small, text_halign = text.align_left, text_formatting = text.format_bold)
         if dir != 0
