@@ -12,3 +12,4 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 | 14 | Quản lý vốn cho tài khoản ký quỹ (s16–s18): rủi ro 1% vốn hiện có mỗi lệnh, tối đa 12 lệnh mở, không quá 1,5%; vốn 1.000 USD tạm chưa đánh vàng 1h (lô 1 oz rủi ro ~5%) tới khi vốn ~3.500–5.000 USD. Báo cáo: https://claude.ai/artifact/UbLYxksP9S5PVrZ8Y4ZJ21 | Chờ chốt (09/12) |
 | 15 | Bảng TradingView thêm dòng "Cỡ lệnh": nhập vốn + % rủi ro, tính lot theo SL, cảnh báo khi lô nhỏ nhất > 2 lần mức rủi ro | Chờ chốt (09/12) |
 | 16 | Robot MT5 v2.3.0 kèm quản lý vốn ở #14 (đếm lệnh mở trên mọi mã, dừng lỗ ngày 3%) | Chờ chốt (09/12) |
+| 17 | BTC 1 giờ "bỏ lỡ quá nhiều" (10/12): kiểm thử s19, các lệnh bị lọc ngày bỏ qua lỗ trung bình (−0,4R/năm 2018–23, −11,8R/năm 2024–26). Chỉ "MUA ngược khi Supertrend 4 giờ đã TĂNG" hơi lời (+1,3/+4,3R/năm, ~22 lệnh/năm), quá ít bằng chứng; chưa đề xuất | Chờ chốt (10/12) |
