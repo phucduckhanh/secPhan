@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt và sử dụng secPhan v3.2.1
+# Hướng dẫn cài đặt và sử dụng secPhan v3.3.0
 
 secPhan gồm hai phần dùng chung một logic (xem [LOGIC.md](LOGIC.md)):
 
@@ -167,6 +167,8 @@ Robot chỉ chạy khi MT5 mở và máy có mạng. Muốn chạy liên tục t
 4. Bấm OK, bật nút **Algo Trading** trên thanh công cụ (chuyển xanh). Góc phải trên biểu đồ có mũ xanh là robot đang chạy.
 5. Góc trái trên biểu đồ hiện trạng thái: khung, quy chiếu, rủi ro của mã đó, lệnh đang mở, tin gần nhất.
 
+**Chọn mã (ưu tiên lướt trong phiên, kiểm thử s67–s68 tới 11/2026):** BTCUSD, ETHUSD, XAUUSD là bộ chính. ADAUSD đạt tiêu chí (lời 2 năm, 6 tháng gần nhất và cả kỳ) nhưng yếu dần: chỉ thêm khi muốn, nó dùng tỷ trọng "mã khác" 20. Không chạy altcoin khác (SOL, AVAX, XRP, DOGE, BNB, LTC, BCH, DOT, UNI, TRX, LINK, XLM đều âm hoặc âm gần đây). Thêm mã làm tổng rủi ro 3% chia nhỏ hơn cho mỗi mã.
+
 Mọi biểu đồ phải dùng **cùng Mã nhận diện** (mặc định 289002) để robot chia vốn chung. Chỉ chạy robot trên **một máy** cùng lúc, tránh vào lệnh trùng.
 
 ---
@@ -196,6 +198,9 @@ Mọi biểu đồ phải dùng **cùng Mã nhận diện** (mặc định 28900
 | | Báo tín hiệu ngược quy chiếu | Bật | Để vào tay bằng tài khoản khác |
 | 5. Khác | Mã nhận diện | 289002 | Giống nhau trên mọi biểu đồ |
 | | Cho phép đặt lệnh | Bật | Tắt để robot chỉ báo tín hiệu |
+| | Ghi nhật ký lệnh | Bật | Tệp `secPhan-nhatky-<số tài khoản>.csv` trong thư mục Common › Files của MT5 (File › Open Data Folder, lùi ra thư mục Terminal › Common › Files). Mở bằng Excel để xem giá khớp, trượt giá, phí, swap từng lệnh |
+
+Robot chỉ chạy trên tài khoản **hedging** (tài khoản MT5 Pepperstone mặc định là hedging). Tài khoản netting thì tab Experts báo lỗi và robot không khởi động.
 
 Đổi cài đặt khi robot đang chạy: chuột phải biểu đồ › Expert list › secPhan › Properties › Inputs. Nhớ sửa giống nhau trên mọi biểu đồ.
 
@@ -233,7 +238,7 @@ Bạn có thể tự đóng lệnh của robot bất kỳ lúc nào. Robot thấ
 | App MT5 điện thoại | Tab Giao dịch / Lịch sử | Như trên |
 | Bảng secPhan TradingView | Dòng Tổng | Kết quả lý thuyết theo R, không phải lãi lỗ thật |
 
-Lệnh robot có comment `secPhan 3.2.0` (lệnh thêm khi chia lại vốn có thêm dấu `+`).
+Lệnh robot có comment `secPhan 3.3.0` (lệnh thêm khi chia lại vốn có thêm dấu `+`). Nhật ký từng lệnh: xem dòng "Ghi nhật ký lệnh" ở mục 6.
 
 ### Lưu ý về nến 45' trên TradingView và MT5
 Robot dựng nến 45' từ nến 15 phút theo mốc giờ UTC, giống dữ liệu kiểm thử. Nến 45' của PEPPERSTONE trên TradingView đôi khi đổi mốc sau các khoảng mất dữ liệu, nên một vài tín hiệu có thể lệch giờ so với robot, dù giá gần như trùng. BTC nhạy với mốc nến hơn ETH và vàng.
@@ -253,10 +258,10 @@ Mỗi bản mới có cùng số phiên bản cho TradingView và robot, xem tha
 1. Tạm tắt Algo Trading.
 2. Chép tệp `.ex5` mới vào MQL5 › Experts (giữ tệp cũ ở chỗ khác để quay lại khi cần) › Navigator › Refresh.
 3. Trên từng biểu đồ: Expert list › Remove robot cũ, kéo bản mới vào. **Từ 2.x lên 3.2.0 thì dùng cài đặt mặc định**, vì các ô đã đổi nhiều.
-4. Bật lại Algo Trading. Tab Experts phải có dòng khởi động `secPhan v3.2.0 …`.
+4. Bật lại Algo Trading. Tab Experts phải có dòng khởi động `secPhan v3.3.0 …`.
 5. Giữ nguyên Mã nhận diện thì robot nhận lại các lệnh đang mở.
 
-**Thử trước khi dùng thật**: View › Strategy Tester (Ctrl+R), chọn robot secPhan, mã, 6–12 tháng, "Every tick based on real ticks", Start. Tester chạy từng mã riêng nên phần chia vốn giữa các mã không thể hiện. Sau đó chạy demo 1–2 tuần.
+**Thử trước khi dùng thật**: View › Strategy Tester (Ctrl+R), chọn robot secPhan, mã, 6–12 tháng, "Every tick based on real ticks", Start. Tester chạy từng mã riêng nên phần chia vốn giữa các mã không thể hiện. Trong Tester, "Giờ máy chủ = Tự nhận" coi dữ liệu theo giờ Pepperstone (GMT+2/+3); sàn khác chọn "Cố định". Sau đó chạy demo 1–2 tuần.
 
 ---
 

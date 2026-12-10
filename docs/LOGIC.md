@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.2.1 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.3.0 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
 
 ## Logic v3.x (TradingView + MT5): lướt trong phiên, chuẩn chung mọi thị trường
 
@@ -38,6 +38,18 @@ Căn cứ: kiểm thử s53–s62 (kiem-thu/2026-12), cộng R từng lệnh sau
 25. Vào lệnh thị trường ngay khi nến lướt đóng (nến M15 đầu tiên của nến mới xuất hiện), SL = giá khớp ∓ SL × ATR(14) khung lướt, đặt sẵn trên sàn. Thoát khi Supertrend khung lướt đổi chiều (đóng thị trường) hoặc chạm SL; cùng nến có tín hiệu ngược đúng quy chiếu thì vào lệnh mới. Lệnh bị đóng tay thì chờ tín hiệu kế tiếp.
 26. Chia lại vốn (mặc định bật): mỗi phút, nếu rủi ro lệnh đang mở (khối lượng × khoảng giá vào–SL) lệch quá 25% so với mức chia hiện tại (số mã có lệnh đổi, hoặc vốn đổi nhiều) thì đóng bớt một phần, hoặc mở thêm lệnh cùng chiều cùng SL (rủi ro phần thêm tính từ giá hiện tại tới SL). Lô nhỏ nhất vượt mức quá 2 lần thì bỏ lệnh; kiểm spread (≤ 0,25 ATR) và ký quỹ (≤ 50% vốn).
 27. Thông báo (MT5 → app điện thoại, gửi một lần từ một biểu đồ nhờ GlobalVariable): vốn dưới 50% vốn gốc (vốn lúc bật robot lần đầu hoặc nhập tay) và vốn tụt 50% từ đỉnh, báo mỗi lần chạm, robot vẫn chạy; mỗi giờ "secPhan ✓ HH:00 · vốn … · N mã có lệnh (…)" theo giờ Việt Nam; tín hiệu ngược quy chiếu; vào/đóng lệnh. Kiểm thử s62: dịch nguyên logic robot sang Python, trùng 100% giờ vào lệnh với mô phỏng v3.2 (BTC 1471/1471, ETH 3142/3142, vàng 503/503 lệnh, 2020–11/2026).
+
+### Bổ sung v3.3.0 (sửa theo nhận xét mã nguồn v3.2.1 và tham khảo bitPhan)
+Logic vào/thoát trên biểu đồ bằng khung lướt KHÔNG đổi. Căn cứ: đối chiếu mã, kiểm thử s64–s68 (kiem-thu/2026-12).
+
+28. TradingView, biểu đồ NHỎ hơn khung lướt (vd biểu đồ 15', khung lướt 45'): tín hiệu hiện ở nến 15' đầu tiên sau khi nến 45' đóng; nến đó cũng được tính chạm SL và lời cao nhất (trước đây bị bỏ qua). Quy chiếu lấy theo giờ MỞ nến lướt (nến quy chiếu đã đóng trước nến quy chiếu chứa giờ mở nến lướt), giống robot và giống biểu đồ đúng khung lướt.
+29. Thống kê TradingView: tỷ lệ thắng tính trên R SAU phí. Bảng Gọn ghi mức giá đảo chiều: chưa có lệnh thì "đảo chiều khi nến lướt đóng dưới/trên X", có lệnh thì "thoát khi đóng dưới/trên X" (X = đường Supertrend khung lướt).
+30. Robot: chỉ coi lệnh đã vào/đã đóng khi máy chủ trả mã thực hiện (DONE/DONE_PARTIAL/PLACED) và vị thế thật trên mã đã hết. Đóng không xong thì KHÔNG mở chiều ngược, thử đóng lại mỗi phút; đóng xong trong nến lướt kế tiếp thì vào chiều mới.
+31. Robot: tổng rủi ro 3% là trần CỨNG khi mở lệnh hoặc thêm lệnh: % mã mới = min(phần chia theo tỷ trọng, 3% − rủi ro các mã khác đang chiếm). Các mã khác chia lại xuống, mã mới chia lại lên ở các phút sau. Rủi ro tính theo khoảng giá vào → SL (không phải giá hiện tại → SL). Lệnh thêm khi chia lại vốn qua cùng kiểm tra spread, lô tối đa, ký quỹ như lệnh mở.
+32. Robot: báo "secPhan ✓" mỗi giờ và 2 cảnh báo vốn chạy được trên MT5 mới cài (v3.2.x không gửi được vì biến dùng chung chưa được tạo). Biến trạng thái gắn số tài khoản. Chỉ chạy trên tài khoản hedging (Pepperstone MT5 mặc định), tài khoản netting thì báo và không khởi động.
+33. Robot: trong Strategy Tester, "Giờ máy chủ = Tự nhận" coi dữ liệu là GMT+2/+3 theo giờ hè Mỹ như Pepperstone (Tester trả độ lệch 0). Sàn khác thì chọn "Cố định".
+34. Robot: nhật ký lệnh CSV (MQL5 › thư mục Common › Files › secPhan-nhatky-<số tài khoản>.csv): tín hiệu (giá tín hiệu, giá gửi, giá khớp, trượt giá, spread, SL, % rủi ro), mọi lần khớp vào/ra kể cả SL do sàn đóng (giá, khối lượng, phí, swap, lời/lỗ, lý do), lệnh bị bỏ vì spread, lỗi vào/đóng. Dùng để đối chiếu với TradingView khi chạy demo.
+35. Kiểm thử từ v3.3.0 trừ thêm swap (giả định crypto 18%/năm, vàng 4%/năm trên giá trị vị thế tới khi có số Pepperstone): lệnh crypto giữ TB ~0,7 ngày, vàng 1,8 ngày; tổng v3.2 BTC+ETH+vàng +722R còn ~+615R (s65). Phí gấp đôi vẫn +534R (s64). Danh sách mã ưu tiên lướt 45': BTC, ETH, vàng; ADA đạt tiêu chí (dương 2 năm, 6 tháng, cả kỳ) nhưng yếu dần, theo dõi; altcoin khác không thêm (s67–s68).
 
 Kết quả kiểm thử v3.0 (tài khoản 1%/lệnh): vàng 45' QC 3h +15,6%/năm sụt 22%; BTC 45' QC 4h +33%/năm sụt 27%; vàng + BTC +44–50%/năm sụt 30–37% (2020–26). Khung 15' +24%/năm sụt 73%. CP VN ngày chỉ MUA +26,7%/năm sụt 32% (2012–26). Đóng hết cuối phiên làm mất gần hết lời nên không đóng.
 
