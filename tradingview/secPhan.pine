@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — công cụ chuẩn chung cho mọi thị trường: lướt trong phiên (khung 45', quy chiếu 3–4 giờ) hoặc nến ngày, hai chiều
+// Phiên bản 3.1.1 — 10/12/2026 — [hiển thị] bỏ khung phụ vol + MA vol, vẽ thẳng trên biểu đồ giá (vẫn giữ dòng Vol trong bảng, vol trên nhãn).
 // Phiên bản 3.1.0 — 10/12/2026 — khung lướt theo biểu đồ, tham số riêng 15', khung vol + MA vol, nhãn không che nến, bảng hướng dẫn nối bảng thông tin.
 // Phiên bản 3.0.0 — 10/12/2026 — đổi nền: lướt trong phiên. Khung lướt 15'/30'/45'/1 giờ (mặc định 45'), quy chiếu tự theo dòng mã
 //   (vàng/bạc, ngoại tệ, cổ phiếu 3 giờ; crypto 4 giờ), xu hướng ngày chỉ tham khảo, hai chiều mọi dòng mã (CP VN nến ngày chỉ MUA),
@@ -7,8 +8,7 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v3.1.0", shorttitle = "secPhan v3.1.0", overlay = false, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
-// overlay = false: khung phụ bên dưới vẽ cột vol + đường MA vol; mọi thứ khác vẽ lên biểu đồ giá nhờ force_overlay = true
+indicator("secPhan v3.1.1", shorttitle = "secPhan v3.1.1", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
 
 // ============================================================
 // 1. THÔNG SỐ
@@ -58,8 +58,6 @@ showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + 
 planGap = input.int(18, "Khoảng cách cột nhãn (nến)", minval = 5, maxval = 40, group = grpD, tooltip = "Cột nhãn khuyến nghị cách nến hiện tại bấy nhiêu nến về bên phải, mũi tên ngang chỉ vào đúng mức giá.", display = display.none)
 planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 planSz = planSzStr == "Nhỏ" ? size.small : planSzStr == "Vừa" ? size.normal : size.large
-showVol = input.bool(true, "Khung vol + MA vol (khung phụ bên dưới)", group = grpD, tooltip = "Cột khối lượng tô màu theo nến tăng/giảm, đường MA vol, cột của nến tín hiệu tô màu MUA/BÁN.", display = display.none)
-volMaLen = input.int(20, "Độ dài MA vol", minval = 2, group = grpD, display = display.none)
 cprPosStr = input.string("Dưới giữa", "Vị trí dòng bản quyền", options = ["Trên giữa", "Dưới giữa", "Trên trái", "Dưới trái", "Trên phải", "Dưới phải"], group = grpD, display = display.none)
 
 // ============================================================
@@ -334,11 +332,6 @@ if tpNow > 0 and not closedNow
 inTrade = dir != 0
 plot(showSt and not isHigher ? lineDec : na, "Supertrend", color = upDec ? color.new(cBuyLb, 20) : color.new(cSellLb, 20), linewidth = 2, style = plot.style_linebr, display = display.pane, force_overlay = true)
 
-// Khung phụ: cột vol (màu theo nến tăng/giảm, nến tín hiệu tô màu MUA/BÁN) + đường MA vol
-volMa = ta.sma(volume, volMaLen)
-plot(showVol ? volume : na, "Vol", color = buySig ? cBuyLb : sellSig ? cSellLb : close >= open ? color.new(color.rgb(38, 166, 154), 55) : color.new(color.rgb(239, 83, 80), 55), style = plot.style_columns)
-plot(showVol ? volMa : na, "MA vol", color = color.rgb(255, 152, 0), linewidth = 2)
-
 alertcondition(buySig, "secPhan: MUA", "secPhan: MUA {{ticker}} giá {{close}}")
 alertcondition(sellSig, "secPhan: BÁN", "secPhan: BÁN {{ticker}} giá {{close}}")
 
@@ -405,7 +398,7 @@ f_kv(table t, int r, string k, string v, color vc, color bg) =>
     table.cell(t, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 // Các dòng hướng dẫn (2 cột), ghi vào bảng t từ hàng r0; trả về hàng kế tiếp
 f_guide(table t, int r0) =>
-    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.1.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.1.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(t, 1, r0, "khung · quy chiếu · tham số · kiểm thử", text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     array<string> gN = array.from("Vàng/bạc", "Crypto", "CP Mỹ · chỉ số", "CP VN", "Ngoại tệ")
     array<string> gV = array.from("Lướt 45' · QC 3 giờ · 10/3 · SL 3 ATR\n1%/lệnh 2020–26: +15,6%/năm, sụt 22%", "Lướt 45' · QC 4 giờ · 10/2 · SL 2 ATR\nBTC 1%/lệnh 2020–26: +33%/năm, sụt 27%", "Nến ngày (tuần tham khảo) · 10/3,5 · SL 2 ATR\nngày chỉ MUA +2,2R/năm/mã, hai chiều +0,2–0,7R", "Nến ngày · 10/3 · SL 2 ATR · hoặc lướt 45' QC 3 giờ\nngày hai chiều +19%/năm, sụt lớn; lướt 2026 +1,1R/mã", "Lướt 45' · QC 3 giờ · như vàng\nchưa kiểm thử")
@@ -422,7 +415,7 @@ f_guide(table t, int r0) =>
 if barstate.islast
     if showTable
         table.clear(tb, 0, 0, 1, 39)
-        table.cell(tb, 0, 0, "secPhan v3.1.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+        table.cell(tb, 0, 0, "secPhan v3.1.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
         table.cell(tb, 1, 0, assetName + " · " + (intraday ? "lướt " + f_tfName(decTf) : "nến ngày") + " · " + (sideStr == "Cả hai" ? "MUA và BÁN" : sideStr), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
         f_kv(tb, 1, "Khuyên dùng", recOn ? recTxt + "  ✓" : recTxt + " · " + recFix, recOn ? cWin : cSL, na)
         table.cell_set_tooltip(tb, 1, 1, "Theo kiểm thử: " + recWhy + ".\nBật Bảng hướng dẫn (Cài đặt › Hiển thị) để xem cả 5 dòng mã.")
@@ -497,4 +490,4 @@ var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0, force
 if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.1.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
+    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.1.1 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
