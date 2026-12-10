@@ -43,7 +43,7 @@ Vào [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan
 
 ### Bước 4: Bật robot
 1. **Tools → Options → Expert Advisors**: tích **Allow algorithmic trading**.
-2. Mở biểu đồ BTCUSD, ETHUSD, XAUUSD (khung M5 hoặc H4: robot tự dựng nến 45' từ M15 theo giờ UTC; quy chiếu BTC 4 giờ, vàng 3 giờ, ETH không lọc; cổ phiếu/chỉ số chỉ MUA), giống chỉ báo TradingView.
+2. Mở biểu đồ BTCUSD, ETHUSD, XAUUSD (khung nào cũng được, để nguyên cài đặt mặc định: robot tự dựng nến 45' từ M15 theo giờ UTC; quy chiếu BTC 4 giờ, vàng 3 giờ, ETH không lọc; cổ phiếu/chỉ số chỉ MUA), giống chỉ báo TradingView.
 3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Ở tab **Common** tích **Allow Algo Trading**. Ở tab **Inputs**:
    - **Tổng rủi ro của rổ**: mặc định 3% vốn hiện có, chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh (một mã có lệnh thì dùng cả 3%). Khi số mã có lệnh đổi, robot tự đóng bớt hoặc thêm lệnh cùng SL cho đúng phần.
    - **Mã nhận diện**: giữ giống nhau trên mọi biểu đồ để chia vốn chung.

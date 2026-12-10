@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt và sử dụng secPhan v3.2.0
+# Hướng dẫn cài đặt và sử dụng secPhan v3.2.1
 
 secPhan gồm hai phần dùng chung một logic (xem [LOGIC.md](LOGIC.md)):
 
@@ -161,8 +161,8 @@ Robot chỉ chạy khi MT5 mở và máy có mạng. Muốn chạy liên tục t
 
 ### Bước 3: Bật robot
 1. **Tools › Options › Expert Advisors**: tích **Allow algorithmic trading**.
-2. Mở biểu đồ từng mã: **BTCUSD, ETHUSD, XAUUSD**. MT5 không có khung 45' sẵn nên robot tự dựng nến 45' từ nến M15. Để biểu đồ ở **M5** hoặc **H4** (mọi khung dưới 1 ngày, trừ M15/M30/H1 là các khung robot sẽ lướt đúng khung đó). Muốn chắc chắn thì đặt ô Khung lướt = 45 phút.
-3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Tab **Common**: tích Allow Algo Trading. Tab **Inputs**: để mặc định (mục 6).
+2. Mở biểu đồ từng mã: **BTCUSD, ETHUSD, XAUUSD** (Market Watch › chuột phải mã › Chart Window). **Khung biểu đồ nào cũng được**: robot mặc định tự lướt 45' cho vàng, crypto, ngoại tệ (dựng nến 45' từ M15 của sàn) và nến ngày cho cổ phiếu, chỉ số.
+3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Tab **Common**: tích Allow Algo Trading. Tab **Inputs**: để nguyên mặc định, không cần chỉnh gì (mục 6).
 4. Bấm OK, bật nút **Algo Trading** trên thanh công cụ (chuyển xanh). Góc phải trên biểu đồ có mũ xanh là robot đang chạy.
 5. Góc trái trên biểu đồ hiện trạng thái: khung, quy chiếu, rủi ro của mã đó, lệnh đang mở, tin gần nhất.
 
@@ -174,8 +174,8 @@ Mọi biểu đồ phải dùng **cùng Mã nhận diện** (mặc định 28900
 
 | Nhóm | Ô | Mặc định | Ý nghĩa |
 |---|---|---|---|
-| 1. Khung | Chế độ | Tự động theo khung biểu đồ | Biểu đồ dưới Ngày thì lướt, từ Ngày trở lên thì nến ngày |
-| | Khung lướt | Theo biểu đồ | 15'/30'/1 giờ thì lướt đúng khung đó, khung khác thì 45' |
+| 1. Khung | Chế độ | Tự động theo mã | Vàng, crypto, ngoại tệ lướt trong phiên; cổ phiếu, chỉ số nến ngày. "Theo khung biểu đồ" nếu muốn khung biểu đồ quyết định |
+| | Khung lướt | 45 phút | Khung biểu đồ nào cũng được |
 | | Khung quy chiếu | Tự động | Crypto 4 giờ, ETH không lọc, mã khác 3 giờ |
 | | Giờ máy chủ | Tự nhận | Để dựng nến 45' theo mốc giờ UTC như kiểm thử. Pepperstone tự nhận GMT+2/+3 |
 | 2. Tín hiệu | Tham số theo dòng mã | Bật | Như TradingView |

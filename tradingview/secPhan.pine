@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — công cụ chuẩn chung cho mọi thị trường: lướt trong phiên (khung 45', quy chiếu 3–4 giờ) hoặc nến ngày, hai chiều
+// Phiên bản 3.2.1 — 10/12/2026 — robot mặc định "Tự động theo mã" (lướt 45' cho vàng/crypto/ngoại tệ, nến ngày cho cổ phiếu/chỉ số), khung biểu đồ MT5 nào cũng được; chỉ báo không đổi logic.
 // Phiên bản 3.2.0 — 10/12/2026 — bộ TradingView + robot MT5: ETH bỏ lọc quy chiếu, CP Mỹ/chỉ số chỉ MUA, rủi ro mặc định 3%, bỏ lỗ ngày,
 //   bảng Gọn (mặc định) / Đầy đủ, mũi tên + thông báo tín hiệu ngược quy chiếu (lệnh ảo, để vào tay), dòng giờ giao dịch mạnh
 //   (nghỉ / không mạnh / mạnh / mạnh nhất, chỉ ghi chú) như bản đầu; bỏ ô "Chỉ vào lệnh trong giờ". Kiểm thử s53–s61.
@@ -11,7 +12,7 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v3.2.0", shorttitle = "secPhan v3.2.0", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
+indicator("secPhan v3.2.1", shorttitle = "secPhan v3.2.1", overlay = true, max_labels_count = 500, max_lines_count = 50, max_boxes_count = 500)
 
 // ============================================================
 // 1. THÔNG SỐ
@@ -467,7 +468,7 @@ f_kv(table t, int r, string k, string v, color vc, color bg) =>
     table.cell(t, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 // Các dòng hướng dẫn (2 cột), ghi vào bảng t từ hàng r0; trả về hàng kế tiếp
 f_guide(table t, int r0) =>
-    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.2.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.2.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(t, 1, r0, "khung · quy chiếu · tham số · kiểm thử", text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     array<string> gN = array.from("Vàng/bạc", "Crypto", "CP Mỹ · chỉ số", "CP VN", "Ngoại tệ")
     array<string> gV = array.from("Lướt 45' · QC 3 giờ · 10/3 · SL 3 ATR\n1%/lệnh 2020–26: +15,6%/năm, sụt 22%", "Lướt 45' · QC 4 giờ (ETH không lọc) · 10/2 · SL 2 ATR\n2020–26: BTC +170R, ETH +193R (TB các mốc nến)", "Nến ngày · CHỈ MUA · 10/3,5 · SL 2 ATR\n17 mã 2012–26: chỉ MUA +437R, hai chiều −110R", "Nến ngày · 10/3 · SL 2 ATR · hoặc lướt 45' QC 3 giờ\nngày hai chiều +19%/năm, sụt lớn; lướt 2026 +1,1R/mã", "Lướt 45' · QC 3 giờ · như vàng\nchưa kiểm thử")
@@ -484,7 +485,7 @@ f_guide(table t, int r0) =>
 if barstate.islast
     if showTable
         table.clear(tb, 0, 0, 1, 39)
-        table.cell(tb, 0, 0, "secPhan v3.2.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+        table.cell(tb, 0, 0, "secPhan v3.2.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
         table.cell(tb, 1, 0, assetName + " · " + (intraday ? "lướt " + f_tfName(decTf) : "nến ngày") + " · " + (sideStr == "Cả hai" ? "MUA và BÁN" : sideStr), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
         int r = 1
         if tblMode == "Gọn"
@@ -576,4 +577,4 @@ var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0, force
 if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.2.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
+    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.2.1 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")

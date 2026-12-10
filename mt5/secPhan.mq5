@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v3.2.0 - robot MT5                                        |
+//| secPhan v3.2.1 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo secPhan TradingView.|
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "3.2.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "3.20"
+#define SECPHAN_VER "3.2.1"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "3.21"
 #property description "Lướt trong phiên: Supertrend khung 45' (dựng từ nến M15 theo giờ UTC), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc)."
 #property description "Thoát khi Supertrend đổi chiều hoặc chạm SL. Tổng rủi ro 3% vốn hiện có chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh. Không giới hạn lỗ ngày."
 
@@ -19,10 +19,11 @@ enum ENUM_ASSET { ASSET_AUTO = 0,   // Tự nhận
                   ASSET_STOCK = 3,  // Cổ phiếu
                   ASSET_INDEX = 4,  // Chỉ số
                   ASSET_OTHER = 5 };// Ngoại tệ/khác
-enum ENUM_MODE  { MODE_AUTO = 0,    // Tự động theo khung biểu đồ
+enum ENUM_MODE  { MODE_AUTO = 0,    // Tự động theo mã (vàng, crypto, ngoại tệ lướt; cổ phiếu, chỉ số nến ngày)
                   MODE_INTRA = 1,   // Lướt trong phiên
-                  MODE_DAILY = 2 }; // Nến ngày
-enum ENUM_LOWTF { LOW_CHART = 0,    // Theo biểu đồ (15'/30'/1 giờ, khác thì 45')
+                  MODE_DAILY = 2,   // Nến ngày
+                  MODE_CHART = 3 }; // Theo khung biểu đồ (dưới Ngày thì lướt)
+enum ENUM_LOWTF { LOW_CHART = 0,    // Theo biểu đồ (M15/M30/H1 thì đúng khung đó, khác thì 45')
                   LOW_15 = 15,      // 15 phút
                   LOW_30 = 30,      // 30 phút
                   LOW_45 = 45,      // 45 phút
@@ -44,7 +45,7 @@ enum ENUM_TZ    { TZ_AUTO = 0,      // Tự nhận (GMT+2/+3 theo giờ hè Mỹ
 
 input group "1. Khung"
 input ENUM_MODE  InpMode  = MODE_AUTO;   // Chế độ
-input ENUM_LOWTF InpLowTf = LOW_CHART;   // Khung lướt (khuyên 45')
+input ENUM_LOWTF InpLowTf = LOW_45;      // Khung lướt (mặc định 45', khung biểu đồ nào cũng được)
 input ENUM_REF   InpRef   = REF_AUTO;    // Khung quy chiếu
 input ENUM_TZ    InpTz    = TZ_AUTO;     // Giờ máy chủ (để dựng nến 45' theo mốc UTC như kiểm thử)
 
@@ -138,7 +139,7 @@ void SetParams()
    bool stockLike = gAsset == ASSET_STOCK || gAsset == ASSET_INDEX;
    bool crypto = gAsset == ASSET_CRYPTO;
    int chartSec = PeriodSeconds(_Period);
-   gIntra = InpMode == MODE_INTRA || (InpMode == MODE_AUTO && chartSec < 86400);
+   gIntra = InpMode == MODE_INTRA || (InpMode == MODE_AUTO && !stockLike) || (InpMode == MODE_CHART && chartSec < 86400);
    gLowMin = InpLowTf != LOW_CHART ? (int)InpLowTf : chartSec == 900 ? 15 : chartSec == 1800 ? 30 : chartSec == 3600 ? 60 : 45;
    gIs15 = gIntra && gLowMin == 15;
    bool noRef = InpRef == REF_NONE || (InpRef == REF_AUTO && gIsEth && !gIs15);

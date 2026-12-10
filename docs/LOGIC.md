@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.2.0 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.2.1 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
 
 ## Logic v3.x (TradingView + MT5): lướt trong phiên, chuẩn chung mọi thị trường
 
@@ -34,7 +34,7 @@ Căn cứ: kiểm thử s53–s62 (kiem-thu/2026-12), cộng R từng lệnh sau
 
 ### Robot MT5 v3.2.0
 23. Nến khung lướt dựng từ nến M15 của sàn, gộp theo mốc UTC (giây UTC chia hết cho độ dài khung, tức mốc đầu ngày UTC vì 15/30/45/60/90/180/240 phút đều chia hết 1440), giống dữ liệu kiểm thử. Giờ máy chủ → UTC: "Tự nhận" = nếu máy chủ đang GMT+2 hoặc +3 thì theo giờ hè Mỹ (GMT+3 từ Chủ nhật thứ hai tháng 3 tới Chủ nhật đầu tháng 11, còn lại GMT+2) như Pepperstone; khác thì cố định bằng độ lệch hiện tại. Nến quy chiếu dựng cùng cách. Lưu ý: nến 45' PEPPERSTONE trên TradingView có thể đổi mốc sau các khoảng mất dữ liệu nên vài tín hiệu khác robot (giá gần trùng; s58: BTC rất nhạy mốc nến, ETH và vàng ổn định).
-24. Quy chiếu = hướng Supertrend(10,3) của nến quy chiếu ĐÃ ĐÓNG ngay trước nến quy chiếu chứa giờ MỞ nến lướt (như `d[1]` của TradingView). Chế độ, khung lướt, quy chiếu, tham số, chiều lệnh "Tự động" như TradingView (theo khung biểu đồ gắn robot: 15'/30'/1 giờ thì lướt đúng khung đó, khung khác lướt 45'; biểu đồ Ngày trở lên thì nến ngày).
+24. Quy chiếu = hướng Supertrend(10,3) của nến quy chiếu ĐÃ ĐÓNG ngay trước nến quy chiếu chứa giờ MỞ nến lướt (như `d[1]` của TradingView). Quy chiếu, tham số, chiều lệnh "Tự động" như TradingView. Từ v3.2.1 robot mặc định Chế độ "Tự động theo mã" (vàng, crypto, ngoại tệ lướt; cổ phiếu, chỉ số nến ngày) và Khung lướt 45 phút, không phụ thuộc khung biểu đồ gắn robot; vẫn chọn được "Theo khung biểu đồ" (M15/M30/H1 lướt đúng khung đó, khung khác 45', Ngày trở lên nến ngày) như TradingView.
 25. Vào lệnh thị trường ngay khi nến lướt đóng (nến M15 đầu tiên của nến mới xuất hiện), SL = giá khớp ∓ SL × ATR(14) khung lướt, đặt sẵn trên sàn. Thoát khi Supertrend khung lướt đổi chiều (đóng thị trường) hoặc chạm SL; cùng nến có tín hiệu ngược đúng quy chiếu thì vào lệnh mới. Lệnh bị đóng tay thì chờ tín hiệu kế tiếp.
 26. Chia lại vốn (mặc định bật): mỗi phút, nếu rủi ro lệnh đang mở (khối lượng × khoảng giá vào–SL) lệch quá 25% so với mức chia hiện tại (số mã có lệnh đổi, hoặc vốn đổi nhiều) thì đóng bớt một phần, hoặc mở thêm lệnh cùng chiều cùng SL (rủi ro phần thêm tính từ giá hiện tại tới SL). Lô nhỏ nhất vượt mức quá 2 lần thì bỏ lệnh; kiểm spread (≤ 0,25 ATR) và ký quỹ (≤ 50% vốn).
 27. Thông báo (MT5 → app điện thoại, gửi một lần từ một biểu đồ nhờ GlobalVariable): vốn dưới 50% vốn gốc (vốn lúc bật robot lần đầu hoặc nhập tay) và vốn tụt 50% từ đỉnh, báo mỗi lần chạm, robot vẫn chạy; mỗi giờ "secPhan ✓ HH:00 · vốn … · N mã có lệnh (…)" theo giờ Việt Nam; tín hiệu ngược quy chiếu; vào/đóng lệnh. Kiểm thử s62: dịch nguyên logic robot sang Python, trùng 100% giờ vào lệnh với mô phỏng v3.2 (BTC 1471/1471, ETH 3142/3142, vàng 503/503 lệnh, 2020–11/2026).
