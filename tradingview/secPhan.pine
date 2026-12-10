@@ -391,7 +391,8 @@ f_dirTxt(float d) => d < 0 ? "● TĂNG" : d > 0 ? "● GIẢM" : "○ -"
 f_pos(string p) => p == "Trên phải" ? position.top_right : p == "Trên trái" ? position.top_left : p == "Dưới trái" ? position.bottom_left : p == "Giữa phải" ? position.middle_right : position.bottom_right
 var table tb = table.new(f_pos(tablePosStr), 2, 40, force_overlay = true, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
 guideIn = showGuide and showTable and guidePosStr == tablePosStr   // nối vào bảng thông tin
-var table gd = table.new(f_pos(guidePosStr), 2, 14, force_overlay = true, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)
+// bảng hướng dẫn riêng CHỈ tạo khi cần: hai bảng cùng vị trí thì Pine chỉ hiện bảng tạo sau
+var table gd = showGuide and not (showTable and guidePosStr == tablePosStr) ? table.new(f_pos(guidePosStr), 2, 14, force_overlay = true, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0) : na
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 // Khuyên dùng theo dòng mã (kiểm thử), so với khung lướt THỰC TẾ đang chạy
 recTxt = cls == 2 ? "Nến ngày" : cls == 3 ? "Nến ngày hoặc lướt 45' · quy chiếu 3 giờ" : cls == 1 ? "Lướt 45' · quy chiếu 4 giờ" : "Lướt 45' · quy chiếu 3 giờ"
