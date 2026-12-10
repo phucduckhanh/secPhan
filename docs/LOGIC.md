@@ -2,14 +2,14 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.0.0 (10/12/2026: TradingView chạy logic v3.x "lướt trong phiên". Robot MT5 vẫn là v2.4.0 (logic v2.x) tới khi người dùng yêu cầu làm robot. Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.1.0 (10/12/2026: TradingView chạy logic v3.x "lướt trong phiên". Robot MT5 vẫn là v2.4.0 (logic v2.x) tới khi người dùng yêu cầu làm robot. Phần v2.x, v1.x bên dưới để tham khảo).
 
 ## Logic v3.x (TradingView): lướt trong phiên, chuẩn chung mọi thị trường
 
 Căn cứ: kiểm thử s24–s30 (kiem-thu/2026-12): vàng m15 2020–11/2026, BTC m15 2018–12/2026, 17 cổ phiếu Mỹ nến ngày, 30 cổ phiếu VN nến ngày 2010–2026, 26 cổ phiếu VN nến 1 phút 2026; có phí.
 
 1. Chế độ: "Tự động theo khung biểu đồ" (mặc định): biểu đồ dưới 1 ngày → LƯỚT; biểu đồ Ngày trở lên → NẾN NGÀY. Chọn tay được.
-2. Lướt: khung lướt 15'/30'/45'/1 giờ, mặc định 45'. Supertrend(10, hệ số) trên nến khung lướt ĐÃ ĐÓNG. Quy chiếu = hướng Supertrend(10, 3) của nến khung quy chiếu ĐÃ ĐÓNG gần nhất (`request.security(..., refTf, d[1], lookahead_on)`); tự động: crypto 4 giờ, mã khác 3 giờ; chọn được 1/2/3/4 giờ (quy chiếu không lớn hơn khung lướt thì không lọc). Khung 15': cần cả Supertrend(10,3) 1 giờ VÀ 4 giờ cùng hướng.
+2. Lướt: khung lướt "Theo biểu đồ" (mặc định: biểu đồ 15'/30'/45'/1 giờ thì lướt đúng khung đó, khung khác dùng 45') hoặc chọn 15'/30'/45'/1 giờ; khuyên dùng 45'. Supertrend(10, hệ số) trên nến khung lướt ĐÃ ĐÓNG. Quy chiếu = hướng Supertrend(10, 3) của nến khung quy chiếu ĐÃ ĐÓNG gần nhất (`request.security(..., refTf, d[1], lookahead_on)`); tự động: crypto 4 giờ, mã khác 3 giờ; chọn được 1 giờ/90'/2/3/4 giờ (quy chiếu không lớn hơn khung lướt thì không lọc). Khung lướt 15' (v3.1.0, kiểm thử s24–s25): Supertrend hệ số 4, SL 2 ATR, quy chiếu tự động crypto 1 giờ, mã khác 90'.
 3. MUA: nến khung lướt đóng làm Supertrend chuyển tăng VÀ quy chiếu đang TĂNG. BÁN ngược lại. Vào ở giá đóng nến tín hiệu. Lật ngược quy chiếu: không vào (chấm xám).
 4. Nến ngày: Supertrend(10, hệ số) nến ngày, không lọc (Supertrend tuần và giá so EMA50 ngày chỉ hiện để tham khảo).
 5. Tham số theo dòng mã (tắt được):
@@ -17,10 +17,10 @@ Căn cứ: kiểm thử s24–s30 (kiem-thu/2026-12): vàng m15 2020–11/2026, 
    - Crypto: lướt hệ số 2, SL 2 ATR; ngày hệ số 2,5, SL 2 ATR.
    - Cổ phiếu Mỹ, chỉ số: lướt hệ số 3, SL 2 ATR; ngày hệ số 3,5, SL 2 ATR.
    - Cổ phiếu VN: lướt hệ số 3, SL 2 ATR (BÁN = bán hàng có sẵn hoặc tài khoản thứ hai rồi mua lại); ngày hệ số 3, SL 2 ATR.
-6. Chiều lệnh "Tự động": hai chiều mọi dòng mã, trừ cổ phiếu VN nến ngày chỉ MUA. Cổ phiếu VN ghi "BÁN (hàng có sẵn)".
+6. Chiều lệnh "Tự động": hai chiều (MUA và BÁN) mọi dòng mã, kể cả cổ phiếu VN nến ngày (từ v3.1.0). Nhãn, bảng chỉ ghi MUA / BÁN. Tùy chọn "Chỉ vào lệnh khi vol > MA20 vol" (mặc định tắt; kiểm thử s35: lọc làm tổng lời giảm).
 7. Giờ vào lệnh (mặc định tắt): chỉ vào lệnh mới khi giờ Việt Nam lúc nến lướt đóng nằm trong [Từ, Đến); Từ > Đến là qua đêm. Lệnh đang chạy không bị đóng theo giờ.
 8. SL bảo hiểm `giá vào ∓ SL × ATR(14)` khung lướt; thoát khi Supertrend khung lướt đổi chiều ngược lệnh hoặc chạm SL; TP1–TP3 (1R/2R/3R) chỉ tham khảo. Cùng nến có tín hiệu ngược thì vào lệnh mới. Một lệnh mỗi lúc. Khối lượng như mục 7 và 13–16 bên dưới.
-9. Hiển thị: bảng thông tin (Khuyên dùng theo dòng mã, ✓ khi biểu đồ đúng khung; hướng quy chiếu, khung lướt, ngày tham khảo; lệnh, thống kê, cỡ lệnh, tham số; cảnh báo khung 15'). Bảng hướng dẫn (mặc định tắt, trên phải): 5 dòng mã, giờ nên giao dịch, cách đọc, quản lý vốn, cảnh báo.
+9. Hiển thị: bảng thông tin (Khuyên dùng theo dòng mã, ✓ khi khung lướt và quy chiếu THỰC TẾ đúng khuyến nghị, lệch thì cam và ghi cần đổi gì; dòng Vol = vol nến khung lướt so với MA20; hướng quy chiếu, khung lướt, ngày tham khảo; lệnh, thống kê, cỡ lệnh, tham số; cảnh báo khung 15'). Bảng hướng dẫn (mặc định tắt, dưới phải, cùng cỡ chữ; cùng vị trí với bảng thông tin thì nối ngay bên dưới): 5 dòng mã, khung 15', giờ nên giao dịch, cách đọc, quản lý vốn, cảnh báo. Khung phụ bên dưới: cột vol (màu theo nến, nến tín hiệu màu MUA/BÁN) + MA20 vol. Nhãn vào lệnh đặt ngoài SL (nhãn gần nhau cùng phía thì đẩy xa thêm), nhãn đóng ngoài đỉnh/đáy của cả lệnh (đảo chiều cùng nến thì sang phía bên kia), không còn nhãn TP chạm từng nến; vạch mờ chấm ở ranh giới SL / vào / TP1–TP3; cột nhãn khuyến nghị cách nến hiện tại 18 nến, mũi tên ngang chỉ đúng mức giá.
 
 Kết quả kiểm thử (tài khoản 1%/lệnh): vàng 45' QC 3h +15,6%/năm sụt 22%; BTC 45' QC 4h +33%/năm sụt 27%; vàng + BTC +44–50%/năm sụt 30–37% (2020–26). Khung 15' +24%/năm sụt 73%. CP VN ngày chỉ MUA +26,7%/năm sụt 32% (2012–26). Đóng hết cuối phiên làm mất gần hết lời nên không đóng.
 
