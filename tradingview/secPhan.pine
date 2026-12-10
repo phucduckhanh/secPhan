@@ -1,6 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — công cụ chuẩn chung cho mọi thị trường: lướt trong phiên (khung 45', quy chiếu 3–4 giờ) hoặc nến ngày, hai chiều
-// Phiên bản 3.2.1 — 10/12/2026 — robot mặc định "Tự động theo mã" (lướt 45' cho vàng/crypto/ngoại tệ, nến ngày cho cổ phiếu/chỉ số), khung biểu đồ MT5 nào cũng được; chỉ báo không đổi logic.
+// Phiên bản 3.2.1 — 10/12/2026 — robot mặc định "Tự động theo mã" (lướt 45' cho vàng/crypto/ngoại tệ, nến ngày cho cổ phiếu/chỉ số), khung biểu đồ MT5 nào cũng được; chỉ báo không đổi logic; [hiển thị] tín hiệu ngược QC thành tam giác nhỏ sát nến (rê chuột xem chi tiết), lệnh ngược QC đang theo dõi hiện ở cột nhãn bên phải có mũi tên ngang như khuyến nghị.
 // Phiên bản 3.2.0 — 10/12/2026 — bộ TradingView + robot MT5: ETH bỏ lọc quy chiếu, CP Mỹ/chỉ số chỉ MUA, rủi ro mặc định 3%, bỏ lỗ ngày,
 //   bảng Gọn (mặc định) / Đầy đủ, mũi tên + thông báo tín hiệu ngược quy chiếu (lệnh ảo, để vào tay), dòng giờ giao dịch mạnh
 //   (nghỉ / không mạnh / mạnh / mạnh nhất, chỉ ghi chú) như bản đầu; bỏ ô "Chỉ vào lệnh trong giờ". Kiểm thử s53–s61.
@@ -52,7 +52,7 @@ showSkip  = input.bool(true, "Hiện tín hiệu bị bỏ (vol thấp / chưa �
 showSt    = input.bool(true, "Hiện đường Supertrend (khung lướt)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng thông tin", group = grpD, display = display.none)
 tblMode   = input.string("Gọn", "Kiểu bảng", options = ["Gọn", "Đầy đủ"], group = grpD, tooltip = "Gọn (mặc định, dễ xem trên điện thoại): 5 dòng tiêu đề, Hướng, Lệnh, Giờ, Tổng. Đầy đủ: thêm quy chiếu, ngày, vol, thống kê, cỡ lệnh, tham số.", display = display.none)
-showCtr   = input.bool(true, "Mũi tên + thông báo tín hiệu ngược quy chiếu (vào tay)", group = grpD, tooltip = "Bật (mặc định): tín hiệu bị bỏ vì ngược quy chiếu vẽ mũi tên rỗng tím nhạt, theo dõi như lệnh ảo tới khi Supertrend đổi chiều hoặc chạm SL, gửi thông báo riêng để vào tay bằng tài khoản khác. Kiểm thử 2020–26: lệnh ngược QC BTC −119R, vàng −60R.", display = display.none)
+showCtr   = input.bool(true, "Mũi tên + thông báo tín hiệu ngược quy chiếu (vào tay)", group = grpD, tooltip = "Bật (mặc định): tín hiệu bị bỏ vì ngược quy chiếu vẽ tam giác nhỏ tím nhạt sát nến (rê chuột xem giá, SL), lệnh đang theo dõi hiện ở cột nhãn bên phải có mũi tên chỉ đúng giá; theo dõi như lệnh ảo tới khi Supertrend đổi chiều hoặc chạm SL, gửi thông báo riêng để vào tay bằng tài khoản khác. Kiểm thử 2020–26: lệnh ngược QC BTC −119R, vàng −60R.", display = display.none)
 tablePosStr = input.string("Dưới phải", "Vị trí bảng thông tin", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
 showGuide = input.bool(false, "Hiện bảng hướng dẫn", group = grpD, tooltip = "Tắt (mặc định). Bảng ghi 5 dòng mã (khung, quy chiếu, tham số, chiều lệnh, kết quả kiểm thử), giờ nên giao dịch, cách đọc tín hiệu, quản lý vốn, cảnh báo. Dòng của mã đang xem được tô đậm.", display = display.none)
 guidePosStr = input.string("Dưới phải", "Vị trí bảng hướng dẫn", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái", "Giữa phải"], group = grpD, tooltip = "Cùng vị trí với bảng thông tin (mặc định Dưới phải) thì các dòng hướng dẫn nối ngay dưới bảng thông tin thành một khối.", display = display.none)
@@ -363,6 +363,8 @@ var int   vDir = 0
 var float vEntry = na
 var float vSl = na
 var float vRisk = na
+var int   vBar = na
+var int   vTime = na
 var int   nV = 0
 var int   nVW = 0
 var float sumV = 0.0
@@ -375,15 +377,17 @@ if vDir != 0 and barstate.isconfirmed
         nV += 1
         nVW += vg > 0 ? 1 : 0
         sumV += vg
-        array.push(vlb, label.new(bar_index, vDir == 1 ? high + 0.3 * atrDec : low - 0.3 * atrDec, "ảo " + fmtR(vg), style = vDir == 1 ? label.style_label_down : label.style_label_up, color = color.new(cCtr, 75), textcolor = color.new(cCtr, 0), size = size.tiny, force_overlay = true, tooltip = "Lệnh ngược quy chiếu (ảo) đóng " + fmtP(vPx) + " lúc " + fmtT(time) + (vHit ? " · chạm SL" : " · Supertrend đổi chiều") + "\nSau phí ước tính " + fmtR(vg)))
+        array.push(vlb, label.new(bar_index, vDir == 1 ? high + 0.3 * atrDec : low - 0.3 * atrDec, "", style = label.style_xcross, color = color.new(cCtr, 20), size = size.tiny, force_overlay = true, tooltip = "Lệnh ngược quy chiếu (ảo) " + fmtR(vg) + " · đóng " + fmtP(vPx) + " lúc " + fmtT(time) + (vHit ? " · chạm SL" : " · Supertrend đổi chiều") + "\nSau phí ước tính " + fmtR(vg)))
         vDir := 0
 if ctrBuy or ctrSell
     vDir := ctrBuy ? 1 : -1
     vEntry := pxDec
     vRisk := slX * atrDec
     vSl := vEntry - vDir * vRisk
+    vBar := bar_index
+    vTime := time
     string vSide = vDir == 1 ? "MUA" : "BÁN"
-    array.push(vlb, label.new(bar_index, vDir == 1 ? low - 0.3 * atrDec : high + 0.3 * atrDec, (vDir == 1 ? "△ " : "▽ ") + vSide + " ngược QC\n" + fmtP(vEntry) + " · SL " + fmtP(vSl), style = vDir == 1 ? label.style_label_up : label.style_label_down, color = color.new(cCtr, 80), textcolor = color.new(cCtr, 0), size = size.small, force_overlay = true, tooltip = vSide + " NGƯỢC quy chiếu " + f_tfName(refTf) + " lúc " + fmtT(time) + ": robot và tài khoản chính KHÔNG vào. Tham khảo để vào tay bằng tài khoản khác.\nSL " + fmtP(vSl) + " · TP1 " + fmtP(vEntry + vDir * vRisk) + " · thoát khi Supertrend " + f_tfName(decTf) + " đổi chiều.\nKiểm thử 2020–26: lệnh ngược QC BTC −119R, vàng −60R."))
+    array.push(vlb, label.new(bar_index, vDir == 1 ? low - 0.3 * atrDec : high + 0.3 * atrDec, "", style = vDir == 1 ? label.style_triangleup : label.style_triangledown, color = color.new(cCtr, 20), size = size.tiny, force_overlay = true, tooltip = (vDir == 1 ? "△ " : "▽ ") + vSide + " " + fmtP(vEntry) + " · SL " + fmtP(vSl) + "\n" + vSide + " NGƯỢC quy chiếu " + f_tfName(refTf) + " lúc " + fmtT(time) + ": robot và tài khoản chính KHÔNG vào. Tham khảo để vào tay bằng tài khoản khác.\nSL " + fmtP(vSl) + " · TP1 " + fmtP(vEntry + vDir * vRisk) + " · thoát khi Supertrend " + f_tfName(decTf) + " đổi chiều.\nKiểm thử 2020–26: lệnh ngược QC BTC −119R, vàng −60R."))
     alert("secPhan [ngược QC, vào tay]: " + vSide + " " + syminfo.ticker + " " + fmtP(vEntry) + " · SL " + fmtP(vSl), alert.freq_once_per_bar)
 f_cap(vlb, showHist ? keepN * 2 : 4)
 
@@ -442,6 +446,14 @@ if barstate.islast
         array.push(planLn, line.new(xL, entry, eBar, entry, color = color.new(dir == 1 ? cBuyLb : cSellLb, 30), width = 1, style = line.style_arrow_right, force_overlay = true))
         array.push(planLb, label.new(xL, sl, "SL  " + fmtP(sl) + "  (−1R)", style = label.style_label_left, color = cSL, textcolor = color.white, size = planSz, force_overlay = true, tooltip = "Cắt lỗ bảo hiểm " + str.tostring(slX) + " ATR"))
         array.push(planLn, line.new(xL, sl, xR, sl, color = cSL, width = 1, style = line.style_arrow_right, force_overlay = true))
+    // lệnh ảo ngược quy chiếu đang theo dõi: nhãn tím ở cột bên phải (lệch thêm nếu đang có lệnh chính), mũi tên ngang chỉ đúng giá vào và SL
+    if vDir != 0 and showCtr and not isHigher
+        int xV = bar_index + planGap + (dir != 0 ? 14 : 0)
+        string vS = vDir == 1 ? "△ MUA ngược QC  " : "▽ BÁN ngược QC  "
+        array.push(planLb, label.new(xV, vEntry, vS + fmtP(vEntry), style = label.style_label_left, color = color.new(cCtr, 15), textcolor = color.white, size = planSz, force_overlay = true, tooltip = "Lệnh NGƯỢC quy chiếu " + f_tfName(refTf) + " (ảo), vào tay bằng tài khoản khác nếu muốn. Vào lúc " + fmtT(vTime) + ". Thoát khi Supertrend " + f_tfName(decTf) + " đổi chiều hoặc chạm SL."))
+        array.push(planLn, line.new(xV, vEntry, vBar, vEntry, color = color.new(cCtr, 30), width = 1, style = line.style_arrow_right, force_overlay = true))
+        array.push(planLb, label.new(xV, vSl, "SL ngược QC  " + fmtP(vSl), style = label.style_label_left, color = color.new(cCtr, 45), textcolor = color.white, size = planSz, force_overlay = true))
+        array.push(planLn, line.new(xV, vSl, vBar, vSl, color = color.new(cCtr, 50), width = 1, style = line.style_dotted, force_overlay = true))
 
 // ============================================================
 // 6. BẢNG THÔNG TIN: 2 cột, nhãn xám bên trái, giá trị bên phải. Bảng hướng dẫn cùng vị trí thì nối ngay bên dưới.

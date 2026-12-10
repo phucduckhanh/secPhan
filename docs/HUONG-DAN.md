@@ -79,7 +79,8 @@ Trên app TradingView điện thoại cũng chỉnh được: bấm vào tên ch
 | Nhãn xanh dương **▲ MUA** / hồng sẫm **▼ BÁN** | Tín hiệu vào lệnh: giá vào, giờ, trạng thái giờ giao dịch, SL, TP1–TP3, vol, cỡ lệnh |
 | Cột nhãn bên phải (TP3/TP2/TP1, MUA/BÁN, SL) | Lệnh đang chạy, mũi tên chỉ đúng mức giá |
 | Khung mờ "✓ +2,3R" / "✕ −1,0R" | Lệnh đã đóng và kết quả tính theo R |
-| Mũi tên rỗng tím nhạt **△ MUA / ▽ BÁN ngược QC** | Tín hiệu ngược quy chiếu. Tài khoản chính và robot **không** vào. Ai muốn bắt thì vào tay bằng tài khoản khác. Nhãn "ảo ±R" là kết quả nếu đã vào |
+| Tam giác nhỏ tím nhạt ▲/▼ sát nến | Tín hiệu ngược quy chiếu. Tài khoản chính và robot **không** vào. Ai muốn bắt thì vào tay bằng tài khoản khác. Rê chuột để xem giá vào, SL. Dấu ✕ tím nhỏ là lúc lệnh ảo đó đóng, rê chuột xem kết quả ±R |
+| Nhãn tím **△ MUA / ▽ BÁN ngược QC** ở cột bên phải | Lệnh ngược quy chiếu đang theo dõi: mũi tên ngang chỉ đúng giá vào và SL, như cột khuyến nghị |
 | Chấm xám nhỏ | Tín hiệu bị bỏ vì vol thấp hoặc chưa đủ ★★ (chỉ khi bật các bộ lọc đó). Rê chuột để xem lý do |
 | ★★ / ★ / · | Độ mạnh: vol trên trung bình 20 nến; giá gần hoặc vượt đỉnh/đáy 50 nến |
 | Đường Supertrend | Nến 45' đóng qua đường này thì thoát lệnh |
