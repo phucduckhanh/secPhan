@@ -438,7 +438,8 @@ if showTable and barstate.islast
 // ============================================================
 // 6b. BẢNG HƯỚNG DẪN (mặc định tắt): 5 dòng mã, giờ giao dịch, cách đọc, quản lý vốn, cảnh báo
 // ============================================================
-var table gd = table.new(f_pos(guidePosStr), 4, 12, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 1, border_color = color.new(cBuyLb, 88))
+gO = str.startswith(guidePosStr, "Trên") ? 1 : 0   // hàng trống trên cùng để không bị dòng giá OHLC che
+var table gd = table.new(f_pos(guidePosStr), 4, 13, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 1, border_color = color.new(cBuyLb, 88))
 f_gc(int c, int r, string t, color tc, color bg) =>
     table.cell(gd, c, r, t, text_color = tc, text_size = tSzFt, text_halign = text.align_left, bgcolor = bg)
 f_gw(int r, string k, string t) =>
@@ -448,12 +449,14 @@ f_gw(int r, string k, string t) =>
 var bool gDone = false
 if showGuide and barstate.islast and not gDone
     gDone := true
-    table.cell(gd, 0, 0, "Hướng dẫn secPhan v3.0.0", text_color = color.white, text_size = tSzFt, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
-    table.merge_cells(gd, 0, 0, 3, 0)
-    f_gc(0, 1, "Dòng mã", cMuted, na)
-    f_gc(1, 1, "Khung · quy chiếu", cMuted, na)
-    f_gc(2, 1, "Supertrend · SL · chiều", cMuted, na)
-    f_gc(3, 1, "Kiểm thử", cMuted, na)
+    if gO == 1
+        table.cell(gd, 0, 0, "", height = 3, bgcolor = color.new(color.white, 100))
+    table.cell(gd, 0, gO, "Hướng dẫn secPhan v3.0.0", text_color = color.white, text_size = tSzFt, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+    table.merge_cells(gd, 0, gO, 3, gO)
+    f_gc(0, 1 + gO, "Dòng mã", cMuted, na)
+    f_gc(1, 1 + gO, "Khung · quy chiếu", cMuted, na)
+    f_gc(2, 1 + gO, "Supertrend · SL · chiều", cMuted, na)
+    f_gc(3, 1 + gO, "Kiểm thử", cMuted, na)
     array<string> gN = array.from("Vàng/bạc", "Crypto", "CP Mỹ · chỉ số", "CP VN", "Ngoại tệ")
     array<string> gK = array.from("Lướt 45' · QC 3 giờ", "Lướt 45' · QC 4 giờ", "Nến ngày (tuần tham khảo)\nlướt 45' · QC 3 giờ", "Nến ngày\nlướt 45' · QC 3 giờ (có hàng sẵn / 2 TK)", "Lướt 45' · QC 3 giờ")
     array<string> gP = array.from("10/3 · 3 ATR · hai chiều", "10/2 · 2 ATR · hai chiều", "ngày 10/3,5 · 2 ATR · hai chiều\nlướt 10/3 · 2 ATR", "ngày 10/3 · 2 ATR · chỉ MUA\nlướt 10/3 · 2 ATR · hai chiều", "như vàng")
@@ -462,14 +465,14 @@ if showGuide and barstate.islast and not gDone
         bool me = k == cls
         color bg = me ? cRowA : na
         color tc = me ? cText : cMuted
-        table.cell(gd, 0, 2 + k, (me ? "▶ " : "") + array.get(gN, k), text_color = me ? cBuyLb : cText, text_size = tSzFt, text_halign = text.align_left, bgcolor = bg, text_formatting = me ? text.format_bold : text.format_none)
-        f_gc(1, 2 + k, array.get(gK, k), tc, bg)
-        f_gc(2, 2 + k, array.get(gP, k), tc, bg)
-        f_gc(3, 2 + k, array.get(gT, k), tc, bg)
-    f_gw(7, "Giờ nên giao dịch\n(giờ VN)", "Vàng 14:00–17:00 và 19:30–23:30 · Crypto 24/7, mạnh 19:00–24:00\nCP Mỹ 21:30–04:00 (mùa hè 20:30–03:00) · CP VN 9:00–11:30, 13:00–14:45 · Ngoại tệ 14:00–23:00")
-    f_gw(8, "Cách đọc", "▲ MUA / ▼ BÁN khi nến khung lướt ĐÃ ĐÓNG làm Supertrend đổi chiều cùng hướng quy chiếu.\nGiữ tới khi Supertrend đổi chiều ngược lại hoặc chạm SL; TP1–TP3 chỉ tham khảo.\n★★ mạnh: khối lượng lớn + gần đỉnh/đáy 50 nến. Xu hướng ngày chỉ tham khảo.\nXem khung nhỏ hơn (vd 15') để theo dõi, lệnh vẫn theo khung lướt.")
-    f_gw(9, "Quản lý vốn", "1% vốn hiện có mỗi lệnh (không quá 1,5%) · tối đa 12 lệnh mở trên mọi mã · dừng khi lỗ ngày 3%.\nVàng + BTC lướt 45', 1%/lệnh 2020–26: +44–50%/năm, sụt vốn 30–37%. Thực tế nên kỳ vọng khoảng một nửa.")
-    f_gw(10, "Cảnh báo", "Khung 15' rủi ro cao (lợi thế mỏng, sụt vốn ~73%). Đóng hết cuối phiên làm mất gần hết lời.\nNgoại tệ và CP Mỹ lướt chưa kiểm thử. Công cụ phân tích, không phải lời khuyên đầu tư.")
+        table.cell(gd, 0, 2 + gO + k, (me ? "▶ " : "") + array.get(gN, k), text_color = me ? cBuyLb : cText, text_size = tSzFt, text_halign = text.align_left, bgcolor = bg, text_formatting = me ? text.format_bold : text.format_none)
+        f_gc(1, 2 + gO + k, array.get(gK, k), tc, bg)
+        f_gc(2, 2 + gO + k, array.get(gP, k), tc, bg)
+        f_gc(3, 2 + gO + k, array.get(gT, k), tc, bg)
+    f_gw(7 + gO, "Giờ nên giao dịch\n(giờ VN)", "Vàng 14:00–17:00 và 19:30–23:30 · Crypto 24/7, mạnh 19:00–24:00\nCP Mỹ 21:30–04:00 (mùa hè 20:30–03:00) · CP VN 9:00–11:30, 13:00–14:45 · Ngoại tệ 14:00–23:00")
+    f_gw(8 + gO, "Cách đọc", "▲ MUA / ▼ BÁN khi nến khung lướt ĐÃ ĐÓNG làm Supertrend đổi chiều cùng hướng quy chiếu.\nGiữ tới khi Supertrend đổi chiều ngược lại hoặc chạm SL; TP1–TP3 chỉ tham khảo.\n★★ mạnh: khối lượng lớn + gần đỉnh/đáy 50 nến. Xu hướng ngày chỉ tham khảo.\nXem khung nhỏ hơn (vd 15') để theo dõi, lệnh vẫn theo khung lướt.")
+    f_gw(9 + gO, "Quản lý vốn", "1% vốn hiện có mỗi lệnh (không quá 1,5%) · tối đa 12 lệnh mở trên mọi mã · dừng khi lỗ ngày 3%.\nVàng + BTC lướt 45', 1%/lệnh 2020–26: +44–50%/năm, sụt vốn 30–37%. Thực tế nên kỳ vọng khoảng một nửa.")
+    f_gw(10 + gO, "Cảnh báo", "Khung 15' rủi ro cao (lợi thế mỏng, sụt vốn ~73%). Đóng hết cuối phiên làm mất gần hết lời.\nNgoại tệ và CP Mỹ lướt chưa kiểm thử. Công cụ phân tích, không phải lời khuyên đầu tư.")
 
 // ============================================================
 // 7. BẢN QUYỀN: dòng riêng, rõ, màu thương hiệu; hàng trống đẩy chữ tránh hàng giá OHLC / biểu tượng sự kiện
