@@ -9,6 +9,8 @@ Bộ công cụ giao dịch của @phucduckhanh, gồm **2 sản phẩm dùng ch
 
 👉 **Tải bản mới nhất: [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan/releases/latest)**
 
+📘 **Hướng dẫn cài đặt và sử dụng chi tiết (TradingView + MT5, Mac + Windows, đọc tín hiệu, cảnh báo điện thoại, cài đặt robot, nâng cấp, sự cố): [docs/HUONG-DAN.md](docs/HUONG-DAN.md)**
+
 ### Cài vào TradingView
 Mở tệp `...-TradingView.txt`, chọn hết, chép. Trên TradingView mở **Pine Editor**, dán đè, bấm **Save**, rồi **Add to chart**. Nếu biểu đồ đang có bản cũ thì gỡ bản cũ.
 
@@ -41,12 +43,12 @@ Vào [Releases → secPhan mới nhất](https://github.com/phucduckhanh/secPhan
 
 ### Bước 4: Bật robot
 1. **Tools → Options → Expert Advisors**: tích **Allow algorithmic trading**.
-2. Mở biểu đồ từng mã cần chạy (vàng, BTC, cổ phiếu Mỹ…). Khung biểu đồ không quan trọng: robot tự dùng cặp khung theo loại mã (vàng/crypto: xu hướng Ngày, quyết định 1 giờ; cổ phiếu/chỉ số: Tuần → Ngày, chỉ MUA), giống chỉ báo TradingView.
+2. Mở biểu đồ BTCUSD, ETHUSD, XAUUSD (khung M5 hoặc H4: robot tự dựng nến 45' từ M15 theo giờ UTC; quy chiếu BTC 4 giờ, vàng 3 giờ, ETH không lọc; cổ phiếu/chỉ số chỉ MUA), giống chỉ báo TradingView.
 3. Kéo **secPhan** từ Navigator thả vào biểu đồ. Ở tab **Common** tích **Allow Algo Trading**. Ở tab **Inputs**:
-   - **Rủi ro mỗi lệnh**: mặc định 1% vốn hiện có (khuyên 1%, không quá 1,5%). Robot tự đọc vốn để tính khối lượng theo khoảng SL.
-   - **Tối đa số lệnh mở**: mặc định 12 trên mọi mã. Mọi biểu đồ phải dùng cùng **Mã nhận diện** để robot đếm chung.
-   - **Lô nhỏ nhất rủi ro quá … lần**: mặc định 2. Vốn nhỏ (vd vàng 0,01 lot khi vốn 1.000 USD rủi ro ~5%) thì robot bỏ lệnh và báo.
-   - **Lỗ trong ngày**: mặc định 3%. Chạm mức này thì robot không vào lệnh mới tới hôm sau (lệnh đang mở vẫn chạy theo SL và Supertrend).
+   - **Tổng rủi ro của rổ**: mặc định 3% vốn hiện có, chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh (một mã có lệnh thì dùng cả 3%). Khi số mã có lệnh đổi, robot tự đóng bớt hoặc thêm lệnh cùng SL cho đúng phần.
+   - **Mã nhận diện**: giữ giống nhau trên mọi biểu đồ để chia vốn chung.
+   - **Lô nhỏ nhất rủi ro quá … lần**: mặc định 2. Vốn nhỏ thì robot bỏ lệnh và báo.
+   - Không giới hạn lỗ ngày. Robot báo về điện thoại khi vốn dưới 50% vốn gốc hoặc tụt 50% từ đỉnh (vẫn chạy tiếp), báo "secPhan ✓" mỗi giờ, báo tín hiệu ngược quy chiếu để vào tay.
    - **Cho phép đặt lệnh**: tắt để robot chỉ báo tín hiệu.
 4. Bấm **OK**, rồi bật nút **Algo Trading** trên thanh công cụ (nút xanh).
 5. Góc trái trên biểu đồ hiện trạng thái robot. Mở tab **Experts** ở cửa sổ Toolbox để xem nhật ký. Bật thông báo về điện thoại: **Tools → Options → Notifications**, nhập MetaQuotes ID của app MT5 trên điện thoại.
@@ -61,8 +63,10 @@ Tải tệp `.ex5` mới, chép đè vào **MQL5 → Experts**, gỡ robot khỏ
 |---|---|
 | `tradingview/secPhan.pine` | Chỉ báo secPhan (Pine Script v6) đang chạy trên TradingView |
 | `mt5/secPhan.mq5` | Robot secPhan cho MT5 (MQL5), dùng chung logic với bản TradingView |
+| `docs/HUONG-DAN.md` | Hướng dẫn cài đặt và sử dụng chi tiết |
 | `docs/LOGIC.md` | Đặc tả logic giao dịch chung, là "nguồn gốc" cho cả hai bản |
 | `docs/` | Lịch sử phiên bản, danh sách chờ, kết quả nghiên cứu |
+| `kiem-thu/` | Mã kiểm thử Python (dữ liệu lấy từ kho công khai) |
 
 ## Quy tắc đồng bộ TradingView ↔ MT5
 - Sửa **hiển thị** (nhãn, màu, bảng): chỉ sửa `tradingview/`, ghi `[hiển thị]` trong tên commit.

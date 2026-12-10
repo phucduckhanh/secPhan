@@ -2,9 +2,9 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.1.1 (10/12/2026: TradingView chạy logic v3.x "lướt trong phiên". Robot MT5 vẫn là v2.4.0 (logic v2.x) tới khi người dùng yêu cầu làm robot. Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.2.0 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
 
-## Logic v3.x (TradingView): lướt trong phiên, chuẩn chung mọi thị trường
+## Logic v3.x (TradingView + MT5): lướt trong phiên, chuẩn chung mọi thị trường
 
 Căn cứ: kiểm thử s24–s30 (kiem-thu/2026-12): vàng m15 2020–11/2026, BTC m15 2018–12/2026, 17 cổ phiếu Mỹ nến ngày, 30 cổ phiếu VN nến ngày 2010–2026, 26 cổ phiếu VN nến 1 phút 2026; có phí.
 
@@ -17,12 +17,29 @@ Căn cứ: kiểm thử s24–s30 (kiem-thu/2026-12): vàng m15 2020–11/2026, 
    - Crypto: lướt hệ số 2, SL 2 ATR; ngày hệ số 2,5, SL 2 ATR.
    - Cổ phiếu Mỹ, chỉ số: lướt hệ số 3, SL 2 ATR; ngày hệ số 3,5, SL 2 ATR.
    - Cổ phiếu VN: lướt hệ số 3, SL 2 ATR (BÁN = bán hàng có sẵn hoặc tài khoản thứ hai rồi mua lại); ngày hệ số 3, SL 2 ATR.
-6. Chiều lệnh "Tự động": hai chiều (MUA và BÁN) mọi dòng mã, kể cả cổ phiếu VN nến ngày (từ v3.1.0). Nhãn, bảng chỉ ghi MUA / BÁN. Tùy chọn "Chỉ vào lệnh khi vol > MA20 vol" (mặc định tắt; kiểm thử s35: lọc làm tổng lời giảm).
-7. Giờ vào lệnh (mặc định tắt): chỉ vào lệnh mới khi giờ Việt Nam lúc nến lướt đóng nằm trong [Từ, Đến); Từ > Đến là qua đêm. Lệnh đang chạy không bị đóng theo giờ.
+6. Chiều lệnh "Tự động": cổ phiếu Mỹ và chỉ số CHỈ MUA (từ v3.2.0); mã khác hai chiều (MUA và BÁN), kể cả cổ phiếu VN nến ngày. Nhãn, bảng chỉ ghi MUA / BÁN. Tùy chọn "Chỉ vào lệnh khi vol > MA20 vol" (mặc định tắt; kiểm thử s35: lọc làm tổng lời giảm).
+7. Giờ giao dịch (từ v3.2.0 chỉ ghi chú, không lọc lệnh; bỏ ô "Chỉ vào lệnh trong giờ"): trạng thái nghỉ / không mạnh / mạnh / mạnh nhất theo giờ VN. Vàng, ngoại tệ: nghỉ 17:00 thứ Sáu – 18:00 Chủ nhật và 17:00–18:00 mỗi ngày giờ New York; mạnh 14:00–02:00, mạnh nhất 19:00–23:00. Crypto 24/7, mạnh/mạnh nhất như vàng. CP Mỹ 9:30–16:00 New York, mạnh nhất 30 phút đầu/cuối, mạnh 30 phút kế. CP VN 9:00–11:30, 13:00–14:45 (HNX/UPCOM 15:00), mạnh nhất 9:00–9:15 và 14:30–15:00.
 8. SL bảo hiểm `giá vào ∓ SL × ATR(14)` khung lướt; thoát khi Supertrend khung lướt đổi chiều ngược lệnh hoặc chạm SL; TP1–TP3 (1R/2R/3R) chỉ tham khảo. Cùng nến có tín hiệu ngược thì vào lệnh mới. Một lệnh mỗi lúc. Khối lượng như mục 7 và 13–16 bên dưới.
 9. Hiển thị: bảng thông tin (Khuyên dùng theo dòng mã, ✓ khi khung lướt và quy chiếu THỰC TẾ đúng khuyến nghị, lệch thì cam và ghi cần đổi gì; dòng Vol = vol nến khung lướt so với MA20; hướng quy chiếu, khung lướt, ngày tham khảo; lệnh, thống kê, cỡ lệnh, tham số; cảnh báo khung 15'). Bảng hướng dẫn (mặc định tắt, dưới phải, cùng cỡ chữ; cùng vị trí với bảng thông tin thì nối ngay bên dưới): 5 dòng mã, khung 15', giờ nên giao dịch, cách đọc, quản lý vốn, cảnh báo. Nhãn vào lệnh đặt ngoài SL (nhãn gần nhau cùng phía thì đẩy xa thêm), nhãn đóng ngoài đỉnh/đáy của cả lệnh (đảo chiều cùng nến thì sang phía bên kia), không còn nhãn TP chạm từng nến; vạch mờ chấm ở ranh giới SL / vào / TP1–TP3; cột nhãn khuyến nghị cách nến hiện tại 18 nến, mũi tên ngang chỉ đúng mức giá.
 
-Kết quả kiểm thử (tài khoản 1%/lệnh): vàng 45' QC 3h +15,6%/năm sụt 22%; BTC 45' QC 4h +33%/năm sụt 27%; vàng + BTC +44–50%/năm sụt 30–37% (2020–26). Khung 15' +24%/năm sụt 73%. CP VN ngày chỉ MUA +26,7%/năm sụt 32% (2012–26). Đóng hết cuối phiên làm mất gần hết lời nên không đóng.
+### Bổ sung v3.2.0 (bộ TradingView + robot MT5)
+Căn cứ: kiểm thử s53–s62 (kiem-thu/2026-12), cộng R từng lệnh sau phí, BTC/ETH/vàng 2020–11/2026, trung bình các mốc nến 45' lệch 0/15/30 phút.
+
+17. ETH: quy chiếu "Tự động" = KHÔNG lọc (s56/s59: +193R so với +159R khi lọc 4 giờ). BTC giữ quy chiếu 4 giờ, vàng 3 giờ. Ô quy chiếu thêm lựa chọn "Không lọc".
+18. Cổ phiếu Mỹ, chỉ số: chiều "Tự động" = chỉ MUA (s54: hai chiều −110R, chỉ MUA +437R). Cổ phiếu VN hai chiều. Không lọc tuần/tháng (s54: mọi bộ lọc tuần/tháng đều giảm lời).
+19. Giữ cả lệnh tới khi Supertrend đổi chiều hoặc chạm SL; TP1–TP3 chỉ tham khảo (s60: chốt từng phần giảm lời, năm tệ âm sâu). Không nhồi lệnh, mỗi mã một lệnh (s61: nhồi 1 lần sụt vốn 70%).
+20. Quản lý vốn: tổng rủi ro 3% vốn HIỆN CÓ cho cả rổ, chia theo tỷ trọng BTC 50 / ETH 30 / vàng 20 (mã khác 20) cho các mã ĐANG có lệnh: % rủi ro mã X = 3% × w(X) / tổng w các mã đang có lệnh (kể cả X). Chỉ một mã có lệnh thì mã đó dùng cả 3%. KHÔNG giới hạn lỗ ngày. s53: tổng 3% +111%/năm, sụt vốn 52% (1% +39%/20%, 2% +78%/37%, 4% +131%/65%). TradingView: ô Rủi ro mặc định 3%.
+21. Tín hiệu ngược quy chiếu (Supertrend khung lướt đổi chiều nhưng quy chiếu ngược): KHÔNG vào lệnh ở tài khoản chính. TradingView vẽ mũi tên rỗng tím nhạt "△ MUA / ▽ BÁN ngược QC" kèm giá và SL, gửi thông báo "secPhan [ngược QC, vào tay]", theo dõi như lệnh ảo (thoát khi đổi chiều hoặc chạm SL) và thống kê ở dòng "Ngược QC (ảo)". Robot chỉ gửi thông báo. s55: lệnh ngược QC 2020–26 BTC −119R, ETH +50R, vàng −60R, nên chỉ để vào tay bằng tài khoản khác nếu muốn.
+22. Bảng "Gọn" (mặc định, cho điện thoại): tiêu đề, Hướng (quy chiếu + khung lướt), Lệnh (giá vào · SL · TP1 hoặc chờ), Giờ (trạng thái giờ giao dịch), Tổng (R sau phí · % thắng · số lệnh). "Đầy đủ" như v3.1 thêm dòng Giờ giao dịch và Ngược QC.
+
+### Robot MT5 v3.2.0
+23. Nến khung lướt dựng từ nến M15 của sàn, gộp theo mốc UTC (giây UTC chia hết cho độ dài khung, tức mốc đầu ngày UTC vì 15/30/45/60/90/180/240 phút đều chia hết 1440), giống dữ liệu kiểm thử. Giờ máy chủ → UTC: "Tự nhận" = nếu máy chủ đang GMT+2 hoặc +3 thì theo giờ hè Mỹ (GMT+3 từ Chủ nhật thứ hai tháng 3 tới Chủ nhật đầu tháng 11, còn lại GMT+2) như Pepperstone; khác thì cố định bằng độ lệch hiện tại. Nến quy chiếu dựng cùng cách. Lưu ý: nến 45' PEPPERSTONE trên TradingView có thể đổi mốc sau các khoảng mất dữ liệu nên vài tín hiệu khác robot (giá gần trùng; s58: BTC rất nhạy mốc nến, ETH và vàng ổn định).
+24. Quy chiếu = hướng Supertrend(10,3) của nến quy chiếu ĐÃ ĐÓNG ngay trước nến quy chiếu chứa giờ MỞ nến lướt (như `d[1]` của TradingView). Chế độ, khung lướt, quy chiếu, tham số, chiều lệnh "Tự động" như TradingView (theo khung biểu đồ gắn robot: 15'/30'/1 giờ thì lướt đúng khung đó, khung khác lướt 45'; biểu đồ Ngày trở lên thì nến ngày).
+25. Vào lệnh thị trường ngay khi nến lướt đóng (nến M15 đầu tiên của nến mới xuất hiện), SL = giá khớp ∓ SL × ATR(14) khung lướt, đặt sẵn trên sàn. Thoát khi Supertrend khung lướt đổi chiều (đóng thị trường) hoặc chạm SL; cùng nến có tín hiệu ngược đúng quy chiếu thì vào lệnh mới. Lệnh bị đóng tay thì chờ tín hiệu kế tiếp.
+26. Chia lại vốn (mặc định bật): mỗi phút, nếu rủi ro lệnh đang mở (khối lượng × khoảng giá vào–SL) lệch quá 25% so với mức chia hiện tại (số mã có lệnh đổi, hoặc vốn đổi nhiều) thì đóng bớt một phần, hoặc mở thêm lệnh cùng chiều cùng SL (rủi ro phần thêm tính từ giá hiện tại tới SL). Lô nhỏ nhất vượt mức quá 2 lần thì bỏ lệnh; kiểm spread (≤ 0,25 ATR) và ký quỹ (≤ 50% vốn).
+27. Thông báo (MT5 → app điện thoại, gửi một lần từ một biểu đồ nhờ GlobalVariable): vốn dưới 50% vốn gốc (vốn lúc bật robot lần đầu hoặc nhập tay) và vốn tụt 50% từ đỉnh, báo mỗi lần chạm, robot vẫn chạy; mỗi giờ "secPhan ✓ HH:00 · vốn … · N mã có lệnh (…)" theo giờ Việt Nam; tín hiệu ngược quy chiếu; vào/đóng lệnh. Kiểm thử s62: dịch nguyên logic robot sang Python, trùng 100% giờ vào lệnh với mô phỏng v3.2 (BTC 1471/1471, ETH 3142/3142, vàng 503/503 lệnh, 2020–11/2026).
+
+Kết quả kiểm thử v3.0 (tài khoản 1%/lệnh): vàng 45' QC 3h +15,6%/năm sụt 22%; BTC 45' QC 4h +33%/năm sụt 27%; vàng + BTC +44–50%/năm sụt 30–37% (2020–26). Khung 15' +24%/năm sụt 73%. CP VN ngày chỉ MUA +26,7%/năm sụt 32% (2012–26). Đóng hết cuối phiên làm mất gần hết lời nên không đóng.
 
 ## Logic v2.x (TradingView)
 
