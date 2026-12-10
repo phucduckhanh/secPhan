@@ -166,6 +166,7 @@ f_hrState(int t) =>
     st
 hrsName(int st) => st == 3 ? "mạnh nhất" : st == 2 ? "mạnh" : st == 1 ? "không mạnh" : "nghỉ"
 hrsTxt = cls == 3 ? "9:00–11:30, 13:00–14:45 (HNX/UPCOM tới 15:00) · mạnh nhất 9:00–9:15 và 14:30–15:00" : cls == 2 ? "21:30–04:00 (giờ hè Mỹ 20:30–03:00) · mạnh nhất 30 phút đầu và cuối phiên" : cls == 1 ? "24/7 · mạnh 14:00–02:00 · mạnh nhất 19:00–23:00" : "24/5 · mạnh 14:00–02:00 (London + New York) · mạnh nhất 19:00–23:00 · tin Mỹ 19:30/20:30"
+hrsShort = cls == 3 ? "mạnh nhất 9:00–9:15, 14:30–15:00" : cls == 2 ? "mạnh nhất 30' đầu, cuối phiên" : "mạnh nhất 19:00–23:00"
 cHrs = array.from(color.rgb(120, 123, 134), color.rgb(158, 158, 158), color.rgb(255, 152, 0), color.rgb(230, 81, 0))
 
 // ============================================================
@@ -492,7 +493,8 @@ if barstate.islast
             string lTxt = isHigher ? "mở khung " + f_tfName(decTf) + " để xem" : dir == 0 ? "Chờ tín hiệu" + (vDir != 0 ? " · đang có lệnh ngược QC " + (vDir == 1 ? "MUA" : "BÁN") : "") : (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · SL " + fmtP(sl) + " · TP1 " + fmtP(entry + dir * risk)
             f_kv(tb, 2, "Lệnh", lTxt, dir == 1 ? cBuyLb : dir == -1 ? cSellLb : cText, na)
             int hsG = f_hrState(timenow)
-            f_kv(tb, 3, "Giờ", "▶ " + hrsName(hsG) + " · " + hrsTxt, hsG >= 2 ? array.get(cHrs, hsG) : cMuted, cRowA)
+            f_kv(tb, 3, "Giờ", "▶ " + hrsName(hsG) + " · " + hrsShort, hsG >= 2 ? array.get(cHrs, hsG) : cMuted, cRowA)
+            table.cell_set_tooltip(tb, 1, 3, "Giờ Việt Nam: " + hrsTxt + ". Chỉ ghi chú, không lọc lệnh.")
             f_kv(tb, 4, "Tổng", nT == 0 ? "chưa có lệnh đóng" : fmtR(sumN) + " sau phí · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · " + str.tostring(nT) + " lệnh", sumN >= 0 ? cWin : cSellLb, na)
             r := 5
         else
