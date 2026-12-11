@@ -1,6 +1,6 @@
 # Robot secPhan cho MT5 (v3.4.1)
 
-`secPhan.mq5` là Expert Advisor chạy đúng logic v3.x trong `docs/LOGIC.md`, cùng số phiên bản với chỉ báo TradingView. Hướng dẫn cài đặt và từng ô cài đặt: [docs/HUONG-DAN.md](../docs/HUONG-DAN.md) mục 5–8.
+`robPhan.mq5` là Expert Advisor chạy đúng logic v3.x trong `docs/LOGIC.md`, cùng số phiên bản với chỉ báo TradingView. Hướng dẫn cài đặt và từng ô cài đặt: [docs/HUONG-DAN.md](../docs/HUONG-DAN.md) mục 5–8.
 
 Tóm tắt:
 - Lướt trong phiên: nến 45' dựng từ M15 của sàn theo mốc giờ UTC, Supertrend(10, hệ số theo dòng mã), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc). Cổ phiếu, chỉ số: nến ngày, chỉ MUA. Khung biểu đồ nào cũng được.

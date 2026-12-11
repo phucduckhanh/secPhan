@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v3.4.1 - robot MT5                                        |
+//| robPhan v1.0.0 - robot MT5 (logic tín hiệu theo secPhan)                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
-//| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo secPhan TradingView.|
+//| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo robPhan TradingView.|
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "3.5.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "3.50"
+#define ROBPHAN_VER "1.0.0"   // số phiên bản robPhan (độc lập với secPhan)
+#property version   "1.00"
 #property description "Lướt trong phiên: Supertrend khung 45' (dựng từ nến M15 theo giờ UTC), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc)."
 #property description "Thoát khi Supertrend đổi chiều hoặc chạm SL. Tổng rủi ro 3% vốn hiện có chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh. Không giới hạn lỗ ngày."
 
@@ -80,7 +80,7 @@ input bool   InpCtrNotify = true;  // Báo tín hiệu ngược quy chiếu (đ�
 input group "5. Khác"
 input long   InpMagic   = 289002;  // Mã nhận diện lệnh (giống nhau trên mọi biểu đồ để chia vốn chung)
 input bool   InpTrade   = true;    // Cho phép đặt lệnh (tắt = chỉ báo tín hiệu)
-input bool   InpJournal = true;    // Ghi nhật ký lệnh (MQL5/Files chung: secPhan-nhatky-<tài khoản>.csv) để đối chiếu với TradingView
+input bool   InpJournal = true;    // Ghi nhật ký lệnh (MQL5/Files chung: robPhan-nhatky-<tài khoản>.csv) để đối chiếu với TradingView
 
 //--- tham số thực dùng
 ENUM_ASSET gAsset;
@@ -363,13 +363,13 @@ string Px(double p) { return DoubleToString(p, _Digits); }
 void Journal(string ev, string detail)
 {
    if(!InpJournal || MQLInfoInteger(MQL_TESTER)) return;
-   string fn = "secPhan-nhatky-" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ".csv";
+   string fn = "robPhan-nhatky-" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ".csv";
    bool isNew = !FileIsExist(fn, FILE_COMMON);
    int h = FileOpen(fn, FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_COMMON | FILE_SHARE_READ | FILE_SHARE_WRITE, ';');
    if(h == INVALID_HANDLE) return;
    FileSeek(h, 0, SEEK_END);
    if(isNew) FileWrite(h, "gio_UTC", "ma", "su_kien", "chi_tiet", "phien_ban");
-   FileWrite(h, TimeToString(TimeGMT(), TIME_DATE | TIME_SECONDS), _Symbol, ev, detail, SECPHAN_VER);
+   FileWrite(h, TimeToString(TimeGMT(), TIME_DATE | TIME_SECONDS), _Symbol, ev, detail, ROBPHAN_VER);
    FileClose(h);
 }
 // Lệnh gửi đi đã thực hiện chưa (không chỉ dựa vào true/false của CTrade)
@@ -392,27 +392,27 @@ bool MarginOk(int d, double lot, double px)
 bool OpenTrade(int d, double atr, double sigPx = 0)
 {
    string side = d == 1 ? "MUA" : "BÁN";
-   if(!InpTrade) { Say("secPhan " + _Symbol + ": " + side + " (chỉ báo, không đặt lệnh)"); return false; }
+   if(!InpTrade) { Say("robPhan " + _Symbol + ": " + side + " (chỉ báo, không đặt lệnh)"); return false; }
    double spread = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   if(InpMaxSpreadAtr > 0 && spread > InpMaxSpreadAtr * atr) { Say("secPhan " + _Symbol + ": bỏ " + side + " vì spread lớn " + Px(spread)); Journal("BO_SPREAD", side + " spread " + Px(spread)); return false; }
+   if(InpMaxSpreadAtr > 0 && spread > InpMaxSpreadAtr * atr) { Say("robPhan " + _Symbol + ": bỏ " + side + " vì spread lớn " + Px(spread)); Journal("BO_SPREAD", side + " spread " + Px(spread)); return false; }
    // trần cứng: không vượt tổng rủi ro dù các mã khác chưa kịp chia lại
    double riskPx = gSlX * atr, pct = MathMin(SharePct(), FreePct());
-   if(pct <= 0) { Say("secPhan " + _Symbol + ": bỏ " + side + " vì các mã khác đã dùng hết tổng rủi ro " + DoubleToString(InpTotalRisk, 1) + "%"); return false; }
+   if(pct <= 0) { Say("robPhan " + _Symbol + ": bỏ " + side + " vì các mã khác đã dùng hết tổng rủi ro " + DoubleToString(InpTotalRisk, 1) + "%"); return false; }
    int st; double rm;
    double lot = CalcLot(riskPx, pct, st, rm);
-   if(st == 2) { Say("secPhan " + _Symbol + ": bỏ " + side + ", lô nhỏ nhất rủi ro " + DoubleToString(rm, 2) + " quá " + DoubleToString(InpMinLotX, 1) + " lần mức"); return false; }
+   if(st == 2) { Say("robPhan " + _Symbol + ": bỏ " + side + ", lô nhỏ nhất rủi ro " + DoubleToString(rm, 2) + " quá " + DoubleToString(InpMinLotX, 1) + " lần mức"); return false; }
    double px = d == 1 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   if(!MarginOk(d, lot, px)) { Say("secPhan " + _Symbol + ": bỏ " + side + " vì không đủ ký quỹ"); return false; }
+   if(!MarginOk(d, lot, px)) { Say("robPhan " + _Symbol + ": bỏ " + side + " vì không đủ ký quỹ"); return false; }
    double sl = NormalizeDouble(px - d * riskPx, _Digits);
-   string cmt = "secPhan " + SECPHAN_VER;
+   string cmt = "robPhan " + ROBPHAN_VER;
    bool ok = d == 1 ? trade.Buy(lot, _Symbol, 0, sl, 0, cmt) : trade.Sell(lot, _Symbol, 0, sl, 0, cmt);
-   if(!ok || !TradeDone()) { Say("secPhan " + _Symbol + ": lỗi đặt lệnh " + IntegerToString(trade.ResultRetcode()) + " " + trade.ResultRetcodeDescription()); Journal("LOI_VAO", side + " retcode " + IntegerToString(trade.ResultRetcode())); return false; }
+   if(!ok || !TradeDone()) { Say("robPhan " + _Symbol + ": lỗi đặt lệnh " + IntegerToString(trade.ResultRetcode()) + " " + trade.ResultRetcodeDescription()); Journal("LOI_VAO", side + " retcode " + IntegerToString(trade.ResultRetcode())); return false; }
    double fill = trade.ResultPrice() > 0 ? trade.ResultPrice() : px;
    Journal("VAO", side + " lot " + DoubleToString(trade.ResultVolume() > 0 ? trade.ResultVolume() : lot, 2) + " gia_tin_hieu " + Px(sigPx) + " gia_gui " + Px(px) + " gia_khop " + Px(fill) +
            " truot " + Px((fill - px) * d) + " spread " + Px(spread) + " SL " + Px(sl) + " rui_ro_% " + DoubleToString(100 * rm / AccountInfoDouble(ACCOUNT_EQUITY), 2));
    GVSet("entry", fill); GVSet("risk", riskPx);
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
-   Say("secPhan " + _Symbol + ": " + side + " " + DoubleToString(lot, 2) + " lot " + Px(fill) + " · SL " + Px(sl) +
+   Say("robPhan " + _Symbol + ": " + side + " " + DoubleToString(lot, 2) + " lot " + Px(fill) + " · SL " + Px(sl) +
        " · rủi ro " + DoubleToString(100 * rm / eq, 1) + "%" + (st == 1 ? " (lô nhỏ nhất)" : ""));
    return true;
 }
@@ -426,7 +426,7 @@ bool CloseGroup(string why)
       if(tk == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
       profit += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
       px = PositionGetDouble(POSITION_PRICE_CURRENT); d = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1;
-      if(!trade.PositionClose(tk) || !TradeDone()) Say("secPhan " + _Symbol + ": lỗi đóng lệnh " + IntegerToString(trade.ResultRetcode()) + " " + trade.ResultRetcodeDescription() + " (thử lại mỗi phút)");
+      if(!trade.PositionClose(tk) || !TradeDone()) Say("robPhan " + _Symbol + ": lỗi đóng lệnh " + IntegerToString(trade.ResultRetcode()) + " " + trade.ResultRetcodeDescription() + " (thử lại mỗi phút)");
       any = true;
    }
    if(!any) { gPendClose = false; return true; }
@@ -435,7 +435,7 @@ bool CloseGroup(string why)
    gPendClose = !flat; gPendWhy = why;
    if(!flat) { Journal("LOI_DONG", why); return false; }
    double r = risk > 0 ? (px - entry) * d / risk : 0;
-   Say("secPhan " + _Symbol + ": đóng " + (r >= 0 ? "+" : "") + DoubleToString(r, 2) + "R (" + DoubleToString(profit, 2) + ") · " + why);
+   Say("robPhan " + _Symbol + ": đóng " + (r >= 0 ? "+" : "") + DoubleToString(r, 2) + "R (" + DoubleToString(profit, 2) + ") · " + why);
    return true;
 }
 
@@ -468,7 +468,7 @@ void Rebalance()
          if(ok && TradeDone()) cut -= c;
       }
       double v2, s2, c2; GroupInfo(_Symbol, v2, s2, c2);
-      Say("secPhan " + _Symbol + ": chia lại vốn, giảm còn " + DoubleToString(v2, 2) + " lot (rủi ro " + DoubleToString(100 * c2 / AccountInfoDouble(ACCOUNT_EQUITY), 1) + "%)", false);
+      Say("robPhan " + _Symbol + ": chia lại vốn, giảm còn " + DoubleToString(v2, 2) + " lot (rủi ro " + DoubleToString(100 * c2 / AccountInfoDouble(ACCOUNT_EQUITY), 1) + "%)", false);
    }
    else
    {
@@ -490,9 +490,9 @@ void Rebalance()
       double add = RoundLot(room / per);
       add = MathMin(add, RoundLot(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX) - vol));
       if(add < vmin || !MarginOk(d, add, px)) return;
-      string cmt = "secPhan " + SECPHAN_VER + " +";
+      string cmt = "robPhan " + ROBPHAN_VER + " +";
       bool ok = d == 1 ? trade.Buy(add, _Symbol, 0, sl, 0, cmt) : trade.Sell(add, _Symbol, 0, sl, 0, cmt);
-      if(ok && TradeDone()) { Say("secPhan " + _Symbol + ": chia lại vốn, thêm " + DoubleToString(add, 2) + " lot cùng SL " + Px(sl), false); Journal("THEM", DoubleToString(add, 2) + " lot gia " + Px(trade.ResultPrice()) + " SL " + Px(sl)); }
+      if(ok && TradeDone()) { Say("robPhan " + _Symbol + ": chia lại vốn, thêm " + DoubleToString(add, 2) + " lot cùng SL " + Px(sl), false); Journal("THEM", DoubleToString(add, 2) + " lot gia " + Px(trade.ResultPrice()) + " SL " + Px(sl)); }
    }
 }
 
@@ -514,7 +514,7 @@ int RefDirAt(const MqlRates &m[], int nm, datetime decOpenUtc)
 }
 void OnDecisionBar(const MqlRates &b[], int n, const MqlRates &m[], int nm)
 {
-   if(n < 60) { Print("secPhan: chưa đủ nến ", MinName(gLowMin)); return; }
+   if(n < 60) { Print("robPhan: chưa đủ nến ", MinName(gLowMin)); return; }
    int sd[]; double sline[]; CalcSupertrend(b, n, gFac, InpStLen, sd, sline);
    double atr[]; CalcAtr(b, n, 14, atr);
    int k = n - 1;
@@ -534,12 +534,12 @@ void OnDecisionBar(const MqlRates &b[], int n, const MqlRates &m[], int nm)
    if(flipUp && gSide != -1)
    {
       if(refBuy) { if(pos == 0) OpenTrade(1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = 1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("secPhan [ngược quy chiếu, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
+      else if(InpCtrNotify) Say("robPhan [ngược quy chiếu, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
    }
    if(flipDn && gSide != 1)
    {
       if(refSell) { if(pos == 0) OpenTrade(-1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = -1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("secPhan [ngược quy chiếu, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
+      else if(InpCtrNotify) Say("robPhan [ngược quy chiếu, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
    }
 }
 
@@ -558,14 +558,14 @@ void AccountWatch()
    bool low = InpAlertLowPct > 0 && eq < start * InpAlertLowPct / 100;
    double fl = GAGet("fLow", 0);
    if(low && fl == 0 && GlobalVariableSetOnCondition(gva + "fLow", 1, 0))
-      Say("secPhan ⚠ vốn " + DoubleToString(eq, 0) + " dưới " + DoubleToString(InpAlertLowPct, 0) + "% vốn gốc " + DoubleToString(start, 0) + ". Robot vẫn chạy.");
+      Say("robPhan ⚠ vốn " + DoubleToString(eq, 0) + " dưới " + DoubleToString(InpAlertLowPct, 0) + "% vốn gốc " + DoubleToString(start, 0) + ". Robot vẫn chạy.");
    if(!low && fl == 1 && eq > start * (InpAlertLowPct + 5) / 100) GASet("fLow", 0);
    // tụt X% từ đỉnh
    double dd = 100 * (peak - eq) / peak;
    bool ddHit = InpAlertDdPct > 0 && dd >= InpAlertDdPct;
    double fd = GAGet("fDd", 0);
    if(ddHit && fd == 0 && GlobalVariableSetOnCondition(gva + "fDd", 1, 0))
-      Say("secPhan ⚠ vốn " + DoubleToString(eq, 0) + " tụt " + DoubleToString(dd, 0) + "% từ đỉnh " + DoubleToString(peak, 0) + ". Robot vẫn chạy.");
+      Say("robPhan ⚠ vốn " + DoubleToString(eq, 0) + " tụt " + DoubleToString(dd, 0) + "% từ đỉnh " + DoubleToString(peak, 0) + ". Robot vẫn chạy.");
    if(!ddHit && fd == 1 && dd < InpAlertDdPct - 5) GASet("fDd", 0);
    // báo đang chạy mỗi giờ (giờ Việt Nam)
    if(InpHeartbeat)
@@ -578,7 +578,7 @@ void AccountWatch()
          {
             double w; string l; int ns = OpenSymbols("", w, l);
             MqlDateTime vn; TimeToStruct(TimeGMT() + 7 * 3600, vn);
-            Say("secPhan ✓ " + StringFormat("%02d:00", vn.hour) + " · vốn " + DoubleToString(eq, 0) + " · " + IntegerToString(ns) + " mã có lệnh" + (ns > 0 ? " (" + l + ")" : ""));
+            Say("robPhan ✓ " + StringFormat("%02d:00", vn.hour) + " · vốn " + DoubleToString(eq, 0) + " · " + IntegerToString(ns) + " mã có lệnh" + (ns > 0 ? " (" + l + ")" : ""));
          }
       }
    }
@@ -588,7 +588,7 @@ void ShowStatus()
 {
    double vol, sl, cur; int pos = GroupInfo(_Symbol, vol, sl, cur);
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
-   string s = "secPhan v" + SECPHAN_VER + " · © @phucduckhanh\n" +
+   string s = "robPhan v" + ROBPHAN_VER + " · © @phucduckhanh\n" +
               AssetName(gAsset) + " · " + (gIntra ? "lướt " + MinName(gLowMin) + (gUseRef ? " · quy chiếu " + MinName(gRefMin) : " · không lọc quy chiếu") : "nến ngày") +
               " · ST " + IntegerToString(InpStLen) + "/" + DoubleToString(gFac, 1) + " · SL " + DoubleToString(gSlX, 1) + " ATR" + (gSide == 1 ? " · chỉ MUA" : gSide == -1 ? " · chỉ BÁN" : "") + "\n" +
               "Rủi ro mã này " + DoubleToString(SharePct(), 2) + "% (tổng " + DoubleToString(InpTotalRisk, 1) + "%)" + (InpTrade ? "" : " · CHỈ BÁO") + "\n" +
@@ -602,12 +602,12 @@ int OnInit()
    SetParams();
    // khoá trạng thái gắn số tài khoản: đổi tài khoản trên cùng MT5 không dùng chung vốn gốc/đỉnh vốn
    string acc = IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN));
-   gvp = "secPhan_" + acc + "_" + _Symbol + "_" + IntegerToString(InpMagic) + "_";
-   gva = "secPhan_acc_" + acc + "_" + IntegerToString(InpMagic) + "_";
+   gvp = "robPhan_" + acc + "_" + _Symbol + "_" + IntegerToString(InpMagic) + "_";
+   gva = "robPhan_acc_" + acc + "_" + IntegerToString(InpMagic) + "_";
    // robot gom nhiều lệnh/mã và đóng bớt từng phần: chỉ hỗ trợ tài khoản hedging (Pepperstone MT5 mặc định là hedging)
    if(InpTrade && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
    {
-      Say("secPhan: tài khoản này không phải kiểu hedging, robot không chạy. Dùng tài khoản MT5 hedging hoặc tắt \"Cho phép đặt lệnh\".");
+      Say("robPhan: tài khoản này không phải kiểu hedging, robot không chạy. Dùng tài khoản MT5 hedging hoặc tắt \"Cho phép đặt lệnh\".");
       return INIT_FAILED;
    }
    GAEnsure("hb"); GAEnsure("fLow"); GAEnsure("fDd");
@@ -615,7 +615,7 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(50);
    lastM15 = 0; lastDecKey = 0;
-   Print("secPhan v", SECPHAN_VER, " ", _Symbol, " ", AssetName(gAsset), gIntra ? " lướt " + MinName(gLowMin) : " nến ngày",
+   Print("robPhan v", ROBPHAN_VER, " ", _Symbol, " ", AssetName(gAsset), gIntra ? " lướt " + MinName(gLowMin) : " nến ngày",
          gUseRef ? " quy chiếu " + MinName(gRefMin) : " không lọc quy chiếu", " hệ số ", gFac, " SL ", gSlX, " ATR, giờ máy chủ ",
          gTzNy ? "GMT+2/+3 (giờ hè Mỹ)" : "GMT" + (gTzFixed >= 0 ? "+" : "") + DoubleToString(gTzFixed / 3600.0, 2));
    EventSetTimer(15);
