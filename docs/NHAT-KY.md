@@ -43,6 +43,8 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Ghi nhận 11/12 17:16:** "Tạm thời với cổ phiếu VN, mình làm secPhan sau khi chốt đủ rồi" — hiểu là: tạm thời làm việc với cổ phiếu VN; chỉ xây secPhan khi đã chốt đủ mọi điểm (mục 97).
 
+**Mục 99 (11/12 17:29):** GIỮ tất cả bản secPhan cũ để đối chiếu (Release, tag v1.0.0–v3.5.0, file pine/ex5); bản 3.5.0 để nguyên. Bỏ ý xoá Release/tag cũ ở mục 77. Bản mới 1.0.0 cần tên tag riêng để không trùng tag v1.0.0 cũ.
+
 **Việc tiếp theo (chờ "làm")**: nghiên cứu trên dữ liệu VN → báo cáo Claude Doc → xây 1.0.0 → kiểm tra mục 80.
 
 ## Phần 2. Bảng ghi chú (mục 1–96)
@@ -11145,3 +11147,19 @@ làm
 **17:23 · Claude**
 
 Đã làm mục 98: đồng bộ dữ liệu VN mới nhất (tới phiên 11/12, có thêm nn/ và nhat-ky.txt) vào du-lieu-vn/ trên GitHub (commit 6a79557). Đặt lịch mới "Thu dữ liệu VN cuối phiên" (trig_01JcithTNcN9tBNGVXSwpGS6, 15:10 T2–T6, môi trường secPhan (dữ liệu VN)): chạy thu_vn.py rồi commit + push du-lieu-vn/ lên main. Lịch cũ trig_01QGCxHuQ6offiua56JVkKNd đã tắt (không sửa được nội dung). Lần chạy đầu: thứ Hai 14/12 15:10.
+
+**17:28 · Socola**
+
+Làm
+
+**17:29 · Claude**
+
+Bắt đầu phần nghiên cứu. Mạng phiên này chặn nguồn VN nên đặt một phiên chạy một lần trong môi trường "secPhan (dữ liệu VN)" để chạy scripts/tai_ngay.py (nến ngày 26 mã + VNINDEX, VN30, VN30F1M từ 2010, lưu du-lieu-vn/ngay/, đẩy GitHub).
+
+**17:29 · Socola**
+
+Nhớ giữ lại các secPhan để sau này cần có cái đối chiếu, sản  3.5.0 cứ để
+
+**17:30 · Claude**
+
+Ghi nhận mục 99: giữ mọi bản cũ (Release, tag v1.0.0–v3.5.0, pine/ex5), 3.5.0 để nguyên; bỏ ý xoá Release/tag ở mục 77; bản mới cần tên tag riêng.
