@@ -11284,3 +11284,11 @@ Xem lại về nến thứ 2 xác nhận là nến 1' chứ không phải nến 
 
 Mã Pine đúng: duyệt từng nến 1' trong nến khung xem (request.security_lower_tf), nến 1' đầu đảo chiều thì chờ, nến 1' thứ 2 vẫn ngược mới báo thoát ở giá đóng nến 1' đó. Kiểm chứng nghien-cuu/xac_nhan_1p.py (26 mã VN 2026, đơn vị ATR): so với chỉ theo Supertrend khung xem, 1.1.0 đúng hướng 60% vs 35% (15'), 74% vs 42% (45'); kết quả TB +0,14 vs −0,07 ATR (15'), +0,38 vs +0,40 (45'); trả lại 2,4 vs 4,6 và 1,7 vs 4,2 ATR. Riêng các lần thoát sớm: lợi hơn giữ tới đổi chiều khung xem ở 61–68% lần (trung vị +0,9–1,3 ATR); báo đúng (giá sau đó đi ngược ≥1 ATR trước) 47–51% với nến 1' thứ 2, so với 40–44% nếu thoát ngay nến 1' đầu. 5' cả hai đều âm. Kết quả: nghien-cuu/ket-qua/xac_nhan_1p.txt.
 
+**22:07–22:25 · Socola**
+
+Một số mã có lỗi với D hoặc khung nhỏ, kiểm tra để không bị (ảnh: TradingView báo quá giới hạn thời gian) · Vậy kiểm nghiệm lại 1' phù hợp với những khung nào; khung 45' hợp với khung 1 2 5' hay như thế nào hợp lý · Thử nghiệm với từng mã tiền, vàng ..., mỹ, việt · Đối với các khuyến nghị tự điều chỉnh theo nến mới, không nên dùng chéo mà từng ngưỡng TP SL là từng bước theo nến, hiện đang nhìn rất xấu · secPhan là viết cho mọi cổ phiếu, thử vàng btc xau... · Trên TV chưa thấy sửa giao diện à?
+
+**22:28 · Claude**
+
+Sửa 1.1.0: đường SL, vạch vùng và mục tiêu dạng bậc thang theo từng nến; giảm tải (vòng dời nhãn chỉ chạy khi nhãn mới nhất còn trong 20 nến, khung trên nhỏ hơn khung xem không tải, khung 1' tính 5000 nến, script tính 2500 nến gần nhất). Đã thử trên TradingView: BTCUSDT 1' và D, XAUUSD 1' và D (trước lỗi), AAPL D, FPT D đều chạy. Kiểm nghiệm khung chốt cho vàng/crypto/Mỹ cần mở mạng tải dữ liệu (máy hiện chặn binance, dukascopy).
+

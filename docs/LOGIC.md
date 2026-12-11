@@ -36,7 +36,8 @@ Chờ tín hiệu · Giữ · Giữ – SL đã qua giá vào · Giữ – xu h�
 - Lệnh đang chạy: vùng SL (giá vào → đường Supertrend của từng nến) và 5 phần mục tiêu (giá vào → mục tiêu của từng nến) tô theo TỪNG NẾN: SL dời / mục tiêu tính lại thì vùng đổi ngay ở nến đó. 5 phần phân biệt bằng màu đậm (gần giá vào) nhạt dần, không ghi chữ; vạch chấm mờ mảnh ở giá vào, ranh giới 5 phần và mục tiêu. Vùng SL luôn cam.
 - Cột khuyến nghị bên phải như 3.5.0 (cách nến hiện tại 18 nến): Mục tiêu / MUA-BÁN / SL theo thứ tự giá tự nhiên, mỗi nhãn đặt đúng giá (kiểu nhãn chỉ trái), mũi tên ngang thẳng (MUA/BÁN chỉ về nến vào lệnh, SL và Mục tiêu chỉ vào mép vùng). Nhãn SL luôn màu cam, ghi "SL giá (%)". Chỉ khi hai mức trùng/quá gần mới giãn nhãn và nối góc vuông. Không mũi tên chéo.
 - Nhãn vào/đóng không chèn nến, không chèn nhau: đặt ngoài 20 nến trước và SL; nến kế tiếp (20 nến, kể cả khi lệnh đã đóng) chạm vào thì dời xa thêm; nhãn cùng phía gần nhau (< 30 nến) thì giãn 1,8 lần khoảng đệm; mũi tên vẫn chỉ đúng giá.
-- Lệnh đã qua: giữ hình vùng theo từng nến, mờ.
+- Lệnh đã qua: giữ hình vùng theo từng nến, mờ. Đường SL (Supertrend), vạch vùng và mục tiêu vẽ dạng BẬC THANG theo từng nến, không nối chéo. SL đã qua giá vào thì không tô cam đè vùng mục tiêu.
+- Giới hạn tính toán (gói Basic): chỉ tính 2500 nến gần nhất; khung dưới 1' chỉ tính 5000 nến 1' gần nhất; khung trên nhỏ hơn khung đang xem không tải.
 - Bảng tiêu đề xanh dương, dòng xen kẽ, cỡ chữ chọn được; dòng bản quyền "secPhan vX.Y.Z · © @phucduckhanh". Thông số ẩn khỏi dòng trạng thái. Menu cài đặt: 1. Hiển thị, 2. Lệnh và thoát, 3. Khung trên (lựa chọn) trước; 4. Thông số (Supertrend, khoảng cách cột nhãn, số lệnh giữ, đòn bẩy) ở cuối.
 - Bảng gọn 9 dòng (rê chuột xem đủ, chữ ngắn để không tràn bảng; dòng Lệnh: giá vào → mục tiêu): tiêu đề, Hướng, Lệnh, Trạng thái, Thoát khi, Đã qua, Giờ, Ký quỹ, T+2.
 - Lệnh đã qua (giữ 20): % giá đổi, số bước giá, đạt k/5, lý do thoát. Không ghi tiền.
