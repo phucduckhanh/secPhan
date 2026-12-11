@@ -1,0 +1,110 @@
+== 2026-12-11 2026-12-11T09:43:55.160660
+ACB tick LỖI Expecting value: line 1 column 1 (char 0)
+BVH tick LỖI Expecting value: line 1 column 1 (char 0)
+CTG tick LỖI Expecting value: line 1 column 1 (char 0)
+DPM tick LỖI Expecting value: line 1 column 1 (char 0)
+DXG tick LỖI Expecting value: line 1 column 1 (char 0)
+EIB tick LỖI Expecting value: line 1 column 1 (char 0)
+FPT tick LỖI Expecting value: line 1 column 1 (char 0)
+GMD tick LỖI Expecting value: line 1 column 1 (char 0)
+HAG tick LỖI Expecting value: line 1 column 1 (char 0)
+HCM tick LỖI Expecting value: line 1 column 1 (char 0)
+HPG tick LỖI Expecting value: line 1 column 1 (char 0)
+KBC tick LỖI Expecting value: line 1 column 1 (char 0)
+KDH tick LỖI Expecting value: line 1 column 1 (char 0)
+MBB tick LỖI Expecting value: line 1 column 1 (char 0)
+MSN tick LỖI Expecting value: line 1 column 1 (char 0)
+PVD tick LỖI Expecting value: line 1 column 1 (char 0)
+REE tick LỖI Expecting value: line 1 column 1 (char 0)
+SBT tick LỖI Expecting value: line 1 column 1 (char 0)
+SHB tick LỖI Expecting value: line 1 column 1 (char 0)
+SSI tick LỖI Expecting value: line 1 column 1 (char 0)
+STB tick LỖI Expecting value: line 1 column 1 (char 0)
+VCB tick LỖI Expecting value: line 1 column 1 (char 0)
+VIX tick LỖI Expecting value: line 1 column 1 (char 0)
+VND tick LỖI Expecting value: line 1 column 1 (char 0)
+VNM tick LỖI Expecting value: line 1 column 1 (char 0)
+VPL tick LỖI Expecting value: line 1 column 1 (char 0)
+nn LỖI Expecting value: line 1 column 1 (char 0)
+ACB m1 LỖI Expecting value: line 1 column 1 (char 0)
+BVH m1 LỖI Expecting value: line 1 column 1 (char 0)
+CTG m1 LỖI Expecting value: line 1 column 1 (char 0)
+DPM m1 LỖI Expecting value: line 1 column 1 (char 0)
+DXG m1 LỖI Expecting value: line 1 column 1 (char 0)
+EIB m1 LỖI Expecting value: line 1 column 1 (char 0)
+FPT m1 LỖI Expecting value: line 1 column 1 (char 0)
+GMD m1 LỖI Expecting value: line 1 column 1 (char 0)
+HAG m1 LỖI Expecting value: line 1 column 1 (char 0)
+HCM m1 LỖI Expecting value: line 1 column 1 (char 0)
+HPG m1 LỖI Expecting value: line 1 column 1 (char 0)
+KBC m1 LỖI Expecting value: line 1 column 1 (char 0)
+KDH m1 LỖI Expecting value: line 1 column 1 (char 0)
+MBB m1 LỖI Expecting value: line 1 column 1 (char 0)
+MSN m1 LỖI Expecting value: line 1 column 1 (char 0)
+PVD m1 LỖI Expecting value: line 1 column 1 (char 0)
+REE m1 LỖI Expecting value: line 1 column 1 (char 0)
+SBT m1 LỖI Expecting value: line 1 column 1 (char 0)
+SHB m1 LỖI Expecting value: line 1 column 1 (char 0)
+SSI m1 LỖI Expecting value: line 1 column 1 (char 0)
+STB m1 LỖI Expecting value: line 1 column 1 (char 0)
+VCB m1 LỖI Expecting value: line 1 column 1 (char 0)
+VIX m1 LỖI Expecting value: line 1 column 1 (char 0)
+VND m1 LỖI Expecting value: line 1 column 1 (char 0)
+VNM m1 LỖI Expecting value: line 1 column 1 (char 0)
+VPL m1 LỖI Expecting value: line 1 column 1 (char 0)
+VN30F1M m1 LỖI Expecting value: line 1 column 1 (char 0)
+== 2026-12-11 2026-12-11T10:14:59.893383
+ACB tick 2911
+BVH tick 882
+CTG tick 3979
+DPM tick 1158
+DXG tick 2241
+EIB tick 2926
+FPT tick 8187
+GMD tick 1150
+HAG tick 735
+HCM tick 901
+HPG tick 5280
+KBC tick 2181
+KDH tick 2493
+MBB tick 4716
+MSN tick 3280
+PVD tick 2677
+REE tick 581
+SBT tick 547
+SHB tick 4623
+SSI tick 5712
+STB tick 2767
+VCB tick 4676
+VIX tick 6619
+VND tick 2561
+VNM tick 1711
+VPL tick 1267
+nn 26 mã
+ACB m1 +419 (tổng 29302, 131 ngày)
+BVH m1 +376 (tổng 24289, 131 ngày)
+CTG m1 +429 (tổng 29385, 131 ngày)
+DPM m1 +395 (tổng 27311, 131 ngày)
+DXG m1 +432 (tổng 28667, 131 ngày)
+EIB m1 +435 (tổng 26273, 131 ngày)
+FPT m1 +452 (tổng 29594, 131 ngày)
+GMD m1 +328 (tổng 27094, 131 ngày)
+HAG m1 +342 (tổng 21481, 131 ngày)
+HCM m1 +277 (tổng 27091, 131 ngày)
+HPG m1 +448 (tổng 29594, 131 ngày)
+KBC m1 +335 (tổng 23781, 131 ngày)
+KDH m1 +420 (tổng 28402, 131 ngày)
+MBB m1 +441 (tổng 29583, 131 ngày)
+MSN m1 +409 (tổng 29240, 131 ngày)
+PVD m1 +424 (tổng 28021, 131 ngày)
+REE m1 +251 (tổng 20996, 131 ngày)
+SBT m1 +320 (tổng 17427, 131 ngày)
+SHB m1 +448 (tổng 29561, 131 ngày)
+SSI m1 +450 (tổng 29594, 131 ngày)
+STB m1 +400 (tổng 28420, 131 ngày)
+VCB m1 +448 (tổng 29487, 131 ngày)
+VIX m1 +451 (tổng 29594, 131 ngày)
+VND m1 +440 (tổng 29359, 131 ngày)
+VNM m1 +378 (tổng 29083, 131 ngày)
+VPL m1 +395 (tổng 23299, 131 ngày)
+VN30F1M m1 không có dữ liệu mới
