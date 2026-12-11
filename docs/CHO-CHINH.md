@@ -7,3 +7,4 @@ Nguồn: bảng ghi chú secPhan mục 72 và docs/NGHIEN-CUU.md phần "Phân t
 3. Phân bổ 50/30/20 (BTC/ETH/vàng) cần xem lại vì BTC rất nhạy mốc nến 45' (s58).
 4. Chưa chạy robot trên demo Pepperstone; cần so lệnh robot với TradingView.
 5. Chờ quyết: lệnh con khi khung nhỏ quay lại cùng hướng (s70), ETH 15' Supertrend hệ số 4 + EMA200 (s73).
+6. Người dùng 11/12 13:58: khi lệnh đã có lời thì dời SL theo cho phù hợp để khó bị lỗ hơn. Cần kiểm thử các kiểu (dời về hoà vốn khi đạt +1R / +1,5R; kéo SL theo k×ATR hoặc theo đường Supertrend sau khi có lời; khoá một phần lời). Lưu ý kết quả đã có: kéo SL sát đường Supertrend và thoát khi chạm trong nến làm tổng R giảm mạnh (s78: +149R so với +425R) vì bị quét; chốt một phần ở TP (s60) cũng giảm lời. Chọn mức dời vừa đủ xa, kiểm theo năm và nhiều mốc nến trước khi đưa vào robot.
