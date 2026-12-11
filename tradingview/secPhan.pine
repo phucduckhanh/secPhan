@@ -531,7 +531,7 @@ f_row(r, k, v, tip, col) =>
     bg = r % 2 == 1 ? cRowA : na
     if r == 0
         tb.cell(0, 0, k, text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cBuyLb, text_formatting = text.format_bold)
-        tb.cell(1, 0, v, text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cBuyLb, tooltip = tip)
+        tb.cell(1, 0, v, text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cBuyLb, tooltip = tip)   // mã + khung căn phải, tách khỏi chữ secPhan
     else
         tb.cell(0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
         tb.cell(1, r, v, text_color = col, text_size = tSz, text_halign = text.align_left, tooltip = tip, bgcolor = bg)

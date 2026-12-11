@@ -11296,3 +11296,5 @@ Sửa 1.1.0: đường SL, vạch vùng và mục tiêu dạng bậc thang theo 
 
 Ma trận khung xem × khung chốt (nghien-cuu/ma_tran_ltf.py, 26 mã VN 2026, nến khung chốt thứ 2 + hoãn khi khoẻ): 1' luôn đúng hướng cao nhất và trả lại ít nhất ở mọi khung xem. Kết quả TB (ATR): 15' → 2'/3' tốt nhất (+0,18/+0,20; 1' +0,08); 45' → 5' +0,37, 2' +0,35, 1' +0,28, chỉ khung xem +0,37; 60' và D → 1' tốt nhất; 5' và 30' quanh 0 hoặc âm. Chưa thử vàng/crypto/Mỹ vì mạng máy chạy chặn binance, dukascopy.
 
+- 22:29 Người dùng: "Giao diện bảng thông báo cũng nên cụ thể hơn, mã cổ phiếu căn bên phải tránh sát secPhan". → Đã làm: ô mã + khung ở tiêu đề bảng căn phải, tách khỏi chữ secPhan (kiểm trên TradingView AAPL 1D, bản lưu 217). Thông tin chi tiết vẫn trong tooltip từng ô.
+- 22:31 Kiểm nghiệm khung chốt × khung xem mới chạy trên dữ liệu VN (nghien-cuu/ket-qua/ma_tran_ltf.txt). Crypto/vàng/Mỹ chưa chạy được: môi trường hiện tại chặn mạng tới nguồn dữ liệu; cần chọn môi trường «secPhan (dữ liệu VN)» và thêm nguồn (data.binance.vision, datafeed.dukascopy.com). Dữ liệu ngoài VN chỉ dùng để thử, không lưu vào kho.
