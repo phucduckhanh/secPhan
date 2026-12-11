@@ -11197,3 +11197,11 @@ Lõi giống 3.5.0: Supertrend(10) đổi chiều trên chính khung đang xem, 
 **18:28 · Claude**
 
 Đã thay script đã lưu duy nhất (gói Basic) "bitPhan Phân tích v0.3.0" bằng secPhan 1.0.0: dán mã, Save (bản 191), đổi tên thành "secPhan 1.0.0", Add to chart trên FPT 1D, lưu bố cục. Mã bitPhan cũ vẫn ở Version history của script trên TradingView (bản 190 trở về trước) và trong kho bitPhan. Release secPhan-1.0.0 đã tạo sau khi GitHub Actions chạy lại được.
+
+**18:29 · Socola**
+
+Chưa làm khi chưa chốt: giao diện không tiếp 3.5.0 à? Chưa thấy vùng SL
+
+**18:31 · Claude**
+
+Đúng, 1.0.0 chưa theo giao diện 3.5.0 (thiếu vùng SL đỏ giá vào→SL, cột nhãn bên phải có mũi tên ngang, ô SL mờ ở lệnh đã qua). Đề xuất 1.0.1 [hiển thị], logic không đổi: (1) vùng SL đỏ nhạt giá vào→đường Supertrend, co lại khi SL dời, đổi xanh khi SL qua giá vào; (2) vùng mục tiêu 5 phần thêm chữ 1/5…5/5 mép phải; (3) cột nhãn bên phải MUA/BÁN · SL · mục tiêu có mũi tên ngang; (4) lệnh đã qua giữ cả ô SL mờ. Chờ chốt và "làm".
