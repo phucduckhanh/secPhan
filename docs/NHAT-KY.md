@@ -11121,3 +11121,11 @@ Dữ liệu có lưu trên github hay ở nền tàng nào không?
 **17:20 · Claude**
 
 Dữ liệu VN ở 3 nơi: GitHub du-lieu-vn/ (~9 MB, bản chép cũ, không tự cập nhật); thư mục project Claude secphan/du-lieu-vn/ (mới nhất, lịch hằng ngày ghi vào đây, chỉ mở qua Claude); OneDrive Mac Claude/secPhan/du-lieu-vn/ (bản gốc). Đề xuất: khi chuyển lịch sang Mac (mục 98) thì OneDrive là nơi lưu chính (sao lưu đám mây), GitHub chỉ giữ script.
+
+**17:20 · Socola**
+
+Vì có thể mình sử dụng ở máy khác nữa
+
+**17:21 · Claude** (Câu hỏi chọn)
+
+Dùng nhiều máy thì lịch không nên gắn một chiếc Mac (xem lại mục 98). Hỏi chọn: (1) lịch cloud + đẩy dữ liệu lên GitHub riêng tư (đề xuất; không phụ thuộc máy, tốn ít usage); (2) lịch trên Mac + OneDrive (không tốn usage, chỉ chạy khi Mac bật); (3) cả hai.
