@@ -11113,3 +11113,11 @@ Có nhưng ít: tải dữ liệu là script Python, không tính usage; tốn �
 **17:19 · Claude**
 
 Hiểu là đồng ý chuyển lịch thu dữ liệu VN sang chạy trên Mac (mục 98), chờ "làm". Khi làm: kiểm Python + pandas/pyarrow trên Mac; sửa thu_vn.py lưu vào OneDrive/Claude/secPhan/du-lieu-vn/; đặt launchd 15:10 T2–T6 (Mac ngủ thì chạy bù khi thức); tắt lịch cloud trig_01QGCxHuQ6offiua56JVkKNd. Lưu ý: dữ liệu nằm trên Mac, lúc nghiên cứu cần Mac bật để chép lên.
+
+**17:19 · Socola**
+
+Dữ liệu có lưu trên github hay ở nền tàng nào không?
+
+**17:20 · Claude**
+
+Dữ liệu VN ở 3 nơi: GitHub du-lieu-vn/ (~9 MB, bản chép cũ, không tự cập nhật); thư mục project Claude secphan/du-lieu-vn/ (mới nhất, lịch hằng ngày ghi vào đây, chỉ mở qua Claude); OneDrive Mac Claude/secPhan/du-lieu-vn/ (bản gốc). Đề xuất: khi chuyển lịch sang Mac (mục 98) thì OneDrive là nơi lưu chính (sao lưu đám mây), GitHub chỉ giữ script.
