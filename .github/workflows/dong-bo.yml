@@ -1,30 +1,13 @@
-name: Kiểm tra đồng bộ TradingView - MT5
+name: Kiểm tra số phiên bản secPhan
 on: [push, pull_request]
 jobs:
-  dong-bo:
+  phien-ban:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Đổi logic Pine thì phải đổi MT5
-        run: |
-          BASE="${{ github.event.before }}"
-          if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="${{ github.event.pull_request.base.sha }}"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then echo "Lần đẩy đầu, bỏ qua"; exit 0; fi
-          CHANGED=$(git diff --name-only "$BASE" HEAD)
-          MSG=$(git log --format=%s "$BASE"..HEAD)
-          echo "$CHANGED"
-          if echo "$CHANGED" | grep -q '^tradingview/' && ! echo "$CHANGED" | grep -q '^mt5/'; then
-            if echo "$MSG" | grep -q '\[hiển thị\]'; then echo "Chỉ sửa hiển thị, không cần sửa MT5"; exit 0; fi
-            if [ ! -f mt5/secPhan.mq5 ]; then echo "Chưa có robot MT5, bỏ qua"; exit 0; fi
-            echo "::error::Đã sửa tradingview/ nhưng không sửa mt5/. Nếu chỉ sửa hiển thị, ghi [hiển thị] trong tên commit."; exit 1
-          fi
-      - name: TradingView và MT5 phải cùng số phiên bản
+      - name: Pine và LOGIC cùng số phiên bản
         run: |
           PV=$(grep -oP 'indicator\("secPhan v\K[0-9.]+' tradingview/secPhan.pine | head -1)
-          MV=$(grep -oP '#define SECPHAN_VER "\K[0-9.]+' mt5/secPhan.mq5 | head -1)
           LV=$(grep -oP 'Phiên bản: v\K[0-9.]+' docs/LOGIC.md | head -1)
-          echo "TradingView $PV · MT5 $MV · LOGIC $LV"
-          if [ "$PV" != "$MV" ] || [ "$PV" != "$LV" ]; then echo "::error::Số phiên bản không khớp: TradingView $PV, MT5 $MV, LOGIC $LV"; exit 1; fi
-          if grep -n 'secPhan v[0-9]' tradingview/secPhan.pine | grep -v "secPhan v$PV" | grep -v '^[0-9]*://'; then echo "::error::Còn chữ secPhan vX.Y.Z cũ trong Pine"; exit 1; fi
+          echo "TradingView $PV · LOGIC $LV"
+          if [ "$PV" != "$LV" ]; then echo "::error::Số phiên bản không khớp: TradingView $PV, LOGIC $LV"; exit 1; fi

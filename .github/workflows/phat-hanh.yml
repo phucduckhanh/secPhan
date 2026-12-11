@@ -1,0 +1,28 @@
+name: Phát hành secPhan (TradingView)
+on:
+  push:
+    branches: [main]
+    paths: ['tradingview/secPhan.pine', 'docs/LOGIC.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tạo hoặc cập nhật Release secPhan-X.Y.Z
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -oP 'indicator\("secPhan v\K[0-9.]+' tradingview/secPhan.pine | head -1)
+          TAG="secPhan-$VER"
+          mkdir -p out
+          cp tradingview/secPhan.pine "out/secPhan-$VER-TradingView.txt"
+          cp docs/LOGIC.md "out/secPhan-$VER-LOGIC.md"
+          NOTES="secPhan $VER cho TradingView (chỉ báo kỹ thuật thuần). Mở tệp TradingView.txt, chép, dán vào Pine Editor, Save, Add to chart. Bản cũ v1.0.0–v3.5.0 vẫn giữ ở các Release cũ."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* --title "secPhan $VER (TradingView)" --notes "$NOTES" --latest
+          fi

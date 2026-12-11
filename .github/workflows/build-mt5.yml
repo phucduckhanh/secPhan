@@ -1,7 +1,6 @@
 name: Build secPhan (TradingView + MT5)
+# Bản cũ (robot MT5 v3.x). Từ secPhan 1.0.0 chỉ chạy tay; robot ở kho robPhan.
 on:
-  push:
-    paths: ['mt5/**', 'tradingview/**', 'docs/LOGIC.md', '.github/workflows/build-mt5.yml']
   workflow_dispatch:
 permissions:
   contents: write
