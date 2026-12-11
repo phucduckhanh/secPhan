@@ -11312,3 +11312,4 @@ Ma trận khung xem × khung chốt (nghien-cuu/ma_tran_ltf.py, 26 mã VN 2026, 
 - VN (sau cùng, 26 mã): 15' → 2'/3', 45' → 5' ≈ khung xem, 60' và D → 1'.
 - Khung xem 5': mọi loại quanh 0 hoặc âm, khung chốt không cứu được.
 Phù hợp thiết kế 22:47: mặc định chốt theo khung xem, tuỳ chọn khung thấp với mặc định theo loại (Crypto/Vàng: tắt; Ngoại tệ: 5'; VN: 2' cho ≤30', 5' cho 45', 1' cho 60'/D; Mỹ: chờ dữ liệu). Còn thiếu: XAGUSD, GBP/JPY/AUD, NVDA/TSLA/MSFT/AMZN, vàng và AAPL đủ năm (thử tải lại khi dukascopy hết chặn).
+- 23:09 Người dùng: "Vậy có dùng nến 1' nữa không?" → Claude: Có, nhưng là lựa chọn, không mặc định mọi loại: mặc định 1' cho VN khung 60'/D; dùng khi muốn giữ lời chắc (đúng hướng cao nhất 61–77%, trả lại ít nhất) dù bỏ phần sóng còn lại. Crypto, vàng mặc định theo khung xem; ngoại tệ 5'. Setup chọn 1'/2'/3'/5'/15', bảng ghi khung chốt đang dùng. Chờ «làm».
