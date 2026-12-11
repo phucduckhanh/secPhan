@@ -11275,3 +11275,12 @@ Xem lại các quy ước về chỉ mũi tên, hình thức đã nói, sao cứ
 **21:59 · Claude**
 
 Sửa 1.1.0 theo đúng 3.5.0: cột phải thứ tự giá mặc định, nhãn kiểu chỉ trái đặt đúng giá, mũi tên ngang thẳng (MUA/BÁN về nến vào lệnh), chỉ trùng mới góc vuông; nhãn SL luôn cam "SL giá (%)", vùng SL luôn cam. So sánh 3.5.0 – 1.1.0 ở nghien-cuu/so_sanh.py, kết quả nghien-cuu/ket-qua/so_sanh_350_110.txt.
+
+**22:05 · Socola**
+
+Xem lại về nến thứ 2 xác nhận là nến 1' chứ không phải nến của khung xem. Kiểm chứng lại xác suất đúng và lợi hơn so với đúng chỉ số của khung?
+
+**22:10 · Claude**
+
+Mã Pine đúng: duyệt từng nến 1' trong nến khung xem (request.security_lower_tf), nến 1' đầu đảo chiều thì chờ, nến 1' thứ 2 vẫn ngược mới báo thoát ở giá đóng nến 1' đó. Kiểm chứng nghien-cuu/xac_nhan_1p.py (26 mã VN 2026, đơn vị ATR): so với chỉ theo Supertrend khung xem, 1.1.0 đúng hướng 60% vs 35% (15'), 74% vs 42% (45'); kết quả TB +0,14 vs −0,07 ATR (15'), +0,38 vs +0,40 (45'); trả lại 2,4 vs 4,6 và 1,7 vs 4,2 ATR. Riêng các lần thoát sớm: lợi hơn giữ tới đổi chiều khung xem ở 61–68% lần (trung vị +0,9–1,3 ATR); báo đúng (giá sau đó đi ngược ≥1 ATR trước) 47–51% với nến 1' thứ 2, so với 40–44% nếu thoát ngay nến 1' đầu. 5' cả hai đều âm. Kết quả: nghien-cuu/ket-qua/xac_nhan_1p.txt.
+
