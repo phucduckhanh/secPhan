@@ -9,16 +9,24 @@
 indicator("secPhan v1.0.1", shorttitle = "secPhan v1.0.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500)
 
 // ============================================================
-// 1. THÔNG SỐ (mặc định = chuẩn sách, mục 79/85)
+// 1. CÀI ĐẶT: lựa chọn trước, thông số số liệu ở cuối (mặc định = chuẩn sách, mục 79/85)
 // ============================================================
-grpS = "1. Tín hiệu"
-stF     = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Chuẩn 3. Nghiên cứu 11/12 (nến ngày, 45', 1 giờ, 15' cổ phiếu VN): hệ số 3 cân bằng nhất, 3,5 và 4 giữ lệnh lâu hơn nhưng tổng quãng giá giữ được không hơn rõ và kém bền theo giai đoạn.", display = display.none)
-stN     = input.int(10, "Supertrend: số nến ATR", minval = 1, group = grpS, display = display.none)
-sideIn  = input.string("Cả hai", "Chiều lệnh", options = ["Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Cả hai (mặc định). Cổ phiếu VN: BÁN = bán hàng đang có.", display = display.none)
+grpD = "1. Hiển thị"
+showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + mũi tên bên phải)", group = grpD, display = display.none)
+showZone = input.bool(true, "Vùng mục tiêu kỳ vọng (5 phần)", group = grpD, display = display.none)
+showGood = input.bool(true, "Chấm điểm mua/bán đẹp (RSI 30/70, WaveTrend)", group = grpD, display = display.none)
+showSkip = input.bool(true, "Mũi tên mờ cho tín hiệu bị lọc", group = grpD, display = display.none)
+showEma  = input.bool(true, "Đường EMA 50/200 (tham khảo)", group = grpD, display = display.none)
+showT2   = input.bool(true, "Mũi tên T0/T1/T2 (cổ phiếu VN)", group = grpD, display = display.none)
+tblPos   = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
+tblSizeStr = input.string("Vừa", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
+planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
+cprPosStr = input.string("Dưới giữa", "Vị trí dòng bản quyền", options = ["Trên giữa", "Dưới giữa", "Trên trái", "Dưới trái", "Trên phải", "Dưới phải"], group = grpD, display = display.none)
 
-grpX = "2. Thoát lệnh"
-ltfIn   = input.string("Tự động", "Thoát sớm theo khung dưới", options = ["Tự động", "Tắt", "1", "5", "15", "60"], group = grpX, tooltip = "Khi lệnh đang có lời: Supertrend khung dưới đổi chiều (chạm 1 lần) thì chờ, nến khung dưới thứ 2 vẫn ngược mới báo thoát (tránh tín hiệu ảo). Tự động: biểu đồ ≤ 15' → 1'; 30'–1 giờ → 5'; 2–4 giờ → 15'; Ngày trở lên: tắt (nến ngày giữ theo đường Supertrend tốt nhất). Nghiên cứu: chờ 1 nến luôn tốt hơn chốt ngay; 1' trả lại ít giá nhất. Cổ phiếu VN khung 45': 1' rơi trước T2 ở 54% lệnh, 5' 19%.", display = display.none)
-holdOn  = input.bool(true, "Chưa báo thoát sớm khi xu hướng + khối lượng còn khoẻ", group = grpX, tooltip = "Mục 86: động lượng Squeeze cùng hướng và đang tăng, khối lượng ≥ MA20, các khung trên đã tích cùng hướng → hoãn thoát sớm theo khung dưới. Đường Supertrend (SL) luôn có hiệu lực.", display = display.none)
+grpL = "2. Lệnh và thoát"
+sideIn  = input.string("Cả hai", "Chiều lệnh", options = ["Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpL, tooltip = "Cả hai (mặc định). Cổ phiếu VN: BÁN = bán hàng đang có.", display = display.none)
+ltfIn   = input.string("Tự động", "Thoát sớm theo khung dưới", options = ["Tự động", "Tắt", "1", "5", "15", "60"], group = grpL, tooltip = "Khi lệnh đang có lời: Supertrend khung dưới đổi chiều (chạm 1 lần) thì chờ, nến khung dưới thứ 2 vẫn ngược mới báo thoát (tránh tín hiệu ảo). Tự động: biểu đồ ≤ 15' → 1'; 30'–1 giờ → 5'; 2–4 giờ → 15'; Ngày trở lên: tắt (nến ngày giữ theo đường Supertrend tốt nhất). Nghiên cứu: chờ 1 nến luôn tốt hơn chốt ngay; 1' trả lại ít giá nhất. Cổ phiếu VN khung 45': 1' rơi trước T2 ở 54% lệnh, 5' 19%.", display = display.none)
+holdOn  = input.bool(true, "Chưa báo thoát sớm khi xu hướng + khối lượng còn khoẻ", group = grpL, tooltip = "Mục 86: động lượng Squeeze cùng hướng và đang tăng, khối lượng ≥ MA20, các khung trên đã tích cùng hướng → hoãn thoát sớm theo khung dưới. Đường Supertrend (SL) luôn có hiệu lực.", display = display.none)
 
 grpK = "3. Khung trên"
 htMode  = input.string("Tắt", "Xu hướng khung trên", options = ["Tắt", "Hiện", "Lọc"], group = grpK, tooltip = "Tắt (mặc định): khung đang xem tự đánh giá. Hiện: bảng ghi hướng Supertrend các khung đã tích. Lọc: chỉ vào lệnh khi mọi khung đã tích (lớn hơn khung đang xem) cùng hướng; tín hiệu bị lọc vẽ mũi tên mờ kèm lý do.", display = display.none)
@@ -29,20 +37,12 @@ ht4On   = input.bool(false, "4 giờ", group = grpK, inline = "ht2", display = d
 ht5On   = input.bool(false, "Ngày", group = grpK, inline = "ht2", display = display.none)
 ht6On   = input.bool(false, "Tuần", group = grpK, inline = "ht2", display = display.none)
 
-grpD = "4. Hiển thị"
-showPlan = input.bool(true, "Khung khuyến nghị lệnh đang chạy (nhãn + mũi tên bên phải)", group = grpD, display = display.none)
-planGap  = input.int(18, "Khoảng cách cột nhãn (nến)", minval = 5, maxval = 40, group = grpD, tooltip = "Cột nhãn khuyến nghị cách nến hiện tại bấy nhiêu nến về bên phải, mũi tên ngang chỉ vào đúng mức giá.", display = display.none)
-planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
-tblSizeStr = input.string("Vừa", "Cỡ chữ bảng", options = ["Nhỏ", "Vừa", "Lớn", "Rất lớn"], group = grpD, display = display.none)
-cprPosStr = input.string("Dưới giữa", "Vị trí dòng bản quyền", options = ["Trên giữa", "Dưới giữa", "Trên trái", "Dưới trái", "Trên phải", "Dưới phải"], group = grpD, display = display.none)
-showZone = input.bool(true, "Vùng mục tiêu kỳ vọng (5 phần)", group = grpD, display = display.none)
-showGood = input.bool(true, "Chấm điểm mua/bán đẹp (RSI 30/70, WaveTrend)", group = grpD, display = display.none)
-showSkip = input.bool(true, "Mũi tên mờ cho tín hiệu bị lọc", group = grpD, display = display.none)
-showEma  = input.bool(true, "Đường EMA 50/200 (tham khảo)", group = grpD, display = display.none)
-keepN    = input.int(20, "Số lệnh đã qua giữ lại", minval = 1, maxval = 60, group = grpD, display = display.none)
-showT2   = input.bool(true, "Mũi tên T0/T1/T2 (cổ phiếu VN)", group = grpD, display = display.none)
-tblPos   = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
-levIn    = input.int(0, "Đòn bẩy (0 = tự theo loại mã, chỉ để xem)", minval = 0, group = grpD, tooltip = "Chỉ để xem ký quỹ cần bao nhiêu % giá trị lệnh, không nhập vốn. Tự động: cổ phiếu VN 1:1, vàng/crypto/ngoại tệ 1:100, cổ phiếu Mỹ 1:5, mã khác 1:10.", display = display.none)
+grpS = "4. Thông số"
+stF     = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Chuẩn 3. Nghiên cứu 11/12 (nến ngày, 45', 1 giờ, 15' cổ phiếu VN): hệ số 3 cân bằng nhất, 3,5 và 4 giữ lệnh lâu hơn nhưng tổng quãng giá giữ được không hơn rõ và kém bền theo giai đoạn.", display = display.none)
+stN     = input.int(10, "Supertrend: số nến ATR", minval = 1, group = grpS, display = display.none)
+planGap  = input.int(18, "Khoảng cách cột nhãn (nến)", minval = 5, maxval = 40, group = grpS, tooltip = "Cột nhãn khuyến nghị cách nến hiện tại bấy nhiêu nến về bên phải, mũi tên ngang chỉ vào đúng mức giá.", display = display.none)
+keepN    = input.int(20, "Số lệnh đã qua giữ lại", minval = 1, maxval = 60, group = grpS, display = display.none)
+levIn    = input.int(0, "Đòn bẩy (0 = tự theo loại mã, chỉ để xem)", minval = 0, group = grpS, tooltip = "Chỉ để xem ký quỹ cần bao nhiêu % giá trị lệnh, không nhập vốn. Tự động: cổ phiếu VN 1:1, vàng/crypto/ngoại tệ 1:100, cổ phiếu Mỹ 1:5, mã khác 1:10.", display = display.none)
 
 // ============================================================
 // 2. LOẠI MÃ
@@ -211,6 +211,7 @@ khoeL = mom > 0 and momUp and volume >= volMa and f_agree(1)
 khoeS = mom < 0 and not momUp and volume >= volMa and f_agree(-1)
 khoe(s) => s == 1 ? khoeL : s == -1 ? khoeS : false
 lo10 = ta.lowest(low, 10)
+rng100 = ta.highest(high, 100) - ta.lowest(low, 100)
 hi10 = ta.highest(high, 10)
 lo20 = ta.lowest(low, 20)[1]
 hi20 = ta.highest(high, 20)[1]
@@ -265,14 +266,14 @@ f_zone(e, t, l, r) =>
     if showZone and not na(t)
         if zBox.size() == 0
             for j = 0 to 4
-                zBox.push(box.new(l, e, r, e, border_color = cFaint, border_width = 1, border_style = line.style_dotted, bgcolor = color.new(cTP, 82), text = str.tostring(j + 1) + "/5", text_size = size.small, text_color = color.new(cTP, 10 + 8 * j), text_halign = text.align_right, text_valign = text.align_center))
+                zBox.push(box.new(l, e, r, e, border_color = cFaint, border_width = 1, border_style = line.style_dotted, bgcolor = color.new(cTP, 76)))
         for j = 0 to 4
             b = zBox.get(j)
             lo = e + (t - e) * j / 5
             hi = e + (t - e) * (j + 1) / 5
             b.set_lefttop(l, math.max(lo, hi))
             b.set_rightbottom(r, math.min(lo, hi))
-            b.set_bgcolor(color.new(cTP, 82 + 2 * j))
+            b.set_bgcolor(color.new(cTP, 76 + 4 * j))
 
 // ---- đóng lệnh: nhãn ✓/✕ ngoài vùng nến của cả lệnh, mũi tên ngang chỉ đúng giá đóng; giữ ô SL + 5 phần mục tiêu mờ (như 3.5.0)
 f_close(px, why, rev) =>
@@ -293,8 +294,7 @@ f_close(px, why, rev) =>
     hBox.push(box.new(entryBar, math.max(entry, slEntry), bar_index, math.min(entry, slEntry), border_color = cFaint, border_style = line.style_dotted, bgcolor = color.new(cSL, 90)))
     for [j, b] in zBox
         b.set_right(bar_index)
-        b.set_bgcolor(color.new(cTP, 90 + 2 * j))
-        b.set_text_size(size.tiny)
+        b.set_bgcolor(color.new(cTP, 86 + 3 * j))
         hBox.push(b)
     zBox.clear()
     while hLab.size() > keepN
@@ -429,11 +429,19 @@ part = pos != 0 and not na(tgt) ? math.min(5, math.max(0, int(math.floor(5 * (be
 status = pos == 0 ? (waitT2 ? "Thoát – chưa bán được (T+2)" : "Chờ tín hiệu") : pend ? "Cảnh báo: khung " + ltf + "' đảo chiều, chờ nến xác nhận" : (part >= 5 and not khoe(pos)) ? "Cân nhắc chốt ⅓" : khoe(pos) ? "Giữ – xu hướng + KL khoẻ" : beDone ? "Giữ – SL đã qua giá vào" : "Giữ"
 statusTip = "Cập nhật mỗi nến.\nGiữ: chưa có tín hiệu thoát.\nCân nhắc chốt ⅓: giá đã tới mục tiêu kỳ vọng mà xu hướng/khối lượng không còn khoẻ.\nThoát hết: nến đóng qua đường Supertrend, hoặc khung dưới đảo chiều và nến thứ 2 xác nhận (khi đang lời).\nXu hướng khoẻ = động lượng Squeeze cùng hướng và tăng, KL ≥ MA20, khung trên đã tích cùng hướng."
 
-// ---- khung khuyến nghị lệnh đang chạy (như 3.5.0): vùng SL cam + 5 phần mục tiêu kéo dài 2 nến bên phải,
+// ---- khung khuyến nghị lệnh đang chạy (như 3.5.0): vùng SL cam + 5 phần mục tiêu (đậm gần giá vào, nhạt dần ra mục tiêu) kéo dài 2 nến bên phải,
 //      cột nhãn cách nến hiện tại planGap nến: mục tiêu / MUA-BÁN / SL thẳng hàng đúng giá, mũi tên ngang chỉ vào khung
 var array<label> planLb = array.new<label>()
 var array<line>  planLn = array.new<line>()
 var array<box>   planBx = array.new<box>()
+// nối nhãn với mức giá bằng góc vuông: nhãn bị giãn thì đoạn ngắn + đoạn đứng chấm, rồi mũi tên NGANG chỉ đúng giá
+f_conn(int xL, float yLab, float px, int xTo, color c) =>
+    if yLab != px
+        planLn.push(line.new(xL, yLab, xL - 2, yLab, color = c, width = 1))
+        planLn.push(line.new(xL - 2, yLab, xL - 2, px, color = c, width = 1, style = line.style_dotted))
+        planLn.push(line.new(xL - 2, px, xTo, px, color = c, width = 1, style = line.style_arrow_right))
+    else
+        planLn.push(line.new(xL, px, xTo, px, color = c, width = 1, style = line.style_arrow_right))
 if barstate.islast
     while planLb.size() > 0
         planLb.pop().delete()
@@ -446,15 +454,26 @@ if barstate.islast
         xL = bar_index + planGap
         cE = pos == 1 ? cBuyLb : cSellLb
         safe = (stLine - entry) * pos > 0
+        // nhãn bên phải không chồng nhau: giãn tối thiểu gapY, mũi tên vẫn chỉ đúng giá (nối góc vuông)
+        gapY = math.max(atr14, 0.045 * rng100)
+        ySl = stLine
+        yEn = entry
+        if math.abs(yEn - ySl) < gapY
+            yEn := ySl + (entry != stLine ? math.sign(entry - stLine) : pos) * gapY
+        yTg = tgt
+        if not na(tgt)
+            ref = pos == 1 ? math.max(yEn, ySl) : math.min(yEn, ySl)
+            if (yTg - ref) * pos < gapY
+                yTg := ref + pos * gapY
         // vùng SL: từ giá vào tới đường Supertrend hiện tại (co lại khi SL dời); SL đã qua giá vào → xanh
         planBx.push(box.new(entryBar, math.max(entry, stLine), xR, math.min(entry, stLine), border_color = cFaint, border_style = line.style_dotted, bgcolor = color.new(safe ? cTP : cSL, safe ? 85 : 80), text = safe ? "SL đã qua giá vào" : "SL", text_size = size.small, text_color = color.new(safe ? cTP : cSL, 0), text_halign = text.align_right, text_valign = text.align_center))
         if not na(tgt)
-            planLb.push(label.new(xL, tgt, "Mục tiêu  " + f_fmt(tgt) + "  (" + str.tostring(part) + "/5 · " + f_pct((tgt - entry) / entry * 100 * pos) + ")", style = label.style_label_left, color = color.new(cTP, 0), textcolor = color.white, size = planSz, tooltip = "Mục tiêu kỳ vọng: vùng có ≥ 2 công cụ (đỉnh/đáy xoay, Bollinger, đỉnh/đáy 52 nến, Fibonacci 1,272/1,618), tính lại mỗi nến, chỉ dời theo hướng lệnh. Chỉ để tham khảo, không phải lệnh chốt."))
-            planLn.push(line.new(xL, tgt, xR, tgt, color = cTP, width = 1, style = line.style_arrow_right))
-        planLb.push(label.new(xL, entry, (pos == 1 ? "▲ MUA  " : "▼ BÁN  ") + f_fmt(entry) + (entStar ? "   ★" : ""), style = label.style_label_left, color = cE, textcolor = color.white, size = planSz, tooltip = "Vào lúc " + fmtT(entTime) + "\n— Căn cứ —\n" + entWhy))
-        planLn.push(line.new(xL, entry, entryBar, entry, color = color.new(cE, 30), width = 1, style = line.style_arrow_right))
+            planLb.push(label.new(xL, yTg, "Mục tiêu  " + f_fmt(tgt) + "  (" + str.tostring(part) + "/5 · " + f_pct((tgt - entry) / entry * 100 * pos) + ")", style = label.style_label_left, color = color.new(cTP, 0), textcolor = color.white, size = planSz, tooltip = "Mục tiêu kỳ vọng: vùng có ≥ 2 công cụ (đỉnh/đáy xoay, Bollinger, đỉnh/đáy 52 nến, Fibonacci 1,272/1,618), tính lại mỗi nến, chỉ dời theo hướng lệnh. Chỉ để tham khảo, không phải lệnh chốt."))
+            f_conn(xL, yTg, tgt, xR, cTP)
+        planLb.push(label.new(xL, yEn, (pos == 1 ? "▲ MUA  " : "▼ BÁN  ") + f_fmt(entry) + (entStar ? "   ★" : ""), style = label.style_label_left, color = cE, textcolor = color.white, size = planSz, tooltip = "Vào lúc " + fmtT(entTime) + "\n— Căn cứ —\n" + entWhy))
+        f_conn(xL, yEn, entry, entryBar, color.new(cE, 30))
         planLb.push(label.new(xL, stLine, "SL · thoát khi đóng " + (pos == 1 ? "dưới " : "trên ") + f_fmt(stLine) + "  (" + f_pct((stLine - entry) / entry * 100 * pos) + ")", style = label.style_label_left, color = safe ? color.new(cTP, 20) : cSL, textcolor = color.white, size = planSz, tooltip = "SL = đường Supertrend, dời theo từng nến đóng, chỉ dời theo hướng có lợi.\nSL lúc vào: " + f_fmt(slEntry) + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận." : "")))
-        planLn.push(line.new(xL, stLine, xR, stLine, color = safe ? cTP : cSL, width = 1, style = line.style_arrow_right))
+        f_conn(xL, stLine, stLine, xR, safe ? cTP : cSL)
 
 posT = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
 var table tb = table.new(posT, 2, 9, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)

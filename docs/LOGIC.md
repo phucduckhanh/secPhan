@@ -33,9 +33,9 @@ Chờ tín hiệu · Giữ · Giữ – SL đã qua giá vào · Giữ – xu h�
 
 ## 7. Hiển thị và thông báo
 - Giao diện theo 3.5.0 (chỉ hiển thị, logic không đổi): màu MUA xanh dương / BÁN hồng sẫm / SL cam / mục tiêu xanh lá. Nhãn vào lệnh đặt ngoài SL, cách xa nến, đường chấm + mũi tên ngang chỉ đúng giá vào; nhãn đóng ✓/✕ ngoài vùng nến của cả lệnh, mũi tên chỉ đúng giá đóng.
-- Lệnh đang chạy: vùng SL cam từ giá vào tới đường Supertrend (co lại khi SL dời; SL qua giá vào → xanh "SL đã qua giá vào"), 5 phần mục tiêu ghi 1/5…5/5; cột nhãn cách nến hiện tại 18 nến (Mục tiêu / MUA-BÁN / SL · thoát khi đóng …) có mũi tên ngang chỉ vào khung.
+- Lệnh đang chạy: vùng SL cam từ giá vào tới đường Supertrend (co lại khi SL dời; SL qua giá vào → xanh "SL đã qua giá vào"), 5 phần mục tiêu phân biệt bằng màu đậm (gần giá vào) nhạt dần (tới mục tiêu), không ghi chữ; cột nhãn cách nến hiện tại 18 nến (Mục tiêu / MUA-BÁN / SL · thoát khi đóng …) có mũi tên ngang chỉ vào khung; giá các nhãn quá gần nhau thì giãn nhãn ra và nối góc vuông (đoạn đứng chấm rồi mũi tên ngang), không dùng mũi tên chéo.
 - Lệnh đã qua: giữ ô SL lúc vào và 5 phần mục tiêu mờ.
-- Bảng tiêu đề xanh dương, dòng xen kẽ, cỡ chữ chọn được; dòng bản quyền "secPhan vX.Y.Z · © @phucduckhanh". Thông số ẩn khỏi dòng trạng thái.
+- Bảng tiêu đề xanh dương, dòng xen kẽ, cỡ chữ chọn được; dòng bản quyền "secPhan vX.Y.Z · © @phucduckhanh". Thông số ẩn khỏi dòng trạng thái. Menu cài đặt: 1. Hiển thị, 2. Lệnh và thoát, 3. Khung trên (lựa chọn) trước; 4. Thông số (Supertrend, khoảng cách cột nhãn, số lệnh giữ, đòn bẩy) ở cuối.
 - Bảng gọn 9 dòng (rê chuột xem đủ): tiêu đề, Hướng, Lệnh, Trạng thái, Thoát khi, Đã qua, Giờ, Ký quỹ, T+2.
 - Lệnh đã qua (giữ 20): % giá đổi, số bước giá, đạt k/5, lý do thoát. Không ghi tiền.
 - Ký quỹ chỉ để xem: VN 1:1, vàng/crypto/ngoại tệ 1:100, cổ phiếu Mỹ 1:5, mã khác 1:10; chỉnh tay được.

@@ -11221,3 +11221,11 @@ Thống nhất làm mới mà, mình chỉ cần lấy giao diện, lọc theo n
 **18:40 · Claude**
 
 Đã làm secPhan 1.0.1 [hiển thị]: chỉ lấy giao diện 3.5.0 (4 điểm đề xuất + màu, bảng, dòng bản quyền), logic 1.0.0 giữ nguyên, không lọc kiểu cũ. Biên dịch, lưu trên TradingView (script đổi tên "secPhan 1.0.1", bản 194), xem trên EURUSD 1'.
+
+**18:39–18:41 · Socola**
+
+Không có 1/5 2/5 mà là khác màu đậm nhạt · SL và MUA BÁN có chồng nhau kìa · menu setting cũng sửa, lựa chọn gì trước, thông số để dưới · Không đúng, không dùng mũi tên chéo · Trùng thì dùng góc vuông để vẽ mà · SL bạn tính theo gì? Mình thấy có cái dài cái ngắn
+
+**18:43 · Claude**
+
+Đã sửa trong 1.0.1 [hiển thị]: bỏ chữ 1/5…5/5, 5 phần phân biệt bằng màu đậm (gần giá vào) nhạt dần; nhãn bên phải giãn khi trùng giá, nối góc vuông (không chéo); menu: Hiển thị → Lệnh và thoát → Khung trên → Thông số. Lưu TradingView bản 196. Trả lời SL: = đường Supertrend(10,3) = giá giữa nến ± 3 ATR(10), dời theo giá; ô SL dài ngắn do ATR thay đổi, nến tín hiệu dài thì giá đóng xa đường, ô lệnh đang chạy co lại khi SL dời. Đề xuất (chưa làm, chờ "làm"): nếu muốn ô SL lúc vào đều nhau thì đổi logic sang cố định N ATR từ giá đóng.
