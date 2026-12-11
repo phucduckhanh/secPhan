@@ -11176,3 +11176,11 @@ Bạn đang làm nghiên cứu chung hay cho riêng Việt Nam vậy?
 **17:46 · Claude**
 
 Đo trên dữ liệu VN (theo quy định chỉ lưu dữ liệu VN); công cụ, tham số, cách chấm là chuẩn chung. Phần dùng chung: Supertrend làm trục, Squeeze lọc, bỏ ADX, thoát theo khung dưới + chờ 1 nến (khớp quan sát EURUSD). Phần riêng CP VN: các điểm dính T+2 (15' không hợp, 5' thay 1'); vàng/BTC/EURUSD/phái sinh dùng 1' được. Chưa đo trên vàng/BTC/EURUSD: kiểm bằng TradingView sau build (mục 95) hoặc tải tạm dữ liệu nước ngoài chạy rồi xoá nếu người dùng cho phép.
+
+**17:46 · Socola**
+
+Về cách áp dụng chỉ số, có giống 3.5.0 không?
+
+**17:48 · Claude**
+
+Lõi giống 3.5.0: Supertrend(10) đổi chiều trên chính khung đang xem, vào ở giá đóng nến tín hiệu, một lệnh mỗi lúc, lọc khung trên tuỳ chọn mặc định tắt. Khác: hệ số mặc định 3 mọi mã (3.5.0 đổi 2/3/3,5/4 theo lời sau phí); SL = đường Supertrend dời (3.5.0 cố định 2–3 ATR); một vùng mục tiêu kỳ vọng 5 phần thay TP1/2/3 = 1R/2R/3R; thoát sớm theo khung dưới + chờ 1 nến khi đang lời (3.5.0 không có); xác nhận Squeeze + tooltip MACD/KL/RSI + điểm mua đẹp RSI/WaveTrend, bỏ ADX; không báo bán khi xu hướng + KL khoẻ; lọc khung tích từng khung mặc định 45' + xác nhận nối tiếp (3.5.0 ánh xạ cố định); thống kê % giá/bước giá/% quãng đường (3.5.0 R, % thắng); mặc định hai chiều mọi mã (3.5.0 CP Mỹ chỉ MUA); CP VN có mũi tên T0/T1/T2.
