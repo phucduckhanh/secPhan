@@ -1,12 +1,12 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — chỉ báo phân tích kỹ thuật thuần: khuyến nghị MUA/BÁN, SL dời, mục tiêu kỳ vọng, cảnh báo từng nến.
 // KHÔNG dùng vốn, phí sàn, lợi nhuận tiền. Chỉ dựa vào giá, khối lượng và công cụ kỹ thuật chuẩn (tham số sách).
-// Phiên bản 1.2.0 — 11/12/2026 — mặc định chốt theo khung xem; chốt theo khung nhỏ là tuỳ chọn (chưa hoàn thiện), có mục Theo loại mã; bảng thêm dòng Chốt lãi. 1.1.0: chốt lãi theo khung 1' (nến 1' thứ 2 xác nhận) mọi khung; vùng khuyến nghị theo từng nến, vạch chấm mờ ranh giới. 1.0.1: giao diện theo 3.5.0 (vùng SL, cột nhãn bên phải có mũi tên, nhãn vào/đóng đặt xa nến, bảng, màu). 1.0.0: xây mới từ đầu (bản cũ v1.0.0–v3.5.0 giữ ở nhánh luu-tru-v3, Releases cũ và backups/).
+// Phiên bản 1.2.1 — 11/12/2026 — nhãn khuyến nghị đúng giá (chỉ giãn khi chồng), nhãn đã qua gần nến, khung ghi kiểu TradingView (5m, 1h, 1D). 1.2.0: mặc định chốt theo khung xem; chốt theo khung nhỏ là tuỳ chọn (chưa hoàn thiện), có mục Theo loại mã; bảng thêm dòng Chốt lãi. 1.1.0: chốt lãi theo khung 1' (nến 1' thứ 2 xác nhận) mọi khung; vùng khuyến nghị theo từng nến, vạch chấm mờ ranh giới. 1.0.1: giao diện theo 3.5.0 (vùng SL, cột nhãn bên phải có mũi tên, nhãn vào/đóng đặt xa nến, bảng, màu). 1.0.0: xây mới từ đầu (bản cũ v1.0.0–v3.5.0 giữ ở nhánh luu-tru-v3, Releases cũ và backups/).
 //   Căn cứ: nghiên cứu trên dữ liệu VN 2012–2026 (nghien-cuu/, báo cáo Claude Doc), bảng ghi chú mục 77–100 (docs/NHAT-KY.md).
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v1.2.0", shorttitle = "secPhan v1.2.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500, calc_bars_count = 2500)   // chỉ tính 2500 nến gần nhất: tránh lỗi quá giới hạn thời gian của gói Basic (vàng D lịch sử dài)
+indicator("secPhan v1.2.1", shorttitle = "secPhan v1.2.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500, max_bars_back = 500, calc_bars_count = 2500)   // chỉ tính 2500 nến gần nhất: tránh lỗi quá giới hạn thời gian của gói Basic (vàng D lịch sử dài)
 
 // ============================================================
 // 1. CÀI ĐẶT: lựa chọn trước, thông số số liệu ở cuối (mặc định = chuẩn sách, mục 79/85)
@@ -80,6 +80,9 @@ fmtT(int t) => str.format_time(t, "dd/MM HH:mm", "Asia/Ho_Chi_Minh")
 [stLine, stDirRaw] = ta.supertrend(stF, stN)
 trend = stDirRaw < 0 ? 1 : -1                       // 1 tăng, -1 giảm
 atr14 = ta.atr(14)
+rng100 = ta.highest(high, 300) - ta.lowest(low, 300)
+labH = 0.055 * rng100                 // ≈ chiều cao một nhãn 2 dòng: hai nhãn cùng phía chỉ giãn khi gần hơn mức này (23:46)
+padN = 0.5 * atr14                    // nhãn vào/đóng cách nến 0,5 ATR (người dùng 23:46: gần nến, nhìn gọn khung nhỏ)
 ema20 = ta.ema(close, 20)
 ema50 = ta.ema(close, 50)
 ema200 = ta.ema(close, 200)
@@ -138,11 +141,16 @@ anyHt = v1 or v2 or v3 or v4 or v5 or v6
 // ============================================================
 // 5. KHUNG DƯỚI (thoát sớm)
 // ============================================================
+// tên khung như TradingView: 1m, 5m, 45m, 1h, 4h, 1D, 1W, 1M (người dùng 11/12 23:39)
+f_tfName(string tf) =>
+    s = timeframe.in_seconds(tf)
+    s < 60 ? str.tostring(s) + "s" : s < 3600 or s % 3600 != 0 ? str.tostring(s / 60) + "m" : s < 86400 ? str.tostring(s / 3600) + "h" : s < 604800 ? str.tostring(s / 86400) + "D" : s < 2419200 ? str.tostring(s / 604800) + "W" : str.tostring(math.round(s / 2628003)) + "M"
 // 1.2.0 (người dùng 11/12 23:12): mặc định chốt theo khung xem; khung nhỏ là tuỳ chọn chưa hoàn thiện, mặc định theo loại mã từ ma trận (nghien-cuu/ket-qua/ma_tran_ngoai.txt, ma_tran_ltf.txt)
 isMetalX = isCfd and (str.startswith(syminfo.ticker, "XAU") or str.startswith(syminfo.ticker, "XAG"))
 ltfAuto = isVN ? (chartSec <= 1800 ? "2" : chartSec < 3600 ? "5" : "1") : isFx ? "5" : (isMetalX and chartSec == 900) ? "5" : ""
 ltf = ltfIn == "Theo loại mã" ? ltfAuto : ltfIn == "Tắt – theo khung xem" ? "" : ltfIn
 ltfSafe = ltf == "" ? "1" : ltf
+ltfName = f_tfName(ltfSafe)
 useLtf = ltf != "" and timeframe.in_seconds(ltfSafe) < chartSec
 // chỉ tính 5000 nến 1' gần nhất (≈ 3,5 ngày crypto, 2–3 tuần cổ phiếu VN): tránh lỗi quá giới hạn thời gian của gói Basic ở khung D / khung nhỏ;
 // lệnh cũ hơn vẫn thoát theo đường Supertrend
@@ -215,12 +223,12 @@ f_place(bool top, float y, float padY) =>
     float yy = y
     if top
         if not na(stk.get(0)) and bar_index - stk.get(0) < 30
-            yy := math.max(yy, stk.get(1) + 1.8 * padY)
+            yy := math.max(yy, stk.get(1) + labH)
         stk.set(0, bar_index)
         stk.set(1, yy)
     else
         if not na(stk.get(2)) and bar_index - stk.get(2) < 30
-            yy := math.min(yy, stk.get(3) - 1.8 * padY)
+            yy := math.min(yy, stk.get(3) - labH)
         stk.set(2, bar_index)
         stk.set(3, yy)
     yy
@@ -238,7 +246,6 @@ khoeL = mom > 0 and momUp and volume >= volMa and f_agree(1)
 khoeS = mom < 0 and not momUp and volume >= volMa and f_agree(-1)
 khoe(s) => s == 1 ? khoeL : s == -1 ? khoeS : false
 lo10 = ta.lowest(low, 10)
-rng100 = ta.highest(high, 300) - ta.lowest(low, 300)
 hi10 = ta.highest(high, 10)
 lo20 = ta.lowest(low, 20)[1]
 hi20 = ta.highest(high, 20)[1]
@@ -297,9 +304,9 @@ f_close(px, why, rev) =>
     hPct.push(pct)
     hPart.push(part)
     hTxt.push(txt)
-    pad = math.max(1.2 * atr14, 0.05 * rng100)
+    pad = padN
     lbTop = (pos == 1) != rev
-    yL = f_place(lbTop, lbTop ? math.max(hiT, high[1], high) + pad : math.min(loT, low[1], low) - pad, pad)
+    yL = f_place(lbTop, lbTop ? hi10 + pad : lo10 - pad, pad)   // ngoài đỉnh/đáy 10 nến gần nhất (bề ngang nhãn), không ra tận đỉnh/đáy cả lệnh
     win = pct > 0
     f_ptr(bar_index, yL, px, win ? cWin : cLoss)
     lb = label.new(bar_index, yL, (win ? "✓ " : "✕ ") + f_pct(pct) + "  đóng " + f_fmt(px) + "\n" + fmtT(time) + " · đạt " + str.tostring(part) + "/5", style = lbTop ? label.style_label_down : label.style_label_up, size = size.small, color = color.new(win ? cWin : cLoss, 20), textcolor = color.white, tooltip = txt + "\nVào " + fmtT(entTime) + " · giữ " + str.tostring(bar_index - entryBar) + " nến")
@@ -333,7 +340,7 @@ if pos != 0 and useLtf and ldArr.size() > 0
                 if d != pos and not holdK
                     exitNow := true
                     exitPx := c
-                    exitWhy := "khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận"
+                    exitWhy := "khung " + ltfName + " đảo chiều, nến thứ 2 xác nhận"
                     early := true
                 pend := false
             else if not na(lPrev) and d != pos and lPrev == pos and (c - entry) * pos > 0
@@ -377,8 +384,8 @@ if flip
         hiT := high
         loT := low
         // nhãn vào lệnh đặt ngoài SL (MUA dưới, BÁN trên); nhãn trước cùng phía còn gần (< 25 nến) thì đẩy xa thêm
-        padE = math.max(1.2 * atr14, 0.05 * rng100)
-        yE = f_place(trend == -1, (trend == 1 ? math.min(stLine, lo20, low) : math.max(stLine, hi20, high)) - trend * padE, padE)
+        padE = padN
+        yE = f_place(trend == -1, (trend == 1 ? math.min(stLine, lo10) : math.max(stLine, hi10)) - trend * padE, padE)
         cE = trend == 1 ? cBuyLb : cSellLb
         f_ptr(bar_index, yE, close, cE)
         entLb = label.new(bar_index, yE, (trend == 1 ? "▲ MUA " : "▼ BÁN ") + f_fmt(close) + (entStar ? "   ★" : "") + "\n" + fmtT(time) + " · SL " + f_fmt(stLine), style = trend == 1 ? label.style_label_up : label.style_label_down, size = size.small, color = color.new(cE, 5), textcolor = color.white, tooltip = (trend == 1 ? "MUA " : "BÁN ") + f_fmt(close) + "\nSL (đường Supertrend) " + f_fmt(stLine) + "\n— Căn cứ —\n" + entWhy)
@@ -409,8 +416,8 @@ if eLb.size() > 0 and bar_index - eBar.last() <= 20
                 ny := high - pk
         if k > 0 and (ny != yk or moved)
             for j = 0 to k - 1
-                if math.sign(ePad.get(j)) == math.sign(pk) and bk - eBar.get(j) < 30 and math.abs(ny - eY.get(j)) < 1.8 * math.abs(pk)
-                    ny := eY.get(j) - 1.8 * pk
+                if math.sign(ePad.get(j)) == math.sign(pk) and bk - eBar.get(j) < 30 and math.abs(ny - eY.get(j)) < labH
+                    ny := eY.get(j) - math.sign(pk) * labH
         if ny != yk
             moved := true
             eY.set(k, ny)
@@ -478,7 +485,7 @@ plot(showEma ? ema200 : na, "EMA 200", color.new(color.purple, 60), 1, display =
 // 9. TRẠNG THÁI TỪNG NẾN + BẢNG GỌN (rê chuột xem đủ, mục 81)
 // ============================================================
 part = pos != 0 and not na(tgt) ? math.min(5, math.max(0, int(math.floor(5 * (best - entry) * pos / math.abs(tgt - entry))))) : 0
-status = pos == 0 ? (waitT2 ? "Thoát – chưa bán được (T+2)" : "Chờ tín hiệu") : pend ? "Cảnh báo: khung " + ltf + "' đảo chiều, chờ nến xác nhận" : (part >= 5 and not khoe(pos)) ? "Cân nhắc chốt ⅓" : khoe(pos) ? "Giữ – xu hướng + KL khoẻ" : beDone ? "Giữ – SL đã qua giá vào" : "Giữ"
+status = pos == 0 ? (waitT2 ? "Thoát – chưa bán được (T+2)" : "Chờ tín hiệu") : pend ? "Cảnh báo: khung " + ltfName + " đảo chiều, chờ nến xác nhận" : (part >= 5 and not khoe(pos)) ? "Cân nhắc chốt ⅓" : khoe(pos) ? "Giữ – xu hướng + KL khoẻ" : beDone ? "Giữ – SL đã qua giá vào" : "Giữ"
 statusTip = "Cập nhật mỗi nến.\nGiữ: chưa có tín hiệu thoát.\nCân nhắc chốt ⅓: giá đã tới mục tiêu kỳ vọng mà xu hướng/khối lượng không còn khoẻ.\nThoát hết: nến đóng qua đường Supertrend, hoặc khung dưới đảo chiều và nến thứ 2 xác nhận (khi đang lời).\nXu hướng khoẻ = động lượng Squeeze cùng hướng và tăng, KL ≥ MA20, khung trên đã tích cùng hướng."
 
 // ---- khung khuyến nghị lệnh đang chạy (như 3.5.0): vùng SL cam + 5 phần mục tiêu (đậm gần giá vào, nhạt dần ra mục tiêu) kéo dài 2 nến bên phải,
@@ -506,7 +513,7 @@ if barstate.islast
         safe = (stLine - entry) * pos > 0
         // cột khuyến nghị bên phải như 3.5.0: mỗi nhãn đặt đúng giá theo thứ tự giá tự nhiên, mũi tên ngang thẳng chỉ vào mức giá
         // (MUA/BÁN chỉ về nến vào lệnh); chỉ khi hai mức trùng/quá gần (< gapY) mới giãn nhãn ra và nối góc vuông
-        gapY = math.max(2 * atr14, 0.07 * rng100)
+        gapY = 0.035 * rng100   // ≈ chiều cao một nhãn 1 dòng: chỉ khi hai nhãn chồng nhau mới giãn và nối góc vuông (23:30)
         ySl = stLine
         yEn = entry
         if math.abs(yEn - ySl) < gapY
@@ -524,7 +531,7 @@ if barstate.islast
             f_conn(xL, yTg, tgt, xR, cTP)
         planLb.push(label.new(xL, yEn, (pos == 1 ? "▲ MUA  " : "▼ BÁN  ") + f_fmt(entry) + (entStar ? "   ★" : ""), style = f_sty(yEn, yTop, yBot), color = cE, textcolor = color.white, size = planSz, tooltip = "Vào lúc " + fmtT(entTime) + "\n— Căn cứ —\n" + entWhy))
         f_conn(xL, yEn, entry, entryBar, color.new(cE, 30))
-        planLb.push(label.new(xL, ySl, "SL  " + f_fmt(stLine) + "  (" + f_pct((stLine - entry) / entry * 100 * pos) + ")", style = f_sty(ySl, yTop, yBot), color = cSL, textcolor = color.white, size = planSz, tooltip = "SL: thoát khi nến đóng " + (pos == 1 ? "dưới " : "trên ") + f_fmt(stLine) + (safe ? " (đã qua giá vào)" : "") + "\nSL = đường Supertrend, dời theo từng nến đóng, chỉ dời theo hướng có lợi.\nSL lúc vào: " + f_fmt(slEntry) + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận." : "")))
+        planLb.push(label.new(xL, ySl, "SL  " + f_fmt(stLine) + "  (" + f_pct((stLine - entry) / entry * 100 * pos) + ")", style = f_sty(ySl, yTop, yBot), color = cSL, textcolor = color.white, size = planSz, tooltip = "SL: thoát khi nến đóng " + (pos == 1 ? "dưới " : "trên ") + f_fmt(stLine) + (safe ? " (đã qua giá vào)" : "") + "\nSL = đường Supertrend, dời theo từng nến đóng, chỉ dời theo hướng có lợi.\nSL lúc vào: " + f_fmt(slEntry) + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltfName + " đảo chiều, nến thứ 2 xác nhận." : "")))
         f_conn(xL, ySl, stLine, xR, cSL)
 
 posT = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
@@ -540,16 +547,16 @@ f_row(r, k, v, tip, col) =>
 
 if barstate.islast
     tb.clear(0, 0, 1, 9)
-    f_row(0, "secPhan v1.2.0", syminfo.ticker + " · " + timeframe.period, "Chỉ báo kỹ thuật thuần. Tham số chuẩn: Supertrend " + str.tostring(stF) + "/" + str.tostring(stN) + ". Không phải lời khuyên đầu tư.", color.white)
+    f_row(0, "secPhan v1.2.1", syminfo.ticker + " · " + f_tfName(timeframe.period), "Chỉ báo kỹ thuật thuần. Tham số chuẩn: Supertrend " + str.tostring(stF) + "/" + str.tostring(stN) + ". Không phải lời khuyên đầu tư.", color.white)
     f_row(1, "Hướng", (trend == 1 ? "▲ TĂNG" : "▼ GIẢM") + (mom * trend > 0 ? " ★" : "") + (htMode != "Tắt" and anyHt ? " · " + f_htText() : ""), evidence(trend), trend == 1 ? cBuyLb : cSellLb)
     lenh = pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "MUA " : "BÁN ") + f_fmt(entry) + " → MT " + f_fmt(tgt)   // gọn để không tràn bảng; SL ở dòng Thoát khi, chi tiết ở tooltip
     lenhTip = pos == 0 ? "Chờ Supertrend đổi chiều." : "Giá vào " + f_fmt(entry) + " (" + str.tostring(bar_index - entryBar) + " nến trước)\nSL = đường Supertrend " + f_fmt(stLine) + " (lúc vào " + f_fmt(slEntry) + ")\nMục tiêu kỳ vọng " + f_fmt(tgt) + ": vùng có ≥ 2 công cụ (đỉnh/đáy xoay, Bollinger, đỉnh 52 nến, Fibonacci 1,272/1,618), tính lại mỗi nến\nĐã đi " + f_pct((close - entry) / entry * 100 * pos) + " · " + str.tostring(math.round((close - entry) * pos / syminfo.mintick)) + " bước giá\n— Căn cứ lúc vào —\n" + entWhy
     f_row(2, "Lệnh", lenh, lenhTip, pos == 1 ? cBuyLb : pos == -1 ? cSellLb : cMuted)
     f_row(3, "Trạng thái", status, statusTip, pend or part >= 5 ? cSL : cText)
-    f_row(4, "Thoát khi", trend == 1 ? "đóng dưới " + f_fmt(stLine) : "đóng trên " + f_fmt(stLine), "Đường Supertrend dời theo giá, chỉ dời theo hướng có lợi." + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận." : "\nChốt lãi theo khung xem (khung nhỏ: tắt)."), cText)
-    goiY = ltfAuto != "" and timeframe.in_seconds(ltfAuto) < chartSec ? ltfAuto + "'" : "khung xem"
-    chotTxt = useLtf ? "khung nhỏ " + ltf + "' (đã chọn, thử)" : ltfIn == "Tắt – theo khung xem" ? "khung xem · chưa chọn (gợi ý " + goiY + ")" : "khung xem (theo loại mã)"
-    chotTip = "Chọn ở Cài đặt › 2. Lệnh và thoát › Chốt lãi theo khung nhỏ (CHƯA HOÀN THIỆN).\nĐang chọn: " + ltfIn + ".\nTheo loại mã: Crypto, vàng/bạc, CP Mỹ → khung xem (vàng 15' → 5'); Ngoại tệ → 5'; CP VN → 2' (≤ 30'), 5' (45'), 1' (≥ 1 giờ, D)." + (ltf != "" and not useLtf ? "\nKhung " + ltf + "' không nhỏ hơn khung đang xem → theo khung xem." : "")
+    f_row(4, "Thoát khi", trend == 1 ? "đóng dưới " + f_fmt(stLine) : "đóng trên " + f_fmt(stLine), "Đường Supertrend dời theo giá, chỉ dời theo hướng có lợi." + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltfName + " đảo chiều, nến thứ 2 xác nhận." : "\nChốt lãi theo khung xem (khung nhỏ: tắt)."), cText)
+    goiY = ltfAuto != "" and timeframe.in_seconds(ltfAuto) < chartSec ? f_tfName(ltfAuto) : f_tfName(timeframe.period)   // trùng khung xem thì ghi khung thực tế (23:38), bỏ chữ gợi ý (23:42)
+    chotTxt = useLtf ? "khung nhỏ " + ltfName + " (đã chọn, thử)" : ltfIn == "Tắt – theo khung xem" ? "khung xem · chưa chọn (" + goiY + ")" : "khung xem (theo loại mã)"
+    chotTip = "Chọn ở Cài đặt › 2. Lệnh và thoát › Chốt lãi theo khung nhỏ (CHƯA HOÀN THIỆN).\nĐang chọn: " + ltfIn + ".\nTheo loại mã: Crypto, vàng/bạc, CP Mỹ → khung xem (vàng 15' → 5'); Ngoại tệ → 5'; CP VN → 2' (≤ 30'), 5' (45'), 1' (≥ 1 giờ, D)." + (ltf != "" and not useLtf ? "\nKhung " + ltfName + " không nhỏ hơn khung đang xem → theo khung xem." : "")
     f_row(5, "Chốt lãi", chotTxt, chotTip, useLtf ? cSL : cText)
     nH = hPct.size()
     avgP = nH > 0 ? hPct.avg() : 0.0
@@ -573,7 +580,7 @@ var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0)
 if barstate.islast
     cprTop = str.startswith(cprPosStr, "Trên")
     cpr.cell(0, cprTop ? 0 : 1, "", height = 4)
-    cpr.cell(0, cprTop ? 1 : 0, "secPhan v1.2.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
+    cpr.cell(0, cprTop ? 1 : 0, "secPhan v1.2.1 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
 
 // ============================================================
 // 10. THÔNG BÁO

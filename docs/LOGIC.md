@@ -1,6 +1,6 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.2.0 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến, 1.2.0 mặc định chốt theo khung xem; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
+Phiên bản: v1.2.1 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến, 1.2.0 mặc định chốt theo khung xem, 1.2.1 nhãn đúng giá/sát nến và tên khung kiểu TradingView; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
 
 secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không vốn, không phí sàn, không lợi nhuận tiền. Chỉ dựa vào giá, khối lượng và công cụ kỹ thuật chuẩn với tham số sách. Căn cứ chọn công cụ: `nghien-cuu/` và báo cáo https://claude.ai/artifact/VK5vXZc6265NsYqtbvKtS8 (dữ liệu VN 2012–2026). Mọi trao đổi, phản biện, thống nhất: `docs/NHAT-KY.md` (mục 77–101).
 
