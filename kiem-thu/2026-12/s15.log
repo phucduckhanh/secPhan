@@ -1,0 +1,44 @@
+===== vàng 1h
+  gốc                                IS n= 246 E=+0.07 R/năm=  +4.5 DD= 27.4 | OOS n= 195 E=+0.39 R/năm= +26.9 DD=  4.7 phí/năm=2.3
+  gốc, không phí qua đêm             IS n= 246 E=+0.11 R/năm=  +6.7 DD= 21.7 | OOS n= 195 E=+0.43 R/năm= +29.2 DD=  4.4 phí/năm=0.0
+  nhồi 1 lần @1R dời SL              IS n= 246 E=+0.11 R/năm=  +7.0 DD= 51.8 | OOS n= 195 E=+0.56 R/năm= +38.3 DD=  9.0 phí/năm=3.9
+  nhồi 2 lần @1R dời SL              IS n= 246 E=+0.15 R/năm=  +9.1 DD= 59.6 | OOS n= 195 E=+0.58 R/năm= +39.6 DD= 10.1 phí/năm=5.0
+  nhồi 3 lần @1R dời SL              IS n= 246 E=+0.19 R/năm= +12.1 DD= 62.7 | OOS n= 195 E=+0.57 R/năm= +39.0 DD= 10.1 phí/năm=5.7
+  nhồi 2 lần @2R dời SL              IS n= 246 E=+0.13 R/năm=  +8.3 DD= 53.7 | OOS n= 195 E=+0.42 R/năm= +28.8 DD=  9.7 phí/năm=4.6
+  nhồi 3 lần @2R dời SL              IS n= 246 E=+0.18 R/năm= +10.9 DD= 55.1 | OOS n= 195 E=+0.44 R/năm= +30.2 DD=  9.7 phí/năm=4.9
+  nhồi 2 lần @1R giữ SL              IS n= 246 E=+0.12 R/năm=  +7.4 DD= 68.7 | OOS n= 195 E=+0.66 R/năm= +45.2 DD= 11.6 phí/năm=5.6
+  + vào lại tiếp diễn (đỉnh 20)      IS n= 300 E=+0.07 R/năm=  +5.0 DD= 28.7 | OOS n= 208 E=+0.33 R/năm= +24.4 DD=  8.5 phí/năm=2.4
+  + vào lại tiếp diễn + nhồi 2@1R    IS n= 314 E=+0.11 R/năm=  +9.1 DD= 64.4 | OOS n= 219 E=+0.48 R/năm= +37.0 DD= 14.0 phí/năm=5.4
+===== BTC 1h
+  gốc                                IS n= 824 E=+0.15 R/năm= +21.7 DD= 22.5 | OOS n= 517 E=+0.11 R/năm= +19.4 DD= 25.1 phí/năm=4.8
+  gốc, không phí qua đêm             IS n= 824 E=+0.17 R/năm= +25.7 DD= 18.7 | OOS n= 517 E=+0.14 R/năm= +24.2 DD= 20.5 phí/năm=0.0
+  nhồi 1 lần @1R dời SL              IS n= 824 E=+0.28 R/năm= +42.0 DD= 27.6 | OOS n= 517 E=+0.24 R/năm= +42.1 DD= 33.2 phí/năm=7.6
+  nhồi 2 lần @1R dời SL              IS n= 824 E=+0.34 R/năm= +50.6 DD= 39.1 | OOS n= 517 E=+0.34 R/năm= +59.3 DD= 36.6 phí/năm=9.2
+  nhồi 3 lần @1R dời SL              IS n= 824 E=+0.39 R/năm= +56.9 DD= 32.5 | OOS n= 517 E=+0.41 R/năm= +72.7 DD= 51.6 phí/năm=10.1
+  nhồi 2 lần @2R dời SL              IS n= 824 E=+0.34 R/năm= +49.6 DD= 29.9 | OOS n= 517 E=+0.30 R/năm= +52.0 DD= 36.3 phí/năm=7.6
+  nhồi 3 lần @2R dời SL              IS n= 824 E=+0.39 R/năm= +58.0 DD= 29.5 | OOS n= 517 E=+0.30 R/năm= +52.2 DD= 39.6 phí/năm=8.1
+  nhồi 2 lần @1R giữ SL              IS n= 824 E=+0.40 R/năm= +58.8 DD= 44.6 | OOS n= 517 E=+0.34 R/năm= +59.2 DD= 42.0 phí/năm=9.7
+  + vào lại tiếp diễn (đỉnh 20)      IS n= 894 E=+0.13 R/năm= +21.0 DD= 19.8 | OOS n= 556 E=+0.10 R/năm= +18.3 DD= 20.0 phí/năm=5.1
+  + vào lại tiếp diễn + nhồi 2@1R    IS n= 918 E=+0.33 R/năm= +54.7 DD= 36.3 | OOS n= 565 E=+0.33 R/năm= +62.6 DD= 26.6 phí/năm=10.0
+===== BTC 4h
+  gốc                                IS n= 331 E=+0.56 R/năm= +33.3 DD=  8.9 | OOS n= 207 E=+0.07 R/năm=  +5.3 DD= 16.5 phí/năm=5.9
+  gốc, không phí qua đêm             IS n= 331 E=+0.65 R/năm= +38.5 DD=  8.4 | OOS n= 207 E=+0.16 R/năm= +11.1 DD= 12.9 phí/năm=0.0
+  nhồi 1 lần @1R dời SL              IS n= 331 E=+0.68 R/năm= +40.4 DD= 27.6 | OOS n= 207 E=+0.24 R/năm= +17.0 DD= 22.3 phí/năm=9.4
+  nhồi 2 lần @1R dời SL              IS n= 331 E=+0.97 R/năm= +57.7 DD= 26.4 | OOS n= 208 E=+0.07 R/năm=  +5.3 DD= 52.2 phí/năm=10.5
+  nhồi 3 lần @1R dời SL              IS n= 331 E=+1.09 R/năm= +65.1 DD= 36.3 | OOS n= 208 E=+0.15 R/năm= +10.6 DD= 52.3 phí/năm=11.1
+  nhồi 2 lần @2R dời SL              IS n= 331 E=+1.37 R/năm= +81.3 DD= 21.8 | OOS n= 207 E=+0.25 R/năm= +17.8 DD= 35.1 phí/năm=11.3
+  nhồi 3 lần @2R dời SL              IS n= 331 E=+1.35 R/năm= +80.5 DD= 22.9 | OOS n= 208 E=+0.33 R/năm= +23.3 DD= 40.5 phí/năm=12.6
+  nhồi 2 lần @1R giữ SL              IS n= 331 E=+1.55 R/năm= +92.0 DD= 22.3 | OOS n= 207 E=+0.16 R/năm= +11.4 DD= 53.1 phí/năm=14.6
+  + vào lại tiếp diễn (đỉnh 20)      IS n= 352 E=+0.55 R/năm= +34.8 DD= 11.2 | OOS n= 225 E=+0.04 R/năm=  +2.9 DD= 21.4 phí/năm=6.3
+  + vào lại tiếp diễn + nhồi 2@1R    IS n= 396 E=+1.25 R/năm= +89.1 DD= 26.0 | OOS n= 246 E=+0.11 R/năm=  +8.9 DD= 30.0 phí/năm=12.5
+===== CP Mỹ 17 mã nến ngày, chỉ MUA, 10/3.5, SL 2
+  gốc                                IS E=+0.54 R/năm/mã=+1.60 | OOS E=+0.58 R/năm/mã=+1.71 phí/năm/mã=0.51
+  gốc, không phí qua đêm             IS E=+0.74 R/năm/mã=+2.23 | OOS E=+0.76 R/năm/mã=+2.21 phí/năm/mã=0.00
+  nhồi 1 lần @1R dời SL              IS E=+0.77 R/năm/mã=+2.31 | OOS E=+0.68 R/năm/mã=+2.00 phí/năm/mã=0.81
+  nhồi 2 lần @1R dời SL              IS E=+0.94 R/năm/mã=+2.83 | OOS E=+0.67 R/năm/mã=+1.98 phí/năm/mã=0.99
+  nhồi 3 lần @1R dời SL              IS E=+0.83 R/năm/mã=+2.49 | OOS E=+0.54 R/năm/mã=+1.59 phí/năm/mã=1.06
+  nhồi 2 lần @2R dời SL              IS E=+0.78 R/năm/mã=+2.34 | OOS E=+0.87 R/năm/mã=+2.54 phí/năm/mã=1.28
+  nhồi 3 lần @2R dời SL              IS E=+0.81 R/năm/mã=+2.44 | OOS E=+0.66 R/năm/mã=+1.94 phí/năm/mã=1.49
+  nhồi 2 lần @1R giữ SL              IS E=+1.02 R/năm/mã=+3.04 | OOS E=+1.28 R/năm/mã=+3.74 phí/năm/mã=1.43
+  + vào lại tiếp diễn (đỉnh 20)      IS E=+0.45 R/năm/mã=+1.59 | OOS E=+0.54 R/năm/mã=+1.76 phí/năm/mã=0.57
+  + vào lại tiếp diễn + nhồi 2@1R    IS E=+0.64 R/năm/mã=+2.61 | OOS E=+0.68 R/năm/mã=+2.65 phí/năm/mã=1.38

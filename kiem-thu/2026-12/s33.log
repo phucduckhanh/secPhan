@@ -1,0 +1,17 @@
+ mã               kỳ                    loại  lệnh_năm  thắng  R_lệnh  R_năm  lời_lớn_nhất  thua_liền
+xau          2020–26                 45 (v3)        73     35   0.217   15.9          21.2         12
+xau          2020–26               15 tất cả       146     32   0.046    6.7          13.6         20
+xau          2020–26 15 lúc 45 KHÔNG có lệnh        85     32  -0.007   -0.6           9.5         16
+xau          2020–26  15 lúc 45 đang có lệnh        61     33   0.118    7.3          13.6          9
+xau 6 tháng gần nhất                 45 (v3)        70     31   0.157   11.0           6.8          6
+xau 6 tháng gần nhất               15 tất cả       136     24   0.033    4.5           8.1         20
+xau 6 tháng gần nhất 15 lúc 45 KHÔNG có lệnh        76     24   0.115    8.7           4.8         15
+xau 6 tháng gần nhất  15 lúc 45 đang có lệnh        60     23  -0.071   -4.3           8.1          6
+btc          2020–26                 45 (v3)       214     30   0.167   35.7          47.0         17
+btc          2020–26               15 tất cả       451     27  -0.018   -8.1          38.6         22
+btc          2020–26 15 lúc 45 KHÔNG có lệnh       291     26  -0.070  -20.4          38.6         25
+btc          2020–26  15 lúc 45 đang có lệnh       160     30   0.077   12.3          18.9         25
+btc 6 tháng gần nhất                 45 (v3)       227     24   0.254   57.5          47.0         10
+btc 6 tháng gần nhất               15 tất cả       441     25  -0.018   -8.0          32.2         14
+btc 6 tháng gần nhất 15 lúc 45 KHÔNG có lệnh       302     21  -0.215  -64.9          32.2         15
+btc 6 tháng gần nhất  15 lúc 45 đang có lệnh       139     35   0.410   56.8          10.7          5

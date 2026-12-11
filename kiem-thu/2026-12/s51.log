@@ -1,0 +1,11 @@
+khoảng SL trung vị % giá: {'btc': np.float64(1.2), 'eth': np.float64(1.65), 'xau': np.float64(0.67)}
+giá trị lệnh = 1 lần vốn | cố định : 1000$→         1,854$     9.4%/năm sụt  39.4% theo năm [0, 15, 14, 27, 16, -7, 4]
+giá trị lệnh = 1 lần vốn | động    : 1000$→         2,217$    12.3%/năm sụt  46.5% theo năm [1, 17, 21, 34, 12, -6, 10]
+giá trị lệnh = 2 lần vốn | cố định : 1000$→         1,672$     7.8%/năm sụt  67.5% theo năm [-20, 14, 15, 54, 26, -19, 1]
+giá trị lệnh = 2 lần vốn | động    : 1000$→         1,597$     7.1%/năm sụt  78.0% theo năm [-29, 7, 23, 68, 14, -19, 10]
+giá trị lệnh = 3 lần vốn | cố định : 1000$→           731$    -4.5%/năm sụt  85.5% theo năm [-49, -2, 2, 81, 30, -33, -7]
+giá trị lệnh = 3 lần vốn | động    : 1000$→           350$   -14.2%/năm sụt  94.1% theo năm [-68, -23, 5, 99, 7, -36, 1]
+giá trị lệnh = 5 lần vốn | cố định : 1000$→            20$   -99.6%/năm sụt  99.1% theo năm [-98]
+/home/user/bt/s51.py:28: RuntimeWarning: invalid value encountered in scalar power
+  return c.iloc[-1],(c.iloc[-1]/1000)**(1/yrs)-1,dd,y
+giá trị lệnh = 5 lần vốn | động    : 1000$→          -620$     nan%/năm sụt 120.0% theo năm [-162]

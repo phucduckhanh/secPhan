@@ -1,0 +1,13 @@
+xau	0	CHUẨN SL 3 ATR (cố định)	503	+64/+27/+21	+111R	sụt 23R	TB +0.222R	thắng 37%	lỗ ≤-1R 32%
+xau	0	SL 1 ATR (cố định)	503	+119/-30/-10	+79R	sụt 55R	TB +0.157R	thắng 19%	lỗ ≤-1R 77%
+xau	0	SL 1.5 ATR (cố định)	503	+69/+4/+7	+80R	sụt 28R	TB +0.159R	thắng 25%	lỗ ≤-1R 66%
+xau	0	SL 2.5 ATR (cố định)	503	+74/+39/+29	+142R	sụt 23R	TB +0.282R	thắng 36%	lỗ ≤-1R 41%
+xau	0	SL 3 ATR (cố định)	503	+64/+27/+21	+111R	sụt 23R	TB +0.222R	thắng 37%	lỗ ≤-1R 32%
+xau	0	SL 4 ATR (cố định)	503	+43/+18/+17	+78R	sụt 19R	TB +0.154R	thắng 38%	lỗ ≤-1R 14%
+xau	0	SL = đường Supertrend lúc vào (cố định)	503	+56/+16/+22	+94R	sụt 21R	TB +0.187R	thắng 38%	lỗ ≤-1R 24%
+xau	0	SL = đường Supertrend lúc vào − 0.25 ATR	503	+51/+15/+19	+86R	sụt 20R	TB +0.170R	thắng 38%	lỗ ≤-1R 18%
+xau	0	SL = đường Supertrend lúc vào − 0.5 ATR	503	+48/+14/+17	+79R	sụt 20R	TB +0.157R	thắng 38%	lỗ ≤-1R 16%
+xau	0	SL kéo theo đường Supertrend (chạm là thoát)	503	+57/+1/+22	+80R	sụt 14R	TB +0.158R	thắng 39%	lỗ ≤-1R 9%
+xau	0	SL kéo theo đường Supertrend − 0.25 ATR	503	+49/+7/+17	+73R	sụt 15R	TB +0.145R	thắng 38%	lỗ ≤-1R 5%
+xau	0	SL kéo theo đường Supertrend − 0.5 ATR	503	+36/+9/+15	+60R	sụt 16R	TB +0.119R	thắng 37%	lỗ ≤-1R 4%
+xau	0	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	503	+53/+13/+20	+87R	sụt 21R	TB +0.172R	thắng 38%	lỗ ≤-1R 16%

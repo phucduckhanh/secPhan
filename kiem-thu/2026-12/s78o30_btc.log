@@ -1,0 +1,13 @@
+btc	30	CHUẨN SL 2 ATR (cố định)	1432	+45/+34/-21	+63R	sụt 80R	TB +0.044R	thắng 30%	lỗ ≤-1R 43%
+btc	30	SL 1 ATR (cố định)	1432	+48/+27/-2	+85R	sụt 130R	TB +0.059R	thắng 21%	lỗ ≤-1R 74%
+btc	30	SL 1.5 ATR (cố định)	1432	+45/+41/-10	+82R	sụt 86R	TB +0.057R	thắng 27%	lỗ ≤-1R 60%
+btc	30	SL 2.5 ATR (cố định)	1432	+62/+34/-7	+92R	sụt 50R	TB +0.064R	thắng 33%	lỗ ≤-1R 26%
+btc	30	SL 3 ATR (cố định)	1432	+71/+29/-6	+97R	sụt 40R	TB +0.067R	thắng 34%	lỗ ≤-1R 15%
+btc	30	SL 4 ATR (cố định)	1432	+52/+19/-7	+66R	sụt 33R	TB +0.046R	thắng 34%	lỗ ≤-1R 6%
+btc	30	SL = đường Supertrend lúc vào (cố định)	1432	+69/+26/-8	+91R	sụt 55R	TB +0.064R	thắng 32%	lỗ ≤-1R 30%
+btc	30	SL = đường Supertrend lúc vào − 0.25 ATR	1432	+66/+19/-7	+82R	sụt 52R	TB +0.057R	thắng 33%	lỗ ≤-1R 22%
+btc	30	SL = đường Supertrend lúc vào − 0.5 ATR	1432	+62/+30/-7	+88R	sụt 37R	TB +0.062R	thắng 33%	lỗ ≤-1R 16%
+btc	30	SL kéo theo đường Supertrend (chạm là thoát)	1432	-30/+8/-13	-28R	sụt 86R	TB -0.019R	thắng 33%	lỗ ≤-1R 10%
+btc	30	SL kéo theo đường Supertrend − 0.25 ATR	1432	-25/+17/-20	-22R	sụt 71R	TB -0.016R	thắng 32%	lỗ ≤-1R 6%
+btc	30	SL kéo theo đường Supertrend − 0.5 ATR	1432	-4/+44/-6	+39R	sụt 52R	TB +0.027R	thắng 33%	lỗ ≤-1R 4%
+btc	30	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	1432	+94/+31/-10	+120R	sụt 49R	TB +0.083R	thắng 34%	lỗ ≤-1R 18%

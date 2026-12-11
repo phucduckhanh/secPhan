@@ -1,0 +1,22 @@
+  xau vào ngay (gốc)                     IS n= 295 E=+0.22 R/năm= +16.1 DD= 23.1 | OOS n= 208 E=+0.21 R/năm= +15.6 DD=  8.7
+  xau chờ hồi 0,25 ATR, tối đa 3 nến 15' IS n= 209 E=+0.09 R/năm=  +5.0 DD= 30.0 | OOS n= 157 E=+0.13 R/năm=  +7.0 DD= 13.1
+  xau chờ hồi 0,5 ATR, tối đa 3 nến      IS n= 138 E=+0.15 R/năm=  +5.3 DD= 31.6 | OOS n=  99 E=-0.04 R/năm=  -1.3 DD= 20.1
+  xau chờ hồi 0,5 ATR, tối đa 6 nến      IS n= 182 E=+0.16 R/năm=  +7.2 DD= 29.6 | OOS n= 121 E=+0.18 R/năm=  +7.6 DD= 15.5
+  xau chờ hồi 1 ATR, tối đa 6 nến        IS n= 100 E=+0.13 R/năm=  +3.2 DD= 25.4 | OOS n=  75 E=+0.33 R/năm=  +8.8 DD=  9.7
+  xau hồi 0,5 ATR hoặc vào sau 3 nến     IS n= 295 E=+0.17 R/năm= +12.9 DD= 27.7 | OOS n= 208 E=+0.17 R/năm= +12.3 DD= 10.4
+  xau Supertrend 15' lật lại cùng chiều (≤6 nến) IS n=   1 E=-1.03 R/năm=  -2.1 DD=  0.0 | OOS n=   1 E=+1.15 R/năm=  +2.3 DD=  0.0
+  btc vào ngay (gốc)                     IS n=1077 E=+0.14 R/năm= +27.5 DD= 29.6 | OOS n= 677 E=+0.17 R/năm= +39.3 DD= 29.9
+  btc chờ hồi 0,25 ATR, tối đa 3 nến 15' IS n= 814 E=+0.12 R/năm= +17.8 DD= 34.7 | OOS n= 520 E=+0.25 R/năm= +44.2 DD= 40.8
+  btc chờ hồi 0,5 ATR, tối đa 3 nến      IS n= 507 E=+0.09 R/năm=  +8.7 DD= 40.6 | OOS n= 341 E=+0.11 R/năm= +12.9 DD= 41.6
+  btc chờ hồi 0,5 ATR, tối đa 6 nến      IS n= 673 E=+0.10 R/năm= +12.5 DD= 48.0 | OOS n= 432 E=+0.16 R/năm= +23.2 DD= 40.2
+  btc chờ hồi 1 ATR, tối đa 6 nến        IS n= 298 E=+0.20 R/năm= +11.0 DD= 44.0 | OOS n= 236 E=+0.64 R/năm= +51.5 DD= 30.3
+  btc hồi 0,5 ATR hoặc vào sau 3 nến     IS n=1076 E=+0.15 R/năm= +29.6 DD= 32.8 | OOS n= 678 E=+0.14 R/năm= +32.0 DD= 31.3
+  btc Supertrend 15' lật lại cùng chiều (≤6 nến) IS n=   5 E=-0.19 R/năm=  -0.2 DD=  3.6 | OOS n=   7 E=+0.24 R/năm=  +0.7 DD=  2.1
+== tài khoản vàng+BTC 1%, tối đa 12 lệnh (không tính lãi/lỗ mở theo ngày)
+  vào ngay (gốc)                             49.7%/năm sụt  29.7%
+  chờ hồi 0,25 ATR, tối đa 3 nến 15'         29.5%/năm sụt  43.3%
+  chờ hồi 0,5 ATR, tối đa 3 nến               8.1%/năm sụt  45.6%
+  chờ hồi 0,5 ATR, tối đa 6 nến              20.5%/năm sụt  46.7%
+  chờ hồi 1 ATR, tối đa 6 nến                27.1%/năm sụt  44.9%
+  hồi 0,5 ATR hoặc vào sau 3 nến             41.9%/năm sụt  41.5%
+  Supertrend 15' lật lại cùng chiều (≤6 nến)    0.4%/năm sụt   2.6%

@@ -1,0 +1,13 @@
+btc	15	CHUẨN SL 2 ATR (cố định)	1420	+81/+38/-9	+117R	sụt 53R	TB +0.082R	thắng 32%	lỗ ≤-1R 44%
+btc	15	SL 1 ATR (cố định)	1420	+214/-15/-14	+201R	sụt 112R	TB +0.142R	thắng 23%	lỗ ≤-1R 72%
+btc	15	SL 1.5 ATR (cố định)	1420	+118/+35/+2	+165R	sụt 58R	TB +0.116R	thắng 28%	lỗ ≤-1R 60%
+btc	15	SL 2.5 ATR (cố định)	1420	+79/+42/-5	+122R	sụt 43R	TB +0.086R	thắng 34%	lỗ ≤-1R 27%
+btc	15	SL 3 ATR (cố định)	1420	+80/+40/+5	+130R	sụt 27R	TB +0.092R	thắng 35%	lỗ ≤-1R 15%
+btc	15	SL 4 ATR (cố định)	1420	+59/+26/+5	+94R	sụt 20R	TB +0.066R	thắng 36%	lỗ ≤-1R 5%
+btc	15	SL = đường Supertrend lúc vào (cố định)	1420	+59/+35/-6	+94R	sụt 38R	TB +0.066R	thắng 34%	lỗ ≤-1R 31%
+btc	15	SL = đường Supertrend lúc vào − 0.25 ATR	1420	+53/+34/-8	+85R	sụt 37R	TB +0.060R	thắng 35%	lỗ ≤-1R 23%
+btc	15	SL = đường Supertrend lúc vào − 0.5 ATR	1420	+79/+29/-4	+110R	sụt 33R	TB +0.077R	thắng 35%	lỗ ≤-1R 16%
+btc	15	SL kéo theo đường Supertrend (chạm là thoát)	1420	+44/-9/+4	+47R	sụt 48R	TB +0.033R	thắng 34%	lỗ ≤-1R 9%
+btc	15	SL kéo theo đường Supertrend − 0.25 ATR	1420	+33/+7/-8	+39R	sụt 36R	TB +0.028R	thắng 34%	lỗ ≤-1R 5%
+btc	15	SL kéo theo đường Supertrend − 0.5 ATR	1420	+28/+26/+2	+61R	sụt 32R	TB +0.043R	thắng 34%	lỗ ≤-1R 3%
+btc	15	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	1420	+89/+35/-5	+127R	sụt 38R	TB +0.089R	thắng 36%	lỗ ≤-1R 19%
