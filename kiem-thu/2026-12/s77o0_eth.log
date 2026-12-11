@@ -1,0 +1,81 @@
+eth	CHUẨN robot 45'                           	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm nhấn chìm [đáy vol] SL nến        	3185	+103/+55/+40	+201R	sụt 60R	sớm 35 lệnh -1R thắng 40%
+eth	vào sớm nhấn chìm [đáy vol] SL ATR        	3185	+103/+53/+40	+199R	sụt 60R	sớm 35 lệnh -4R thắng 40%
+eth	vào sớm nhấn chìm [đáy vol15] SL nến      	3179	+101/+51/+39	+196R	sụt 60R	sớm 20 lệnh -4R thắng 35%
+eth	vào sớm nhấn chìm [đáy vol15] SL ATR      	3179	+102/+51/+40	+196R	sụt 60R	sớm 20 lệnh -4R thắng 35%
+eth	vào sớm nhấn chìm [đáy vol2] SL nến       	3174	+101/+53/+41	+198R	sụt 60R	sớm 11 lệnh +1R thắng 45%
+eth	vào sớm nhấn chìm [đáy vol2] SL ATR       	3174	+102/+53/+41	+199R	sụt 60R	sớm 11 lệnh +2R thắng 45%
+eth	vào sớm nhấn chìm [đáy vol qc] SL nến     	3185	+103/+55/+40	+201R	sụt 60R	sớm 35 lệnh -1R thắng 40%
+eth	vào sớm nhấn chìm [đáy vol qc] SL ATR     	3185	+103/+53/+40	+199R	sụt 60R	sớm 35 lệnh -4R thắng 40%
+eth	vào sớm nhấn chìm [đáy vol15 qc] SL nến   	3179	+101/+51/+39	+196R	sụt 60R	sớm 20 lệnh -4R thắng 35%
+eth	vào sớm nhấn chìm [đáy vol15 qc] SL ATR   	3179	+102/+51/+40	+196R	sụt 60R	sớm 20 lệnh -4R thắng 35%
+eth	vào sớm nhấn chìm [đáy vol2 qc] SL nến    	3174	+101/+53/+41	+198R	sụt 60R	sớm 11 lệnh +1R thắng 45%
+eth	vào sớm nhấn chìm [đáy vol2 qc] SL ATR    	3174	+102/+53/+41	+199R	sụt 60R	sớm 11 lệnh +2R thắng 45%
+eth	vào sớm nhấn chìm [vol15] SL nến          	3193	+118/+55/+38	+215R	sụt 55R	sớm 81 lệnh +15R thắng 40%
+eth	vào sớm nhấn chìm [vol15] SL ATR          	3193	+111/+55/+40	+209R	sụt 55R	sớm 81 lệnh +10R thắng 40%
+eth	vào sớm nhấn chìm [vol2 qc] SL nến        	3180	+104/+57/+40	+205R	sụt 61R	sớm 40 lệnh +4R thắng 45%
+eth	vào sớm nhấn chìm [vol2 qc] SL ATR        	3179	+103/+57/+41	+204R	sụt 61R	sớm 39 lệnh +3R thắng 46%
+eth	vào sớm búa/pin [đáy vol] SL nến          	3272	+78/+42/+44	+169R	sụt 73R	sớm 168 lệnh -36R thắng 25%
+eth	vào sớm búa/pin [đáy vol] SL ATR          	3250	+90/+44/+41	+178R	sụt 64R	sớm 156 lệnh -22R thắng 33%
+eth	vào sớm búa/pin [đáy vol15] SL nến        	3238	+87/+46/+42	+178R	sụt 67R	sớm 122 lệnh -31R thắng 27%
+eth	vào sớm búa/pin [đáy vol15] SL ATR        	3228	+95/+46/+42	+186R	sụt 59R	sớm 119 lệnh -22R thắng 33%
+eth	vào sớm búa/pin [đáy vol2] SL nến         	3207	+90/+52/+46	+191R	sụt 60R	sớm 75 lệnh -15R thắng 32%
+eth	vào sớm búa/pin [đáy vol2] SL ATR         	3206	+95/+51/+44	+192R	sụt 58R	sớm 76 lệnh -12R thắng 34%
+eth	vào sớm búa/pin [đáy vol qc] SL nến       	3272	+78/+42/+44	+169R	sụt 73R	sớm 168 lệnh -36R thắng 25%
+eth	vào sớm búa/pin [đáy vol qc] SL ATR       	3250	+90/+44/+41	+178R	sụt 64R	sớm 156 lệnh -22R thắng 33%
+eth	vào sớm búa/pin [đáy vol15 qc] SL nến     	3238	+87/+46/+42	+178R	sụt 67R	sớm 122 lệnh -31R thắng 27%
+eth	vào sớm búa/pin [đáy vol15 qc] SL ATR     	3228	+95/+46/+42	+186R	sụt 59R	sớm 119 lệnh -22R thắng 33%
+eth	vào sớm búa/pin [đáy vol2 qc] SL nến      	3207	+90/+52/+46	+191R	sụt 60R	sớm 75 lệnh -15R thắng 32%
+eth	vào sớm búa/pin [đáy vol2 qc] SL ATR      	3206	+95/+51/+44	+192R	sụt 58R	sớm 76 lệnh -12R thắng 34%
+eth	vào sớm búa/pin [vol15] SL nến            	3253	+82/+49/+47	+181R	sụt 68R	sớm 151 lệnh -24R thắng 26%
+eth	vào sớm búa/pin [vol15] SL ATR            	3242	+89/+46/+42	+180R	sụt 59R	sớm 146 lệnh -22R thắng 32%
+eth	vào sớm búa/pin [vol2 qc] SL nến          	3212	+87/+50/+46	+186R	sụt 60R	sớm 82 lệnh -21R thắng 29%
+eth	vào sớm búa/pin [vol2 qc] SL ATR          	3211	+93/+49/+44	+188R	sụt 58R	sớm 83 lệnh -19R thắng 31%
+eth	vào sớm sao mai/hôm [đáy vol] SL nến      	3170	+105/+53/+43	+204R	sụt 58R	sớm 9 lệnh -2R thắng 22%
+eth	vào sớm sao mai/hôm [đáy vol] SL ATR      	3170	+105/+53/+43	+203R	sụt 58R	sớm 9 lệnh -2R thắng 22%
+eth	vào sớm sao mai/hôm [đáy vol15] SL nến    	3169	+105/+53/+43	+204R	sụt 58R	sớm 5 lệnh +1R thắng 40%
+eth	vào sớm sao mai/hôm [đáy vol15] SL ATR    	3169	+104/+53/+43	+203R	sụt 58R	sớm 5 lệnh +1R thắng 40%
+eth	vào sớm sao mai/hôm [đáy vol2] SL nến     	3169	+103/+53/+43	+203R	sụt 58R	sớm 4 lệnh +0R thắng 25%
+eth	vào sớm sao mai/hôm [đáy vol2] SL ATR     	3169	+103/+53/+43	+202R	sụt 58R	sớm 4 lệnh -0R thắng 25%
+eth	vào sớm sao mai/hôm [đáy vol qc] SL nến   	3170	+105/+53/+43	+204R	sụt 58R	sớm 9 lệnh -2R thắng 22%
+eth	vào sớm sao mai/hôm [đáy vol qc] SL ATR   	3170	+105/+53/+43	+203R	sụt 58R	sớm 9 lệnh -2R thắng 22%
+eth	vào sớm sao mai/hôm [đáy vol15 qc] SL nến 	3169	+105/+53/+43	+204R	sụt 58R	sớm 5 lệnh +1R thắng 40%
+eth	vào sớm sao mai/hôm [đáy vol15 qc] SL ATR 	3169	+104/+53/+43	+203R	sụt 58R	sớm 5 lệnh +1R thắng 40%
+eth	vào sớm sao mai/hôm [đáy vol2 qc] SL nến  	3169	+103/+53/+43	+203R	sụt 58R	sớm 4 lệnh +0R thắng 25%
+eth	vào sớm sao mai/hôm [đáy vol2 qc] SL ATR  	3169	+103/+53/+43	+202R	sụt 58R	sớm 4 lệnh -0R thắng 25%
+eth	vào sớm sao mai/hôm [vol15] SL nến        	3177	+104/+53/+42	+202R	sụt 58R	sớm 25 lệnh -1R thắng 40%
+eth	vào sớm sao mai/hôm [vol15] SL ATR        	3177	+103/+54/+42	+203R	sụt 58R	sớm 25 lệnh -0R thắng 40%
+eth	vào sớm sao mai/hôm [vol2 qc] SL nến      	3172	+106/+52/+43	+205R	sụt 58R	sớm 13 lệnh +2R thắng 46%
+eth	vào sớm sao mai/hôm [vol2 qc] SL ATR      	3172	+106/+52/+44	+204R	sụt 58R	sớm 13 lệnh +1R thắng 46%
+eth	vào sớm xuyên/mây đen [đáy vol] SL nến    	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol] SL ATR    	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol15] SL nến  	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol15] SL ATR  	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol2] SL nến   	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol2] SL ATR   	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol qc] SL nến 	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol qc] SL ATR 	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol15 qc] SL nến	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol15 qc] SL ATR	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol2 qc] SL nến	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [đáy vol2 qc] SL ATR	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [vol15] SL nến      	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [vol15] SL ATR      	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [vol2 qc] SL nến    	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm xuyên/mây đen [vol2 qc] SL ATR    	3168	+104/+53/+42	+202R	sụt 58R	
+eth	vào sớm tất cả [đáy vol] SL nến           	3283	+81/+43/+44	+173R	sụt 71R	sớm 196 lệnh -35R thắng 28%
+eth	vào sớm tất cả [đáy vol] SL ATR           	3259	+91/+47/+41	+181R	sụt 66R	sớm 181 lệnh -24R thắng 34%
+eth	vào sớm tất cả [đáy vol15] SL nến         	3247	+86/+45/+39	+173R	sụt 70R	sớm 141 lệnh -35R thắng 29%
+eth	vào sớm tất cả [đáy vol15] SL ATR         	3236	+94/+46/+41	+183R	sụt 61R	sớm 136 lệnh -25R thắng 34%
+eth	vào sớm tất cả [đáy vol2] SL nến          	3214	+87/+53/+42	+184R	sụt 62R	sớm 87 lệnh -18R thắng 33%
+eth	vào sớm tất cả [đáy vol2] SL ATR          	3213	+92/+52/+41	+187R	sụt 60R	sớm 87 lệnh -15R thắng 34%
+eth	vào sớm tất cả [đáy vol qc] SL nến        	3283	+81/+43/+44	+173R	sụt 71R	sớm 196 lệnh -35R thắng 28%
+eth	vào sớm tất cả [đáy vol qc] SL ATR        	3259	+91/+47/+41	+181R	sụt 66R	sớm 181 lệnh -24R thắng 34%
+eth	vào sớm tất cả [đáy vol15 qc] SL nến      	3247	+86/+45/+39	+173R	sụt 70R	sớm 141 lệnh -35R thắng 29%
+eth	vào sớm tất cả [đáy vol15 qc] SL ATR      	3236	+94/+46/+41	+183R	sụt 61R	sớm 136 lệnh -25R thắng 34%
+eth	vào sớm tất cả [đáy vol2 qc] SL nến       	3214	+87/+53/+42	+184R	sụt 62R	sớm 87 lệnh -18R thắng 33%
+eth	vào sớm tất cả [đáy vol2 qc] SL ATR       	3213	+92/+52/+41	+187R	sụt 60R	sớm 87 lệnh -15R thắng 34%
+eth	vào sớm tất cả [vol15] SL nến             	3277	+97/+49/+44	+192R	sụt 67R	sớm 230 lệnh -16R thắng 31%
+eth	vào sớm tất cả [vol15] SL ATR             	3264	+99/+50/+41	+192R	sụt 58R	sớm 221 lệnh -13R thắng 35%
+eth	vào sớm tất cả [vol2 qc] SL nến           	3227	+86/+53/+42	+184R	sụt 63R	sớm 125 lệnh -29R thắng 34%
+eth	vào sớm tất cả [vol2 qc] SL ATR           	3225	+92/+52/+41	+188R	sụt 61R	sớm 124 lệnh -26R thắng 35%

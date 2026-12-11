@@ -1,0 +1,116 @@
+xau	CHUẨN robot 45'                           	503	+64/+27/+21	+111R	sụt 23R	
+xau	vào sớm nhấn chìm [đáy] SL nến            	775	+67/+1/+22	+89R	sụt 42R	sớm 349 lệnh +6R thắng 26%
+xau	vào sớm nhấn chìm [đáy] SL ATR            	717	+62/+9/+23	+94R	sụt 31R	sớm 309 lệnh +21R thắng 38%
+xau	vào sớm+bỏ sau 6 nến nhấn chìm [đáy]      	832	+68/+2/+21	+91R	sụt 32R	sớm 372 lệnh +3R thắng 37%
+xau	vào sớm nhấn chìm [đáy vol] SL nến        	698	+90/+7/+33	+130R	sụt 37R	sớm 261 lệnh +55R thắng 30%
+xau	vào sớm nhấn chìm [đáy vol] SL ATR        	663	+57/+16/+22	+95R	sụt 30R	sớm 241 lệnh +29R thắng 39%
+xau	vào sớm+bỏ sau 6 nến nhấn chìm [đáy vol]  	736	+86/+9/+31	+126R	sụt 32R	sớm 270 lệnh +41R thắng 38%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm nhấn chìm [đáy rsi] SL nến        	682	+61/-1/+24	+83R	sụt 33R	sớm 213 lệnh -13R thắng 26%
+xau	vào sớm nhấn chìm [đáy rsi] SL ATR        	659	+64/+13/+15	+92R	sụt 26R	sớm 196 lệnh -6R thắng 38%
+xau	vào sớm+bỏ sau 6 nến nhấn chìm [đáy rsi]  	711	+54/+10/+24	+88R	sụt 25R	sớm 225 lệnh -17R thắng 40%
+xau	vào sớm nhấn chìm [đáy qc] SL nến         	619	+82/+27/+18	+127R	sụt 34R	sớm 202 lệnh +46R thắng 28%
+xau	vào sớm nhấn chìm [đáy qc] SL ATR         	581	+72/+33/+13	+118R	sụt 29R	sớm 191 lệnh +39R thắng 41%
+xau	vào sớm+bỏ sau 6 nến nhấn chìm [đáy qc]   	663	+86/+22/+18	+126R	sụt 30R	sớm 206 lệnh +40R thắng 37%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm nhấn chìm [đáy rsi qc] SL nến     	553	+64/+21/+26	+111R	sụt 30R	sớm 86 lệnh +13R thắng 30%
+xau	vào sớm nhấn chìm [đáy rsi qc] SL ATR     	542	+59/+31/+17	+108R	sụt 25R	sớm 83 lệnh +6R thắng 40%
+xau	vào sớm+bỏ sau 6 nến nhấn chìm [đáy rsi qc]	573	+63/+23/+26	+113R	sụt 25R	sớm 87 lệnh +7R thắng 45%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	đảo lệnh khi gặp nhấn chìm [đáy rsi]      	867	+45/+7/+40	+92R	sụt 34R	sớm 400 lệnh +13R thắng 28%
+xau	chỉ thoát sớm khi gặp nhấn chìm [đáy rsi] 	503	+37/+24/+23	+84R	sụt 19R	
+xau	vào sớm búa/pin [đáy] SL nến              	1051	+62/+43/+2	+107R	sụt 53R	sớm 663 lệnh +64R thắng 23%
+xau	vào sớm búa/pin [đáy] SL ATR              	855	+76/-4/+10	+83R	sụt 43R	sớm 495 lệnh +22R thắng 38%
+xau	vào sớm+bỏ sau 6 nến búa/pin [đáy]        	1180	+10/+32/+7	+49R	sụt 46R	sớm 716 lệnh -49R thắng 40%
+xau	vào sớm búa/pin [đáy vol] SL nến          	946	+91/+49/+6	+146R	sụt 33R	sớm 543 lệnh +89R thắng 24%
+xau	vào sớm búa/pin [đáy vol] SL ATR          	825	+52/-0/+12	+63R	sụt 37R	sớm 447 lệnh -4R thắng 37%
+xau	vào sớm+bỏ sau 6 nến búa/pin [đáy vol]    	1041	+36/+42/+13	+91R	sụt 35R	sớm 576 lệnh -6R thắng 40%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm búa/pin [đáy rsi] SL nến          	817	+12/+7/-11	+9R	sụt 41R	sớm 345 lệnh -102R thắng 20%
+xau	vào sớm búa/pin [đáy rsi] SL ATR          	734	+68/+6/+19	+93R	sụt 29R	sớm 279 lệnh -21R thắng 40%
+xau	vào sớm+bỏ sau 6 nến búa/pin [đáy rsi]    	858	+20/+5/+6	+31R	sụt 42R	sớm 366 lệnh -84R thắng 38%
+xau	vào sớm búa/pin [đáy qc] SL nến           	813	+100/+77/+5	+182R	sụt 45R	sớm 437 lệnh +142R thắng 22%
+xau	vào sớm búa/pin [đáy qc] SL ATR           	696	+48/+24/+10	+82R	sụt 33R	sớm 354 lệnh +28R thắng 37%
+xau	vào sớm+bỏ sau 6 nến búa/pin [đáy qc]     	911	+22/+59/+16	+97R	sụt 39R	sớm 450 lệnh -1R thắng 39%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm búa/pin [đáy rsi qc] SL nến       	633	+35/+21/+3	+59R	sụt 29R	sớm 164 lệnh -55R thắng 16%
+xau	vào sớm búa/pin [đáy rsi qc] SL ATR       	597	+46/+22/+18	+85R	sụt 27R	sớm 145 lệnh -31R thắng 33%
+xau	vào sớm+bỏ sau 6 nến búa/pin [đáy rsi qc] 	657	+41/+22/+12	+75R	sụt 26R	sớm 166 lệnh -41R thắng 37%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	đảo lệnh khi gặp búa/pin [đáy rsi]        	1087	-15/-46/-40	-101R	sụt 129R	sớm 618 lệnh -156R thắng 20%
+xau	chỉ thoát sớm khi gặp búa/pin [đáy rsi]   	503	+34/+8/+6	+49R	sụt 18R	
+xau	vào sớm sao mai/hôm [đáy] SL nến          	622	+82/+13/+22	+118R	sụt 40R	sớm 150 lệnh +20R thắng 21%
+xau	vào sớm sao mai/hôm [đáy] SL ATR          	595	+62/+22/+22	+106R	sụt 28R	sớm 142 lệnh +8R thắng 39%
+xau	vào sớm+bỏ sau 6 nến sao mai/hôm [đáy]    	639	+71/+26/+20	+116R	sụt 29R	sớm 152 lệnh -6R thắng 40%
+xau	vào sớm sao mai/hôm [đáy vol] SL nến      	569	+50/+20/+14	+85R	sụt 34R	sớm 79 lệnh -29R thắng 22%
+xau	vào sớm sao mai/hôm [đáy vol] SL ATR      	556	+58/+27/+21	+106R	sụt 31R	sớm 78 lệnh -8R thắng 37%
+xau	vào sớm+bỏ sau 6 nến sao mai/hôm [đáy vol]	573	+53/+26/+18	+98R	sụt 31R	sớm 80 lệnh -21R thắng 34%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm sao mai/hôm [đáy rsi] SL nến      	584	+72/+23/+25	+120R	sụt 36R	sớm 94 lệnh +27R thắng 22%
+xau	vào sớm sao mai/hôm [đáy rsi] SL ATR      	571	+60/+25/+21	+106R	sụt 28R	sớm 91 lệnh +13R thắng 42%
+xau	vào sớm+bỏ sau 6 nến sao mai/hôm [đáy rsi]	591	+67/+24/+21	+112R	sụt 33R	sớm 94 lệnh -3R thắng 37%
+xau	vào sớm sao mai/hôm [đáy qc] SL nến       	553	+77/+23/+23	+123R	sụt 30R	sớm 82 lệnh +25R thắng 21%
+xau	vào sớm sao mai/hôm [đáy qc] SL ATR       	533	+62/+26/+24	+111R	sụt 26R	sớm 82 lệnh +12R thắng 38%
+xau	vào sớm+bỏ sau 6 nến sao mai/hôm [đáy qc] 	569	+58/+31/+22	+111R	sụt 23R	sớm 82 lệnh -12R thắng 41%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm sao mai/hôm [đáy rsi qc] SL nến   	527	+71/+31/+24	+126R	sụt 27R	sớm 37 lệnh +32R thắng 27%
+xau	vào sớm sao mai/hôm [đáy rsi qc] SL ATR   	517	+55/+29/+22	+106R	sụt 26R	sớm 37 lệnh +13R thắng 43%
+xau	vào sớm+bỏ sau 6 nến sao mai/hôm [đáy rsi qc]	534	+58/+29/+21	+108R	sụt 27R	sớm 37 lệnh -7R thắng 38%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	đảo lệnh khi gặp sao mai/hôm [đáy rsi]    	656	+20/-17/+20	+22R	sụt 40R	sớm 166 lệnh -44R thắng 20%
+xau	chỉ thoát sớm khi gặp sao mai/hôm [đáy rsi]	503	+30/+9/+24	+63R	sụt 21R	
+xau	vào sớm xuyên/mây đen [đáy] SL nến        	510	+62/+21/+21	+104R	sụt 23R	sớm 7 lệnh -8R thắng 0%
+xau	vào sớm xuyên/mây đen [đáy] SL ATR        	510	+62/+22/+21	+105R	sụt 23R	sớm 7 lệnh -7R thắng 0%
+xau	vào sớm+bỏ sau 6 nến xuyên/mây đen [đáy]  	510	+62/+23/+21	+105R	sụt 23R	sớm 7 lệnh -6R thắng 14%
+xau	vào sớm xuyên/mây đen [đáy vol] SL nến    	508	+62/+23/+21	+106R	sụt 23R	sớm 5 lệnh -5R thắng 0%
+xau	vào sớm xuyên/mây đen [đáy vol] SL ATR    	508	+62/+23/+21	+106R	sụt 23R	sớm 5 lệnh -5R thắng 0%
+xau	vào sớm+bỏ sau 6 nến xuyên/mây đen [đáy vol]	508	+62/+23/+21	+106R	sụt 23R	sớm 5 lệnh -5R thắng 0%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm xuyên/mây đen [đáy rsi] SL nến    	507	+64/+22/+21	+107R	sụt 23R	sớm 4 lệnh -4R thắng 0%
+xau	vào sớm xuyên/mây đen [đáy rsi] SL ATR    	507	+64/+23/+21	+108R	sụt 23R	sớm 4 lệnh -4R thắng 0%
+xau	vào sớm+bỏ sau 6 nến xuyên/mây đen [đáy rsi]	507	+64/+24/+21	+109R	sụt 23R	sớm 4 lệnh -3R thắng 25%
+xau	vào sớm xuyên/mây đen [đáy qc] SL nến     	507	+63/+23/+21	+107R	sụt 23R	sớm 4 lệnh -4R thắng 0%
+xau	vào sớm xuyên/mây đen [đáy qc] SL ATR     	507	+63/+23/+21	+107R	sụt 23R	sớm 4 lệnh -4R thắng 0%
+xau	vào sớm+bỏ sau 6 nến xuyên/mây đen [đáy qc]	507	+63/+23/+21	+107R	sụt 23R	sớm 4 lệnh -4R thắng 0%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm xuyên/mây đen [đáy rsi qc] SL nến 	505	+64/+24/+21	+109R	sụt 23R	sớm 2 lệnh -2R thắng 0%
+xau	vào sớm xuyên/mây đen [đáy rsi qc] SL ATR 	505	+64/+25/+21	+109R	sụt 23R	sớm 2 lệnh -2R thắng 0%
+xau	vào sớm+bỏ sau 6 nến xuyên/mây đen [đáy rsi qc]	505	+64/+24/+21	+109R	sụt 23R	sớm 2 lệnh -2R thắng 0%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	đảo lệnh khi gặp xuyên/mây đen [đáy rsi]  	513	+58/+12/+21	+91R	sụt 23R	sớm 10 lệnh -10R thắng 10%
+xau	chỉ thoát sớm khi gặp xuyên/mây đen [đáy rsi]	503	+63/+17/+21	+101R	sụt 23R	
+xau	vào sớm tất cả [đáy] SL nến               	1268	+78/+12/+1	+91R	sụt 73R	sớm 938 lệnh +76R thắng 24%
+xau	vào sớm tất cả [đáy] SL ATR               	969	+56/-21/+6	+41R	sụt 55R	sớm 656 lệnh +5R thắng 37%
+xau	vào sớm+bỏ sau 6 nến tất cả [đáy]         	1517	+37/+3/+5	+45R	sụt 63R	sớm 1090 lệnh -42R thắng 39%
+xau	vào sớm tất cả [đáy vol] SL nến           	1093	+106/+29/+23	+157R	sụt 50R	sớm 739 lệnh +120R thắng 26%
+xau	vào sớm tất cả [đáy vol] SL ATR           	913	+47/-10/+18	+54R	sụt 46R	sớm 581 lệnh +2R thắng 37%
+xau	vào sớm+bỏ sau 6 nến tất cả [đáy vol]     	1263	+57/+19/+22	+99R	sụt 50R	sớm 831 lệnh +15R thắng 40%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm tất cả [đáy rsi] SL nến           	997	+27/-17/-4	+7R	sụt 67R	sớm 561 lệnh -64R thắng 23%
+xau	vào sớm tất cả [đáy rsi] SL ATR           	842	+43/-5/+15	+53R	sụt 37R	sớm 420 lệnh -28R thắng 37%
+xau	vào sớm+bỏ sau 6 nến tất cả [đáy rsi]     	1093	+17/-11/+12	+19R	sụt 48R	sớm 619 lệnh -90R thắng 40%
+xau	vào sớm tất cả [đáy qc] SL nến            	934	+98/+73/+8	+179R	sụt 55R	sớm 644 lệnh +162R thắng 24%
+xau	vào sớm tất cả [đáy qc] SL ATR            	758	+36/+23/+5	+64R	sụt 35R	sớm 498 lệnh +31R thắng 37%
+xau	vào sớm+bỏ sau 6 nến tất cả [đáy qc]      	1095	+44/+51/+13	+109R	sụt 46R	sớm 681 lệnh +26R thắng 40%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	vào sớm tất cả [đáy rsi qc] SL nến        	690	+53/+20/+15	+89R	sụt 36R	sớm 266 lệnh +9R thắng 23%
+xau	vào sớm tất cả [đáy rsi qc] SL ATR        	633	+39/+26/+15	+80R	sụt 31R	sớm 231 lệnh -4R thắng 36%
+xau	vào sớm+bỏ sau 6 nến tất cả [đáy rsi qc]  	741	+42/+21/+19	+82R	sụt 33R	sớm 270 lệnh -28R thắng 41%
+/home/user/scratch/s76.py:31: RuntimeWarning: All-NaN slice encountered
+  if 'rsi' in kind: P=np.where(((P==1)&(np.nanmin(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)<35))|((P==-1)&(np.nanmax(np.c_[rsi,sh(rsi,1),sh(rsi,2)],1)>65)),P,0)
+xau	đảo lệnh khi gặp tất cả [đáy rsi]         	1512	-39/-76/-19	-134R	sụt 158R	sớm 1088 lệnh -152R thắng 24%
+xau	chỉ thoát sớm khi gặp tất cả [đáy rsi]    	503	+7/+2/+4	+13R	sụt 22R	

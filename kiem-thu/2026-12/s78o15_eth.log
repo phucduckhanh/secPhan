@@ -1,0 +1,13 @@
+eth	15	CHUẨN SL 2 ATR (cố định)	3198	+16/+76/+66	+159R	sụt 102R	TB +0.050R	thắng 33%	lỗ ≤-1R 40%
+eth	15	SL 1 ATR (cố định)	3198	+129/+81/+47	+261R	sụt 142R	TB +0.081R	thắng 23%	lỗ ≤-1R 71%
+eth	15	SL 1.5 ATR (cố định)	3198	+13/+97/+53	+167R	sụt 107R	TB +0.052R	thắng 29%	lỗ ≤-1R 57%
+eth	15	SL 2.5 ATR (cố định)	3198	+65/+94/+57	+215R	sụt 68R	TB +0.067R	thắng 35%	lỗ ≤-1R 24%
+eth	15	SL 3 ATR (cố định)	3198	+55/+67/+45	+167R	sụt 54R	TB +0.052R	thắng 36%	lỗ ≤-1R 13%
+eth	15	SL 4 ATR (cố định)	3198	+40/+46/+32	+117R	sụt 38R	TB +0.036R	thắng 36%	lỗ ≤-1R 5%
+eth	15	SL = đường Supertrend lúc vào (cố định)	3198	+27/+73/+44	+143R	sụt 75R	TB +0.045R	thắng 35%	lỗ ≤-1R 28%
+eth	15	SL = đường Supertrend lúc vào − 0.25 ATR	3198	+51/+64/+51	+165R	sụt 65R	TB +0.052R	thắng 35%	lỗ ≤-1R 21%
+eth	15	SL = đường Supertrend lúc vào − 0.5 ATR	3198	+55/+70/+46	+170R	sụt 60R	TB +0.053R	thắng 36%	lỗ ≤-1R 14%
+eth	15	SL kéo theo đường Supertrend (chạm là thoát)	3198	-14/+37/+54	+78R	sụt 60R	TB +0.024R	thắng 35%	lỗ ≤-1R 8%
+eth	15	SL kéo theo đường Supertrend − 0.25 ATR	3198	+37/+31/+58	+125R	sụt 46R	TB +0.039R	thắng 35%	lỗ ≤-1R 4%
+eth	15	SL kéo theo đường Supertrend − 0.5 ATR	3198	+42/+41/+54	+137R	sụt 54R	TB +0.043R	thắng 36%	lỗ ≤-1R 3%
+eth	15	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	3198	+39/+76/+56	+170R	sụt 83R	TB +0.053R	thắng 36%	lỗ ≤-1R 17%

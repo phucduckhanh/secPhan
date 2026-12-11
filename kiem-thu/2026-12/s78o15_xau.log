@@ -1,0 +1,13 @@
+xau	15	CHUẨN SL 3 ATR (cố định)	520	+57/+27/+14	+98R	sụt 21R	TB +0.188R	thắng 38%	lỗ ≤-1R 32%
+xau	15	SL 1 ATR (cố định)	520	+88/-26/+27	+88R	sụt 89R	TB +0.170R	thắng 19%	lỗ ≤-1R 78%
+xau	15	SL 1.5 ATR (cố định)	520	+56/-30/+39	+64R	sụt 69R	TB +0.124R	thắng 25%	lỗ ≤-1R 68%
+xau	15	SL 2.5 ATR (cố định)	520	+53/+35/+22	+109R	sụt 38R	TB +0.210R	thắng 35%	lỗ ≤-1R 42%
+xau	15	SL 3 ATR (cố định)	520	+57/+27/+14	+98R	sụt 21R	TB +0.188R	thắng 38%	lỗ ≤-1R 32%
+xau	15	SL 4 ATR (cố định)	520	+41/+20/+8	+70R	sụt 17R	TB +0.134R	thắng 39%	lỗ ≤-1R 15%
+xau	15	SL = đường Supertrend lúc vào (cố định)	520	+52/+24/+15	+91R	sụt 19R	TB +0.175R	thắng 39%	lỗ ≤-1R 24%
+xau	15	SL = đường Supertrend lúc vào − 0.25 ATR	520	+48/+20/+14	+82R	sụt 18R	TB +0.157R	thắng 39%	lỗ ≤-1R 20%
+xau	15	SL = đường Supertrend lúc vào − 0.5 ATR	520	+44/+18/+12	+74R	sụt 18R	TB +0.141R	thắng 39%	lỗ ≤-1R 16%
+xau	15	SL kéo theo đường Supertrend (chạm là thoát)	521	+22/+11/+24	+58R	sụt 20R	TB +0.111R	thắng 39%	lỗ ≤-1R 7%
+xau	15	SL kéo theo đường Supertrend − 0.25 ATR	520	+48/+17/+19	+84R	sụt 17R	TB +0.161R	thắng 40%	lỗ ≤-1R 5%
+xau	15	SL kéo theo đường Supertrend − 0.5 ATR	520	+48/+14/+16	+79R	sụt 15R	TB +0.151R	thắng 40%	lỗ ≤-1R 4%
+xau	15	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	520	+46/+21/+13	+80R	sụt 24R	TB +0.155R	thắng 40%	lỗ ≤-1R 18%

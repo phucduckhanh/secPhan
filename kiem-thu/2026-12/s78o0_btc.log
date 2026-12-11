@@ -1,0 +1,13 @@
+btc	0	CHUẨN SL 2 ATR (cố định)	1392	+120/+70/+38	+230R	sụt 33R	TB +0.165R	thắng 34%	lỗ ≤-1R 42%
+btc	0	SL 1 ATR (cố định)	1392	+173/-17/+14	+164R	sụt 158R	TB +0.117R	thắng 22%	lỗ ≤-1R 73%
+btc	0	SL 1.5 ATR (cố định)	1392	+135/+99/+16	+253R	sụt 59R	TB +0.182R	thắng 30%	lỗ ≤-1R 57%
+btc	0	SL 2.5 ATR (cố định)	1392	+91/+58/+23	+173R	sụt 32R	TB +0.124R	thắng 35%	lỗ ≤-1R 29%
+btc	0	SL 3 ATR (cố định)	1392	+80/+53/+19	+153R	sụt 27R	TB +0.110R	thắng 36%	lỗ ≤-1R 16%
+btc	0	SL 4 ATR (cố định)	1392	+69/+39/+12	+122R	sụt 22R	TB +0.087R	thắng 36%	lỗ ≤-1R 6%
+btc	0	SL = đường Supertrend lúc vào (cố định)	1392	+76/+63/+31	+169R	sụt 34R	TB +0.122R	thắng 35%	lỗ ≤-1R 31%
+btc	0	SL = đường Supertrend lúc vào − 0.25 ATR	1392	+67/+58/+28	+153R	sụt 29R	TB +0.110R	thắng 35%	lỗ ≤-1R 24%
+btc	0	SL = đường Supertrend lúc vào − 0.5 ATR	1392	+75/+53/+23	+151R	sụt 28R	TB +0.109R	thắng 36%	lỗ ≤-1R 18%
+btc	0	SL kéo theo đường Supertrend (chạm là thoát)	1392	-6/+1/+14	+11R	sụt 59R	TB +0.008R	thắng 35%	lỗ ≤-1R 8%
+btc	0	SL kéo theo đường Supertrend − 0.25 ATR	1392	-7/+15/+26	+36R	sụt 39R	TB +0.026R	thắng 35%	lỗ ≤-1R 5%
+btc	0	SL kéo theo đường Supertrend − 0.5 ATR	1392	+33/+27/+21	+82R	sụt 24R	TB +0.059R	thắng 36%	lỗ ≤-1R 4%
+btc	0	Không SL, chỉ thoát khi đóng qua đường (1R = tới đường)	1392	+104/+62/+31	+197R	sụt 33R	TB +0.141R	thắng 37%	lỗ ≤-1R 19%

@@ -1,0 +1,81 @@
+btc	CHUẨN robot 45'                           	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm nhấn chìm [đáy vol] SL nến        	1607	+87/+48/+34	+172R	sụt 38R	sớm 336 lệnh -35R thắng 31%
+btc	vào sớm nhấn chìm [đáy vol] SL ATR        	1589	+94/+49/+35	+180R	sụt 37R	sớm 324 lệnh -30R thắng 35%
+btc	vào sớm nhấn chìm [đáy vol15] SL nến      	1504	+102/+57/+36	+196R	sụt 34R	sớm 178 lệnh -40R thắng 33%
+btc	vào sớm nhấn chìm [đáy vol15] SL ATR      	1499	+103/+59/+40	+204R	sụt 32R	sớm 175 lệnh -37R thắng 35%
+btc	vào sớm nhấn chìm [đáy vol2] SL nến       	1438	+112/+72/+35	+220R	sụt 34R	sớm 83 lệnh -19R thắng 31%
+btc	vào sớm nhấn chìm [đáy vol2] SL ATR       	1439	+109/+70/+38	+219R	sụt 30R	sớm 82 lệnh -25R thắng 32%
+btc	vào sớm nhấn chìm [đáy vol qc] SL nến     	1529	+104/+54/+38	+200R	sụt 32R	sớm 260 lệnh +4R thắng 31%
+btc	vào sớm nhấn chìm [đáy vol qc] SL ATR     	1512	+105/+53/+36	+196R	sụt 35R	sớm 250 lệnh -3R thắng 35%
+btc	vào sớm nhấn chìm [đáy vol15 qc] SL nến   	1456	+114/+52/+40	+207R	sụt 30R	sớm 130 lệnh -29R thắng 32%
+btc	vào sớm nhấn chìm [đáy vol15 qc] SL ATR   	1452	+113/+55/+41	+210R	sụt 30R	sớm 128 lệnh -30R thắng 34%
+btc	vào sớm nhấn chìm [đáy vol2 qc] SL nến    	1416	+119/+66/+38	+225R	sụt 32R	sớm 61 lệnh -14R thắng 31%
+btc	vào sớm nhấn chìm [đáy vol2 qc] SL ATR    	1418	+116/+65/+38	+221R	sụt 31R	sớm 61 lệnh -23R thắng 30%
+btc	vào sớm nhấn chìm [vol15] SL nến          	1617	+90/+44/+45	+179R	sụt 31R	sớm 368 lệnh -68R thắng 33%
+btc	vào sớm nhấn chìm [vol15] SL ATR          	1602	+109/+50/+47	+207R	sụt 28R	sớm 360 lệnh -46R thắng 36%
+btc	vào sớm nhấn chìm [vol2 qc] SL nến        	1433	+120/+58/+39	+217R	sụt 31R	sớm 101 lệnh -23R thắng 32%
+btc	vào sớm nhấn chìm [vol2 qc] SL ATR        	1432	+117/+58/+41	+218R	sụt 29R	sớm 101 lệnh -34R thắng 30%
+btc	vào sớm búa/pin [đáy vol] SL nến          	2094	+64/+29/+30	+121R	sụt 56R	sớm 977 lệnh -43R thắng 27%
+btc	vào sớm búa/pin [đáy vol] SL ATR          	1951	+93/+53/+55	+201R	sụt 33R	sớm 883 lệnh +19R thắng 35%
+btc	vào sớm búa/pin [đáy vol15] SL nến        	1845	+84/+39/+26	+147R	sụt 48R	sớm 633 lệnh -45R thắng 28%
+btc	vào sớm búa/pin [đáy vol15] SL ATR        	1797	+101/+46/+39	+184R	sụt 33R	sớm 611 lệnh -13R thắng 33%
+btc	vào sớm búa/pin [đáy vol2] SL nến         	1650	+104/+42/+25	+170R	sụt 43R	sớm 360 lệnh -21R thắng 29%
+btc	vào sớm búa/pin [đáy vol2] SL ATR         	1634	+110/+49/+36	+193R	sụt 33R	sớm 353 lệnh +3R thắng 33%
+btc	vào sớm búa/pin [đáy vol qc] SL nến       	1884	+90/+72/+39	+198R	sụt 38R	sớm 777 lệnh +35R thắng 28%
+btc	vào sớm búa/pin [đáy vol qc] SL ATR       	1768	+112/+70/+52	+233R	sụt 26R	sớm 718 lệnh +42R thắng 36%
+btc	vào sớm búa/pin [đáy vol15 qc] SL nến     	1690	+111/+67/+38	+215R	sụt 34R	sớm 484 lệnh +24R thắng 31%
+btc	vào sớm búa/pin [đáy vol15 qc] SL ATR     	1647	+126/+65/+43	+233R	sụt 27R	sớm 472 lệnh +34R thắng 34%
+btc	vào sớm búa/pin [đáy vol2 qc] SL nến      	1553	+120/+58/+33	+211R	sụt 34R	sớm 265 lệnh +18R thắng 32%
+btc	vào sớm búa/pin [đáy vol2 qc] SL ATR      	1536	+127/+61/+37	+224R	sụt 33R	sớm 261 lệnh +34R thắng 35%
+btc	vào sớm búa/pin [vol15] SL nến            	1910	+67/+35/+21	+121R	sụt 48R	sớm 727 lệnh -86R thắng 28%
+btc	vào sớm búa/pin [vol15] SL ATR            	1849	+91/+47/+36	+172R	sụt 35R	sớm 694 lệnh -39R thắng 33%
+btc	vào sớm búa/pin [vol2 qc] SL nến          	1566	+120/+51/+33	+203R	sụt 34R	sớm 285 lệnh +6R thắng 31%
+btc	vào sớm búa/pin [vol2 qc] SL ATR          	1547	+126/+55/+37	+218R	sụt 32R	sớm 280 lệnh +22R thắng 35%
+btc	vào sớm sao mai/hôm [đáy vol] SL nến      	1456	+135/+67/+36	+238R	sụt 42R	sớm 99 lệnh +26R thắng 30%
+btc	vào sớm sao mai/hôm [đáy vol] SL ATR      	1450	+136/+67/+39	+243R	sụt 38R	sớm 99 lệnh +30R thắng 34%
+btc	vào sớm sao mai/hôm [đáy vol15] SL nến    	1416	+115/+69/+39	+225R	sụt 37R	sớm 39 lệnh +10R thắng 33%
+btc	vào sớm sao mai/hôm [đáy vol15] SL ATR    	1415	+118/+70/+38	+227R	sụt 37R	sớm 39 lệnh +11R thắng 33%
+btc	vào sớm sao mai/hôm [đáy vol2] SL nến     	1404	+110/+70/+41	+222R	sụt 34R	sớm 20 lệnh +9R thắng 25%
+btc	vào sớm sao mai/hôm [đáy vol2] SL ATR     	1403	+116/+71/+39	+228R	sụt 34R	sớm 20 lệnh +13R thắng 25%
+btc	vào sớm sao mai/hôm [đáy vol qc] SL nến   	1434	+137/+69/+34	+241R	sụt 42R	sớm 77 lệnh +29R thắng 30%
+btc	vào sớm sao mai/hôm [đáy vol qc] SL ATR   	1428	+139/+69/+39	+247R	sụt 38R	sớm 77 lệnh +35R thắng 35%
+btc	vào sớm sao mai/hôm [đáy vol15 qc] SL nến 	1403	+118/+69/+40	+228R	sụt 37R	sớm 26 lệnh +13R thắng 35%
+btc	vào sớm sao mai/hôm [đáy vol15 qc] SL ATR 	1402	+122/+70/+39	+232R	sụt 37R	sớm 26 lệnh +16R thắng 35%
+btc	vào sớm sao mai/hôm [đáy vol2 qc] SL nến  	1396	+113/+70/+42	+227R	sụt 34R	sớm 12 lệnh +13R thắng 25%
+btc	vào sớm sao mai/hôm [đáy vol2 qc] SL ATR  	1395	+120/+71/+40	+232R	sụt 34R	sớm 12 lệnh +18R thắng 25%
+btc	vào sớm sao mai/hôm [vol15] SL nến        	1464	+111/+76/+55	+243R	sụt 44R	sớm 131 lệnh +64R thắng 37%
+btc	vào sớm sao mai/hôm [vol15] SL ATR        	1463	+113/+80/+33	+228R	sụt 44R	sớm 132 lệnh +47R thắng 38%
+btc	vào sớm sao mai/hôm [vol2 qc] SL nến      	1403	+110/+73/+58	+243R	sụt 35R	sớm 31 lệnh +76R thắng 29%
+btc	vào sớm sao mai/hôm [vol2 qc] SL ATR      	1402	+117/+73/+39	+230R	sụt 35R	sớm 31 lệnh +62R thắng 26%
+btc	vào sớm xuyên/mây đen [đáy vol] SL nến    	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol] SL ATR    	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol15] SL nến  	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol15] SL ATR  	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol2] SL nến   	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol2] SL ATR   	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol qc] SL nến 	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol qc] SL ATR 	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol15 qc] SL nến	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol15 qc] SL ATR	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol2 qc] SL nến	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [đáy vol2 qc] SL ATR	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [vol15] SL nến      	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [vol15] SL ATR      	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [vol2 qc] SL nến    	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm xuyên/mây đen [vol2 qc] SL ATR    	1392	+120/+70/+38	+230R	sụt 33R	
+btc	vào sớm tất cả [đáy vol] SL nến           	2278	+39/-1/+30	+70R	sụt 74R	sớm 1260 lệnh -78R thắng 28%
+btc	vào sớm tất cả [đáy vol] SL ATR           	2078	+81/+37/+57	+176R	sụt 34R	sớm 1102 lệnh +20R thắng 36%
+btc	vào sớm tất cả [đáy vol15] SL nến         	1938	+74/+26/+30	+129R	sụt 49R	sớm 786 lệnh -82R thắng 29%
+btc	vào sớm tất cả [đáy vol15] SL ATR         	1873	+93/+38/+47	+178R	sụt 35R	sớm 747 lệnh -39R thắng 34%
+btc	vào sớm tất cả [đáy vol2] SL nến          	1690	+100/+39/+28	+167R	sụt 42R	sớm 432 lệnh -41R thắng 29%
+btc	vào sớm tất cả [đáy vol2] SL ATR          	1672	+100/+46/+42	+188R	sụt 28R	sớm 421 lệnh -25R thắng 33%
+btc	vào sớm tất cả [đáy vol qc] SL nến        	2008	+83/+47/+37	+168R	sụt 40R	sớm 1009 lệnh +23R thắng 29%
+btc	vào sớm tất cả [đáy vol qc] SL ATR        	1857	+110/+54/+50	+214R	sụt 28R	sớm 907 lệnh +54R thắng 36%
+btc	vào sớm tất cả [đáy vol15 qc] SL nến      	1746	+112/+51/+46	+209R	sụt 32R	sớm 603 lệnh -3R thắng 31%
+btc	vào sớm tất cả [đáy vol15 qc] SL ATR      	1693	+125/+52/+51	+228R	sụt 29R	sớm 579 lệnh +3R thắng 35%
+btc	vào sớm tất cả [đáy vol2 qc] SL nến       	1574	+123/+54/+38	+215R	sụt 32R	sớm 320 lệnh +4R thắng 31%
+btc	vào sớm tất cả [đáy vol2 qc] SL ATR       	1559	+122/+55/+41	+219R	sụt 31R	sớm 315 lệnh +5R thắng 34%
+btc	vào sớm tất cả [vol15] SL nến             	2088	+53/+25/+44	+120R	sụt 58R	sớm 1045 lệnh -68R thắng 31%
+btc	vào sớm tất cả [vol15] SL ATR             	1998	+101/+43/+39	+183R	sụt 32R	sớm 979 lệnh -6R thắng 35%
+btc	vào sớm tất cả [vol2 qc] SL nến           	1607	+118/+41/+55	+213R	sụt 33R	sớm 388 lệnh +47R thắng 31%
+btc	vào sớm tất cả [vol2 qc] SL ATR           	1589	+117/+45/+42	+204R	sụt 29R	sớm 381 lệnh +32R thắng 33%

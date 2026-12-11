@@ -101,3 +101,39 @@ Dữ liệu Yahoo GC=F (1 giờ 2 năm, 15 phút 60 ngày, 5 phút), spread 0,3.
 | (so sánh) 2-3 đáy/đỉnh + vai-đầu-vai | n=164, 60,4%, +0,04R | n=42, 61,9%, +0,08R | — |
 
 Không mô hình mới nào dương ổn định ở cả 3 khung (ví dụ cốc tay cầm +0,56R ở 1 giờ nhưng −1,01R ở 15 phút; tam giác cân +0,30R ở 1 giờ, −1,03R ở 15 phút). Giá chỉ tới mục tiêu khoảng 1/3 số lần.
+
+## Phân tích 11/12/2026 (sau v3.5.0): nến đảo chiều, SL theo chỉ số, nguyên tắc TV độc lập
+
+Bảng ghi chú chi tiết: mục 68–74 (Claude Doc "secPhan v3 – bảng ghi chú nghiên cứu"). Mã: `kiem-thu/2026-12/s76.py`, `s77.py`, `s78.py` (dựa trên `s62.py` → `s66.py` → `s69.py`; dữ liệu nến 5' vàng, BTCUSDT, ETHUSDT 2019–11/2026 ở máy kiểm thử). Kết quả cộng R 2020–11/2026, nến 45' như robot, sau phí + swap, trung bình 3 mốc nến (lệch 0/15/30 phút).
+
+### Nguyên tắc người dùng chốt (11/12 13:46–13:50)
+- secPhan = chỉ báo TradingView độc lập: khuyến nghị CHỈ dựa vào tín hiệu mua/bán của chỉ số, khối lượng và công cụ phân tích kỹ thuật; không dùng vốn, % rủi ro, phí, kỳ vọng lợi nhuận (mục 73).
+- Robot MT5 tách sang dự án khác (kho robPhan); phân tích có phí/vốn để chỉnh robot sau (mục 72, 74). Khi secPhan xong sẽ nối sang kho robPhan để build robot.
+
+### Nến đảo chiều + khối lượng để vào sớm (s76, s77; mục 70)
+Mẫu: nhấn chìm, búa/pin, sao mai/hôm, xuyên/mây đen, gộp tất cả. Lọc: ở đáy/đỉnh 20 nến, khối lượng > 1 / 1,5 / 2 lần MA20, RSI, cùng quy chiếu. Vào sớm ngược Supertrend, SL dưới/trên 2 nến (−0,2 ATR) hoặc k ATR, giữ tới khi Supertrend đổi chiều ngược lệnh.
+
+| Cách | Vàng | BTC | ETH | Tổng |
+|---|---|---|---|---|
+| Chuẩn (chỉ Supertrend, quy chiếu) | +100 | +137 | +188 | +425R |
+| Nhấn chìm + KL > 2×MA20 + cùng quy chiếu | +130 | +125 | +191 | +446R |
+| Gộp mẫu + KL > 2×MA20 + cùng quy chiếu | +167 | +104 | +182 | +453R |
+| Sao mai/hôm + đáy + KL + cùng quy chiếu | +109 | +136 | +193 | +438R |
+| Gộp mẫu ở đáy, KL > MA20 (không quy chiếu) | +106 | +4 | +180 | +290R |
+
+Kết luận: tốt nhất chỉ +2–7% và chỉ hơn chuẩn ở 1–2/3 mã; vàng hưởng lợi đều, BTC phần lớn kém; nến không kèm khối lượng kém hẳn; lệnh vào sớm thắng 25–35%. Không thay Supertrend. Trên đồ thị có thể vẽ dấu gợi ý "nến đảo chiều + khối lượng" (không tính thống kê).
+
+### SL theo chính chỉ số (s78; mục 71)
+| Cách đặt SL | Vàng | BTC | ETH | Tổng |
+|---|---|---|---|---|
+| Hiện tại k×ATR(14) cố định (vàng 3, crypto 2) + thoát khi đóng qua Supertrend | +100 (sụt 21) | +137 (55) | +188 (68) | +425R |
+| SL = đường Supertrend lúc vào, cố định | +88 (19) | +118 (42) | +158 (55) | +364R |
+| Đường − 0,5 ATR | +72 | +116 | +166 | +354R |
+| SL kéo theo đường, chạm trong nến là thoát | +57 | +10 | +82 | +149R |
+| Không SL cứng, chỉ thoát khi nến đóng qua đường | +77 | +148 | +178 | +403R |
+| 2,5 ATR cả 3 mã (cho robot) | +114 | +129 | +209 | +452R |
+
+Đề xuất cho đồ thị: SL = đường Supertrend lúc vào, mức thoát dời theo đường mỗi nến (thoát khi nến đóng qua). Kéo sát đường và thoát khi chạm trong nến bị quét nhiều, kém hẳn.
+
+### Cho robot (để sau, mục 72)
+SL 2,5 ATR cả 3 mã (+452R) cần kiểm theo năm; vàng vào sớm nến đảo chiều + khối lượng; xem lại phân bổ 50/30/20 (BTC nhạy mốc nến); so robot với TV trên demo Pepperstone; mục 52 (lệnh con), 56 (ETH 15') chờ quyết.
