@@ -1,5 +1,6 @@
 // © 2026 phucduckhanh. Bảo lưu mọi quyền. secPhan — tác giả @phucduckhanh · Telegram: t.me/phucduckhanh
 // secPhan — công cụ chuẩn chung cho mọi thị trường: lướt trong phiên (khung 45', quy chiếu 3–4 giờ) hoặc nến ngày, hai chiều
+// Phiên bản 3.5.0 — 11/12/2026 — mỗi khung tự đánh giá; ô "Lọc khung trên" (mặc định tắt, bật = như robot, vẽ thêm lệnh robot 45' xanh ngọc); bảng: khung nên mở, lọc BẬT/TẮT xanh/đỏ, hướng các khung trên, giờ thường/mạnh/rất mạnh kèm giờ VN, bỏ phí trên TV; mũi tên mờ ▼ BÁN/▲ MUA cho mọi tín hiệu không vào lệnh kèm lý do; mũi tên ngang vào đúng giá; mức thoát cập nhật mỗi nến + nhật ký; bảng sàng lọc nhiều mã; nhóm Hiển thị lên đầu cài đặt
 // Phiên bản 3.4.1 — 11/12/2026 — [hiển thị] nhãn vào/đóng lệnh dời xa nến (ngoài vùng nến của cả lệnh, tự đẩy ra khi giá đi tới) và có mũi tên chỉ đúng điểm vào/đóng, giữ nguyên nội dung; viết đủ "quy chiếu" thay cho QC
 // Phiên bản 3.4.0 — 11/12/2026 — khung lướt 1' và 5' ra tín hiệu riêng, độc lập với 45' (Supertrend hệ số 4, SL 2 ATR, lọc EMA200 cùng khung, không quy chiếu); Theo biểu đồ tự nhận 1'/5'
 // Phiên bản 3.3.0 — 10/12/2026 — sửa theo nhận xét mã nguồn: biểu đồ nhỏ hơn khung lướt (vd 15' với khung lướt 45') kiểm SL cả nến đầu
@@ -8,7 +9,7 @@
 // Phiên bản 3.2.1 — 10/12/2026 — robot mặc định "Tự động theo mã" (lướt 45' cho vàng/crypto/ngoại tệ, nến ngày cho cổ phiếu/chỉ số), khung biểu đồ MT5 nào cũng được; chỉ báo không đổi logic; [hiển thị] tín hiệu ngược quy chiếu thành tam giác nhỏ sát nến (rê chuột xem chi tiết), lệnh ngược quy chiếu đang theo dõi hiện ở cột nhãn bên phải có mũi tên ngang như khuyến nghị.
 // Phiên bản 3.2.0 — 10/12/2026 — bộ TradingView + robot MT5: ETH bỏ lọc quy chiếu, CP Mỹ/chỉ số chỉ MUA, rủi ro mặc định 3%, bỏ lỗ ngày,
 //   bảng Gọn (mặc định) / Đầy đủ, mũi tên + thông báo tín hiệu ngược quy chiếu (lệnh ảo, để vào tay), dòng giờ giao dịch mạnh
-//   (nghỉ / không mạnh / mạnh / mạnh nhất, chỉ ghi chú) như bản đầu; bỏ ô "Chỉ vào lệnh trong giờ". Kiểm thử s53–s61.
+//   (nghỉ / thường / mạnh / rất mạnh, chỉ ghi chú) như bản đầu; bỏ ô "Chỉ vào lệnh trong giờ". Kiểm thử s53–s61.
 // Phiên bản 3.1.1 — 10/12/2026 — [hiển thị] bỏ khung phụ vol + MA vol, vẽ thẳng trên biểu đồ giá (vẫn giữ dòng Vol trong bảng, vol trên nhãn).
 // Phiên bản 3.1.0 — 10/12/2026 — khung lướt theo biểu đồ, tham số riêng 15', khung vol + MA vol, nhãn không che nến, bảng hướng dẫn nối bảng thông tin.
 // Phiên bản 3.0.0 — 10/12/2026 — đổi nền: lướt trong phiên. Khung lướt 15'/30'/45'/1 giờ (mặc định 45'), quy chiếu tự theo dòng mã
@@ -17,43 +18,15 @@
 // Công cụ hỗ trợ phân tích, KHÔNG phải lời khuyên đầu tư. Luôn tự kiểm tra trước khi đặt lệnh.
 // Số phiên bản A.B.C: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Logic chi tiết: docs/LOGIC.md
 //@version=6
-indicator("secPhan v3.4.1", shorttitle = "secPhan v3.4.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
+indicator("secPhan v3.5.0", shorttitle = "secPhan v3.5.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 500)
 
 // ============================================================
 // 1. THÔNG SỐ
 // ============================================================
-grpK = "1. Khung"
-modeIn  = input.string("Tự động theo khung biểu đồ", "Chế độ", options = ["Tự động theo khung biểu đồ", "Lướt trong phiên", "Nến ngày"], group = grpK, tooltip = "Tự động: biểu đồ khung phút/giờ → lướt trong phiên; biểu đồ Ngày trở lên → nến ngày. Lướt: tín hiệu ở khung lướt, chỉ vào lệnh cùng hướng Supertrend khung quy chiếu. Nến ngày: tín hiệu ở nến ngày, không lọc (tuần chỉ tham khảo).", display = display.none)
-lowIn   = input.string("Theo biểu đồ", "Khung lướt", options = ["Theo biểu đồ", "1 phút", "5 phút", "15 phút", "30 phút", "45 phút", "1 giờ"], group = grpK, tooltip = "Theo biểu đồ (mặc định): biểu đồ đang 1'/5'/15'/30'/45'/1 giờ thì lướt đúng khung đó (độc lập, không dựa 45'); khung khác dùng 45'. Khung 1' và 5' (v3.4): Supertrend hệ số 4, SL 2 ATR, chỉ vào lệnh cùng phía EMA200 của chính khung đó, không dùng khung quy chiếu; kiểm thử s73 2020–26 sau phí đều LỖ (5': BTC −1.942R, ETH −737R, vàng −276R; 1' lỗ nặng hơn) — để tự kiểm chứng. Khuyên dùng 45'. Kiểm thử vàng + BTC 2020–26, tài khoản 1%/lệnh: 45' +44–50%/năm sụt 30–37%; 30' +40% sụt 30%; 1 giờ +34% sụt 23%; 15' +24% sụt 73% (rủi ro cao). Khung 15' dùng tham số riêng: hệ số 4, SL 2 ATR, quy chiếu vàng 90', crypto 1 giờ.", display = display.none)
-refIn   = input.string("Tự động theo mã", "Khung quy chiếu (lướt)", options = ["Tự động theo mã", "Không lọc", "1 giờ", "90 phút", "2 giờ", "3 giờ", "4 giờ"], group = grpK, tooltip = "Tự động: crypto 4 giờ, mã khác 3 giờ; riêng ETH lướt 45' KHÔNG lọc quy chiếu (s56: +208R so với +159R); riêng khung lướt 15': crypto 1 giờ, mã khác 90' (kiểm thử 45': vàng quy chiếu 3 giờ +15,6%/năm, BTC quy chiếu 4 giờ +33%/năm). Quy chiếu = Supertrend(10, 3) của nến quy chiếu ĐÃ ĐÓNG gần nhất.", display = display.none)
-
-grpS = "2. Tín hiệu"
-autoPar  = input.bool(true, "Tham số theo dòng mã (tự động)", group = grpS, tooltip = "Bật (mặc định): dùng tham số theo kiểm thử cho từng dòng mã (xem Bảng hướng dẫn), bỏ qua 2 ô hệ số và SL bên dưới. Tắt để tự chỉnh.", display = display.none)
-stLen    = input.int(10, "Supertrend: độ dài ATR", minval = 1, group = grpS, display = display.none)
-stFactor = input.float(3.0, "Supertrend: hệ số (khi tắt tự động)", minval = 0.5, step = 0.5, group = grpS, display = display.none)
-slAtr    = input.float(3.0, "SL x ATR 14 (khi tắt tự động)", minval = 0.5, step = 0.5, group = grpS, display = display.none)
-sideIn   = input.string("Tự động", "Chiều lệnh", options = ["Tự động", "Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Tự động: CP Mỹ và chỉ số CHỈ MUA (s54: hai chiều −110R, chỉ MUA +437R); mã khác hai chiều (CP VN hai chiều +2.200R cao nhất).", display = display.none)
-volFilt  = input.bool(false, "Chỉ vào lệnh khi vol > MA20 vol", group = grpS, tooltip = "Tắt (mặc định). Kiểm thử s35 (vàng + BTC 45', 1%/lệnh 2020–26): không lọc +54%/năm sụt 30%; vol > MA20 +45% sụt 28%; vol > 1,5 MA20 +22%. Lọc làm lệnh tốt hơn chút nhưng tổng lời giảm.", display = display.none)
-onlyStrong = input.bool(false, "Chỉ vào lệnh MẠNH (★★)", group = grpS, tooltip = "★ khối lượng nến tín hiệu cao hơn trung bình 20 nến; ★ giá gần (trong 2 ATR) hoặc đã vượt đỉnh 50 nến (MUA) / đáy 50 nến (BÁN). Tắt (mặc định) vẫn vào mọi lệnh vì tổng lời cao nhất.", display = display.none)
-
-grpR = "3. Chốt lãi, phí"
-halfTp2  = input.bool(false, "Chốt một nửa ở TP2 rồi dời SL về giá vào", group = grpR, tooltip = "Tắt (mặc định): giữ cả lệnh tới khi Supertrend đổi chiều; TP1-TP3 (1R, 2R, 3R) chỉ là mốc tham khảo.", display = display.none)
-feeAuto  = input.bool(true, "Phí ước tính tự động", group = grpR, tooltip = "Phí + chênh lệch mua bán khứ hồi mỗi lệnh, chỉ dùng cho thống kê \"sau phí\": vàng/bạc 0,012% giá, crypto 0,06%, ngoại tệ 0,01%, cổ phiếu VN 0,3% (phí + thuế bán), khác 0,05%.", display = display.none)
-feeIn    = input.float(0.05, "Phí khứ hồi (% giá, khi tắt tự động)", minval = 0, step = 0.01, group = grpR, display = display.none)
-
-grpM = "4. Khối lượng"
-accBal   = input.float(0, "Vốn tài khoản (0 = không tính)", minval = 0, group = grpM, tooltip = "Cùng đơn vị tiền với giá của mã (USD cho vàng, BTC, cổ phiếu Mỹ; VND cho cổ phiếu VN). Nhập vốn để bảng có dòng Cỡ lệnh và nhãn MUA/BÁN ghi khối lượng theo % rủi ro trên khoảng SL.", display = display.none)
-riskPct  = input.float(3.0, "Rủi ro mỗi lệnh (% vốn)", minval = 0.1, step = 0.25, group = grpM, tooltip = "Chạm SL thì mất bấy nhiêu % vốn. Mặc định 3% = tổng rủi ro của rổ (robot chia 50/30/20 cho BTC/ETH/vàng đang có lệnh). Kiểm thử s53: 1% +39%/năm sụt 20%; 2% +78% sụt 37%; 3% +111% sụt 52%; 5% +137% sụt 75%. Không giới hạn lỗ ngày.", display = display.none)
-minLotX  = input.float(2.0, "Bỏ lệnh khi lô nhỏ nhất rủi ro quá (lần mức đặt)", minval = 1, step = 0.5, group = grpM, tooltip = "Khi vốn nhỏ, lô nhỏ nhất có thể rủi ro hơn mức đặt. Vượt mức nhưng chưa quá số lần này: vẫn vào lô nhỏ nhất và báo màu cam; quá: báo bỏ lệnh.", display = display.none)
-levIn    = input.int(0, "Đòn bẩy sàn (0 = tự theo Pepperstone)", minval = 0, group = grpM, tooltip = "Chỉ để ước tiền ký quỹ. Tự động theo Pepperstone khách lẻ (SCB): vàng/bạc, chỉ số, ngoại tệ 1:200, crypto 1:10, cổ phiếu 1:20; cổ phiếu VN 1:1.", display = display.none)
-sizeAuto = input.bool(true, "Tự nhận đơn vị khối lượng", group = grpM, tooltip = "Vàng 1 lot = 100 oz, bạc 5000 oz, ngoại tệ 100.000, bước 0,01 lot; crypto của sàn CFD 1 lot = 1 coin; crypto sàn coin bước 0,0001; cổ phiếu VN bước 100, nước ngoài 1.", display = display.none)
-contractManual = input.float(100, "Hợp đồng 1 lot (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
-stepManual = input.float(0.01, "Khối lượng nhỏ nhất (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
-
-grpD = "5. Hiển thị"
+grpD = "1. Hiển thị"
 showHist  = input.bool(true, "Hiện các lệnh đã qua", group = grpD, display = display.none)
 keepN     = input.int(60, "Số lệnh cũ giữ lại", minval = 1, maxval = 100, group = grpD, display = display.none)
-showSkip  = input.bool(true, "Hiện tín hiệu bị bỏ (vol thấp / chưa đủ ★★)", group = grpD, display = display.none)
+showSkip  = input.bool(true, "Mũi tên tín hiệu không vào lệnh (ghi lý do)", group = grpD, display = display.none, tooltip = "Bật (mặc định). Nến nào Supertrend đổi chiều mà không vào lệnh (mã chỉ MUA, ngược quy chiếu khi bật lọc, ngược EMA200, vol thấp, chưa đủ ★★) vẫn có mũi tên ▼ BÁN / ▲ MUA mờ kèm lý do.")
 showSt    = input.bool(true, "Hiện đường Supertrend (khung lướt)", group = grpD, display = display.none)
 showTable = input.bool(true, "Hiện bảng thông tin", group = grpD, display = display.none)
 tblMode   = input.string("Gọn", "Kiểu bảng", options = ["Gọn", "Đầy đủ"], group = grpD, tooltip = "Gọn (mặc định, dễ xem trên điện thoại): 5 dòng tiêu đề, Hướng, Lệnh, Giờ, Tổng. Đầy đủ: thêm quy chiếu, ngày, vol, thống kê, cỡ lệnh, tham số.", display = display.none)
@@ -67,6 +40,33 @@ planGap = input.int(18, "Khoảng cách cột nhãn (nến)", minval = 5, maxval
 planSzStr = input.string("Vừa", "Cỡ chữ nhãn khuyến nghị", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 planSz = planSzStr == "Nhỏ" ? size.small : planSzStr == "Vừa" ? size.normal : size.large
 cprPosStr = input.string("Dưới giữa", "Vị trí dòng bản quyền", options = ["Trên giữa", "Dưới giữa", "Trên trái", "Dưới trái", "Trên phải", "Dưới phải"], group = grpD, display = display.none)
+
+grpK = "2. Khung"
+filtIn  = input.bool(false, "Lọc khung trên (như robot)", group = grpK, tooltip = "TẮT (mặc định): đánh giá MUA/BÁN ngay ở khung đang xem, không so khung trên. BẬT: chỉ vào lệnh cùng hướng khung quy chiếu tự động như robot. 1'–14': cùng phía EMA200 của chính khung; 15': vàng/mã khác 3 giờ, crypto 4 giờ, ETH lọc EMA200 (s75); 30'–1 giờ: 3 giờ (crypto 4 giờ, ETH không lọc); 2–4 giờ: nến ngày. Biểu đồ 45' BẬT lọc = đúng lệnh robot. Khi bật, biểu đồ nhỏ hơn 45' vẽ thêm đường Supertrend và nhãn lệnh 45' của robot (xanh ngọc).")
+scrOn   = input.bool(false, "Bảng sàng lọc nhiều mã", group = grpK, tooltip = "Tắt (mặc định). Bật: bảng theo dõi tối đa 10 mã (khung 45' như robot): hướng, lệnh gần nhất, lời/lỗ đang chạy (R). Bật Lọc khung trên thì bảng cũng lọc theo quy chiếu.")
+scrList = input.string("PEPPERSTONE:BTCUSD,PEPPERSTONE:ETHUSD,PEPPERSTONE:XAUUSD", "Mã sàng lọc (cách nhau dấu phẩy, tối đa 10)", group = grpK, display = display.none)
+scrPosStr = input.string("Trên phải", "Vị trí bảng sàng lọc", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái", "Giữa phải"], group = grpK, display = display.none)
+
+grpS = "3. Tín hiệu"
+autoPar  = input.bool(true, "Tham số theo dòng mã (tự động)", group = grpS, tooltip = "Bật (mặc định): dùng tham số theo kiểm thử cho từng dòng mã (xem Bảng hướng dẫn), bỏ qua 2 ô hệ số và SL bên dưới. Tắt để tự chỉnh.", display = display.none)
+stLen    = input.int(10, "Supertrend: độ dài ATR", minval = 1, group = grpS, display = display.none)
+stFactor = input.float(3.0, "Supertrend: hệ số (khi tắt tự động)", minval = 0.5, step = 0.5, group = grpS, display = display.none)
+slAtr    = input.float(3.0, "SL x ATR 14 (khi tắt tự động)", minval = 0.5, step = 0.5, group = grpS, display = display.none)
+sideIn   = input.string("Tự động", "Chiều lệnh", options = ["Tự động", "Cả hai", "Chỉ MUA", "Chỉ BÁN"], group = grpS, tooltip = "Tự động: CP Mỹ và chỉ số CHỈ MUA (s54: hai chiều −110R, chỉ MUA +437R); mã khác hai chiều (CP VN hai chiều +2.200R cao nhất).", display = display.none)
+volFilt  = input.bool(false, "Chỉ vào lệnh khi vol > MA20 vol", group = grpS, tooltip = "Tắt (mặc định). Kiểm thử s35 (vàng + BTC 45', 1%/lệnh 2020–26): không lọc +54%/năm sụt 30%; vol > MA20 +45% sụt 28%; vol > 1,5 MA20 +22%. Lọc làm lệnh tốt hơn chút nhưng tổng lời giảm.", display = display.none)
+onlyStrong = input.bool(false, "Chỉ vào lệnh MẠNH (★★)", group = grpS, tooltip = "★ khối lượng nến tín hiệu cao hơn trung bình 20 nến; ★ giá gần (trong 2 ATR) hoặc đã vượt đỉnh 50 nến (MUA) / đáy 50 nến (BÁN). Tắt (mặc định) vẫn vào mọi lệnh vì tổng lời cao nhất.", display = display.none)
+
+grpR = "4. Chốt lãi"
+halfTp2  = input.bool(false, "Chốt một nửa ở TP2 rồi dời SL về giá vào", group = grpR, tooltip = "Tắt (mặc định): giữ cả lệnh tới khi Supertrend đổi chiều; TP1-TP3 (1R, 2R, 3R) chỉ là mốc tham khảo.", display = display.none)
+
+grpM = "5. Khối lượng"
+accBal   = input.float(0, "Vốn tài khoản (0 = không tính)", minval = 0, group = grpM, tooltip = "Cùng đơn vị tiền với giá của mã (USD cho vàng, BTC, cổ phiếu Mỹ; VND cho cổ phiếu VN). Nhập vốn để bảng có dòng Cỡ lệnh và nhãn MUA/BÁN ghi khối lượng theo % rủi ro trên khoảng SL.", display = display.none)
+riskPct  = input.float(3.0, "Rủi ro mỗi lệnh (% vốn)", minval = 0.1, step = 0.25, group = grpM, tooltip = "Chạm SL thì mất bấy nhiêu % vốn. Mặc định 3% = tổng rủi ro của rổ (robot chia 50/30/20 cho BTC/ETH/vàng đang có lệnh). Kiểm thử s53: 1% +39%/năm sụt 20%; 2% +78% sụt 37%; 3% +111% sụt 52%; 5% +137% sụt 75%. Không giới hạn lỗ ngày.", display = display.none)
+minLotX  = input.float(2.0, "Bỏ lệnh khi lô nhỏ nhất rủi ro quá (lần mức đặt)", minval = 1, step = 0.5, group = grpM, tooltip = "Khi vốn nhỏ, lô nhỏ nhất có thể rủi ro hơn mức đặt. Vượt mức nhưng chưa quá số lần này: vẫn vào lô nhỏ nhất và báo màu cam; quá: báo bỏ lệnh.", display = display.none)
+levIn    = input.int(0, "Đòn bẩy sàn (0 = tự theo Pepperstone)", minval = 0, group = grpM, tooltip = "Chỉ để ước tiền ký quỹ. Tự động theo Pepperstone khách lẻ (SCB): vàng/bạc, chỉ số, ngoại tệ 1:200, crypto 1:10, cổ phiếu 1:20; cổ phiếu VN 1:1.", display = display.none)
+sizeAuto = input.bool(true, "Tự nhận đơn vị khối lượng", group = grpM, tooltip = "Vàng 1 lot = 100 oz, bạc 5000 oz, ngoại tệ 100.000, bước 0,01 lot; crypto của sàn CFD 1 lot = 1 coin; crypto sàn coin bước 0,0001; cổ phiếu VN bước 100, nước ngoài 1.", display = display.none)
+contractManual = input.float(100, "Hợp đồng 1 lot (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
+stepManual = input.float(0.01, "Khối lượng nhỏ nhất (khi tắt tự nhận)", minval = 0.0001, group = grpM, display = display.none)
 
 // ============================================================
 // 2. DÒNG MÃ, KHUNG, THAM SỐ, MÀU
@@ -84,7 +84,6 @@ contractSize = sizeAuto ? (str.contains(syminfo.ticker, "XAU") ? 100.0 : str.con
 lotStep  = sizeAuto ? (isLotSize ? 0.01 : isStock ? (isVNStock ? 100.0 : 1.0) : isCrypto ? 0.0001 : 1.0) : stepManual
 unitName = isLotSize ? "lot" : isStock ? "cp" : "đv"
 qtyFmt   = isLotSize ? "#.##" : isStock ? "#,###" : "#.####"
-feePct   = feeAuto ? (isMetal ? 0.012 : isCrypto ? 0.06 : isFx ? 0.01 : isVNStock ? 0.3 : 0.05) : feeIn
 levX     = levIn > 0 ? levIn : isVNStock ? 1 : isCrypto ? 10 : isStock ? 20 : 200
 // Cỡ lệnh theo vốn, % rủi ro và khoảng SL (rk = 1R theo giá). Trả về [khối lượng, tiền rủi ro, trạng thái 0 đúng mức / 1 vượt mức dùng lô nhỏ nhất / 2 bỏ]
 f_size(float rk) =>
@@ -101,19 +100,21 @@ cls = isMetal ? 0 : isCrypto ? 1 : isVNStock ? 3 : (isStock or isIndex) ? 2 : 4
 assetName = cls == 0 ? "Vàng/bạc" : cls == 1 ? "Crypto" : cls == 2 ? (isIndex ? "Chỉ số" : "Cổ phiếu Mỹ") : cls == 3 ? "Cổ phiếu VN" : isFx ? "Ngoại tệ" : "CFD/khác"
 
 chartSec = timeframe.in_seconds(timeframe.period)
-intraday = modeIn == "Lướt trong phiên" or (modeIn == "Tự động theo khung biểu đồ" and chartSec < 86400)
-lowTf   = lowIn == "1 phút" ? "1" : lowIn == "5 phút" ? "5" : lowIn == "15 phút" ? "15" : lowIn == "30 phút" ? "30" : lowIn == "1 giờ" ? "60" : lowIn == "45 phút" ? "45" : (chartSec == 60 ? "1" : chartSec == 300 ? "5" : chartSec == 900 ? "15" : chartSec == 1800 ? "30" : chartSec == 3600 ? "60" : "45")
-is15    = intraday and lowTf == "15"
-isTiny  = intraday and (lowTf == "1" or lowTf == "5")   // 1', 5': độc lập, lọc EMA200 cùng khung, không quy chiếu
+intraday = chartSec < 86400   // khung phút/giờ: tín hiệu ở CHÍNH khung đang xem; Ngày trở lên: nến ngày
 isEth   = cls == 1 and (str.startswith(syminfo.basecurrency, "ETH") or str.startswith(syminfo.ticker, "ETH"))
-noRef   = refIn == "Không lọc" or (refIn == "Tự động theo mã" and ((isEth and not is15) or isTiny))
-refTf   = refIn == "1 giờ" ? "60" : refIn == "90 phút" ? "90" : refIn == "2 giờ" ? "120" : refIn == "3 giờ" ? "180" : refIn == "4 giờ" ? "240" : is15 ? (cls == 1 ? "60" : "90") : cls == 1 ? "240" : "180"
-decTf   = intraday ? lowTf : "D"
+isSmall = intraday and chartSec < 1800   // dưới 30': Supertrend hệ số 4, SL 2 ATR
+is15    = intraday and chartSec >= 900 and chartSec < 1800
+isTiny  = intraday and chartSec < 900
+// Lọc khung trên (chỉ khi bật): 1'–14' EMA200 cùng khung; 15' ETH EMA200; 15'–1 giờ quy chiếu 3 giờ (crypto 4 giờ; ETH 30'–1 giờ không lọc); 2–4 giờ nến ngày
+emaMode = filtIn and intraday and (isTiny or (is15 and isEth))
+noRef   = not filtIn or emaMode or (isEth and chartSec >= 1800 and chartSec <= 3600)
+refTf   = chartSec > 3600 ? "D" : cls == 1 ? "240" : "180"
+decTf   = intraday ? timeframe.period : "D"
 decSec  = timeframe.in_seconds(decTf)
 useRef  = intraday and not noRef and timeframe.in_seconds(refTf) > decSec
-// Tham số theo dòng mã (kiểm thử s24–s30); khung lướt 15' riêng: hệ số 4, SL 2 ATR (s24–s25)
-fac = not autoPar ? stFactor : (is15 or isTiny) ? 4.0 : intraday ? (cls == 1 ? 2.0 : 3.0) : (cls == 2 ? 3.5 : cls == 1 ? 2.5 : 3.0)
-slX = not autoPar ? slAtr : (is15 or isTiny) ? 2.0 : intraday ? (cls == 1 or cls == 2 or cls == 3 ? 2.0 : 3.0) : (cls == 0 or cls == 4 ? 3.0 : 2.0)
+// Tham số theo dòng mã: dưới 30' hệ số 4, SL 2 ATR (s24–s25, s73–s75); từ 30' trở lên dùng tham số 45' của mã
+fac = not autoPar ? stFactor : isSmall ? 4.0 : intraday ? (cls == 1 ? 2.0 : 3.0) : (cls == 2 ? 3.5 : cls == 1 ? 2.5 : 3.0)
+slX = not autoPar ? slAtr : isSmall ? 2.0 : intraday ? (cls == 1 or cls == 2 or cls == 3 ? 2.0 : 3.0) : (cls == 0 or cls == 4 ? 3.0 : 2.0)
 sideStr = sideIn == "Tự động" ? (cls == 2 ? "Chỉ MUA" : "Cả hai") : sideIn
 sellName = "BÁN"
 isSame  = chartSec == decSec
@@ -139,7 +140,7 @@ cFaint  = isLight ? color.new(color.rgb(19, 23, 34), 75) : color.new(color.rgb(2
 fmtP(float p) => str.tostring(p, format.mintick)
 fmtR(float r) => str.tostring(r, "+0.00;-0.00") + "R"
 fmtT(int t) => str.format_time(t, "dd/MM HH:mm", "Asia/Ho_Chi_Minh")
-// Giờ giao dịch theo dòng mã (chỉ để ghi chú, KHÔNG lọc lệnh): 0 nghỉ, 1 mở nhưng không mạnh, 2 mạnh, 3 mạnh nhất
+// Giờ giao dịch theo dòng mã (chỉ để ghi chú, KHÔNG lọc lệnh): 0 nghỉ, 1 thường, 2 mạnh, 3 rất mạnh
 f_inHm(int h, int m, int h1, int m1, int h2, int m2) =>
     int t = h * 60 + m
     int a = h1 * 60 + m1
@@ -171,9 +172,20 @@ f_hrState(int t) =>
         bool op = cls == 1 or not fxOff
         st := not op ? 0 : f_inHm(hv, mv, 19, 0, 23, 0) ? 3 : f_inHm(hv, mv, 14, 0, 2, 0) ? 2 : 1
     st
-hrsName(int st) => st == 3 ? "mạnh nhất" : st == 2 ? "mạnh" : st == 1 ? "không mạnh" : "nghỉ"
-hrsTxt = cls == 3 ? "9:00–11:30, 13:00–14:45 (HNX/UPCOM tới 15:00) · mạnh nhất 9:00–9:15 và 14:30–15:00" : cls == 2 ? "21:30–04:00 (giờ hè Mỹ 20:30–03:00) · mạnh nhất 30 phút đầu và cuối phiên" : cls == 1 ? "24/7 · mạnh 14:00–02:00 · mạnh nhất 19:00–23:00" : "24/5 · mạnh 14:00–02:00 (London + New York) · mạnh nhất 19:00–23:00 · tin Mỹ 19:30/20:30"
-hrsShort = cls == 3 ? "mạnh nhất 9:00–9:15, 14:30–15:00" : cls == 2 ? "mạnh nhất 30' đầu, cuối phiên" : "mạnh nhất 19:00–23:00"
+hrsName(int st) => st == 3 ? "rất mạnh" : st == 2 ? "mạnh" : st == 1 ? "thường" : "nghỉ"
+// khung giờ VN của trạng thái hiện tại (để ghi "từ mấy giờ đến mấy giờ")
+f_hrWin(int st) =>
+    int hv = hour(timenow, "Asia/Ho_Chi_Minh")
+    string w = ""
+    if cls == 3
+        w := st == 3 ? (hv < 12 ? "9:00–9:15" : "14:30–15:00") : st == 2 ? (hv < 12 ? "9:15–9:45" : "14:15–14:30") : st == 1 ? "9:45–11:30, 13:00–14:15" : "mở 9:00–11:30, 13:00–15:00"
+    else if cls == 2
+        w := st == 3 ? "30 phút đầu (21:30–22:00, hè 20:30–21:00) và cuối phiên (03:30–04:00, hè 02:30–03:00)" : st == 2 ? "22:00–22:30, 03:00–03:30 (hè lùi 1 giờ)" : st == 1 ? "22:30–03:00 (hè 21:30–02:00)" : "mở 21:30–04:00 (hè 20:30–03:00)"
+    else
+        w := st == 3 ? "19:00–23:00" : st == 2 ? "14:00–19:00, 23:00–02:00" : st == 1 ? "02:00–14:00" : (cls == 1 ? "24/7" : "nghỉ cuối tuần / 1 giờ mỗi ngày (04:00–05:00, hè 05:00–06:00)")
+    w
+hrsTxt = cls == 3 ? "9:00–11:30, 13:00–14:45 (HNX/UPCOM tới 15:00) · rất mạnh 9:00–9:15 và 14:30–15:00" : cls == 2 ? "21:30–04:00 (giờ hè Mỹ 20:30–03:00) · rất mạnh 30 phút đầu và cuối phiên" : cls == 1 ? "24/7 · mạnh 14:00–02:00 · rất mạnh 19:00–23:00" : "24/5 · mạnh 14:00–02:00 (London + New York) · rất mạnh 19:00–23:00 · tin Mỹ 19:30/20:30"
+hrsShort = cls == 3 ? "rất mạnh 9:00–9:15, 14:30–15:00" : cls == 2 ? "rất mạnh 30' đầu, cuối phiên" : "rất mạnh 19:00–23:00"
 cHrs = array.from(color.rgb(120, 123, 134), color.rgb(158, 158, 158), color.rgb(255, 152, 0), color.rgb(230, 81, 0))
 
 // ============================================================
@@ -216,7 +228,7 @@ refOk(int d) => useRef ? dirRefSig == -d : true
 emaUpS = request.security(syminfo.tickerid, decTf, close[1] > ta.ema(close, 200)[1] ? 1 : 0, lookahead = barmerge.lookahead_on)
 ema200 = ta.ema(close, 200)
 emaUp  = isSame ? close > ema200 : emaUpS == 1
-emaOk(int d) => isTiny ? (d == 1 ? emaUp : not emaUp) : true
+emaOk(int d) => emaMode ? (d == 1 ? emaUp : not emaUp) : true
 starVol = nz(vrDec) > 1
 starBuy = (starVol ? 1 : 0) + (hhDec - pxDec < 2 * atrDec ? 1 : 0)
 starSell = (starVol ? 1 : 0) + (pxDec - llDec < 2 * atrDec ? 1 : 0)
@@ -270,9 +282,12 @@ var array<line> arw = array.new<line>()   // mũi tên từ nhãn tới đúng �
 var label eLb = na   // nhãn vào lệnh đang chạy: luôn đẩy ra ngoài vùng nến của lệnh
 var line eLn = na
 f_arrow(int x, float yFrom, float yTo, color c) =>
-    line ln = line.new(x, yFrom, x, yTo, color = color.new(c, 30), width = 1, style = line.style_arrow_right, force_overlay = true)
+    // nhãn đặt xa nến; đoạn đứng chấm mờ lệch trái 2 nến, rồi mũi tên NGANG chỉ thẳng vào mức giá ở nến tín hiệu
+    line ln = line.new(x - 2, yFrom, x - 2, yTo, color = color.new(c, 55), width = 1, style = line.style_dotted, force_overlay = true)
+    line ah = line.new(x - 2, yTo, x, yTo, color = color.new(c, 15), width = 2, style = line.style_arrow_right, force_overlay = true)
     array.push(arw, ln)
-    while array.size(arw) > (showHist ? keepN * 2 : 2)
+    array.push(arw, ah)
+    while array.size(arw) > (showHist ? keepN * 4 : 4)
         line.delete(array.shift(arw))
     ln
 
@@ -329,7 +344,7 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
     if not na(px)
         float rest = halfDone ? 0.5 : 1.0
         float g = banked + rest * (px - entry) * dir / risk
-        float n = g - feePct / 100 * entry / risk
+        float n = g   // TV không tính phí sàn (phí chỉ dùng trong kiểm thử thống kê cho robot)
         closeR := g
         closedNow := true
         nT += 1
@@ -360,13 +375,16 @@ if dir != 0 and bar_index > eBar and barstate.isconfirmed
             array.push(pastBx, box.new(eBar, math.max(yA, yB), bar_index, math.min(yA, yB), border_color = cFaint, border_style = line.style_dotted, bgcolor = color.new(cTP, 85 + 3 * k), text = "TP" + str.tostring(k + 1), text_size = size.tiny, text_color = color.new(cTP, 30), text_halign = text.align_right, text_valign = text.align_center, force_overlay = true))
         while array.size(pastBx) > (showHist ? keepN * 4 : 4)
             box.delete(array.shift(pastBx))
-        f_arrow(bar_index, yL, lbTop ? math.max(high, px) + 0.15 * atrDec : math.min(low, px) - 0.15 * atrDec, g > 0 ? cWin : cLoss)
+        f_arrow(bar_index, yL, px, g > 0 ? cWin : cLoss)
         eLb := na
         eLn := na
         f_push(label.new(bar_index, yL, (g > 0 ? "✓ " : "✕ ") + fmtR(g) + "  đóng " + fmtP(px) + "\n" + fmtT(time) + " · " + closeWhy + tpTxt, style = lbTop ? label.style_label_down : label.style_label_up, color = color.new(g > 0 ? cWin : cLoss, 20), textcolor = color.white, size = size.small, force_overlay = true, tooltip = "Vào " + fmtT(eTime) + " giá " + fmtP(entry) + "\nĐóng " + fmtT(time) + " giá " + fmtP(px) + "\nGiữ " + str.tostring(bar_index - eBar) + " nến · lời cao nhất đã đạt " + fmtR(mfe) + "\nSau phí ước tính " + fmtR(n)))
         dir := 0
 
 var int curStars = 0
+// nhật ký mức thoát của lệnh đang chạy: mỗi nến đóng Supertrend dời thì ghi mức mới, mức cũ giữ lại để tra
+var array<string> exLog = array.new<string>()
+var float exLast = na
 lo10 = ta.lowest(low, 10)
 hi10 = ta.highest(high, 10)
 if buySig or sellSig
@@ -382,6 +400,8 @@ if buySig or sellSig
     tpLvl := 0
     hitB := array.from(0, 0, 0)
     hitT := array.from(0, 0, 0)
+    array.clear(exLog)
+    exLast := na
     halfDone := false
     banked := 0.0
     [qty, qRisk, qSt] = f_size(risk)
@@ -397,10 +417,53 @@ if buySig or sellSig
     lastEB := bar_index
     lastED := dir
     float yE = (dir == 1 ? math.min(sl, lo10) : math.max(sl, hi10)) - dir * (1.2 + 2.2 * nStack) * atrDec
-    eLn := f_arrow(bar_index, yE, dir == 1 ? low - 0.15 * atrDec : high + 0.15 * atrDec, dir == 1 ? cBuyLb : cSellLb)
+    eLn := f_arrow(bar_index, yE, entry, dir == 1 ? cBuyLb : cSellLb)
     eLb := label.new(bar_index, yE, head + "\n" + fmtT(time) + " · giờ " + hrsName(f_hrState(time)) + " · SL " + fmtP(sl) + "\n" + tps + volTxt + qtyTxt, style = dir == 1 ? label.style_label_up : label.style_label_down, color = color.new(dir == 1 ? cBuyLb : cSellLb, 5), textcolor = color.white, size = size.small, force_overlay = true, tooltip = side + " lúc " + fmtT(time) + " (nến " + f_tfName(decTf) + " đóng) · độ mạnh " + f_stars(stars) + (intraday ? (isTiny ? "\nCùng phía EMA200 khung " + f_tfName(decTf) + " (khung nhỏ độc lập, kiểm thử sau phí lỗ)" : "\nQuy chiếu " + (useRef ? f_tfName(refTf) : "không") + " cùng hướng") + " · xu hướng ngày " + (dirDay == -dir ? "cùng hướng" : "ngược hướng") + " (tham khảo)" : "") + "\n" + tps + " (tham khảo)\nThoát khi nến " + f_tfName(decTf) + " đóng qua đường Supertrend, hoặc chạm SL.\n★ khối lượng > TB 20 nến · ★ gần/vượt " + (dir == 1 ? "đỉnh" : "đáy") + " 50 nến")
     f_push(eLb)
     alert("secPhan: " + side + " " + f_stars(stars) + " " + syminfo.ticker + " " + fmtP(entry) + " | SL " + fmtP(sl) + " | " + tps + " | giờ " + hrsName(f_hrState(timenow)) + volTxt + qtyTxt, alert.freq_once_per_bar)
+
+if dir != 0 and barstate.isconfirmed and lineDec != exLast
+    exLast := lineDec
+    array.push(exLog, fmtT(time) + "  " + fmtP(lineDec))
+    while array.size(exLog) > 12
+        array.shift(exLog)
+
+// ============================================================
+// 4b. KHUNG TRÊN: hướng Supertrend (nến đã đóng) các khung 1' 5' 15' 45' 3 giờ (crypto 4 giờ) Ngày, chỉ khung LỚN HƠN khung đang xem
+// ============================================================
+f_dirF(float f) =>
+    [l, d] = ta.supertrend(f, 10)
+    d[1]
+recRef = cls == 1 ? "240" : "180"
+f45 = cls == 1 ? 2.0 : 3.0
+f_up(string tf) => timeframe.in_seconds(tf) > chartSec ? tf : timeframe.period
+dH1  = request.security(syminfo.tickerid, f_up("1"), f_dirF(4.0), lookahead = barmerge.lookahead_on)
+dH5  = request.security(syminfo.tickerid, f_up("5"), f_dirF(4.0), lookahead = barmerge.lookahead_on)
+dH15 = request.security(syminfo.tickerid, f_up("15"), f_dirF(4.0), lookahead = barmerge.lookahead_on)
+dH45 = request.security(syminfo.tickerid, f_up("45"), f_dirF(f45), lookahead = barmerge.lookahead_on)
+dHR  = request.security(syminfo.tickerid, f_up(recRef), f_dirF(3.0), lookahead = barmerge.lookahead_on)
+dHD  = request.security(syminfo.tickerid, f_up("D"), f_dirF(3.0), lookahead = barmerge.lookahead_on)
+f_hp(string tf, float d) => timeframe.in_seconds(tf) > chartSec ? f_tfName(tf) + (d < 0 ? " ▲" : " ▼") + "   " : ""
+upTxt = f_hp("1", dH1) + f_hp("5", dH5) + f_hp("15", dH15) + f_hp("45", dH45) + f_hp(recRef, dHR) + f_hp("D", dHD)
+
+// ============================================================
+// 4c. LỆNH ROBOT 45' (chỉ khi BẬT lọc và biểu đồ nhỏ hơn 45'): đường Supertrend 45' + nhãn lệnh robot, màu xanh ngọc
+// ============================================================
+cRob = color.rgb(0, 172, 193)
+on45 = filtIn and intraday and chartSec < 2700
+f_rob() =>
+    [l, d] = ta.supertrend(f45, 10)
+    [l[1], d[1], d[2]]
+[l45, d45a, d45b] = request.security(syminfo.tickerid, on45 ? "45" : timeframe.period, f_rob(), lookahead = barmerge.lookahead_on)
+new45 = ta.change(time("45")) != 0
+robFlip = on45 and new45 and d45a != d45b and not na(d45b)
+robDir = d45a < 0 ? 1 : -1
+robOk = (isEth or dirRef[1] == -robDir) and (robDir == 1 ? sideStr != "Chỉ BÁN" : sideStr != "Chỉ MUA")
+plot(on45 ? l45 : na, "Supertrend 45' (robot)", color = color.new(cRob, 25), linewidth = 2, style = plot.style_stepline, display = display.pane, force_overlay = true)
+var array<label> robLb = array.new<label>()
+if robFlip and barstate.isconfirmed
+    array.push(robLb, label.new(bar_index, robDir == 1 ? low - 0.6 * atrDec : high + 0.6 * atrDec, "45' " + (robOk ? (robDir == 1 ? "▲ MUA" : "▼ BÁN") : (robDir == 1 ? "△ mua (bỏ)" : "▽ bán (bỏ)")), style = robDir == 1 ? label.style_label_up : label.style_label_down, color = color.new(cRob, robOk ? 10 : 60), textcolor = color.white, size = size.small, force_overlay = true, tooltip = "Robot 45': " + (robOk ? "vào lệnh " : "không vào (ngược quy chiếu " + f_tfName(recRef) + ") ") + (robDir == 1 ? "MUA" : "BÁN") + " · " + fmtT(time)))
+    f_cap(robLb, showHist ? keepN * 2 : 4)
 
 // lệnh ảo ngược quy chiếu: theo dõi tới khi Supertrend đổi chiều hoặc chạm SL
 cCtr = color.rgb(149, 117, 205)
@@ -418,7 +481,7 @@ if vDir != 0 and barstate.isconfirmed
     bool vHit = vDir == 1 ? low <= vSl : high >= vSl
     float vPx = vHit ? (vDir == 1 ? math.min(open, vSl) : math.max(open, vSl)) : (vDir == 1 ? flipDn : flipUp) ? pxDec : na
     if not na(vPx)
-        float vg = (vPx - vEntry) * vDir / vRisk - feePct / 100 * vEntry / vRisk
+        float vg = (vPx - vEntry) * vDir / vRisk
         nV += 1
         nVW += vg > 0 ? 1 : 0
         sumV += vg
@@ -432,12 +495,19 @@ if ctrBuy or ctrSell
     vBar := bar_index
     vTime := time
     string vSide = vDir == 1 ? "MUA" : "BÁN"
-    array.push(vlb, label.new(bar_index, vDir == 1 ? low - 0.3 * atrDec : high + 0.3 * atrDec, "", style = vDir == 1 ? label.style_triangleup : label.style_triangledown, color = color.new(cCtr, 20), size = size.tiny, force_overlay = true, tooltip = (vDir == 1 ? "△ " : "▽ ") + vSide + " " + fmtP(vEntry) + " · SL " + fmtP(vSl) + "\n" + vSide + " NGƯỢC quy chiếu " + f_tfName(refTf) + " lúc " + fmtT(time) + ": robot và tài khoản chính KHÔNG vào. Tham khảo để vào tay bằng tài khoản khác.\nSL " + fmtP(vSl) + " · TP1 " + fmtP(vEntry + vDir * vRisk) + " · thoát khi Supertrend " + f_tfName(decTf) + " đổi chiều.\nKiểm thử 2020–26: lệnh ngược quy chiếu BTC −119R, vàng −60R."))
+    // mũi tên đã vẽ ở khối "tín hiệu không vào lệnh" bên dưới
     alert("secPhan [ngược quy chiếu, vào tay]: " + vSide + " " + syminfo.ticker + " " + fmtP(vEntry) + " · SL " + fmtP(vSl), alert.freq_once_per_bar)
 f_cap(vlb, showHist ? keepN * 2 : 4)
 
-if showSkip and (skipBuy or skipSell) and not (ctrBuy or ctrSell)
-    array.push(skl, label.new(bar_index, skipBuy ? low - 0.3 * atrDec : high + 0.3 * atrDec, "", style = label.style_circle, color = color.new(cSkip, 30), size = size.tiny, force_overlay = true, tooltip = (skipBuy ? "MUA" : sellName) + " bị bỏ: " + (not volOk ? "vol thấp hơn MA20" : not emaOk(skipBuy ? 1 : -1) ? "ngược phía EMA200 khung " + f_tfName(decTf) : not refOk(skipBuy ? 1 : -1) ? "ngược quy chiếu " + f_tfName(refTf) : "chưa đủ ★★ MẠNH")))
+// mọi nến Supertrend đổi chiều mà KHÔNG vào lệnh: vẫn có mũi tên khuyến nghị (mờ) + lý do
+refNm = refTf == "D" ? "nến ngày" : refTf == "240" ? "4 giờ" : "3 giờ"
+nBuy  = flipUp and not buySig
+nSell = flipDn and not sellSig
+if showSkip and (nBuy or nSell)
+    int nd = nBuy ? 1 : -1
+    string why = (nd == 1 and sideStr == "Chỉ BÁN") ? "mã chỉ BÁN: chỉ thoát BÁN" : (nd == -1 and sideStr == "Chỉ MUA") ? "mã chỉ MUA: thoát MUA / bán hàng có sẵn" : not refOk(nd) ? "ngược quy chiếu " + refNm + " (vào tay nếu muốn)" : not emaOk(nd) ? "ngược phía EMA200" : not volOk ? "vol thấp" : "chưa đủ ★★"
+    color nc = nd == 1 ? cBuyLb : cSellLb
+    array.push(skl, label.new(bar_index, nd == 1 ? low - 0.3 * atrDec : high + 0.3 * atrDec, (nd == 1 ? "▲ MUA" : "▼ BÁN") + "\n" + why, style = nd == 1 ? label.style_label_up : label.style_label_down, color = color.new(nc, 55), textcolor = color.white, size = size.small, force_overlay = true, tooltip = (nd == 1 ? "MUA " : "BÁN ") + fmtP(pxDec) + " · " + fmtT(time) + " · không vào lệnh: " + why))
     f_cap(skl, showHist ? keepN * 2 : 4)
 
 if closedNow
@@ -489,6 +559,9 @@ if barstate.islast
         string eTxt = (dir == 1 ? "▲ MUA  " : "▼ " + sellName + "  ") + fmtP(entry) + "  " + f_stars(curStars)
         array.push(planLb, label.new(xL, entry, eTxt, style = label.style_label_left, color = dir == 1 ? cBuyLb : cSellLb, textcolor = color.white, size = planSz, force_overlay = true, tooltip = "Vào lúc " + fmtT(eTime) + "\nThoát khi nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec)))
         array.push(planLn, line.new(xL, entry, eBar, entry, color = color.new(dir == 1 ? cBuyLb : cSellLb, 30), width = 1, style = line.style_arrow_right, force_overlay = true))
+        string exHist = array.size(exLog) > 0 ? "Nhật ký mức thoát (giờ VN · mức):\n" + array.join(exLog, "\n") : ""
+        array.push(planLb, label.new(xL, lineDec, "Thoát khi đóng " + (dir == 1 ? "dưới " : "trên ") + fmtP(lineDec) + "  (" + fmtR((lineDec - entry) * dir / risk) + ")", style = label.style_label_left, color = color.new(dir == 1 ? cBuyLb : cSellLb, 45), textcolor = color.white, size = planSz, force_overlay = true, tooltip = "Mức thoát = đường Supertrend, dời theo từng nến đóng.\n" + exHist))
+        array.push(planLn, line.new(xL, lineDec, xR, lineDec, color = color.new(dir == 1 ? cBuyLb : cSellLb, 40), width = 1, style = line.style_arrow_right, force_overlay = true))
         array.push(planLb, label.new(xL, sl, "SL  " + fmtP(sl) + "  (−1R)", style = label.style_label_left, color = cSL, textcolor = color.white, size = planSz, force_overlay = true, tooltip = "Cắt lỗ bảo hiểm " + str.tostring(slX) + " ATR"))
         array.push(planLn, line.new(xL, sl, xR, sl, color = cSL, width = 1, style = line.style_arrow_right, force_overlay = true))
     // lệnh ảo ngược quy chiếu đang theo dõi: nhãn tím ở cột bên phải (lệch thêm nếu đang có lệnh chính), mũi tên ngang chỉ đúng giá vào và SL
@@ -515,17 +588,17 @@ guideIn = showGuide and showTable and guidePosStr == tablePosStr   // nối vào
 var table gd = showGuide and not (showTable and guidePosStr == tablePosStr) ? table.new(f_pos(guidePosStr), 2, 14, force_overlay = true, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0) : na
 tSz   = tblSizeStr == "Nhỏ" ? size.small : tblSizeStr == "Vừa" ? size.normal : tblSizeStr == "Lớn" ? size.large : size.huge
 // Khuyên dùng theo dòng mã (kiểm thử), so với khung lướt THỰC TẾ đang chạy
-recTxt = cls == 2 ? "Nến ngày" : cls == 3 ? "Nến ngày hoặc lướt 45' · quy chiếu 3 giờ" : cls == 1 ? "Lướt 45' · quy chiếu 4 giờ" : "Lướt 45' · quy chiếu 3 giờ"
-recRef = cls == 1 ? "240" : "180"
-recOn  = not isHigher and (cls == 2 ? not intraday : cls == 3 ? (not intraday or (decTf == "45" and refTf == recRef)) : (intraday and decTf == "45" and refTf == recRef))
-recFix = isHigher ? "biểu đồ " + f_tfName(timeframe.period) + " lớn hơn khung lướt " + f_tfName(decTf) + ": đổi biểu đồ sang 45' hoặc Khung lướt = Theo biểu đồ" : isTiny ? "đang lướt " + f_tfName(decTf) + " độc lập (lọc EMA200): kiểm thử sau phí lỗ, tự kiểm chứng; chuẩn là 45'" : intraday and cls != 2 ? "đang lướt " + f_tfName(decTf) + " · quy chiếu " + f_tfName(refTf) + ": nên chọn 45' (Khung lướt = Theo biểu đồ, biểu đồ 45')" : intraday ? "đang lướt " + f_tfName(decTf) + ": nên mở biểu đồ Ngày" : "đang nến ngày: nên mở biểu đồ 45'"
+recTxt = cls == 2 ? "Nến ngày" : cls == 3 ? "45' (quy chiếu 3 giờ) hoặc nến ngày" : cls == 1 ? (isEth ? "45' (ETH không lọc quy chiếu)" : "45' · quy chiếu 4 giờ") : "45' · quy chiếu 3 giờ"
+recOn  = cls == 2 ? not intraday : cls == 3 ? (not intraday or chartSec == 2700) : chartSec == 2700
+filtTxt = not filtIn ? "TẮT · chỉ đánh giá khung " + f_tfName(timeframe.period) : not intraday ? "BẬT · nến ngày không lọc thêm" : emaMode ? "BẬT · lọc EMA200 khung " + f_tfName(decTf) : useRef ? "BẬT · lọc theo " + f_tfName(refTf) + (chartSec == 2700 ? " (đúng robot)" : "") : "BẬT · " + (isEth ? "ETH không lọc (s56)" : "khung này không có khung lọc")
+dirNote = useRef ? " · " + f_tfName(refTf) + (dirRef < 0 ? " ▲" : " ▼") + (refOk(upDec ? 1 : -1) ? " cùng chiều" : " ngược chiều") : emaMode ? " · EMA200 " + (emaUp ? "giá trên" : "giá dưới") : " · tự khung này"
 recWhy = cls == 0 ? "Vàng 45' quy chiếu 3 giờ, Supertrend hệ số 3, SL 3 ATR, 2020–26 (TB nhiều mốc nến): +102R sau phí, sụt 20R" : cls == 1 ? (isEth ? "ETH 45' KHÔNG lọc quy chiếu, hệ số 2, SL 2 ATR, 2020–26: +193R sau phí (lọc 4 giờ chỉ +159R), sụt 67R" : "BTC 45' quy chiếu 4 giờ, hệ số 2, SL 2 ATR, 2020–26: +170R sau phí (tuỳ mốc nến +111 đến +251R), sụt 42R") : cls == 2 ? "Cổ phiếu Mỹ nến ngày 2012–26: chỉ MUA +437R (≈24%/năm); hai chiều −110R; lọc tuần/tháng đều kém hơn" : cls == 3 ? "Cổ phiếu VN nến ngày 2012–26: hai chiều +2.200R, chỉ MUA +2.077R; lọc tuần/tháng đều kém hơn; lướt 45' quy chiếu 3 giờ 2026: +1,1R/mã" : "Chưa kiểm thử, dùng như vàng"
 f_kv(table t, int r, string k, string v, color vc, color bg) =>
     table.cell(t, 0, r, k, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
     table.cell(t, 1, r, v, text_color = vc, text_size = tSz, text_halign = text.align_left, bgcolor = bg)
 // Các dòng hướng dẫn (2 cột), ghi vào bảng t từ hàng r0; trả về hàng kế tiếp
 f_guide(table t, int r0) =>
-    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.4.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+    table.cell(t, 0, r0, "Hướng dẫn secPhan v3.5.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
     table.cell(t, 1, r0, "khung · quy chiếu · tham số · kiểm thử", text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
     array<string> gN = array.from("Vàng/bạc", "Crypto", "CP Mỹ · chỉ số", "CP VN", "Ngoại tệ")
     array<string> gV = array.from("Lướt 45' · quy chiếu 3 giờ · 10/3 · SL 3 ATR\n1%/lệnh 2020–26: +15,6%/năm, sụt 22%", "Lướt 45' · quy chiếu 4 giờ (ETH không lọc) · 10/2 · SL 2 ATR\n2020–26: BTC +170R, ETH +193R (TB các mốc nến)", "Nến ngày · CHỈ MUA · 10/3,5 · SL 2 ATR\n17 mã 2012–26: chỉ MUA +437R, hai chiều −110R", "Nến ngày · 10/3 · SL 2 ATR · hoặc lướt 45' quy chiếu 3 giờ\nngày hai chiều +19%/năm, sụt lớn; lướt 2026 +1,1R/mã", "Lướt 45' · quy chiếu 3 giờ · như vàng\nchưa kiểm thử")
@@ -533,65 +606,65 @@ f_guide(table t, int r0) =>
         bool me = k == cls
         table.cell(t, 0, r0 + 1 + k, (me ? "▶ " : "") + array.get(gN, k), text_color = me ? cBuyLb : cText, text_size = tSz, text_halign = text.align_left, bgcolor = me ? cRowA : na, text_formatting = me ? text.format_bold : text.format_none)
         table.cell(t, 1, r0 + 1 + k, array.get(gV, k), text_color = me ? cText : cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = me ? cRowA : na)
-    f_kv(t, r0 + 6, "Khung 15'", "hệ số 4 · SL 2 ATR · quy chiếu vàng 90', crypto 1 giờ · +24%/năm, sụt ~73%: rủi ro cao", cSellLb, na)
-    f_kv(t, r0 + 7, "Giờ giao dịch (VN)", "Vàng, ngoại tệ 24/5, mạnh 14:00–02:00, mạnh nhất 19:00–23:00 · Crypto 24/7, mạnh nhất 19:00–23:00\nCP Mỹ 21:30–04:00 (hè 20:30–03:00), mạnh nhất 30 phút đầu/cuối · CP VN 9:00–11:30, 13:00–14:45 · chỉ ghi chú, không lọc lệnh", cText, na)
-    f_kv(t, r0 + 8, "Cách đọc", "▲ MUA / ▼ BÁN khi nến khung lướt ĐÃ ĐÓNG làm Supertrend đổi chiều cùng hướng quy chiếu.\nGiữ tới khi Supertrend đổi chiều hoặc chạm SL; TP1–TP3 chỉ tham khảo. ★★ = vol > MA20 + gần đỉnh/đáy 50 nến.", cText, na)
+    f_kv(t, r0 + 6, "Khung nhỏ", "Mỗi khung tự đánh giá (mặc định không lọc). Dưới 30': hệ số 4, SL 2 ATR. Bật \"Lọc khung trên\": 1'–14' EMA200, 15'–1 giờ quy chiếu 3 giờ (crypto 4 giờ), 2–4 giờ nến ngày. Robot chỉ đánh 45' có lọc.", cText, na)
+    f_kv(t, r0 + 7, "Giờ giao dịch (VN)", "Vàng, ngoại tệ 24/5: thường 02:00–14:00, mạnh 14:00–19:00 và 23:00–02:00, rất mạnh 19:00–23:00 · Crypto 24/7 như vàng\nCP Mỹ 21:30–04:00 (hè 20:30–03:00), rất mạnh 30 phút đầu/cuối · CP VN 9:00–11:30, 13:00–14:45 · chỉ ghi chú, không lọc lệnh", cText, na)
+    f_kv(t, r0 + 8, "Cách đọc", "▲ MUA / ▼ BÁN khi nến ĐÃ ĐÓNG làm Supertrend đổi chiều (mũi tên mờ + lý do = có tín hiệu nhưng không vào lệnh).\nGiữ tới khi Supertrend đổi chiều hoặc chạm SL; TP1–TP3 chỉ tham khảo. ★★ = vol > MA20 + gần đỉnh/đáy 50 nến.", cText, na)
     f_kv(t, r0 + 9, "Quản lý vốn", "Tổng rủi ro 3% vốn hiện có, chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh · không giới hạn lỗ ngày.\nThắng ~30% số lệnh, lời từ vài lệnh chạy xa: chuỗi 10–20 lệnh SL liền là bình thường. Giữ cả lệnh, không chốt từng phần.", cText, na)
     f_kv(t, r0 + 10, "Cảnh báo", "Ngoại tệ và CP Mỹ lướt chưa kiểm thử. Công cụ phân tích, không phải lời khuyên đầu tư.", cMuted, na)
     r0 + 11
 if barstate.islast
     if showTable
         table.clear(tb, 0, 0, 1, 39)
-        table.cell(tb, 0, 0, "secPhan v3.4.1", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
-        table.cell(tb, 1, 0, assetName + " · " + (intraday ? "lướt " + f_tfName(decTf) : "nến ngày") + " · " + (sideStr == "Cả hai" ? "MUA và BÁN" : sideStr), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
+        table.cell(tb, 0, 0, "secPhan v3.5.0", text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cHead, text_formatting = text.format_bold)
+        table.cell(tb, 1, 0, assetName + " · " + (intraday ? "khung " + f_tfName(timeframe.period) : "nến ngày") + " · " + (sideStr == "Cả hai" ? "MUA và BÁN" : sideStr), text_color = color.white, text_size = tSz, text_halign = text.align_right, bgcolor = cHead)
         int r = 1
+        f_kv(tb, r, "Nên mở", recTxt + (recOn ? "  ✓ đang mở" : ""), recOn ? cWin : cSL, cRowA)
+        table.cell_set_tooltip(tb, 1, r, "Theo kiểm thử: " + recWhy + ".")
+        r += 1
+        f_kv(tb, r, "Lọc khung trên", filtTxt, color.white, filtIn ? color.new(cWin, 15) : color.new(cSellLb, 15))
+        table.cell_set_text_color(tb, 0, r, color.white)
+        table.cell_set_bgcolor(tb, 0, r, filtIn ? color.new(cWin, 15) : color.new(cSellLb, 15))
+        table.cell_set_tooltip(tb, 1, r, filtIn ? "Đang lọc như robot: chỉ vào lệnh cùng hướng khung quy chiếu. Đường + nhãn xanh ngọc = lệnh robot 45'." : "Không lọc: MUA/BÁN đánh giá ngay ở khung đang xem. Bật trong Cài đặt › 2. Khung để lọc như robot.")
+        r += 1
+        f_kv(tb, r, "Hướng " + (intraday ? f_tfName(timeframe.period) : "ngày"), (upDec ? "▲ TĂNG" : "▼ GIẢM") + dirNote, upDec ? cBuyLb : cSellLb, cRowA)
+        r += 1
+        if upTxt != ""
+            f_kv(tb, r, "Khung trên", upTxt, cText, na)
+            table.cell_set_tooltip(tb, 1, r, "Supertrend nến đã đóng: 1'–15' hệ số 4, 45' hệ số " + str.tostring(f45) + ", " + f_tfName(recRef) + " và Ngày hệ số 3. Chỉ tham khảo khi Lọc tắt.")
+            r += 1
+        string lTxt = isHigher ? "mở khung " + f_tfName(decTf) + " để xem" : dir == 0 ? "Chờ tín hiệu · đảo chiều khi nến đóng " + (upDec ? "dưới " : "trên ") + fmtP(lineDec) + (vDir != 0 ? " · đang có lệnh ngược quy chiếu " + (vDir == 1 ? "MUA" : "BÁN") : "") : (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · đang " + fmtR(banked + (halfDone ? 0.5 : 1.0) * (close - entry) * dir / risk) + "\nSL " + fmtP(sl) + " · TP " + fmtP(entry + dir * risk) + " / " + fmtP(entry + dir * 2 * risk) + " / " + fmtP(entry + dir * 3 * risk) + "\nThoát khi đóng " + (dir == 1 ? "dưới " : "trên ") + fmtP(lineDec) + " (cập nhật mỗi nến)"
+        f_kv(tb, r, "Lệnh", lTxt, dir == 1 ? cBuyLb : dir == -1 ? cSellLb : cText, na)
+        if dir != 0 and array.size(exLog) > 0
+            table.cell_set_tooltip(tb, 1, r, "Nhật ký mức thoát (giờ VN · mức):\n" + array.join(exLog, "\n"))
+        r += 1
+        int hsG = f_hrState(timenow)
+        f_kv(tb, r, "Giờ", "▶ " + hrsName(hsG) + " · " + f_hrWin(hsG) + " (giờ VN)", hsG >= 2 ? array.get(cHrs, hsG) : cMuted, cRowA)
+        table.cell_set_tooltip(tb, 1, r, "Giờ Việt Nam: " + hrsTxt + ". Chỉ ghi chú, không lọc lệnh.")
+        r += 1
         if tblMode == "Gọn"
-            string hTxt = (intraday ? (useRef ? "Quy chiếu " + f_tfName(refTf) + " " + (dirRef < 0 ? "▲" : "▼") + " · " : "") + f_tfName(decTf) + " " : "Ngày ") + (upDec ? "▲ TĂNG" : "▼ GIẢM") + (recOn ? "" : " · nên mở 45'")
-            f_kv(tb, 1, "Hướng", hTxt, upDec ? cBuyLb : cSellLb, cRowA)
-            string lTxt = isHigher ? "mở khung " + f_tfName(decTf) + " để xem" : dir == 0 ? "Chờ tín hiệu · đảo chiều khi nến " + f_tfName(decTf) + " đóng " + (upDec ? "dưới " : "trên ") + fmtP(lineDec) + (vDir != 0 ? " · đang có lệnh ngược quy chiếu " + (vDir == 1 ? "MUA" : "BÁN") : "") : (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · SL " + fmtP(sl) + " · thoát khi đóng " + (dir == 1 ? "dưới " : "trên ") + fmtP(lineDec)
-            f_kv(tb, 2, "Lệnh", lTxt, dir == 1 ? cBuyLb : dir == -1 ? cSellLb : cText, na)
-            int hsG = f_hrState(timenow)
-            f_kv(tb, 3, "Giờ", "▶ " + hrsName(hsG) + " · " + hrsShort, hsG >= 2 ? array.get(cHrs, hsG) : cMuted, cRowA)
-            table.cell_set_tooltip(tb, 1, 3, "Giờ Việt Nam: " + hrsTxt + ". Chỉ ghi chú, không lọc lệnh.")
-            f_kv(tb, 4, "Tổng", nT == 0 ? "chưa có lệnh đóng" : fmtR(sumN) + " sau phí · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · " + str.tostring(nT) + " lệnh", sumN >= 0 ? cWin : cSellLb, na)
-            r := 5
+            f_kv(tb, r, "Tổng", nT == 0 ? "chưa có lệnh đóng" : fmtR(sumG) + " · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · " + str.tostring(nT) + " lệnh", sumG >= 0 ? cWin : cSellLb, na)
+            table.cell_set_tooltip(tb, 1, r, "Cộng R các lệnh đã đóng trên nến đã tải, CHƯA trừ phí. Số liệu kiểm thử (bảng hướng dẫn) tính theo phí giao dịch, phục vụ robot.")
+            r += 1
         else
-            f_kv(tb, 1, "Khuyên dùng", recOn ? recTxt + "  ✓" : recTxt + " · " + recFix, recOn ? cWin : cSL, na)
-            table.cell_set_tooltip(tb, 1, 1, "Theo kiểm thử: " + recWhy + ".\nBật Bảng hướng dẫn (Cài đặt › Hiển thị) để xem cả 5 dòng mã.")
-            r := 2
-            if intraday
-                f_kv(tb, r, "Quy chiếu " + f_tfName(refTf), useRef ? f_dirTxt(dirRef) : noRef ? "không lọc" + (isEth ? " (ETH theo kiểm thử s56)" : "") + " · hướng " + f_dirTxt(dirRef) : "không (khung quy chiếu phải lớn hơn khung lướt)", useRef ? f_dirCol(dirRef) : cMuted, cRowA)
-                f_kv(tb, r + 1, "Khung lướt " + f_tfName(decTf), f_dirTxt(upDec ? -1 : 1), f_dirCol(upDec ? -1 : 1), cRowA)
-                r += 2
-            else
-                f_kv(tb, r, "Nến ngày", f_dirTxt(upDec ? -1 : 1), f_dirCol(upDec ? -1 : 1), cRowA)
-                f_kv(tb, r + 1, "Tuần (tham khảo)", f_dirTxt(dirWk), f_dirCol(dirWk), na)
-                r += 2
+            if not intraday
+                f_kv(tb, r, "Tuần (tham khảo)", f_dirTxt(dirWk), f_dirCol(dirWk), na)
+                r += 1
             f_kv(tb, r, "Ngày (tham khảo)", f_dirTxt(dirDay) + " · giá so EMA50 ngày", f_dirCol(dirDay), na)
-            int hsF = f_hrState(timenow)
-            f_kv(tb, r + 1, "Giờ giao dịch", "▶ " + hrsName(hsF) + " · " + hrsTxt, hsF >= 2 ? array.get(cHrs, hsF) : cMuted, cRowA)
-            r += 2
+            r += 1
             if not na(vrDec)
-                f_kv(tb, r, "Vol " + f_tfName(decTf), str.tostring(vrDec, "0.0") + " lần MA20 · " + (vrDec >= 1.5 ? "rất cao" : vrDec >= 1 ? "cao" : "thấp") + (volFilt ? " · lọc vol BẬT" : ""), vrDec >= 1 ? cText : cMuted, na)
+                f_kv(tb, r, "Vol", str.tostring(vrDec, "0.0") + " lần MA20 · " + (vrDec >= 1.5 ? "rất cao" : vrDec >= 1 ? "cao" : "thấp") + (volFilt ? " · lọc vol BẬT" : ""), vrDec >= 1 ? cText : cMuted, na)
                 r += 1
-            if isHigher
-                f_kv(tb, r, "Lệnh", "Mở khung " + f_tfName(decTf) + " hoặc nhỏ hơn để xem lệnh", cSL, na)
+            if dir != 0 and array.size(exLog) > 1
+                int nl = array.size(exLog)
+                f_kv(tb, r, "Nhật ký mức thoát", array.join(array.slice(exLog, math.max(0, nl - 4), nl), "\n"), cMuted, na)
                 r += 1
-            else if dir == 0
-                f_kv(tb, r, "Lệnh", "Chưa có · chờ Supertrend " + f_tfName(decTf) + " đổi chiều" + (intraday ? " cùng quy chiếu" : ""), cText, na)
-                r += 1
-            else
-                float pnl = banked + (halfDone ? 0.5 : 1.0) * (close - entry) * dir / risk
-                f_kv(tb, r, "Lệnh", (dir == 1 ? "▲ MUA " : "▼ BÁN ") + fmtP(entry) + " · " + f_stars(curStars) + " · đang " + fmtR(pnl), dir == 1 ? cBuyLb : cSellLb, na)
-                f_kv(tb, r + 1, "SL · TP", fmtP(sl) + " · " + fmtP(entry + dir * risk) + " / " + fmtP(entry + dir * 2 * risk) + " / " + fmtP(entry + dir * 3 * risk), cText, na)
-                f_kv(tb, r + 2, "Thoát khi", "nến " + f_tfName(decTf) + " đóng qua " + fmtP(lineDec), cText, na)
-                r += 3
             if nT == 0
                 f_kv(tb, r, "Thống kê", "Chưa có lệnh đóng trên các nến đã tải", cMuted, na)
                 r += 1
             else
                 f_kv(tb, r, "Thống kê", str.tostring(nT) + " lệnh · thắng " + str.tostring(100.0 * nW / nT, "#") + "% · TB " + fmtR(sumG / nT), cText, na)
-                f_kv(tb, r + 1, "Tổng", fmtR(sumG) + " · sau phí " + fmtR(sumN) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumN >= 0 ? cWin : cSellLb, na)
+                f_kv(tb, r + 1, "Tổng", fmtR(sumG) + " · sụt lớn nhất " + str.tostring(maxDD, "0.0") + "R", sumG >= 0 ? cWin : cSellLb, na)
+                table.cell_set_tooltip(tb, 1, r + 1, "Chưa trừ phí. Số liệu kiểm thử tính theo phí giao dịch, phục vụ robot.")
                 f_kv(tb, r + 2, "MUA · BÁN", str.tostring(nB) + " lệnh " + fmtR(sumB) + " · " + str.tostring(nS) + " lệnh " + fmtR(sumS) + " · thua liền " + str.tostring(maxStreak), cText, na)
                 r += 3
             float rkNow = dir != 0 ? risk : slX * atrDec
@@ -602,19 +675,12 @@ if barstate.islast
                 table.cell_set_tooltip(tb, 1, r, (dir != 0 ? "Theo SL lệnh đang chạy" : "Ước cho lệnh tới, SL " + str.tostring(slX) + " ATR hiện tại") + ". Vốn " + str.tostring(accBal, "#,###") + " · rủi ro " + str.tostring(riskPct) + "%/lệnh · đòn bẩy 1:" + str.tostring(levX) + ".\nQuản lý vốn: tổng 3% vốn HIỆN CÓ (lãi kép) chia cho các mã đang có lệnh theo 50/30/20; không giới hạn lỗ ngày.\nCam: vượt mức, đang dùng lô nhỏ nhất. Đỏ: lô nhỏ nhất rủi ro quá " + str.tostring(minLotX) + " lần mức, nên bỏ lệnh.")
                 r += 1
             if showCtr and nV > 0
-                f_kv(tb, r, "Ngược quy chiếu (ảo)", str.tostring(nV) + " lệnh · thắng " + str.tostring(100.0 * nVW / nV, "#") + "% · " + fmtR(sumV) + " sau phí", sumV >= 0 ? cWin : cCtr, na)
+                f_kv(tb, r, "Ngược quy chiếu (ảo)", str.tostring(nV) + " lệnh · thắng " + str.tostring(100.0 * nVW / nV, "#") + "% · " + fmtR(sumV), sumV >= 0 ? cWin : cCtr, na)
                 r += 1
             f_kv(tb, r, "Tham số", "Supertrend " + str.tostring(stLen) + "/" + str.tostring(fac) + " · SL " + str.tostring(slX) + " ATR" + (autoPar ? " (theo dòng mã)" : ""), cText, na)
             r += 1
-            if is15
-                f_kv(tb, r, "Cảnh báo", "Khung 15' rủi ro cao: kiểm thử +24%/năm nhưng sụt vốn ~73%", cSellLb, na)
-                r += 1
-            if isTiny
-                f_kv(tb, r, "Cảnh báo", "Khung " + f_tfName(decTf) + " độc lập (lọc EMA200): kiểm thử 2020–26 sau phí LỖ, tự kiểm chứng", cSellLb, na)
-                r += 1
-            if isLower
-                f_kv(tb, r, "Lưu ý", "Đang xem " + f_tfName(timeframe.period) + ": tín hiệu vẫn theo khung " + f_tfName(decTf), cSL, na)
-                r += 1
+            f_kv(tb, r, "Phí", "TV không trừ phí sàn; kiểm thử thống kê (cho robot) tính sau phí giao dịch", cMuted, na)
+            r += 1
         if guideIn
             r := f_guide(tb, r)
         if str.startswith(tablePosStr, "Dưới")
@@ -630,6 +696,57 @@ if barstate.islast
             table.cell(gd, 0, gEnd, "", height = 3, bgcolor = color.new(color.white, 100))
 
 // ============================================================
+// 6b. BẢNG SÀNG LỌC NHIỀU MÃ (tắt mặc định): khung 45' như robot, tối đa 10 mã
+// ============================================================
+f_scr() =>
+    // chạy trong ngữ cảnh mã được hỏi: syminfo là của mã đó
+    bool scCr = syminfo.type == "crypto"
+    bool scGold = str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "GOLD")
+    float f = scCr ? 2.0 : 3.0
+    float slm = scCr or not scGold ? 2.0 : 3.0
+    [l, d] = ta.supertrend(f, 10)
+    float a14 = ta.atr(14)
+    var int sd = 0
+    var float se = na
+    var float sr = na
+    var int st = na
+    var float worst = 0.0
+    if not na(d[1]) and d != d[1]
+        sd := d < 0 ? 1 : -1
+        se := close
+        sr := slm * a14
+        st := time
+        worst := 0.0
+    float rr = sd != 0 ? (close - se) * sd / sr : na
+    worst := math.min(worst, nz(rr))
+    [d < 0 ? 1 : -1, sd, st, rr, worst <= -1]
+var table scT = scrOn ? table.new(f_pos(scrPosStr), 5, 12, force_overlay = true, bgcolor = cPanel, frame_color = color.new(cRob, 50), frame_width = 1, border_width = 0) : na
+if scrOn
+    array<string> syms = str.split(scrList, ",")
+    int nS2 = math.min(array.size(syms), 10)
+    if barstate.islast
+        table.cell(scT, 0, 0, "Sàng lọc 45'", text_color = color.white, bgcolor = cRob, text_size = tSz, text_formatting = text.format_bold)
+        table.cell(scT, 1, 0, "Hướng", text_color = color.white, bgcolor = cRob, text_size = tSz)
+        table.cell(scT, 2, 0, "Lệnh gần nhất", text_color = color.white, bgcolor = cRob, text_size = tSz)
+        table.cell(scT, 3, 0, "Đang", text_color = color.white, bgcolor = cRob, text_size = tSz)
+        table.cell(scT, 4, 0, filtIn ? "Quy chiếu" : "", text_color = color.white, bgcolor = cRob, text_size = tSz)
+    for k = 0 to nS2 - 1
+        string sy = str.trim(array.get(syms, k))
+        string up = str.upper(sy)
+        bool cr = str.contains(up, "BTC") or str.contains(up, "ETH") or str.contains(up, "SOL") or str.contains(up, "USDT")
+        bool eth = str.contains(up, "ETH")
+        [sd0, sd1, st1, rr1, hit1] = request.security(sy, "45", f_scr(), ignore_invalid_symbol = true)
+        float rf = filtIn and not eth ? request.security(sy, cr ? "240" : "180", f_dirF(3.0), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true) : na
+        if barstate.islast
+            string nm = str.contains(sy, ":") ? array.get(str.split(sy, ":"), 1) : sy
+            bool agree = na(rf) or rf == -sd1
+            table.cell(scT, 0, k + 1, nm, text_color = cText, text_size = tSz, text_halign = text.align_left)
+            table.cell(scT, 1, k + 1, na(sd0) ? "-" : sd0 == 1 ? "▲ TĂNG" : "▼ GIẢM", text_color = sd0 == 1 ? cBuyLb : cSellLb, text_size = tSz)
+            table.cell(scT, 2, k + 1, sd1 == 0 or na(sd1) ? "-" : (sd1 == 1 ? "MUA " : "BÁN ") + fmtT(st1) + (agree ? "" : " (bỏ: ngược quy chiếu)"), text_color = not agree ? cMuted : sd1 == 1 ? cBuyLb : cSellLb, text_size = tSz)
+            table.cell(scT, 3, k + 1, na(rr1) ? "-" : hit1 ? "chạm SL" : fmtR(rr1), text_color = hit1 or nz(rr1) < 0 ? cSL : cWin, text_size = tSz)
+            table.cell(scT, 4, k + 1, na(rf) ? (filtIn and eth ? "không lọc" : "") : rf < 0 ? "▲" : "▼", text_color = na(rf) ? cMuted : rf < 0 ? cBuyLb : cSellLb, text_size = tSz)
+
+// ============================================================
 // 7. BẢN QUYỀN: dòng riêng, rõ, màu thương hiệu; hàng trống đẩy chữ tránh hàng giá OHLC / biểu tượng sự kiện
 // ============================================================
 cprPos = cprPosStr == "Trên giữa" ? position.top_center : cprPosStr == "Dưới giữa" ? position.bottom_center : cprPosStr == "Trên trái" ? position.top_left : cprPosStr == "Dưới trái" ? position.bottom_left : cprPosStr == "Trên phải" ? position.top_right : position.bottom_right
@@ -637,4 +754,4 @@ var table cpr = table.new(cprPos, 1, 2, frame_width = 0, border_width = 0, force
 if barstate.islast
     bool cprTop = str.startswith(cprPosStr, "Trên")
     table.cell(cpr, 0, cprTop ? 0 : 1, "", height = 4)
-    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.4.1 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")
+    table.cell(cpr, 0, cprTop ? 1 : 0, "secPhan v3.5.0 · © @phucduckhanh", text_color = color.rgb(230, 0, 230), bgcolor = color.new(cPanel, 10), text_size = size.normal, text_formatting = text.format_bold, tooltip = "© 2026 @phucduckhanh. Bảo lưu mọi quyền.\nTelegram: t.me/phucduckhanh\nCông cụ phân tích, không phải lời khuyên đầu tư.")

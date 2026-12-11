@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.4.1 (11/12/2026: thêm khung lướt 1' và 5' độc lập. 10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.5.0 (11/12/2026: TradingView mỗi khung tự đánh giá, ô Lọc khung trên; robot không đổi. 11/12/2026: thêm khung lướt 1' và 5' độc lập. 10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
 
 ## Logic v3.x (TradingView + MT5): lướt trong phiên, chuẩn chung mọi thị trường
 
@@ -50,6 +50,13 @@ Logic vào/thoát trên biểu đồ bằng khung lướt KHÔNG đổi. Căn c�
 33. Robot: trong Strategy Tester, "Giờ máy chủ = Tự nhận" coi dữ liệu là GMT+2/+3 theo giờ hè Mỹ như Pepperstone (Tester trả độ lệch 0). Sàn khác thì chọn "Cố định".
 34. Robot: nhật ký lệnh CSV (MQL5 › thư mục Common › Files › secPhan-nhatky-<số tài khoản>.csv): tín hiệu (giá tín hiệu, giá gửi, giá khớp, trượt giá, spread, SL, % rủi ro), mọi lần khớp vào/ra kể cả SL do sàn đóng (giá, khối lượng, phí, swap, lời/lỗ, lý do), lệnh bị bỏ vì spread, lỗi vào/đóng. Dùng để đối chiếu với TradingView khi chạy demo.
 35. Kiểm thử từ v3.3.0 trừ thêm swap (giả định crypto 18%/năm, vàng 4%/năm trên giá trị vị thế tới khi có số Pepperstone): lệnh crypto giữ TB ~0,7 ngày, vàng 1,8 ngày; tổng v3.2 BTC+ETH+vàng +722R còn ~+615R (s65). Phí gấp đôi vẫn +534R (s64). Danh sách mã ưu tiên lướt 45': BTC, ETH, vàng; ADA đạt tiêu chí (dương 2 năm, 6 tháng, cả kỳ) nhưng yếu dần, theo dõi; altcoin khác không thêm (s67–s68).
+
+### Bổ sung v3.5.0 (chỉ TradingView; robot giữ nguyên)
+38. Khung tín hiệu = CHÍNH khung đang xem (khung phút/giờ); khung Ngày trở lên dùng nến ngày. Bỏ ô Chế độ / Khung lướt / Khung quy chiếu.
+39. Ô "Lọc khung trên" (mặc định TẮT): tắt thì vào lệnh mọi lần Supertrend đổi chiều ở khung đang xem. Bật: 1'–14' cùng phía EMA200 của chính khung; 15' quy chiếu 3 giờ (crypto 4 giờ), ETH 15' EMA200; 30'–1 giờ quy chiếu 3 giờ (crypto 4 giờ), ETH không lọc; 2–4 giờ quy chiếu nến ngày. Biểu đồ 45' bật lọc = đúng lệnh robot.
+40. Tham số tự động: dưới 30' Supertrend hệ số 4, SL 2 ATR; từ 30' tới dưới 1 ngày dùng tham số 45' của dòng mã; nến ngày như cũ.
+41. TradingView không trừ phí sàn: Tổng R là cộng R chưa trừ phí. Kiểm thử thống kê (docs/NGHIEN-CUU, kiem-thu) vẫn tính phí + swap để chọn tham số cho robot.
+42. Hiển thị: mọi nến Supertrend đổi chiều mà không vào lệnh có mũi tên mờ kèm lý do; mức thoát (đường Supertrend) ghi nhật ký mỗi lần dời; bảng hướng các khung trên (1', 5', 15' hệ số 4; 45' hệ số của mã; 3/4 giờ, Ngày hệ số 3).
 
 ### Bổ sung v3.4.1 (khung lướt 1' và 5' độc lập, chỉ TradingView)
 36. Khung lướt thêm 1 phút và 5 phút; "Theo biểu đồ" tự nhận biểu đồ 1'/5'. Hai khung này ĐỘC LẬP với 45': Supertrend(10, 4) của chính khung đó, SL 2 ATR(14), chỉ MUA khi nến tín hiệu đóng trên EMA200 cùng khung, chỉ BÁN khi đóng dưới; không dùng khung quy chiếu (ô quy chiếu "Tự động" = không lọc; chọn tay vẫn áp dụng). Thoát khi Supertrend khung đó đổi chiều hoặc chạm SL như mọi khung. Khung 15' giữ như cũ (hệ số 4, SL 2 ATR, quy chiếu crypto 1 giờ / mã khác 90').
