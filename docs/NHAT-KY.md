@@ -11129,3 +11129,11 @@ Vì có thể mình sử dụng ở máy khác nữa
 **17:21 · Claude** (Câu hỏi chọn)
 
 Dùng nhiều máy thì lịch không nên gắn một chiếc Mac (xem lại mục 98). Hỏi chọn: (1) lịch cloud + đẩy dữ liệu lên GitHub riêng tư (đề xuất; không phụ thuộc máy, tốn ít usage); (2) lịch trên Mac + OneDrive (không tốn usage, chỉ chạy khi Mac bật); (3) cả hai.
+
+**17:21 · Socola** (chọn thẻ)
+
+Lịch cloud + đẩy lên GitHub
+
+**17:21 · Claude**
+
+Chốt mục 98 sửa lại: giữ lịch cloud 15:10, mỗi lần chạy xong đẩy dữ liệu vào du-lieu-vn/ của kho riêng tư secPhan; bỏ phương án launchd trên Mac. Chờ "làm" để sửa lịch (thêm kho vào lịch, thêm bước commit + push) và đồng bộ dữ liệu mới nhất từ thư mục project lên GitHub.
