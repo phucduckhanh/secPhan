@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v3.3.0 - robot MT5                                        |
+//| secPhan v3.4.0 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo secPhan TradingView.|
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "3.3.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "3.30"
+#define SECPHAN_VER "3.4.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "3.40"
 #property description "Lướt trong phiên: Supertrend khung 45' (dựng từ nến M15 theo giờ UTC), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc)."
 #property description "Thoát khi Supertrend đổi chiều hoặc chạm SL. Tổng rủi ro 3% vốn hiện có chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh. Không giới hạn lỗ ngày."
 

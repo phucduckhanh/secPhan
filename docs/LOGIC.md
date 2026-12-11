@@ -2,7 +2,7 @@
 
 Tài liệu này là "nguồn gốc" của logic giao dịch. `tradingview/secPhan.pine` và `mt5/secPhan.mq5` phải làm đúng như mô tả dưới đây. Sửa logic thì sửa tài liệu này trước, rồi sửa cả hai bản trong cùng một commit.
 
-Phiên bản: v3.3.0 (10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
+Phiên bản: v3.4.0 (11/12/2026: thêm khung lướt 1' và 5' độc lập. 10/12/2026: bộ TradingView + robot MT5 cùng chạy logic v3.x "lướt trong phiên". Phần v2.x, v1.x bên dưới để tham khảo).
 
 ## Logic v3.x (TradingView + MT5): lướt trong phiên, chuẩn chung mọi thị trường
 
@@ -50,6 +50,10 @@ Logic vào/thoát trên biểu đồ bằng khung lướt KHÔNG đổi. Căn c�
 33. Robot: trong Strategy Tester, "Giờ máy chủ = Tự nhận" coi dữ liệu là GMT+2/+3 theo giờ hè Mỹ như Pepperstone (Tester trả độ lệch 0). Sàn khác thì chọn "Cố định".
 34. Robot: nhật ký lệnh CSV (MQL5 › thư mục Common › Files › secPhan-nhatky-<số tài khoản>.csv): tín hiệu (giá tín hiệu, giá gửi, giá khớp, trượt giá, spread, SL, % rủi ro), mọi lần khớp vào/ra kể cả SL do sàn đóng (giá, khối lượng, phí, swap, lời/lỗ, lý do), lệnh bị bỏ vì spread, lỗi vào/đóng. Dùng để đối chiếu với TradingView khi chạy demo.
 35. Kiểm thử từ v3.3.0 trừ thêm swap (giả định crypto 18%/năm, vàng 4%/năm trên giá trị vị thế tới khi có số Pepperstone): lệnh crypto giữ TB ~0,7 ngày, vàng 1,8 ngày; tổng v3.2 BTC+ETH+vàng +722R còn ~+615R (s65). Phí gấp đôi vẫn +534R (s64). Danh sách mã ưu tiên lướt 45': BTC, ETH, vàng; ADA đạt tiêu chí (dương 2 năm, 6 tháng, cả kỳ) nhưng yếu dần, theo dõi; altcoin khác không thêm (s67–s68).
+
+### Bổ sung v3.4.0 (khung lướt 1' và 5' độc lập, chỉ TradingView)
+36. Khung lướt thêm 1 phút và 5 phút; "Theo biểu đồ" tự nhận biểu đồ 1'/5'. Hai khung này ĐỘC LẬP với 45': Supertrend(10, 4) của chính khung đó, SL 2 ATR(14), chỉ MUA khi nến tín hiệu đóng trên EMA200 cùng khung, chỉ BÁN khi đóng dưới; không dùng khung quy chiếu (ô quy chiếu "Tự động" = không lọc; chọn tay vẫn áp dụng). Thoát khi Supertrend khung đó đổi chiều hoặc chạm SL như mọi khung. Khung 15' giữ như cũ (hệ số 4, SL 2 ATR, quy chiếu crypto 1 giờ / mã khác 90').
+37. Người dùng yêu cầu (11/12) để tự kiểm chứng. Kiểm thử s73 (2020–11/2026, sau phí + swap, 21 kiểu chiến lược × 16 crypto + vàng + EUR/USD): mọi kiểu ở 1' và 5' đều lỗ trừ ETH phá vùng mở phiên New York; bộ chọn (Supertrend 4 + EMA200) 5': BTC −1.942R, ETH −737R, vàng −276R; 1' lỗ nặng hơn nhiều. Bảng thông tin ghi cảnh báo đỏ. Robot MT5 KHÔNG đổi (vẫn lướt 45'; nến dựng từ M15 nên không chạy được 1'/5'), chỉ đổi số phiên bản cho đúng bộ.
 
 Kết quả kiểm thử v3.0 (tài khoản 1%/lệnh): vàng 45' QC 3h +15,6%/năm sụt 22%; BTC 45' QC 4h +33%/năm sụt 27%; vàng + BTC +44–50%/năm sụt 30–37% (2020–26). Khung 15' +24%/năm sụt 73%. CP VN ngày chỉ MUA +26,7%/năm sụt 32% (2012–26). Đóng hết cuối phiên làm mất gần hết lời nên không đóng.
 

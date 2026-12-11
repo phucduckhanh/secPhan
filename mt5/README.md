@@ -1,4 +1,4 @@
-# Robot secPhan cho MT5 (v3.3.0)
+# Robot secPhan cho MT5 (v3.4.0)
 
 `secPhan.mq5` là Expert Advisor chạy đúng logic v3.x trong `docs/LOGIC.md`, cùng số phiên bản với chỉ báo TradingView. Hướng dẫn cài đặt và từng ô cài đặt: [docs/HUONG-DAN.md](../docs/HUONG-DAN.md) mục 5–8.
 
