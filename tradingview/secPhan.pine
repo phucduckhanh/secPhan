@@ -202,8 +202,8 @@ lineDec = isSame ? stL0 : stL1
 upDec   = isSame ? stD0 < 0 : stD1 < 0
 // quy chiếu: cùng hướng Supertrend(10,3) của nến quy chiếu đã đóng trước nến quy chiếu chứa GIỜ MỞ nến lướt (như robot).
 // Biểu đồ nhỏ hơn khung lướt: tín hiệu hiện ở nến đầu chu kỳ sau, nên lấy hướng quy chiếu đã ghi lúc nến lướt vừa đóng mới mở.
-var int refAtOpen = na
-var int refPrevOpen = na
+var float refAtOpen = na
+var float refPrevOpen = na
 if newDec
     refPrevOpen := refAtOpen
     refAtOpen := dirRef
