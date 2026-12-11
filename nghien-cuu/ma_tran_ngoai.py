@@ -15,7 +15,8 @@ def doc_ngay(sym):
     g.index=g.index.tz_localize(None)+pd.Timedelta(hours=9); return g   # ma_tran_ltf cộng 15h → đóng nến = hết ngày UTC
 cb.doc_m1=doc_m1; cb.gop=gop; cb.doc_ngay=doc_ngay
 import ma_tran_ltf as mt
-LOAI={'BTCUSDT':'Crypto','ETHUSDT':'Crypto','SOLUSDT':'Crypto','XAUUSD':'Vàng/bạc','XAGUSD':'Vàng/bạc'}
+LOAI={'BTCUSDT':'Crypto','ETHUSDT':'Crypto','SOLUSDT':'Crypto','XAUUSD':'Vàng/bạc','XAGUSD':'Vàng/bạc',
+      'EURUSDT':'Ngoại tệ','EURUSD':'Ngoại tệ','GBPUSD':'Ngoại tệ','USDJPY':'Ngoại tệ','AUDUSD':'Ngoại tệ'}
 def chay(sym):
     return [dict(r,ma=sym,loai=LOAI.get(sym,'Cổ phiếu Mỹ')) for r in mt.mot(sym)]
 if __name__=='__main__':

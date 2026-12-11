@@ -4,16 +4,16 @@ import io,os,sys,lzma,struct,zipfile,datetime as dt,urllib.request,pandas as pd,
 from concurrent.futures import ThreadPoolExecutor
 OUT='/home/claude/du-lieu-ngoai'; os.makedirs(OUT,exist_ok=True)
 D0=dt.date(2026,1,1); D1=dt.date(2026,12,10)
-CRYPTO=['BTCUSDT','ETHUSDT','SOLUSDT']
+CRYPTO=['BTCUSDT','ETHUSDT','SOLUSDT','EURUSDT']   # EURUSDT: ngoại tệ thay khi dukascopy chặn
 DUKA={'XAUUSD':1000,'XAGUSD':1000,'AAPLUSUSD':1000,'NVDAUSUSD':1000,'TSLAUSUSD':1000,'MSFTUSUSD':1000,'AMZNUSUSD':1000,
       'EURUSD':100000,'GBPUSD':100000,'USDJPY':1000,'AUDUSD':100000}
 def get(u):
     import time
-    for k in range(8):
+    for k in range(3):
         try:
             with urllib.request.urlopen(u,timeout=60) as r: return r.read()
         except urllib.error.HTTPError as e:
-            if e.code==404: return None
+            if e.code==404: return b''
             time.sleep(2*(k+1))   # 429 dukascopy: chờ rồi thử lại
         except Exception: time.sleep(2)
     print('  lỗi tải',u,file=sys.stderr); return None
@@ -24,7 +24,7 @@ def binance(sym):
         urls.append(f'https://data.binance.vision/data/spot/monthly/klines/{sym}/1m/{sym}-1m-{m:%Y-%m}.zip'); m=(m+dt.timedelta(days=32)).replace(day=1)
     def one(u):
         b=get(u)
-        if b is None and '/monthly/' in u:   # tháng chưa đóng: lấy theo ngày
+        if not b and '/monthly/' in u:   # tháng chưa đóng: lấy theo ngày
             y,mo=map(int,u[-11:-4].split('-')); out=[]
             d=dt.date(y,mo,1)
             while d.month==mo and d<=D1:
@@ -41,8 +41,14 @@ def binance(sym):
     return pd.concat(parts)
 def duka(sym,pt):
     days=[D0+dt.timedelta(days=i) for i in range((D1-D0).days+1)]
+    C=f'{OUT}/cache/{sym}'; os.makedirs(C,exist_ok=True)
     def one(d):
-        b=get(f'https://datafeed.dukascopy.com/datafeed/{sym}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5')
+        f=f'{C}/{d}.bi5'
+        if os.path.exists(f): b=open(f,'rb').read()
+        else:
+            b=get(f'https://datafeed.dukascopy.com/datafeed/{sym}/{d.year}/{d.month-1:02d}/{d.day:02d}/BID_candles_min_1.bi5')
+            if b is None: return None
+            open(f,'wb').write(b)   # lưu tạm từng ngày để tải lại không mất phần đã có
         if not b: return None
         try: raw=lzma.decompress(b)
         except Exception: return None
@@ -50,7 +56,7 @@ def duka(sym,pt):
         v=np.frombuffer(raw[:n*24],dtype='>f4').reshape(n,6)[:,5].astype('float64')
         base=pd.Timestamp(d,tz='UTC'); x=pd.DataFrame({'open':a[:,1]/pt,'close':a[:,2]/pt,'low':a[:,3]/pt,'high':a[:,4]/pt,'volume':v},index=base+pd.to_timedelta(a[:,0],unit='s'))
         return x[x.volume>0]
-    with ThreadPoolExecutor(3) as ex: parts=[p for p in ex.map(one,days) if p is not None and len(p)]
+    with ThreadPoolExecutor(1) as ex: parts=[p for p in ex.map(one,days) if p is not None and len(p)]
     return pd.concat(parts)[['open','high','low','close','volume']]
 if __name__=='__main__':
     ds=sys.argv[1:] or CRYPTO+list(DUKA)

@@ -11302,3 +11302,13 @@ Ma trận khung xem × khung chốt (nghien-cuu/ma_tran_ltf.py, 26 mã VN 2026, 
 - 22:42 Người dùng: "Kiểm chứng lại từng loại mã. Dự án cũ quy định mấy loại mã theo thị trường: vàng, tiền, Mỹ và Việt Nam." → Kiểm nghiệm theo 5 nhóm như bản 3.5.0: Vàng/bạc (XAUUSD, XAGUSD), Crypto (BTC, ETH, SOL), Ngoại tệ (EURUSD, GBPUSD, USDJPY, AUDUSD), Cổ phiếu Mỹ (AAPL, NVDA, TSLA, MSFT, AMZN), CP VN sau cùng. Đang tải nến 1' 2026 (dukascopy giới hạn tốc độ 429: đã thêm chờ/thử lại trong tai_ngoai.py, sửa lỗi đọc khối lượng big-endian).
 - 22:47 Người dùng (thread kiểm nghiệm) chốt hướng: "Mặc định chốt theo khung, setup có mục áp dụng 1' (nến thứ 2), sau khi có kết quả ma trận, sẽ đặt chọn áp dụng nến khung thấp, trong đó khung nào cho từng loại mã để mặc định, có hiện trên bảng thông tin để biết." → Chờ ma trận theo 4 loại mã (vàng, tiền, Mỹ, VN) và lệnh «làm» rồi mới sửa Pine: mặc định thoát theo khung xem; tuỳ chọn bật chốt theo khung thấp (nến thứ 2 xác nhận); khung thấp mặc định theo loại mã; bảng ghi khung thấp đang dùng.
 - 22:48 Người dùng: "lưu vào ghi chú, usage sắp hết."
+
+**23:15 · Claude** — Ma trận khung chốt theo loại mã (nghien-cuu/ket-qua/ma_tran_ngoai.txt; VN ở ma_tran_ltf.txt). Đo bằng giá: % đúng hướng, kết quả và phần trả lại theo ATR khung xem.
+- 1' luôn có % thoát đúng hướng cao nhất (61–77%) và trả lại ít nhất ở mọi loại, nhưng cắt sớm nên kết quả ATR thường thấp hơn → 1' KHÔNG phải mặc định tốt cho mọi loại.
+- Crypto (BTC, ETH, SOL, cả năm): chỉ theo khung xem tốt nhất ở 15'/30'/45'/60' (+0,25/+0,51/+0,39/+0,45 ATR; 1' quanh 0). Mặc định đề xuất: theo khung xem.
+- Vàng (XAUUSD, mới 152 ngày): 30'/45'/60' theo khung xem tốt nhất (+0,53/+0,79/+1,05); 15' thì 5' tốt nhất (+0,46). Đề xuất: theo khung xem (15' dùng 5'). Chưa có bạc.
+- Ngoại tệ (tạm dùng EURUSDT binance vì dukascopy chặn): khung chốt 5' tốt nhất ở 15'/45'/60' (+0,54/+0,72/+0,51), 30' ngang khung xem. Đề xuất: 5'.
+- Cổ phiếu Mỹ: AAPL mới 38 ngày, quá ít lệnh, chưa kết luận.
+- VN (sau cùng, 26 mã): 15' → 2'/3', 45' → 5' ≈ khung xem, 60' và D → 1'.
+- Khung xem 5': mọi loại quanh 0 hoặc âm, khung chốt không cứu được.
+Phù hợp thiết kế 22:47: mặc định chốt theo khung xem, tuỳ chọn khung thấp với mặc định theo loại (Crypto/Vàng: tắt; Ngoại tệ: 5'; VN: 2' cho ≤30', 5' cho 45', 1' cho 60'/D; Mỹ: chờ dữ liệu). Còn thiếu: XAGUSD, GBP/JPY/AUD, NVDA/TSLA/MSFT/AMZN, vàng và AAPL đủ năm (thử tải lại khi dukascopy hết chặn).
