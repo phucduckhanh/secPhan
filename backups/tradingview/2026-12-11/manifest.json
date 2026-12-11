@@ -1,0 +1,11 @@
+{
+  "source": "TradingView cloud script secPhan v3.5.0",
+  "tradingview_version": "189; Today 13:38 observed in Pine Editor",
+  "captured_date": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "characters": 62477,
+  "lines": 758,
+  "sha256": "8e597d766a2f5aa8eb4364bb981af900b9c688ffd8ac36242df597b03b657714",
+  "purpose": "User-authorized backup before replacing the single TradingView Basic saved-script slot with bitPhan. Canonical secPhan source and MT5 are unchanged.",
+  "canonical_source_sha256": "ff716dc27f702537248417e3f1f936b69b267969d96ac8c888c75fae799483be"
+}
