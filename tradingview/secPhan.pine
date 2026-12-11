@@ -703,6 +703,7 @@ f_scr() =>
     float f = scCr ? 2.0 : 3.0
     float slm = scCr or not scGold ? 2.0 : 3.0
     [l, d] = ta.supertrend(f, 10)
+    float a14 = ta.atr(14)
     var int sd = 0
     var float se = na
     var float sr = na
@@ -711,7 +712,7 @@ f_scr() =>
     if not na(d[1]) and d != d[1]
         sd := d < 0 ? 1 : -1
         se := close
-        sr := slm * ta.atr(14)
+        sr := slm * a14
         st := time
         worst := 0.0
     float rr = sd != 0 ? (close - se) * sd / sr : na
