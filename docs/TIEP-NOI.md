@@ -4,7 +4,7 @@
 
 ## Đang ở đâu
 - Bản hiện tại: secPhan v3.5.0 (main). Phân tích mới nhất: docs/NGHIEN-CUU.md phần "Phân tích 11/12/2026".
-- Bảng ghi chú (mục 1–75): docs/BANG-GHI-CHU.md (chép từ Claude Doc https://claude.ai/artifact/HhQ8mvkPvpJKTQ6SRrDotN). Danh sách chờ: docs/DANH-SACH-CHO-CHOT.md.
+- Nhật ký trao đổi, phản biện, thống nhất + bảng ghi chú mục 1–96 + toàn bộ trò chuyện: docs/NHAT-KY.md (đọc Phần 1 trước). Danh sách chờ: docs/DANH-SACH-CHO-CHOT.md.
 - Lịch cần đặt lại ở project mới: docs/LICH.md. Dữ liệu CP VN + script thu: du-lieu-vn/ (chép vào /mnt/project-files/secphan/du-lieu-vn trước khi chạy).
 - Mã kiểm thử: kiem-thu/2026-12/ (s1–s78).
 
