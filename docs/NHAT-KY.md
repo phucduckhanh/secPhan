@@ -11137,3 +11137,11 @@ Lịch cloud + đẩy lên GitHub
 **17:21 · Claude**
 
 Chốt mục 98 sửa lại: giữ lịch cloud 15:10, mỗi lần chạy xong đẩy dữ liệu vào du-lieu-vn/ của kho riêng tư secPhan; bỏ phương án launchd trên Mac. Chờ "làm" để sửa lịch (thêm kho vào lịch, thêm bước commit + push) và đồng bộ dữ liệu mới nhất từ thư mục project lên GitHub.
+
+**17:21 · Socola**
+
+làm
+
+**17:23 · Claude**
+
+Đã làm mục 98: đồng bộ dữ liệu VN mới nhất (tới phiên 11/12, có thêm nn/ và nhat-ky.txt) vào du-lieu-vn/ trên GitHub (commit 6a79557). Đặt lịch mới "Thu dữ liệu VN cuối phiên" (trig_01JcithTNcN9tBNGVXSwpGS6, 15:10 T2–T6, môi trường secPhan (dữ liệu VN)): chạy thu_vn.py rồi commit + push du-lieu-vn/ lên main. Lịch cũ trig_01QGCxHuQ6offiua56JVkKNd đã tắt (không sửa được nội dung). Lần chạy đầu: thứ Hai 14/12 15:10.
