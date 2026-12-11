@@ -1,6 +1,6 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.1.0 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
+Phiên bản: v1.2.0 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến, 1.2.0 mặc định chốt theo khung xem; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
 
 secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không vốn, không phí sàn, không lợi nhuận tiền. Chỉ dựa vào giá, khối lượng và công cụ kỹ thuật chuẩn với tham số sách. Căn cứ chọn công cụ: `nghien-cuu/` và báo cáo https://claude.ai/artifact/VK5vXZc6265NsYqtbvKtS8 (dữ liệu VN 2012–2026). Mọi trao đổi, phản biện, thống nhất: `docs/NHAT-KY.md` (mục 77–101).
 
@@ -18,7 +18,7 @@ secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không 
 
 ## 3. SL và thoát
 - SL = đường Supertrend, dời theo giá, chỉ dời theo hướng có lợi. Nến đóng qua đường → thoát hết (cùng nến vào lệnh ngược).
-- Thoát sớm theo khung dưới khi đang lời: Supertrend(10,3) khung dưới đổi chiều (chạm 1 lần) → chờ; nến khung dưới thứ 2 vẫn ngược → báo thoát ở giá đóng nến đó; quay lại thì huỷ. Tự động (từ 1.1.0, người dùng 11/12 21:34): khung 1' cho mọi khung biểu đồ, báo ở nến 1' thứ 2 sau khi đổi chiều. Chọn tay 1 / 5 / 15 / 60 hoặc Tắt.
+- Thoát sớm theo khung dưới khi đang lời: Supertrend(10,3) khung dưới đổi chiều (chạm 1 lần) → chờ; nến khung dưới thứ 2 vẫn ngược → báo thoát ở giá đóng nến đó; quay lại thì huỷ. Từ 1.2.0 (người dùng 11/12 23:12): MẶC ĐỊNH TẮT, chốt theo Supertrend khung xem; chốt theo khung nhỏ là tuỳ chọn CHƯA HOÀN THIỆN: chọn tay 1 / 2 / 3 / 5 / 15 hoặc «Theo loại mã» (ma trận 2026, nghien-cuu/ket-qua/ma_tran_ngoai.txt + ma_tran_ltf.txt): Crypto, vàng/bạc, CP Mỹ → khung xem (vàng khung 15' → 5'); Ngoại tệ → 5'; CP VN → 2' (khung ≤ 30'), 5' (45'), 1' (≥ 1 giờ, D). Bảng có dòng «Chốt lãi»: đang theo khung xem (chưa chọn, kèm gợi ý theo mã) hay khung nhỏ bao nhiêu phút.
 - Chưa báo thoát sớm khi xu hướng + khối lượng khoẻ (mục 86): động lượng Squeeze cùng hướng và đang mạnh lên, khối lượng ≥ MA20, khung trên đã tích cùng hướng. Đường Supertrend luôn có hiệu lực.
 
 ## 4. Mục tiêu kỳ vọng
