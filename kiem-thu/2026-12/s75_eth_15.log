@@ -1,0 +1,18 @@
+eth	15'	hs2	quy chiếu không	10290 lệnh	-289/+60/-46	-276R	sụt 381R
+eth	15'	hs2	quy chiếu EMA200	5393 lệnh	-27/+105/+5	+92R	sụt 160R
+eth	15'	hs2	quy chiếu 45'	4256 lệnh	-61/+67/+9	+30R	sụt 102R
+eth	15'	hs2	quy chiếu 1 giờ	4481 lệnh	-23/+82/+21	+94R	sụt 94R
+eth	15'	hs2	quy chiếu 1.5 giờ	4701 lệnh	-26/+124/+12	+126R	sụt 110R
+eth	15'	hs2	quy chiếu 4 giờ	4983 lệnh	-45/+63/-4	+16R	sụt 121R
+eth	15'	hs3	quy chiếu không	5438 lệnh	+21/+129/+4	+160R	sụt 149R
+eth	15'	hs3	quy chiếu EMA200	3063 lệnh	+131/+128/+21	+283R	sụt 110R
+eth	15'	hs3	quy chiếu 45'	1831 lệnh	+78/+84/+46	+215R	sụt 60R
+eth	15'	hs3	quy chiếu 1 giờ	2054 lệnh	+69/+79/+44	+199R	sụt 88R
+eth	15'	hs3	quy chiếu 1.5 giờ	2271 lệnh	+81/+139/+48	+275R	sụt 64R
+eth	15'	hs3	quy chiếu 4 giờ	2546 lệnh	+88/+53/+29	+174R	sụt 81R
+eth	15'	hs4	quy chiếu không	3430 lệnh	+103/-9/+25	+116R	sụt 133R
+eth	15'	hs4	quy chiếu EMA200	2190 lệnh	+256/+51/+22	+329R	sụt 72R
+eth	15'	hs4	quy chiếu 45'	827 lệnh	+125/+43/+53	+218R	sụt 37R
+eth	15'	hs4	quy chiếu 1 giờ	1047 lệnh	+135/+18/+47	+195R	sụt 43R
+eth	15'	hs4	quy chiếu 1.5 giờ	1263 lệnh	+164/+41/+18	+227R	sụt 64R
+eth	15'	hs4	quy chiếu 4 giờ	1540 lệnh	+110/-7/+39	+141R	sụt 111R
