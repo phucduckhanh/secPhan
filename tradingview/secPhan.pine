@@ -622,6 +622,8 @@ if barstate.islast
         table.cell_set_tooltip(tb, 1, r, "Theo kiểm thử: " + recWhy + ".")
         r += 1
         f_kv(tb, r, "Lọc khung trên", filtTxt, color.white, filtIn ? color.new(cWin, 15) : color.new(cSellLb, 15))
+        table.cell_set_text_color(tb, 0, r, color.white)
+        table.cell_set_bgcolor(tb, 0, r, filtIn ? color.new(cWin, 15) : color.new(cSellLb, 15))
         table.cell_set_tooltip(tb, 1, r, filtIn ? "Đang lọc như robot: chỉ vào lệnh cùng hướng khung quy chiếu. Đường + nhãn xanh ngọc = lệnh robot 45'." : "Không lọc: MUA/BÁN đánh giá ngay ở khung đang xem. Bật trong Cài đặt › 2. Khung để lọc như robot.")
         r += 1
         f_kv(tb, r, "Hướng " + (intraday ? f_tfName(timeframe.period) : "ngày"), (upDec ? "▲ TĂNG" : "▼ GIẢM") + dirNote, upDec ? cBuyLb : cSellLb, cRowA)
