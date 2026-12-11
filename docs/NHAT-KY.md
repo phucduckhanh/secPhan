@@ -11292,3 +11292,7 @@ Một số mã có lỗi với D hoặc khung nhỏ, kiểm tra để không b�
 
 Sửa 1.1.0: đường SL, vạch vùng và mục tiêu dạng bậc thang theo từng nến; giảm tải (vòng dời nhãn chỉ chạy khi nhãn mới nhất còn trong 20 nến, khung trên nhỏ hơn khung xem không tải, khung 1' tính 5000 nến, script tính 2500 nến gần nhất). Đã thử trên TradingView: BTCUSDT 1' và D, XAUUSD 1' và D (trước lỗi), AAPL D, FPT D đều chạy. Kiểm nghiệm khung chốt cho vàng/crypto/Mỹ cần mở mạng tải dữ liệu (máy hiện chặn binance, dukascopy).
 
+**22:31 · Claude**
+
+Ma trận khung xem × khung chốt (nghien-cuu/ma_tran_ltf.py, 26 mã VN 2026, nến khung chốt thứ 2 + hoãn khi khoẻ): 1' luôn đúng hướng cao nhất và trả lại ít nhất ở mọi khung xem. Kết quả TB (ATR): 15' → 2'/3' tốt nhất (+0,18/+0,20; 1' +0,08); 45' → 5' +0,37, 2' +0,35, 1' +0,28, chỉ khung xem +0,37; 60' và D → 1' tốt nhất; 5' và 30' quanh 0 hoặc âm. Chưa thử vàng/crypto/Mỹ vì mạng máy chạy chặn binance, dukascopy.
+
