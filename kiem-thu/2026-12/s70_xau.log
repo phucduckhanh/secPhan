@@ -1,0 +1,21 @@
+xau	CHUẨN: vào ngay nến 45'	503 lệnh	+64/+27/+21	+111R	sụt 23R	TB +0.222
+xau	15' hs2	chờ nhịp chỉnh, không có thì bỏ	336 lệnh (bỏ 167)	+40/+18/+17	+75R	sụt 14R	TB +0.224
+xau	15' hs2	chờ tối đa 1 nến 45'	484 lệnh (bỏ 19)	+67/+23/+18	+108R	sụt 22R	TB +0.223
+xau	15' hs2	chờ tối đa 3 nến 45'	464 lệnh (bỏ 39)	+82/+10/+20	+112R	sụt 19R	TB +0.241
+xau	15' hs2	vào ngay + 1 lệnh con	839 lệnh (bỏ 0)	+104/+45/+38	+187R	sụt 30R	TB +0.223
+xau	15' hs2	vào ngay + 2 lệnh con	1073 lệnh (bỏ 0)	+131/+64/+46	+241R	sụt 34R	TB +0.225
+xau	15' hs3	chờ nhịp chỉnh, không có thì bỏ	226 lệnh (bỏ 277)	+32/+24/+15	+71R	sụt 10R	TB +0.312
+xau	15' hs3	chờ tối đa 1 nến 45'	484 lệnh (bỏ 19)	+67/+23/+18	+108R	sụt 22R	TB +0.223
+xau	15' hs3	chờ tối đa 3 nến 45'	464 lệnh (bỏ 39)	+82/+10/+20	+112R	sụt 19R	TB +0.241
+xau	15' hs3	vào ngay + 1 lệnh con	729 lệnh (bỏ 0)	+96/+51/+35	+182R	sụt 28R	TB +0.250
+xau	15' hs3	vào ngay + 2 lệnh con	848 lệnh (bỏ 0)	+99/+62/+37	+199R	sụt 29R	TB +0.234
+xau	5' hs2	chờ nhịp chỉnh, không có thì bỏ	446 lệnh (bỏ 57)	+69/+18/+23	+110R	sụt 21R	TB +0.246
+xau	5' hs2	chờ tối đa 1 nến 45'	484 lệnh (bỏ 19)	+69/+23/+18	+110R	sụt 21R	TB +0.228
+xau	5' hs2	chờ tối đa 3 nến 45'	468 lệnh (bỏ 35)	+81/+16/+22	+119R	sụt 18R	TB +0.254
+xau	5' hs2	vào ngay + 1 lệnh con	950 lệnh (bỏ 0)	+132/+44/+44	+220R	sụt 40R	TB +0.232
+xau	5' hs2	vào ngay + 2 lệnh con	1354 lệnh (bỏ 0)	+174/+71/+74	+319R	sụt 55R	TB +0.235
+xau	5' hs3	chờ nhịp chỉnh, không có thì bỏ	406 lệnh (bỏ 97)	+54/+21/+23	+99R	sụt 18R	TB +0.243
+xau	5' hs3	chờ tối đa 1 nến 45'	484 lệnh (bỏ 19)	+67/+23/+17	+107R	sụt 22R	TB +0.222
+xau	5' hs3	chờ tối đa 3 nến 45'	464 lệnh (bỏ 39)	+83/+12/+21	+116R	sụt 18R	TB +0.250
+xau	5' hs3	vào ngay + 1 lệnh con	909 lệnh (bỏ 0)	+118/+48/+44	+210R	sụt 40R	TB +0.231
+xau	5' hs3	vào ngay + 2 lệnh con	1242 lệnh (bỏ 0)	+158/+69/+60	+288R	sụt 51R	TB +0.232

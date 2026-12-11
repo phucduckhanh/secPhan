@@ -13,4 +13,15 @@ Từ 11/12/2026 người dùng tách thành 2 dự án riêng: **secPhan** (ch�
 - Thống kê cộng R từng lệnh sau phí + swap; chọn theo phương án lợi nhuận cao nhất, kiểm nhiều mốc nến và theo năm.
 - Không đưa tài khoản, mật khẩu, số dư thật vào kho.
 
+## Ghi chú môi trường
+- MT5: dùng bản MT5 riêng của Pepperstone (nút "Tải về MT5" trên trang Pepperstone); bản MetaQuotes không đăng nhập được demo Pepperstone. Máy chủ demo: Pepperstone-Demo. Robot chạy trên máy Windows bật liên tục.
+- Lệnh robot có thể chốt tay bằng app MT5 điện thoại đăng nhập cùng tài khoản. Tài khoản TradingView của Pepperstone là loại riêng, không thấy lệnh MT5.
+- Robot gửi báo push MT5 (✓ mỗi giờ, vốn < 50% gốc, tụt 50% từ đỉnh, lệnh ngược quy chiếu).
+- Nguồn dữ liệu kiểm thử: vàng 1' kho công khai parshant65-lang (gold-xauusd-1m), crypto data.binance.vision, CP Mỹ eshaanmattoo/us_stocks. Nhạy mốc nến 45' (Pepperstone dịch mốc ~8 lần/năm).
+
+## Tài liệu khác trong kho
+- docs/BANG-GHI-CHU.md: bảng ghi chú chung (mục 1–75) chép từ secPhan; các mục nhóm Vốn/Robot là phần của dự án này.
+- docs/LICH-LOC-MA.md: lịch lọc mã theo lợi nhuận (chuyển từ secPhan).
+- Dự án chỉ báo TradingView: kho công khai phucduckhanh/secPhan. Khi secPhan xong sẽ nối sang đây để build robot theo.
+
 ## Việc chờ: xem `docs/CHO-CHINH.md` (SL 2,5 ATR, dời SL khi có lời, vàng vào sớm nến đảo chiều + khối lượng, phân bổ, so demo).
