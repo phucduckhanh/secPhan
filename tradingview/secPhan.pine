@@ -696,7 +696,12 @@ if barstate.islast
 // ============================================================
 // 6b. BẢNG SÀNG LỌC NHIỀU MÃ (tắt mặc định): khung 45' như robot, tối đa 10 mã
 // ============================================================
-f_scr(float f, float slm) =>
+f_scr() =>
+    // chạy trong ngữ cảnh mã được hỏi: syminfo là của mã đó
+    bool scCr = syminfo.type == "crypto"
+    bool scGold = str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "GOLD")
+    float f = scCr ? 2.0 : 3.0
+    float slm = scCr or not scGold ? 2.0 : 3.0
     [l, d] = ta.supertrend(f, 10)
     var int sd = 0
     var float se = na
@@ -727,8 +732,7 @@ if scrOn
         string up = str.upper(sy)
         bool cr = str.contains(up, "BTC") or str.contains(up, "ETH") or str.contains(up, "SOL") or str.contains(up, "USDT")
         bool eth = str.contains(up, "ETH")
-        bool gold = str.contains(up, "XAU") or str.contains(up, "GOLD")
-        [sd0, sd1, st1, rr1, hit1] = request.security(sy, "45", f_scr(cr ? 2.0 : 3.0, cr or not gold ? 2.0 : 3.0), ignore_invalid_symbol = true)
+        [sd0, sd1, st1, rr1, hit1] = request.security(sy, "45", f_scr(), ignore_invalid_symbol = true)
         float rf = filtIn and not eth ? request.security(sy, cr ? "240" : "180", f_dirF(3.0), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true) : na
         if barstate.islast
             string nm = str.contains(sy, ":") ? array.get(str.split(sy, ":"), 1) : sy
