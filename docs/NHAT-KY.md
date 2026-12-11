@@ -11189,3 +11189,11 @@ Lõi giống 3.5.0: Supertrend(10) đổi chiều trên chính khung đang xem, 
 **18:02 · Claude**
 
 Đã build secPhan 1.0.0 (mục 101): Pine biên dịch không lỗi trên TradingView; chưa lưu vì gói Basic chỉ lưu 1 script (đang là bitPhan); hệ số Supertrend giữ 3 sau khi so 2–4 trên dữ liệu VN; đẩy mã, LOGIC.md, README, LICH-SU lên GitHub, Release tag secPhan-1.0.0 (chưa tạo được: GitHub Actions của kho riêng tư báo lỗi thanh toán/giới hạn chi tiêu, không chạy job nào; phiên Claude không được tạo Release).
+
+**18:23 · Socola**
+
+Đưa vào TV · bỏ bitPhan
+
+**18:28 · Claude**
+
+Đã thay script đã lưu duy nhất (gói Basic) "bitPhan Phân tích v0.3.0" bằng secPhan 1.0.0: dán mã, Save (bản 191), đổi tên thành "secPhan 1.0.0", Add to chart trên FPT 1D, lưu bố cục. Mã bitPhan cũ vẫn ở Version history của script trên TradingView (bản 190 trở về trước) và trong kho bitPhan. Release secPhan-1.0.0 đã tạo sau khi GitHub Actions chạy lại được.
