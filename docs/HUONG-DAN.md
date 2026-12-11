@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt và sử dụng secPhan v3.4.0
+# Hướng dẫn cài đặt và sử dụng secPhan v3.4.1
 
 secPhan gồm hai phần dùng chung một logic (xem [LOGIC.md](LOGIC.md)):
 
@@ -80,7 +80,7 @@ Trên app TradingView điện thoại cũng chỉnh được: bấm vào tên ch
 | Cột nhãn bên phải (TP3/TP2/TP1, MUA/BÁN, SL) | Lệnh đang chạy, mũi tên chỉ đúng mức giá |
 | Khung mờ "✓ +2,3R" / "✕ −1,0R" | Lệnh đã đóng và kết quả tính theo R |
 | Tam giác nhỏ tím nhạt ▲/▼ sát nến | Tín hiệu ngược quy chiếu. Tài khoản chính và robot **không** vào. Ai muốn bắt thì vào tay bằng tài khoản khác. Rê chuột để xem giá vào, SL. Dấu ✕ tím nhỏ là lúc lệnh ảo đó đóng, rê chuột xem kết quả ±R |
-| Nhãn tím **△ MUA / ▽ BÁN ngược QC** ở cột bên phải | Lệnh ngược quy chiếu đang theo dõi: mũi tên ngang chỉ đúng giá vào và SL, như cột khuyến nghị |
+| Nhãn tím **△ MUA / ▽ BÁN ngược quy chiếu** ở cột bên phải | Lệnh ngược quy chiếu đang theo dõi: mũi tên ngang chỉ đúng giá vào và SL, như cột khuyến nghị |
 | Chấm xám nhỏ | Tín hiệu bị bỏ vì vol thấp hoặc chưa đủ ★★ (chỉ khi bật các bộ lọc đó). Rê chuột để xem lý do |
 | ★★ / ★ / · | Độ mạnh: vol trên trung bình 20 nến; giá gần hoặc vượt đỉnh/đáy 50 nến |
 | Đường Supertrend | Nến 45' đóng qua đường này thì thoát lệnh |
@@ -95,7 +95,7 @@ Trên app TradingView điện thoại cũng chỉnh được: bấm vào tên ch
 | **Tổng** | Tổng R sau phí, % thắng, số lệnh trên dữ liệu đang tải |
 
 ### Bảng Đầy đủ
-Gồm: Khuyên dùng (✓ khi đúng khung), Quy chiếu, Khung lướt, Ngày (tham khảo), Giờ giao dịch, Vol, Lệnh, SL · TP, Thoát khi, Thống kê, Tổng, MUA · BÁN, Cỡ lệnh, Ngược QC (ảo), Tham số, Cảnh báo.
+Gồm: Khuyên dùng (✓ khi đúng khung), Quy chiếu, Khung lướt, Ngày (tham khảo), Giờ giao dịch, Vol, Lệnh, SL · TP, Thoát khi, Thống kê, Tổng, MUA · BÁN, Cỡ lệnh, Ngược quy chiếu (ảo), Tham số, Cảnh báo.
 
 ### Giờ giao dịch (giờ Việt Nam)
 | Mã | Mở cửa | Mạnh | Mạnh nhất |
@@ -121,7 +121,7 @@ Cảnh báo nằm trên máy chủ TradingView theo tài khoản. Tạo ở mộ
 Các thông báo nhận được:
 - `secPhan: MUA ★★ MẠNH BTCUSD 92345 | SL … | TP1 … | giờ mạnh nhất`
 - `secPhan: đóng lệnh BTCUSD +2.31R (Supertrend đổi chiều)`
-- `secPhan [ngược QC, vào tay]: BÁN XAUUSD 2650.1 · SL 2662.4`
+- `secPhan [ngược quy chiếu, vào tay]: BÁN XAUUSD 2650.1 · SL 2662.4`
 
 Sau mỗi lần cập nhật secPhan, cảnh báo cũ vẫn chạy theo mã của bản cũ. Hãy xoá và tạo lại. Gói Basic giới hạn số cảnh báo cùng lúc.
 
@@ -133,7 +133,7 @@ Robot gửi:
 - Vào/đóng lệnh: `secPhan BTCUSD: MUA 0.05 lot 92345 · SL 90100 · rủi ro 3.0%`
 - Mỗi giờ: `secPhan ✓ 14:00 · vốn 51230 · 2 mã có lệnh (BTCUSD MUA, XAUUSD BÁN)`. Không nhận được tin này nghĩa là máy hoặc MT5 đã dừng.
 - Báo động: `secPhan ⚠ vốn … dưới 50% vốn gốc …` hoặc `… tụt 50% từ đỉnh …`. Robot vẫn chạy tiếp, bạn tự quyết định có dừng hay không.
-- Tín hiệu ngược quy chiếu (robot không vào): `secPhan [ngược QC, vào tay]: MUA ETHUSD …`
+- Tín hiệu ngược quy chiếu (robot không vào): `secPhan [ngược quy chiếu, vào tay]: MUA ETHUSD …`
 
 Thông báo robot chỉ gửi được khi máy chạy robot đang bật.
 
@@ -238,7 +238,7 @@ Bạn có thể tự đóng lệnh của robot bất kỳ lúc nào. Robot thấ
 | App MT5 điện thoại | Tab Giao dịch / Lịch sử | Như trên |
 | Bảng secPhan TradingView | Dòng Tổng | Kết quả lý thuyết theo R, không phải lãi lỗ thật |
 
-Lệnh robot có comment `secPhan 3.4.0` (lệnh thêm khi chia lại vốn có thêm dấu `+`). Nhật ký từng lệnh: xem dòng "Ghi nhật ký lệnh" ở mục 6.
+Lệnh robot có comment `secPhan 3.4.1` (lệnh thêm khi chia lại vốn có thêm dấu `+`). Nhật ký từng lệnh: xem dòng "Ghi nhật ký lệnh" ở mục 6.
 
 ### Lưu ý về nến 45' trên TradingView và MT5
 Robot dựng nến 45' từ nến 15 phút theo mốc giờ UTC, giống dữ liệu kiểm thử. Nến 45' của PEPPERSTONE trên TradingView đôi khi đổi mốc sau các khoảng mất dữ liệu, nên một vài tín hiệu có thể lệch giờ so với robot, dù giá gần như trùng. BTC nhạy với mốc nến hơn ETH và vàng.
@@ -258,7 +258,7 @@ Mỗi bản mới có cùng số phiên bản cho TradingView và robot, xem tha
 1. Tạm tắt Algo Trading.
 2. Chép tệp `.ex5` mới vào MQL5 › Experts (giữ tệp cũ ở chỗ khác để quay lại khi cần) › Navigator › Refresh.
 3. Trên từng biểu đồ: Expert list › Remove robot cũ, kéo bản mới vào. **Từ 2.x lên 3.2.0 thì dùng cài đặt mặc định**, vì các ô đã đổi nhiều.
-4. Bật lại Algo Trading. Tab Experts phải có dòng khởi động `secPhan v3.4.0 …`.
+4. Bật lại Algo Trading. Tab Experts phải có dòng khởi động `secPhan v3.4.1 …`.
 5. Giữ nguyên Mã nhận diện thì robot nhận lại các lệnh đang mở.
 
 **Thử trước khi dùng thật**: View › Strategy Tester (Ctrl+R), chọn robot secPhan, mã, 6–12 tháng, "Every tick based on real ticks", Start. Tester chạy từng mã riêng nên phần chia vốn giữa các mã không thể hiện. Trong Tester, "Giờ máy chủ = Tự nhận" coi dữ liệu theo giờ Pepperstone (GMT+2/+3); sàn khác chọn "Cố định". Sau đó chạy demo 1–2 tuần.

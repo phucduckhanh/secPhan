@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
-//| secPhan v3.4.0 - robot MT5                                        |
+//| secPhan v3.4.1 - robot MT5                                        |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
 //| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo secPhan TradingView.|
 //| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define SECPHAN_VER "3.4.0"   // phải trùng số phiên bản của tradingview/secPhan.pine
-#property version   "3.40"
+#define SECPHAN_VER "3.4.1"   // phải trùng số phiên bản của tradingview/secPhan.pine
+#property version   "3.41"
 #property description "Lướt trong phiên: Supertrend khung 45' (dựng từ nến M15 theo giờ UTC), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc)."
 #property description "Thoát khi Supertrend đổi chiều hoặc chạm SL. Tổng rủi ro 3% vốn hiện có chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh. Không giới hạn lỗ ngày."
 
@@ -534,12 +534,12 @@ void OnDecisionBar(const MqlRates &b[], int n, const MqlRates &m[], int nm)
    if(flipUp && gSide != -1)
    {
       if(refBuy) { if(pos == 0) OpenTrade(1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = 1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("secPhan [ngược QC, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
+      else if(InpCtrNotify) Say("secPhan [ngược quy chiếu, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
    }
    if(flipDn && gSide != 1)
    {
       if(refSell) { if(pos == 0) OpenTrade(-1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = -1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("secPhan [ngược QC, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
+      else if(InpCtrNotify) Say("secPhan [ngược quy chiếu, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
    }
 }
 
@@ -589,7 +589,7 @@ void ShowStatus()
    double vol, sl, cur; int pos = GroupInfo(_Symbol, vol, sl, cur);
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
    string s = "secPhan v" + SECPHAN_VER + " · © @phucduckhanh\n" +
-              AssetName(gAsset) + " · " + (gIntra ? "lướt " + MinName(gLowMin) + (gUseRef ? " · QC " + MinName(gRefMin) : " · không lọc QC") : "nến ngày") +
+              AssetName(gAsset) + " · " + (gIntra ? "lướt " + MinName(gLowMin) + (gUseRef ? " · quy chiếu " + MinName(gRefMin) : " · không lọc quy chiếu") : "nến ngày") +
               " · ST " + IntegerToString(InpStLen) + "/" + DoubleToString(gFac, 1) + " · SL " + DoubleToString(gSlX, 1) + " ATR" + (gSide == 1 ? " · chỉ MUA" : gSide == -1 ? " · chỉ BÁN" : "") + "\n" +
               "Rủi ro mã này " + DoubleToString(SharePct(), 2) + "% (tổng " + DoubleToString(InpTotalRisk, 1) + "%)" + (InpTrade ? "" : " · CHỈ BÁO") + "\n" +
               "Lệnh: " + (pos == 0 ? "chưa có" : (pos == 1 ? "MUA " : "BÁN ") + DoubleToString(vol, 2) + " lot · SL " + Px(sl) + " · rủi ro " + DoubleToString(eq > 0 ? 100 * cur / eq : 0, 1) + "%") + "\n" + lastMsg;
@@ -616,7 +616,7 @@ int OnInit()
    trade.SetDeviationInPoints(50);
    lastM15 = 0; lastDecKey = 0;
    Print("secPhan v", SECPHAN_VER, " ", _Symbol, " ", AssetName(gAsset), gIntra ? " lướt " + MinName(gLowMin) : " nến ngày",
-         gUseRef ? " QC " + MinName(gRefMin) : " không lọc QC", " hệ số ", gFac, " SL ", gSlX, " ATR, giờ máy chủ ",
+         gUseRef ? " quy chiếu " + MinName(gRefMin) : " không lọc quy chiếu", " hệ số ", gFac, " SL ", gSlX, " ATR, giờ máy chủ ",
          gTzNy ? "GMT+2/+3 (giờ hè Mỹ)" : "GMT" + (gTzFixed >= 0 ? "+" : "") + DoubleToString(gTzFixed / 3600.0, 2));
    EventSetTimer(15);
    Check(true);
