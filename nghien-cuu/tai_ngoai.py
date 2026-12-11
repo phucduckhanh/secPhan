@@ -5,15 +5,18 @@ from concurrent.futures import ThreadPoolExecutor
 OUT='/home/claude/du-lieu-ngoai'; os.makedirs(OUT,exist_ok=True)
 D0=dt.date(2026,1,1); D1=dt.date(2026,12,10)
 CRYPTO=['BTCUSDT','ETHUSDT','SOLUSDT']
-DUKA={'XAUUSD':1000,'XAGUSD':1000,'AAPLUSUSD':1000,'NVDAUSUSD':1000,'TSLAUSUSD':1000,'MSFTUSUSD':1000,'AMZNUSUSD':1000}
+DUKA={'XAUUSD':1000,'XAGUSD':1000,'AAPLUSUSD':1000,'NVDAUSUSD':1000,'TSLAUSUSD':1000,'MSFTUSUSD':1000,'AMZNUSUSD':1000,
+      'EURUSD':100000,'GBPUSD':100000,'USDJPY':1000,'AUDUSD':100000}
 def get(u):
-    for k in range(3):
+    import time
+    for k in range(8):
         try:
             with urllib.request.urlopen(u,timeout=60) as r: return r.read()
         except urllib.error.HTTPError as e:
             if e.code==404: return None
-        except Exception: pass
-    return None
+            time.sleep(2*(k+1))   # 429 dukascopy: chờ rồi thử lại
+        except Exception: time.sleep(2)
+    print('  lỗi tải',u,file=sys.stderr); return None
 def binance(sym):
     parts=[]; m=dt.date(D0.year,D0.month,1)
     urls=[]
@@ -44,10 +47,10 @@ def duka(sym,pt):
         try: raw=lzma.decompress(b)
         except Exception: return None
         n=len(raw)//24; a=np.frombuffer(raw[:n*24],dtype='>i4').reshape(n,6)
-        v=np.frombuffer(raw[:n*24],dtype='>f4').reshape(n,6)[:,5]
+        v=np.frombuffer(raw[:n*24],dtype='>f4').reshape(n,6)[:,5].astype('float64')
         base=pd.Timestamp(d,tz='UTC'); x=pd.DataFrame({'open':a[:,1]/pt,'close':a[:,2]/pt,'low':a[:,3]/pt,'high':a[:,4]/pt,'volume':v},index=base+pd.to_timedelta(a[:,0],unit='s'))
         return x[x.volume>0]
-    with ThreadPoolExecutor(8) as ex: parts=[p for p in ex.map(one,days) if p is not None and len(p)]
+    with ThreadPoolExecutor(3) as ex: parts=[p for p in ex.map(one,days) if p is not None and len(p)]
     return pd.concat(parts)[['open','high','low','close','volume']]
 if __name__=='__main__':
     ds=sys.argv[1:] or CRYPTO+list(DUKA)
