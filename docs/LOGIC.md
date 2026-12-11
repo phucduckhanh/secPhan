@@ -1,6 +1,6 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.0.1 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
+Phiên bản: v1.1.0 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
 
 secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không vốn, không phí sàn, không lợi nhuận tiền. Chỉ dựa vào giá, khối lượng và công cụ kỹ thuật chuẩn với tham số sách. Căn cứ chọn công cụ: `nghien-cuu/` và báo cáo https://claude.ai/artifact/VK5vXZc6265NsYqtbvKtS8 (dữ liệu VN 2012–2026). Mọi trao đổi, phản biện, thống nhất: `docs/NHAT-KY.md` (mục 77–101).
 
@@ -18,7 +18,7 @@ secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không 
 
 ## 3. SL và thoát
 - SL = đường Supertrend, dời theo giá, chỉ dời theo hướng có lợi. Nến đóng qua đường → thoát hết (cùng nến vào lệnh ngược).
-- Thoát sớm theo khung dưới khi đang lời: Supertrend(10,3) khung dưới đổi chiều (chạm 1 lần) → chờ; nến khung dưới thứ 2 vẫn ngược → báo thoát ở giá đóng nến đó; quay lại thì huỷ. Tự động: biểu đồ ≤ 15' → 1'; 30'–1 giờ → 5'; 2–4 giờ → 15'; Ngày trở lên: tắt. Chọn tay 1 / 5 / 15 / 60 hoặc Tắt.
+- Thoát sớm theo khung dưới khi đang lời: Supertrend(10,3) khung dưới đổi chiều (chạm 1 lần) → chờ; nến khung dưới thứ 2 vẫn ngược → báo thoát ở giá đóng nến đó; quay lại thì huỷ. Tự động (từ 1.1.0, người dùng 11/12 21:34): khung 1' cho mọi khung biểu đồ, báo ở nến 1' thứ 2 sau khi đổi chiều. Chọn tay 1 / 5 / 15 / 60 hoặc Tắt.
 - Chưa báo thoát sớm khi xu hướng + khối lượng khoẻ (mục 86): động lượng Squeeze cùng hướng và đang mạnh lên, khối lượng ≥ MA20, khung trên đã tích cùng hướng. Đường Supertrend luôn có hiệu lực.
 
 ## 4. Mục tiêu kỳ vọng
@@ -33,10 +33,12 @@ Chờ tín hiệu · Giữ · Giữ – SL đã qua giá vào · Giữ – xu h�
 
 ## 7. Hiển thị và thông báo
 - Giao diện theo 3.5.0 (chỉ hiển thị, logic không đổi): màu MUA xanh dương / BÁN hồng sẫm / SL cam / mục tiêu xanh lá. Nhãn vào lệnh đặt ngoài SL, cách xa nến, đường chấm + mũi tên ngang chỉ đúng giá vào; nhãn đóng ✓/✕ ngoài vùng nến của cả lệnh, mũi tên chỉ đúng giá đóng.
-- Lệnh đang chạy: vùng SL cam từ giá vào tới đường Supertrend (co lại khi SL dời; SL qua giá vào → xanh "SL đã qua giá vào"), 5 phần mục tiêu phân biệt bằng màu đậm (gần giá vào) nhạt dần (tới mục tiêu), không ghi chữ; cột nhãn cách nến hiện tại 18 nến (Mục tiêu / MUA-BÁN / SL · thoát khi đóng …) có mũi tên ngang chỉ vào khung; giá các nhãn quá gần nhau thì giãn nhãn ra và nối góc vuông (đoạn đứng chấm rồi mũi tên ngang), không dùng mũi tên chéo.
-- Lệnh đã qua: giữ ô SL lúc vào và 5 phần mục tiêu mờ.
+- Lệnh đang chạy: vùng SL (giá vào → đường Supertrend của từng nến) và 5 phần mục tiêu (giá vào → mục tiêu của từng nến) tô theo TỪNG NẾN: SL dời / mục tiêu tính lại thì vùng đổi ngay ở nến đó. 5 phần phân biệt bằng màu đậm (gần giá vào) nhạt dần, không ghi chữ; vạch chấm mờ mảnh ở giá vào, ranh giới 5 phần và mục tiêu. SL qua giá vào → vùng xanh.
+- Cột khuyến nghị bên phải (cách nến hiện tại 18 nến), thứ tự theo chiều lệnh: SL → MUA/BÁN → Mục tiêu. Mỗi nhãn đặt đúng giá, mũi tên ngang thẳng; chỉ khi trùng/quá gần hoặc sai thứ tự mới đẩy nhãn ra và nối góc vuông. Không mũi tên chéo.
+- Nhãn vào/đóng không chèn nến, không chèn nhau: đặt ngoài 20 nến trước và SL; nến kế tiếp (20 nến, kể cả khi lệnh đã đóng) chạm vào thì dời xa thêm; nhãn cùng phía gần nhau (< 30 nến) thì giãn 1,8 lần khoảng đệm; mũi tên vẫn chỉ đúng giá.
+- Lệnh đã qua: giữ hình vùng theo từng nến, mờ.
 - Bảng tiêu đề xanh dương, dòng xen kẽ, cỡ chữ chọn được; dòng bản quyền "secPhan vX.Y.Z · © @phucduckhanh". Thông số ẩn khỏi dòng trạng thái. Menu cài đặt: 1. Hiển thị, 2. Lệnh và thoát, 3. Khung trên (lựa chọn) trước; 4. Thông số (Supertrend, khoảng cách cột nhãn, số lệnh giữ, đòn bẩy) ở cuối.
-- Bảng gọn 9 dòng (rê chuột xem đủ): tiêu đề, Hướng, Lệnh, Trạng thái, Thoát khi, Đã qua, Giờ, Ký quỹ, T+2.
+- Bảng gọn 9 dòng (rê chuột xem đủ, chữ ngắn để không tràn bảng; dòng Lệnh: giá vào → mục tiêu): tiêu đề, Hướng, Lệnh, Trạng thái, Thoát khi, Đã qua, Giờ, Ký quỹ, T+2.
 - Lệnh đã qua (giữ 20): % giá đổi, số bước giá, đạt k/5, lý do thoát. Không ghi tiền.
 - Ký quỹ chỉ để xem: VN 1:1, vàng/crypto/ngoại tệ 1:100, cổ phiếu Mỹ 1:5, mã khác 1:10; chỉnh tay được.
 - Thông báo: MUA/BÁN (đóng nến), THOÁT (trong nến), tới T2.

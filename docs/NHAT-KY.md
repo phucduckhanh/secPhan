@@ -9,7 +9,16 @@ Cách đọc:
 
 Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-12-2026.md` (đã gộp vào đây; bản cũ vẫn còn trong lịch sử git).
 
-## Phần 1. Đã thống nhất (tới 11/12/2026 17:14)
+## Phần 1. Đã thống nhất (tới 11/12/2026 21:52)
+
+**Nguyên tắc hiển thị ĐÃ CHỐT (người dùng 21:52: "Những cái này đã chốt rồi, sao cứ phải nhắc lại mãi") — áp dụng đủ, tự kiểm trên chart trước khi báo**
+- Giao diện theo nguyên tắc 3.5.0; logic mới, không lấy bộ lọc 3.5.0.
+- Không chèn nhau, không chèn nến; nhãn xa nến, xếp so le; nến sau chạm thì dời nhãn.
+- Cột khuyến nghị bên phải: thứ tự SL → MUA/BÁN → Mục tiêu; mũi tên ngang thẳng chỉ đúng giá; chỉ trùng mới góc vuông; không mũi tên chéo.
+- Nhãn vào: MUA dưới SL, BÁN trên SL; nhãn đóng ngoài đỉnh/đáy lệnh; chữ ngắn, chi tiết trong tooltip; bảng không tràn chữ.
+- 5 phần mục tiêu: màu đậm → nhạt, không ghi 1/5; vạch chấm mờ mảnh ở mỗi mức; vùng khuyến nghị đổi theo từng nến.
+- Menu: lựa chọn trước, thông số số ở dưới.
+- Chốt lãi theo khung 1' mọi khung, nến 1' thứ 2 xác nhận; không chốt sớm khi xu hướng + khối lượng khoẻ.
 
 **Nguyên tắc làm việc**
 - Thảo luận và ghi vào nhật ký trước; chỉ làm khi người dùng nói rõ "làm" hoặc "triển khai". "Đồng ý" chưa phải lệnh làm. Cả việc tải dữ liệu hay chạy nghiên cứu cũng chờ "làm".
@@ -11229,3 +11238,27 @@ Không có 1/5 2/5 mà là khác màu đậm nhạt · SL và MUA BÁN có chồ
 **18:43 · Claude**
 
 Đã sửa trong 1.0.1 [hiển thị]: bỏ chữ 1/5…5/5, 5 phần phân biệt bằng màu đậm (gần giá vào) nhạt dần; nhãn bên phải giãn khi trùng giá, nối góc vuông (không chéo); menu: Hiển thị → Lệnh và thoát → Khung trên → Thông số. Lưu TradingView bản 196. Trả lời SL: = đường Supertrend(10,3) = giá giữa nến ± 3 ATR(10), dời theo giá; ô SL dài ngắn do ATR thay đổi, nến tín hiệu dài thì giá đóng xa đường, ô lệnh đang chạy co lại khi SL dời. Đề xuất (chưa làm, chờ "làm"): nếu muốn ô SL lúc vào đều nhau thì đổi logic sang cố định N ATR từ giá đóng.
+
+**18:43–18:44 · Socola**
+
+Thống nhất là không chèn nhau và khoong chèn nến mà · Tại từng nến thì thay đổi vùng khuyến nghị chứ · các nguyên tắc trong ghi chú rồi
+
+**21:34 · Socola**
+
+Note trước khi làm: Mọi thứ đã note rồi, sao vẫn chưa làm đúng. 1. Về phần hiển thị, dùng theo nguyên tắc của 3.5.0. 2. các chỉ số khuyến nghị đi theo nến cập nhật. Việc chốt lãi nên dùng theo 1' và áp dụng nến thứ 2 từ khi ra chỉ số, tránh chốt sớm khi lệnh quá mức.
+
+**21:35 · Socola**
+
+Nếu còn usage, cho so sánh giữa 3.5.0 và bản mới này, nghiên cứu để hoàn thiện
+
+**21:51 · Socola**
+
+Phần khuyến nghị, tất cả chỉ thằng mũi tên, trừ trùng thì mới dùng góc vuông, Thứ tự SL, MUA/BÁN, TP
+
+**21:52 · Socola**
+
+Những cái này đã chốt rồi, sao cứ phải nhắc lại mãi · Một số bảng, khung bị báo vượt quá, xem lại
+
+**21:56 · Claude**
+
+Làm secPhan 1.1.0: chốt lãi theo khung 1' cho mọi khung (nến 1' thứ 2 xác nhận, vẫn hoãn khi xu hướng + khối lượng khoẻ); vùng SL và 5 phần mục tiêu tô theo từng nến, vạch chấm mờ; nhãn vào/đóng tự dời khi nến sau chạm, không chèn nhau; cột phải SL → MUA/BÁN → Mục tiêu, mũi tên thẳng, chỉ trùng mới góc vuông; dòng Lệnh trong bảng gọn để không tràn. Ghi các nguyên tắc hiển thị đã chốt lên đầu Phần 1. Đã lưu TradingView (script "secPhan 1.1.0"), biên dịch không lỗi, xem trên BTCUSD 5'.
