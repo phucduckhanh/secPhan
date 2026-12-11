@@ -1,7 +1,6 @@
 name: Build robPhan (MT5)
 on:
-  push:
-    paths: ['mt5/**', '.github/workflows/build-mt5.yml']
+  # tạm chỉ chạy tay (Actions > Build robPhan > Run workflow) cho tới khi bắt đầu build robot
   workflow_dispatch:
 permissions:
   contents: write
