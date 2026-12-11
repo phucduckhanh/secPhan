@@ -458,7 +458,7 @@ fill(pZ1, pZ2, color = color.new(cTP, 80), title = "Mục tiêu phần 2")
 fill(pZ2, pZ3, color = color.new(cTP, 84), title = "Mục tiêu phần 3")
 fill(pZ3, pZ4, color = color.new(cTP, 88), title = "Mục tiêu phần 4")
 fill(pZ4, pZ5, color = color.new(cTP, 92), title = "Mục tiêu phần 5")
-fill(pZ0, pSLz, color = (stLine - entry) * pos > 0 ? color.new(cTP, 82) : color.new(cSL, 78), title = "Vùng SL")
+fill(pZ0, pSLz, color = color.new(cSL, 78), title = "Vùng SL")
 plot(stLine, "Supertrend (SL dời)", trend == 1 ? color.new(cBuyLb, 20) : color.new(cSellLb, 20), 1, plot.style_linebr, display = display.pane)
 plot(showEma ? ema50 : na, "EMA 50", color.new(color.orange, 60), 1, display = display.pane)
 plot(showEma ? ema200 : na, "EMA 200", color.new(color.purple, 60), 1, display = display.pane)
@@ -475,7 +475,7 @@ statusTip = "Cập nhật mỗi nến.\nGiữ: chưa có tín hiệu thoát.\nC�
 var array<label> planLb = array.new<label>()
 var array<line>  planLn = array.new<line>()
 // nối nhãn với mức giá bằng góc vuông: nhãn bị giãn thì đoạn ngắn + đoạn đứng chấm, rồi mũi tên NGANG chỉ đúng giá
-f_sty(float y, float top, float bot) => y == top ? label.style_label_lower_left : y == bot ? label.style_label_upper_left : label.style_label_left
+f_sty(float y, float top, float bot) => label.style_label_left   // như 3.5.0: nhãn đặt đúng giá, mũi tên ngang chỉ vào
 f_conn(int xL, float yLab, float px, int xTo, color c) =>
     if yLab != px
         planLn.push(line.new(xL, yLab, xL - 2, yLab, color = c, width = 1))
@@ -493,15 +493,18 @@ if barstate.islast
         xL = bar_index + planGap
         cE = pos == 1 ? cBuyLb : cSellLb
         safe = (stLine - entry) * pos > 0
-        // cột khuyến nghị bên phải, thứ tự theo chiều lệnh: SL → MUA/BÁN → Mục tiêu (người dùng 11/12 21:51).
-        // Mỗi nhãn đặt đúng giá, mũi tên ngang thẳng; chỉ khi trùng/quá gần (< gapY) hoặc sai thứ tự mới đẩy nhãn ra và nối góc vuông.
+        // cột khuyến nghị bên phải như 3.5.0: mỗi nhãn đặt đúng giá theo thứ tự giá tự nhiên, mũi tên ngang thẳng chỉ vào mức giá
+        // (MUA/BÁN chỉ về nến vào lệnh); chỉ khi hai mức trùng/quá gần (< gapY) mới giãn nhãn ra và nối góc vuông
         gapY = math.max(2 * atr14, 0.07 * rng100)
         ySl = stLine
-        yEn = (entry - ySl) * pos < gapY ? ySl + pos * gapY : entry
+        yEn = entry
+        if math.abs(yEn - ySl) < gapY
+            yEn := ySl + (entry != stLine ? math.sign(entry - stLine) : -pos) * gapY
         yTg = tgt
         if not na(tgt)
-            if (yTg - yEn) * pos < gapY
-                yTg := yEn + pos * gapY
+            for yy in array.from(ySl, yEn)
+                if math.abs(yTg - yy) < gapY
+                    yTg := yy + (tgt != yy ? math.sign(tgt - yy) : pos) * gapY
         // nhãn trên cùng mọc lên, dưới cùng mọc xuống, giữa canh giữa → không chèn nhau ở mọi mức thu phóng
         yTop = math.max(yEn, ySl, nz(yTg, yEn))
         yBot = math.min(yEn, ySl, nz(yTg, yEn))
@@ -509,9 +512,9 @@ if barstate.islast
             planLb.push(label.new(xL, yTg, "Mục tiêu  " + f_fmt(tgt) + "  (" + str.tostring(part) + "/5 · " + f_pct((tgt - entry) / entry * 100 * pos) + ")", style = f_sty(yTg, yTop, yBot), color = color.new(cTP, 0), textcolor = color.white, size = planSz, tooltip = "Mục tiêu kỳ vọng: vùng có ≥ 2 công cụ (đỉnh/đáy xoay, Bollinger, đỉnh/đáy 52 nến, Fibonacci 1,272/1,618), tính lại mỗi nến, chỉ dời theo hướng lệnh. Chỉ để tham khảo, không phải lệnh chốt."))
             f_conn(xL, yTg, tgt, xR, cTP)
         planLb.push(label.new(xL, yEn, (pos == 1 ? "▲ MUA  " : "▼ BÁN  ") + f_fmt(entry) + (entStar ? "   ★" : ""), style = f_sty(yEn, yTop, yBot), color = cE, textcolor = color.white, size = planSz, tooltip = "Vào lúc " + fmtT(entTime) + "\n— Căn cứ —\n" + entWhy))
-        f_conn(xL, yEn, entry, xR, color.new(cE, 30))
-        planLb.push(label.new(xL, ySl, "SL · thoát khi đóng " + (pos == 1 ? "dưới " : "trên ") + f_fmt(stLine) + "  (" + f_pct((stLine - entry) / entry * 100 * pos) + ")", style = f_sty(ySl, yTop, yBot), color = safe ? color.new(cTP, 20) : cSL, textcolor = color.white, size = planSz, tooltip = "SL = đường Supertrend, dời theo từng nến đóng, chỉ dời theo hướng có lợi.\nSL lúc vào: " + f_fmt(slEntry) + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận." : "")))
-        f_conn(xL, ySl, stLine, xR, safe ? cTP : cSL)
+        f_conn(xL, yEn, entry, entryBar, color.new(cE, 30))
+        planLb.push(label.new(xL, ySl, "SL  " + f_fmt(stLine) + "  (" + f_pct((stLine - entry) / entry * 100 * pos) + ")", style = f_sty(ySl, yTop, yBot), color = cSL, textcolor = color.white, size = planSz, tooltip = "SL: thoát khi nến đóng " + (pos == 1 ? "dưới " : "trên ") + f_fmt(stLine) + (safe ? " (đã qua giá vào)" : "") + "\nSL = đường Supertrend, dời theo từng nến đóng, chỉ dời theo hướng có lợi.\nSL lúc vào: " + f_fmt(slEntry) + (useLtf ? "\nThoát sớm khi đang lời: khung " + ltf + "' đảo chiều, nến thứ 2 xác nhận." : "")))
+        f_conn(xL, ySl, stLine, xR, cSL)
 
 posT = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
 var table tb = table.new(posT, 2, 9, bgcolor = cPanel, frame_color = color.new(cBuyLb, 70), frame_width = 1, border_width = 0)

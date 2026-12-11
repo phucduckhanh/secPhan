@@ -14,7 +14,8 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 **Nguyên tắc hiển thị ĐÃ CHỐT (người dùng 21:52: "Những cái này đã chốt rồi, sao cứ phải nhắc lại mãi") — áp dụng đủ, tự kiểm trên chart trước khi báo**
 - Giao diện theo nguyên tắc 3.5.0; logic mới, không lấy bộ lọc 3.5.0.
 - Không chèn nhau, không chèn nến; nhãn xa nến, xếp so le; nến sau chạm thì dời nhãn.
-- Cột khuyến nghị bên phải: thứ tự SL → MUA/BÁN → Mục tiêu; mũi tên ngang thẳng chỉ đúng giá; chỉ trùng mới góc vuông; không mũi tên chéo.
+- Cột khuyến nghị bên phải NHƯ 3.5.0: thứ tự giá mặc định (Mục tiêu / MUA-BÁN / SL), nhãn đặt đúng giá, mũi tên ngang thẳng (MUA/BÁN về nến vào); chỉ trùng mới góc vuông; không mũi tên chéo; nhãn SL cam luôn thấy rõ (21:56).
+- Nhãn vào/đóng gần nến như 3.5.0 (mục 57): đoạn chấm đứng mảnh + mũi tên NGANG vào đúng giá.
 - Nhãn vào: MUA dưới SL, BÁN trên SL; nhãn đóng ngoài đỉnh/đáy lệnh; chữ ngắn, chi tiết trong tooltip; bảng không tràn chữ.
 - 5 phần mục tiêu: màu đậm → nhạt, không ghi 1/5; vạch chấm mờ mảnh ở mỗi mức; vùng khuyến nghị đổi theo từng nến.
 - Menu: lựa chọn trước, thông số số ở dưới.
@@ -11262,3 +11263,15 @@ Những cái này đã chốt rồi, sao cứ phải nhắc lại mãi · Một 
 **21:56 · Claude**
 
 Làm secPhan 1.1.0: chốt lãi theo khung 1' cho mọi khung (nến 1' thứ 2 xác nhận, vẫn hoãn khi xu hướng + khối lượng khoẻ); vùng SL và 5 phần mục tiêu tô theo từng nến, vạch chấm mờ; nhãn vào/đóng tự dời khi nến sau chạm, không chèn nhau; cột phải SL → MUA/BÁN → Mục tiêu, mũi tên thẳng, chỉ trùng mới góc vuông; dòng Lệnh trong bảng gọn để không tràn. Ghi các nguyên tắc hiển thị đã chốt lên đầu Phần 1. Đã lưu TradingView (script "secPhan 1.1.0"), biên dịch không lỗi, xem trên BTCUSD 5'.
+
+**21:56 · Socola**
+
+Khuyến nghị để theo thứ tự mặc định, mũi tên chỉ ngang như 3.5.0, lưu ý chưa thấy SL
+
+**21:57 · Socola**
+
+Xem lại các quy ước về chỉ mũi tên, hình thức đã nói, sao cứ làm khác vậy?
+
+**21:59 · Claude**
+
+Sửa 1.1.0 theo đúng 3.5.0: cột phải thứ tự giá mặc định, nhãn kiểu chỉ trái đặt đúng giá, mũi tên ngang thẳng (MUA/BÁN về nến vào lệnh), chỉ trùng mới góc vuông; nhãn SL luôn cam "SL giá (%)", vùng SL luôn cam. So sánh 3.5.0 – 1.1.0 ở nghien-cuu/so_sanh.py, kết quả nghien-cuu/ket-qua/so_sanh_350_110.txt.
