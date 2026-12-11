@@ -11168,3 +11168,11 @@ Ghi nhận mục 99: giữ mọi bản cũ (Release, tag v1.0.0–v3.5.0, pine/e
 
 Đã chạy nghiên cứu (mục 100). Nến ngày 26 mã 2012–11/12/2026 tải qua phiên một lần (du-lieu-vn/ngay/), nến 1' 131 phiên gộp 15'/45'/1 giờ. Mã: nghien-cuu/ (chi_bao.py, cham.py, loc.py, thoat.py), kết quả nghien-cuu/ket-qua/. Báo cáo Claude Doc: https://claude.ai/artifact/VK5vXZc6265NsYqtbvKtS8
 Kết luận chính: không chỉ báo nào đúng hướng hơn mốc quá 3–6 điểm %; Supertrend 10/3 làm trục (ít nhiễu nhất, giữ lệnh nến ngày tốt nhất cả 3 giai đoạn); RSI thoát 30 và WaveTrend quá bán là điểm mua đẹp nhất trên nến ngày (+3–4, bền); lọc tốt nhất là động lượng Squeeze cùng hướng; ADX làm xấu kết quả mọi khung (bỏ); EMA 200 không ổn định (chỉ vẽ). Thoát: nến ngày giữ đường Supertrend; trong phiên dùng khung dưới + chờ 1 nến luôn hơn chốt ngay (15'→1', 45'/1 giờ→5'); 1' trả lại ít giá nhất. T+2: khung 45' thoát theo 1' rơi trước T2 ở 54% lệnh mua, 5' 19%, 15' 6%; khung 15' không hợp cổ phiếu VN. Chờ người dùng chốt 4 câu cuối báo cáo.
+
+**17:45 · Socola**
+
+Bạn đang làm nghiên cứu chung hay cho riêng Việt Nam vậy?
+
+**17:46 · Claude**
+
+Đo trên dữ liệu VN (theo quy định chỉ lưu dữ liệu VN); công cụ, tham số, cách chấm là chuẩn chung. Phần dùng chung: Supertrend làm trục, Squeeze lọc, bỏ ADX, thoát theo khung dưới + chờ 1 nến (khớp quan sát EURUSD). Phần riêng CP VN: các điểm dính T+2 (15' không hợp, 5' thay 1'); vàng/BTC/EURUSD/phái sinh dùng 1' được. Chưa đo trên vàng/BTC/EURUSD: kiểm bằng TradingView sau build (mục 95) hoặc tải tạm dữ liệu nước ngoài chạy rồi xoá nếu người dùng cho phép.
