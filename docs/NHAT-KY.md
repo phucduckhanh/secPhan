@@ -11105,3 +11105,11 @@ Lấy dữ liệu có tốn usage không?
 **17:18 · Claude**
 
 Có nhưng ít: tải dữ liệu là script Python, không tính usage; tốn ở phần Claude mở phiên chạy script, kiểm và báo lại. Lịch 15:10 mỗi ngày giao dịch một phiên (~22 phiên/tháng), mỗi phiên nhẹ. Tải nến ngày nhiều năm chạy 1 lần. Tốn nhiều là phần nghiên cứu (chỉ chạy khi nói "làm"). Tuỳ chọn: chạy thu_vn.py bằng lịch macOS trên Mac để không tốn usage (Mac phải bật lúc 15:10).
+
+**17:18 · Socola**
+
+Đồng ý
+
+**17:19 · Claude**
+
+Hiểu là đồng ý chuyển lịch thu dữ liệu VN sang chạy trên Mac (mục 98), chờ "làm". Khi làm: kiểm Python + pandas/pyarrow trên Mac; sửa thu_vn.py lưu vào OneDrive/Claude/secPhan/du-lieu-vn/; đặt launchd 15:10 T2–T6 (Mac ngủ thì chạy bù khi thức); tắt lịch cloud trig_01QGCxHuQ6offiua56JVkKNd. Lưu ý: dữ liệu nằm trên Mac, lúc nghiên cứu cần Mac bật để chép lên.
