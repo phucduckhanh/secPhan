@@ -5,8 +5,6 @@ indicator("secPhan v1.3.0", shorttitle = "secPhan v1.3.0", overlay = true, max_l
 
 // 1. HIỂN THỊ
 grpD = "1. Hiển thị"
-showGuide = input.bool(false, "Bảng hướng dẫn", group = grpD, display = display.none)
-guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Nhóm mã và tham số"], group = grpD, display = display.none)
 showPlan = input.bool(true, "Khuyến nghị hiện tại", group = grpD, display = display.none)
 showZone = input.bool(true, "Vùng SL / TP theo từng nến", group = grpD, display = display.none)
 showHistory = input.bool(false, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
@@ -15,6 +13,8 @@ showGood = input.bool(true, "Điểm RSI / WaveTrend tham khảo", group = grpD,
 showEma = input.bool(true, "EMA 50 / 200", group = grpD, display = display.none)
 showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, tooltip = "Ước tính theo ngày có dữ liệu của mã, không xác nhận quyền bán tại CTCK.", display = display.none)
 showCredit = input.bool(true, "Dòng bản quyền", group = grpD, display = display.none)
+showGuide = input.bool(false, "Bảng hướng dẫn", group = grpD, display = display.none)
+guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Nhóm mã và tham số"], group = grpD, display = display.none)
 tblPos = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
 tblSz = input.string("Vừa", "Cỡ chữ", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 bullColor = input.color(#26a69a, "Màu nến tăng / ô hướng tăng", group = grpD, tooltip = "Pine không đọc màu nến tuỳ chỉnh của chart; chọn cùng màu nến bạn đang dùng.", display = display.none)
@@ -86,8 +86,8 @@ f_dir() =>
 // Nến gần nhất đã đóng, kể cả LTF; 5 ô chỉ là thông tin.
 f_frame(string tf) =>
     int chartDir = f_dir()
-    int direction = 0
-    int stamp = na
+    var int direction = 0
+    var int stamp = na
     float s = timeframe.in_seconds(tf)
     if s > chartSec
         [d, t] = request.security(syminfo.tickerid, tf, [f_dir()[1], time_close[1]], lookahead = barmerge.lookahead_on)
@@ -564,7 +564,8 @@ var float minuteEma50 = na
 var float minuteEma200 = na
 bool minuteGoodBuy = false
 bool minuteGoodSell = false
-bool minuteCoverage = not minuteMode
+var int minuteLastClose = na
+bool minuteCoverage = not minuteMode or not na(minuteLastClose)
 if minuteMode
     [mt, mp, me, met, mis, msl, mdir, mb, msw, mtp, mfirst, mwhy, mhit, mhitt, mpart, mstar, men, mex, mxp, mxe, mxt, mxpart, mthit, mtprice, mttrade, mstrong, mva, mvr, mema50, mema200, mgb, mgs] = request.security_lower_tf(syminfo.tickerid, "1", f_engine1m(), ignore_invalid_timeframe = true, calc_bars_count = 5000)
     if mt.size() > 0
@@ -572,6 +573,7 @@ if minuteMode
             int tc = mt.get(j)
             if tc <= timenow
                 minuteCoverage := true
+                minuteLastClose := tc
                 minuteGoodBuy := minuteGoodBuy or mgb.get(j)
                 minuteGoodSell := minuteGoodSell or mgs.get(j)
                 if mex.get(j) != 0
@@ -695,7 +697,7 @@ f_row(int r, string key, string value, string tip, color c) =>
 f_frameCell(int col, string tf, int d, int stamp, bool reference) =>
     bool main = timeframe.in_seconds(tf) == chartSec
     color c = d == 1 ? bullColor : d == -1 ? bearColor : cMuted
-    string caption = f_tf(tf) + (main ? " ●" : "") + (reference ? " R" : "") + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
+    string caption = f_tf(tf) + (reference ? " R" : "") + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     panel.cell(col, 1, caption, width = 6.4 / paneAspect, height = 6.4, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, light ? 78 : 55) : color.new(c, cellFade), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Hướng Supertrend nến đã đóng.\nXác nhận " + f_time(stamp) + (d == 0 ? "\nThiếu dữ liệu." : ""))
 if barstate.islast
     panel.cell(0, 0, "secPhan v1.3.0 · " + syminfo.ticker + " · " + f_tf(timeframe.period), text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cBuy)
@@ -726,7 +728,7 @@ if barstate.islast
     f_row(12, "T+2", not isVNCash or not showT2 ? "—" : chartSec > 86400 ? "Không ước tính ở khung >1D" : settlementText, "Chỉ ước tính ngày có dữ liệu. Lịch thanh toán/quyền bán phải xác nhận tại CTCK. Trạng thái hàng chờ về độc lập với tín hiệu và nút hiển thị.\nĐang theo dõi " + str.tostring(settlementDays.size()) + " lần BUY chờ đủ 2 phiên quan sát.", cMuted)
 
 // Bảng hướng dẫn độc lập, mặc định tắt; đặt phía đối diện bảng trạng thái.
-string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.top_right : position.top_left
+string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.middle_right : position.middle_left
 var table guide = table.new(guidePos, 1, 12, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1)
 f_guide(int row, string caption, string tip) =>
     guide.cell(0, row, caption, text_color = row == 0 ? color.white : cText, text_size = size.small, text_halign = text.align_left, bgcolor = row == 0 ? cBuy : row % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel, tooltip = tip)

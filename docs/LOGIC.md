@@ -22,9 +22,9 @@ Nhận tài sản gốc trước loại sản phẩm: XAUUSD vẫn là vàng dù
 
 Khi công tắc1m tắt (mặc định), BUY/SELL khi Supertrend khung chính đảo hướng **ở nến đã đóng**, có đủ ATR14 và BB20. Giá vào là close của nến tín hiệu. Mỗi lúc một trạng thái; cho phép thoát rồi vào chiều ngược tại cùng đóng nến nếu sản phẩm/chiều cho phép. Không thêm điều kiện bắt buộc chờ hồi hoặc nến đẹp gây bỏ nhịp. ★ là động lượng cùng chiều; RSI/WaveTrend chỉ là điểm tham khảo.
 
-Bảng cố định năm ô **1m, 5m, 15m, 45m, khung tham chiếu theo mã**; ↑/↓ theo Supertrend gần nhất đã đóng, nền cùng màu mờ. ● đánh dấu khung đang xem, R là tham chiếu. Tên kiểu TradingView: 1m, 45m, 3h, 4h, 1D, 1W. Pine không đọc màu nến tuỳ chỉnh; chọn màu tăng/giảm trong cài đặt cho trùng chart.
+Bảng cố định năm ô **1m, 5m, 15m, 45m, khung tham chiếu theo mã**; ↑/↓ theo Supertrend gần nhất đã đóng, nền cùng màu mờ. Nền xanh dương đánh dấu khung đang xem, R là tham chiếu. Tên kiểu TradingView: 1m, 45m, 3h, 4h, 1D, 1W. Pine không đọc màu nến tuỳ chỉnh; chọn màu tăng/giảm trong cài đặt cho trùng chart.
 
-Khung trên dùng giá trị `[1]` với lookahead_on; khung bằng dùng nến đã xác nhận; khung nhỏ đọc mảng nến con theo thời gian đóng, bỏ nến chưa đóng. Bên trái dòng bảng ghi **Xu hướng**, bên phải chia năm ô theo thời gian; khung đang xem dùng nền xanh dương khác các ô còn lại, mũi tên vẫn xanh/đỏ theo hướng. Mặc định thứ tự1m→5m→15m→45m→tham chiếu; khung tham chiếu chọn tay ngắn hơn được xếp theo thời lượng. Năm ô mặc định **chỉ để xem**. Bật “Lọc vào theo khung tham chiếu” mới chặn tín hiệu khác hướng; khung tham chiếu phải lớn hơn khung chính. Không có dữ liệu thì hiện —, không giả lập hướng.
+Khung trên dùng giá trị `[1]` với lookahead_on; khung bằng dùng nến đã xác nhận; khung nhỏ đọc mảng nến con theo thời gian đóng, bỏ nến chưa đóng, giữ hướng gần nhất của nến cha trước khi nến cha mới chưa có nến con đóng. Bên trái dòng bảng ghi **Xu hướng**, bên phải chia năm ô theo thời gian; khung đang xem dùng nền xanh dương khác các ô còn lại, mũi tên vẫn xanh/đỏ theo hướng. Mặc định thứ tự1m→5m→15m→45m→tham chiếu; khung tham chiếu chọn tay ngắn hơn được xếp theo thời lượng. Năm ô mặc định **chỉ để xem**. Bật “Lọc vào theo khung tham chiếu” mới chặn tín hiệu khác hướng; khung tham chiếu phải lớn hơn khung chính. Không có dữ liệu thì hiện —, không giả lập hướng.
 
 ### Nguồn tín hiệu1m — công tắc riêng, mặc định tắt
 
@@ -52,7 +52,7 @@ Chỉ nhận mục tiêu mới dời **thuận chiều** và phía trước giá
 
 BUY xanh dương, SELL hồng đậm, SL cam, TP xanh lá. Trục phải có BUY/SELL, SL, TP và ST xanh/đỏ ở giá thật. Nhãn kế hoạch đặt đúng giá, giãn ngang khi gần nhau. Nhãn quanh nến có đường đứng chấm + mũi tên ngang; dời khi 20 nến tiếp chạm. Vùng SL/TP vẽ bậc thang theo các mức có hiệu lực sau đóng nến; TP chia5 dải mờ dần. Mặc định chỉ lệnh hiện tại, bật Hiện lịch sử để xem lệnh đã qua; nút này không đổi tín hiệu hoặc sự kiện.
 
-Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; chọn trang Tổng quan hoặc Nhóm mã và tham số. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
+Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; nằm cuối các lựa chọn hiện/ẩn; chọn trang Tổng quan hoặc Nhóm mã và tham số. Bảng hướng dẫn đặt giữa bên đối diện bảng trạng thái để tránh tiêu đề/legend của chart. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
 
 Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền dưới chart **secPhan ver 1.3.0**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
 

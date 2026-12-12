@@ -122,6 +122,8 @@ class Contract(unittest.TestCase):
         self.assertIn('Không tự nhớ riêng theo từng mã',PINE)
         self.assertIn('Supertrend 10/3: hướng + SL',PINE)
         self.assertIn('guide.clear(0, 0, 0, 11)',PINE)
+        self.assertGreater(PINE.index('showGuide ='),PINE.index('showCredit ='))
+        self.assertIn('position.middle_right : position.middle_left',PINE)
     def test_minute_mode_is_opt_in(self):
         self.assertIn('useMinute = input.bool(false',PINE)
         self.assertIn('minuteMode = useMinute and chartSec > 60',PINE)
@@ -137,6 +139,11 @@ class Contract(unittest.TestCase):
         self.assertIn('ta.atr(14)',engine)
         self.assertIn('ta.bb(close, 20, 2)',engine)
         self.assertIn('f_target(p, sw, b, close, a, up, dn, hh, ll, highs, lows)',engine)
+    def test_ltf_panel_keeps_last_closed_direction(self):
+        frame=PINE.split('f_frame(string tf) =>')[1].split('[d1, t1]')[0]
+        self.assertIn('var int direction = 0',frame)
+        self.assertIn('var int stamp = na',frame)
+        self.assertIn('minuteLastClose := tc',PINE)
     def test_parent_engine_gated_out_in_minute_mode(self):
         self.assertIn('if canObserve and not minuteMode',PINE)
         self.assertIn('if not minuteMode and barstate.isconfirmed and flip',PINE)
