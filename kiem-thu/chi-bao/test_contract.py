@@ -117,7 +117,7 @@ class Contract(unittest.TestCase):
         self.assertIn('varip array<string> sentAlerts',PINE)
         self.assertIn('not sentAlerts.includes(key)',PINE)
     def test_shared_table_size_and_font(self):
-        self.assertIn('tblWidth = input.int(30, "Độ rộng các bảng (%)"',PINE)
+        self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]
         self.assertIn('width = tblWidth',guide)
         self.assertIn('text_size = tSz',guide)
@@ -156,7 +156,7 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('width = tblWidth * 0.74 / 5, height = tblWidth * 0.74 / 5 * paneAspect',PINE)
+        self.assertIn('width = tblWidth * 0.74 / 5, height = tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect',PINE)
         self.assertIn('panel.merge_cells(1, row, 5, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)

@@ -11506,3 +11506,6 @@ Trong đối chiếu tiếp: BTCUSDT nguồn1m trên chart1m/5m cùng SELL47665.
 
 
 Người dùng bổ sung: “Hướng dẫn cỡ chữ giống Thông tin, có lựa chọn kích thước và cỡ chữ cùng với bảng thông tin”. Đã dùng chung `Cỡ chữ các bảng` (Nhỏ/Vừa/Lớn) và `Độ rộng các bảng (%)` (20–60%, mặc định30%) cho cả hai bảng. Hướng dẫn không còn cỡ nhỏ cố định. Năm ô hướng chia đều phần bên phải, chiều cao theo tỉ lệ vùng nến để giữ hình vuông. Bộ kiểm24 bài.
+
+
+Quan sát kích thước cố định30% ở vùng nến hẹp làm cắt chữ hướng dẫn và thông tin. Đổi mặc định độ rộng chung thành0=Tự động vừa chữ; có lựa chọn% để người dùng chỉnh khi cần. Cỡ chữ vẫn dùng chung. Hướng dẫn mặc định tắt; cửa sổ rất hẹp khi bật cả hai bảng nên giảm cỡ chữ/mở rộng vùng xem. Không ép kích thước phần trăm làm mặc định.
