@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 PINE = (ROOT/'tradingview/secPhan.pine').read_text()
+VERSION = re.search(r'indicator\("secPhan v([0-9.]+)"', PINE).group(1)
 
 def split_top(s, char):
     depth=0; quote=False; out=[]; start=0
@@ -173,9 +174,42 @@ class Contract(unittest.TestCase):
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
         self.assertNotIn('f_hex(',PINE)
         self.assertIn('text_color = #d500f9',PINE)
-        self.assertIn('secPhan ver 1.3.0',PINE)
+        self.assertIn('secPhan ver '+VERSION,PINE)
         self.assertIn('Email: phucduckhanh@gmail.com',PINE)
         self.assertIn('Telegram: te.me/phucduckhanh',PINE)
-        self.assertIn('panel.cell(0, 13, "secPhan ver 1.3.0"',PINE)
+        self.assertIn('credit.cell(0, 0, "secPhan ver '+VERSION+'"',PINE)
+        self.assertIn('creditPos = input.string("Trên phải"',PINE)
+
+    def test_week_sessions_actual_expression(self):
+        formula=PINE.split('f_weekSession(int dow, int minuteOfDay, int start, int finish) =>')[1].split('f_daySession')[0].strip()
+        weekdays=SimpleNamespace(sunday=1,monday=2,thursday=5,friday=6)
+        # OANDA FX: Sunday open, six-minute daily pause, Friday close, weekend.
+        for dow,minute,want in [(1,1024,False),(1,1025,True),(2,1018,True),(2,1019,False),(2,1024,False),(2,1025,True),(6,1018,True),(6,1019,False),(6,1100,False),(7,500,False)]:
+            self.assertEqual(expr(formula,dow=dow,minuteOfDay=minute,start=1025,finish=1019,dayofweek=weekdays),want)
+        # Metals have a longer pause; Nasdaq extended is not 24/7.
+        self.assertFalse(expr(formula,dow=3,minuteOfDay=1084,start=1085,finish=1019,dayofweek=weekdays))
+        self.assertTrue(expr(formula,dow=3,minuteOfDay=1085,start=1085,finish=1019,dayofweek=weekdays))
+        self.assertFalse(expr(formula,dow=7,minuteOfDay=1300,start=1260,finish=1200,dayofweek=weekdays))
+
+    def test_day_session_boundaries_actual_expression(self):
+        formula=PINE.split('f_daySession(int dow, int minuteOfDay, int start, int finish) =>')[1].split('int sessionDow')[0].strip()
+        weekdays=SimpleNamespace(monday=2,friday=6)
+        for dow,minute,want in [(2,539,False),(2,540,True),(2,689,True),(2,690,False),(7,540,False)]:
+            self.assertEqual(expr(formula,dow=dow,minuteOfDay=minute,start=540,finish=690,dayofweek=weekdays),want)
+
+    def test_session_is_feed_specific_and_not_last_bar_market_state(self):
+        self.assertIn('isBinanceSpot ? 1 : isOandaFX ? 2 : isOandaMetal ? 3',PINE)
+        self.assertIn('dayofweek(timenow, sessionZone)',PINE)
+        self.assertIn('chưa gồm ngày lễ',PINE)
+        self.assertIn('Chưa xác minh lịch feed',PINE)
+        self.assertNotIn('session.ismarket ?',PINE)
+        self.assertIn('syminfo.session == "extended" ? 5 : 4',PINE)
+
+    def test_ema_prices_follow_same_series_and_default_gap(self):
+        self.assertIn('showEmaScale = input.bool(true',PINE)
+        self.assertEqual(PINE.count('display = showEmaScale ? display.pane + display.price_scale : display.pane'),2)
+        self.assertIn('planGap = input.int(5,',PINE)
+        self.assertIn('line.new(x - 1, labelY, x - 1, price',PINE)
+        self.assertNotIn('int slX =',PINE)
 
 if __name__=='__main__': unittest.main()

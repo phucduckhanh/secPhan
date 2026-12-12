@@ -1,4 +1,5 @@
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 import numpy as np
@@ -8,6 +9,8 @@ def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 cb=load('chi_bao',ROOT/'nghien-cuu/chi_bao.py')
 ngay=load('ngay_vn',ROOT/'du-lieu-vn/scripts/ngay_vn.py')
+sys.path.insert(0,str(ROOT/'nghien-cuu'))
+daily=load('dao_chieu_ngay_131',ROOT/'nghien-cuu/dao_chieu_ngay_131.py')
 class Research(unittest.TestCase):
     def test_rma_sma_seed(self):
         np.testing.assert_allclose(cb.rma(pd.Series([1.,2.,3.,7.,4.]),3),[np.nan,np.nan,2,11/3,34/9],equal_nan=True)
@@ -32,4 +35,21 @@ class Research(unittest.TestCase):
     def test_vn_midnight_filter(self):
         for stamp,want in [('2026-12-11T17:00:00Z',True),('2026-12-12T16:59:59Z',True),('2026-12-12T17:00:00Z',False),('2026-12-11T16:59:59Z',False),('2026-12-12T09:00:00+07:00',True),('2026-12-12T09:00:00',False),(None,False),('invalid',False)]:
             with self.subTest(stamp=stamp): self.assertEqual(ngay.thuoc_ngay_vn(stamp,'2026-12-12'),want)
+    def test_daily_candidates_do_not_use_future_candles(self):
+        rng=np.random.default_rng(131);c=100+np.cumsum(rng.normal(0,1,350))
+        d=pd.DataFrame(dict(open=c-.3,close=c,high=c+1,low=c-1))
+        full=daily.candidates(d)
+        for end in [80,201,299]:
+            for name,signal in daily.candidates(d.iloc[:end]).items():
+                np.testing.assert_array_equal(signal,full[name].iloc[:end])
+    def test_daily_diagnostics_exclude_entry_extrema_and_ambiguous_order(self):
+        d=pd.DataFrame(dict(open=[100.]*300,close=[100.]*300,high=[102.]*300,low=[98.]*300))
+        d.loc[210,'high']=200.
+        mask=pd.Series(False,index=d.index);mask.iloc[210]=True
+        rows=daily.summarize(d,mask,np.array(['holdout']*300),np.ones(300))
+        row=rows[-1]
+        self.assertEqual(row['signals'],1)
+        self.assertEqual(row['mfe20_atr'],2.)
+        self.assertEqual(row['ambiguous_first_1atr'],1.)
+        self.assertTrue(np.isnan(row['adverse_first_1atr']))
 if __name__=='__main__': unittest.main()
