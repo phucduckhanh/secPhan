@@ -28,7 +28,7 @@ def main():
     if args.require_native and not native_matches: raise SystemExit('Native Pine validation missing or source hash changed')
     out=args.output.resolve(); out.mkdir(parents=True,exist_ok=True)
     stem='secPhan-'+version
-    files={source:stem+'-TradingView.txt',ROOT/'docs/LOGIC.md':stem+'-LOGIC.md',ROOT/'docs/HUONG-DAN.md':stem+'-HUONG-DAN.md',ROOT/'docs/NGUON-DU-LIEU.md':stem+'-NGUON-DU-LIEU.md',ROOT/'README.md':'README.md'}
+    files={source:stem+'-TradingView.txt',ROOT/'docs/LOGIC.md':stem+'-LOGIC.md',ROOT/'docs/HUONG-DAN.md':stem+'-HUONG-DAN.md',ROOT/'docs/NGUON-DU-LIEU.md':stem+'-NGUON-DU-LIEU.md',ROOT/'docs/CHAT-LUONG-1.3.0.md':stem+'-CHAT-LUONG.md',ROOT/'README.md':'README.md'}
     if receipt.exists(): files[receipt]=stem+'-native-validation.json'
     staging=out/(stem+'-package'); staging.mkdir(exist_ok=True)
     # Only recreate the known package directory; never touch historical releases.

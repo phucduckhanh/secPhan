@@ -67,9 +67,12 @@ class Contract(unittest.TestCase):
         cases=[('forex','EURUSD','OANDA','USD','',4),('forex','XAUUSD','OANDA','USD','',0),('forex','XAGUSD','OANDA','USD','',0),('futures','GC1!','COMEX','USD','GC',0),('crypto','BTCUSDT','BINANCE','USDT','',1),('cfd','ETHUSD','BROKER','USD','',1),('stock','SOL','NYSE','USD','',2),('stock','XAU','NYSE','USD','',2),('index','SPX','SP','USD','',2),('stock','FPT','HOSE','VND','',3),('index','VNINDEX','HOSE','VND','',3),('futures','VN30F1M','HNX','VND','',3),('forex','GBPJPY','OANDA','JPY','',4)]
         for *args,expected in cases:
             with self.subTest(args=args): self.assertEqual(classify(*args),expected)
+    def test_cash_product_independent_of_group(self):
+        self.assertTrue(expr(assignment('cashOnly'),isStock=True,cls=4))
+        self.assertFalse(expr(assignment('cashOnly'),isStock=False,cls=2))
     def test_reference_defaults(self):
         for cls,sec,expected in [(0,60,'180'),(1,900,'240'),(2,2700,'D'),(3,60,'D'),(4,300,'180'),(0,14400,'D'),(1,86400,'W')]:
-            self.assertEqual(expr(assignment('refAuto'),cls=cls,chartSec=sec),expected)
+            self.assertEqual(expr(assignment('refAuto'),cls=cls,signalSec=sec),expected)
     def test_target_progress_real_expression(self):
         block=PINE.split('f_part(',1)[1].split('f_ptr(',1)[0]
         formula=block.strip().splitlines()[-1].strip()
@@ -105,15 +108,45 @@ class Contract(unittest.TestCase):
         for tf in ['1','5','15','45']: self.assertIn('f_frame("'+tf+'")',PINE)
         self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
     def test_history_does_not_gate_events_or_settlement(self):
-        self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('if exitEvent\n')])
+        self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('// Cùng một luồng sự kiện')])
         self.assertNotIn('showT2',PINE[PINE.index('var int dayIndex'):PINE.index('ltf =')])
     def test_alerts_use_same_events(self):
         for event in ['buyEvent','sellEvent','exitEvent','tpEvent']:
             self.assertIn('alertcondition('+event+',',PINE)
-        self.assertIn('varip string lastExitAlert',PINE)
+        self.assertIn('varip array<string> sentAlerts',PINE)
+        self.assertIn('not sentAlerts.includes(key)',PINE)
+    def test_guide_is_opt_in(self):
+        self.assertIn('showGuide = input.bool(false',PINE)
+        self.assertIn('if showGuide and guidePage',PINE)
+        self.assertIn('Nhóm mã và tham số',PINE)
+        self.assertIn('Không tự nhớ riêng theo từng mã',PINE)
+        self.assertIn('Supertrend 10/3: hướng + SL',PINE)
+        self.assertIn('guide.clear(0, 0, 0, 11)',PINE)
+    def test_minute_mode_is_opt_in(self):
+        self.assertIn('useMinute = input.bool(false',PINE)
+        self.assertIn('minuteMode = useMinute and chartSec > 60',PINE)
+        self.assertIn('useLtf = not useMinute and',PINE)
+    def test_minute_engine_is_requested_on_one_minute(self):
+        self.assertIn('"1", f_engine1m()',PINE)
+        self.assertIn('if tc <= timenow',PINE)
+        engine=PINE.split('f_engine1m() =>')[1].split('var float minuteST')[0]
+        self.assertNotIn('barstate.isconfirmed',engine)
+        self.assertIn('time_close > et',engine)
+        self.assertIn('entered := p',engine)
+        self.assertIn('exited := p',engine)
+        self.assertIn('ta.atr(14)',engine)
+        self.assertIn('ta.bb(close, 20, 2)',engine)
+        self.assertIn('f_target(p, sw, b, close, a, up, dn, hh, ll, highs, lows)',engine)
+    def test_parent_engine_gated_out_in_minute_mode(self):
+        self.assertIn('if canObserve and not minuteMode',PINE)
+        self.assertIn('if not minuteMode and barstate.isconfirmed and flip',PINE)
+        self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
+        self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
         self.assertIn('width = 6.4 / paneAspect, height = 6.4',PINE)
-        self.assertIn('panel.merge_cells(0, row, 4, row)',PINE)
+        self.assertIn('panel.merge_cells(1, row, 5, row)',PINE)
+        self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
+        self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
         self.assertNotIn('f_hex(',PINE)
         self.assertIn('text_color = #d500f9',PINE)
         self.assertIn('secPhan ver 1.3.0',PINE)

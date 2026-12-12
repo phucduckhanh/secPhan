@@ -1,5 +1,7 @@
 # Nghiên cứu cải tiến secPhan
 
+Khảo sát kỹ thuật mới: [CHAT-LUONG-1.3.0.md](CHAT-LUONG-1.3.0.md), chỉ26 cổ phiếuVN, không phải tối ưu5 nhóm hoặc backtest Pine đầy đủ.
+
 > Cập nhật12/12/2026: tài liệu dưới đây là nghiên cứu lịch sử, gồm logic robot cũ. RMA/Supertrend trong `nghien-cuu/chi_bao.py` đã sửa cách khởi tạo và dải dùng để đảo chiều. Chưa chạy lại toàn bộ kết quả cũ; không dùng chúng để khẳng định secPhan1.3.0 tối ưu. Dữ liệu VN thiếu phiên và chưa có kiểm chứng5 nhóm.
 
 ## Kiểm thử 09/12/2026: vàng nến 1 phút 01/2020–11/2026 (dẫn tới v1.1.0)

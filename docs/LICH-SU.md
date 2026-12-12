@@ -2,6 +2,8 @@
 
 ## 1.3.0 — 12/12/2026
 
+- Theo lựa chọn mới: công tắc nguồn1m cho cả BUY/SELL/thoát/đảo chiều và chỉ số cùng nguồn; mặc định tắt. Bảng hướng dẫn hai trang mặc định tắt. Dòng Xu hướng có nhãn trái, năm ô thời gian bên phải; khung đang xem có nền riêng.
+
 - Năm nhóm tham khảo3.5.0; năm ô1m/5m/15m/45m/tham chiếu, nguồn theo mã, BUY/SELL/SL/TP và ST trên trục phải. Ẩn lịch sử mặc định; bỏ ký quỹ.
 - TP gốc/dấu mốc đạt giữ riêng, kiểm chạm trước dời, mục tiêu chỉ đi thuận; nến vào không nhận cực trị trước lúc vào. LTF kiểm nến xác nhận còn lời, dừng cực trị sau thoát; mặc định tắt.
 - Hàng chờ T+2 ước tính độc lập; kiểm tra hồi quy, RMA/Supertrend nghiên cứu theo công thức công bố; sửa lọc ngày tick VN.

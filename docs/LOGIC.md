@@ -14,15 +14,25 @@ Chỉ báo TradingView Pine v6 độc lập. Thông tin giá tín hiệu và bi�
 | Cổ phiếu VN | HOSE:FPT, VNINDEX | 1D | Cổ phiếu cơ sở BUY/THOÁT; chỉ số/phái sinh hai chiều |
 | Ngoại tệ/CFD/khác | OANDA:EURUSD | 3h | Hai chiều |
 
+Bộ chỉ báo/tham số cơ sở hiện dùng chung, chưa tự chọn theo ngành, vốn hoá, thanh khoản hoặc từng cổ phiếu. Input chỉnh tay thuộc bản chỉ báo trên chart và giữ khi đổi mã, không tự lưu theo từng ticker. Khác theo nhóm hiện ở nhận diện/tham chiếu/diễn giải dữ liệu và T+2; chiều tự động theo loại sản phẩm, mọi cổ phiếu/quỹ cơ sở mặc định BUY/THOÁT dù thuộc nhóm khác.
+
 Nhận tài sản gốc trước loại sản phẩm: XAUUSD vẫn là vàng dù metadata là forex. Mã cổ phiếu SOL không phải crypto. Cho phép sửa nhóm, chiều và khung tham chiếu bằng tay vì metadata của các nhà cung cấp khác nhau. Khung xem >1h dùng 1D; khung từ 1D dùng 1W. Đây là mặc định tham khảo, chưa phải tham số tối ưu được kiểm chứng. Supertrend chung 10/3 giữ làm mốc đối chiếu; không nhập ma trận tối ưu của robot cũ.
 
 ## 2. Tín hiệu và đa khung
 
-BUY/SELL khi Supertrend khung chính đảo hướng **ở nến đã đóng**, có đủ ATR14 và BB20. Giá vào là close của nến tín hiệu. Mỗi lúc một trạng thái; cho phép thoát rồi vào chiều ngược tại cùng đóng nến nếu sản phẩm/chiều cho phép. Không thêm điều kiện bắt buộc chờ hồi hoặc nến đẹp gây bỏ nhịp. ★ là động lượng cùng chiều; RSI/WaveTrend chỉ là điểm tham khảo.
+Khi công tắc1m tắt (mặc định), BUY/SELL khi Supertrend khung chính đảo hướng **ở nến đã đóng**, có đủ ATR14 và BB20. Giá vào là close của nến tín hiệu. Mỗi lúc một trạng thái; cho phép thoát rồi vào chiều ngược tại cùng đóng nến nếu sản phẩm/chiều cho phép. Không thêm điều kiện bắt buộc chờ hồi hoặc nến đẹp gây bỏ nhịp. ★ là động lượng cùng chiều; RSI/WaveTrend chỉ là điểm tham khảo.
 
 Bảng cố định năm ô **1m, 5m, 15m, 45m, khung tham chiếu theo mã**; ↑/↓ theo Supertrend gần nhất đã đóng, nền cùng màu mờ. ● đánh dấu khung đang xem, R là tham chiếu. Tên kiểu TradingView: 1m, 45m, 3h, 4h, 1D, 1W. Pine không đọc màu nến tuỳ chỉnh; chọn màu tăng/giảm trong cài đặt cho trùng chart.
 
-Khung trên dùng giá trị `[1]` với lookahead_on; khung bằng dùng nến đã xác nhận; khung nhỏ đọc mảng nến con theo thời gian đóng, bỏ nến chưa đóng. Năm ô mặc định **chỉ để xem**. Bật “Lọc vào theo khung tham chiếu” mới chặn tín hiệu khác hướng; khung tham chiếu phải lớn hơn khung chính. Không có dữ liệu thì hiện —, không giả lập hướng.
+Khung trên dùng giá trị `[1]` với lookahead_on; khung bằng dùng nến đã xác nhận; khung nhỏ đọc mảng nến con theo thời gian đóng, bỏ nến chưa đóng. Bên trái dòng bảng ghi **Xu hướng**, bên phải chia năm ô theo thời gian; khung đang xem dùng nền xanh dương khác các ô còn lại, mũi tên vẫn xanh/đỏ theo hướng. Mặc định thứ tự1m→5m→15m→45m→tham chiếu; khung tham chiếu chọn tay ngắn hơn được xếp theo thời lượng. Năm ô mặc định **chỉ để xem**. Bật “Lọc vào theo khung tham chiếu” mới chặn tín hiệu khác hướng; khung tham chiếu phải lớn hơn khung chính. Không có dữ liệu thì hiện —, không giả lập hướng.
+
+### Nguồn tín hiệu1m — công tắc riêng, mặc định tắt
+
+Theo lựa chọn mới của người dùng, bật “Dùng nến1m quyết định BUY/SELL/thoát” sẽ chuyển **cả vào mới, thoát và đảo chiều** sang Supertrend nến1m đã đóng. ATR, TP, EMA, RSI/WaveTrend và động lượng/volume dùng cùng nguồn1m; năm ô hướng vẫn mô tả các khung được ghi trên từng ô. Bộ thoát LTF riêng không được dùng đồng thời. SL chính lúc này là ST1m, không còn ST của nến lớn.
+
+Khi xem5m/15m/45m, bộ tính thuần chạy trong ngữ cảnh1m qua security_lower_tf; đọc các nến con đóng theo thời gian, ghi đủ các sự kiện, kể cả nhiều vào/thoát trong một nến lớn. Không đợi nến cha đóng. Giá và giờ lấy từ1m; nhãn trên chart lớn quy về vị trí nến cha, tooltip giữ giờ thật. Thiếu1m thì báo thiếu và không âm thầm tạo tín hiệu bằng nến cha. Trên chart1m dùng trực tiếp bộ tính của chart. Dùng alert() theo ID từng sự kiện, không chỉ giữ ID cuối, để không gửi lại nhiều sự kiện cũ mỗi lần nến cha cập nhật. Tham chiếu tự động tính theo nguồn tín hiệu; khi bật1m không đổi chỉ vì chuyển khung hiển thị.
+
+Đây là lựa chọn kỹ thuật, chưa phải kết luận1m giữ nhịp/tối đa lợi nhuận tốt hơn. Cần kiểm Pine realtime và dữ liệu từng nhóm.
 
 ## 3. SL và thoát
 
@@ -42,9 +52,11 @@ Chỉ nhận mục tiêu mới dời **thuận chiều** và phía trước giá
 
 BUY xanh dương, SELL hồng đậm, SL cam, TP xanh lá. Trục phải có BUY/SELL, SL, TP và ST xanh/đỏ ở giá thật. Nhãn kế hoạch đặt đúng giá, giãn ngang khi gần nhau. Nhãn quanh nến có đường đứng chấm + mũi tên ngang; dời khi 20 nến tiếp chạm. Vùng SL/TP vẽ bậc thang theo các mức có hiệu lực sau đóng nến; TP chia5 dải mờ dần. Mặc định chỉ lệnh hiện tại, bật Hiện lịch sử để xem lệnh đã qua; nút này không đổi tín hiệu hoặc sự kiện.
 
+Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; chọn trang Tổng quan hoặc Nhóm mã và tham số. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
+
 Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền dưới chart **secPhan ver 1.3.0**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
 
-Nhãn, lịch sử và alert dùng chung sự kiện BUY/SELL/THOÁT/CHẠM TP. `alert()` khử lặp bằng ID lệnh + loại sự kiện + thời điểm/mức TP; varip chỉ phục vụ khử lặp, không quyết định giao dịch. Chọn “Any alert() function call” để nhận giá/giờ chính xác; alertcondition thông thường không chứa giá thoát LTF chính xác. Chưa tự tạo alert cho tài khoản người dùng.
+Nhãn, lịch sử và alert dùng chung sự kiện BUY/SELL/THOÁT/CHẠM TP. `alert()` khử lặp bằng tập ID lệnh + loại sự kiện + thời điểm/mức TP; varip chỉ phục vụ khử lặp, không quyết định giao dịch. Chọn “Any alert() function call” để nhận giá/giờ chính xác; alertcondition thông thường không chứa giá thoát LTF chính xác. Chưa tự tạo alert cho tài khoản người dùng.
 
 ## 6. VN T+2 và giới hạn
 
