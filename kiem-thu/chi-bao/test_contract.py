@@ -103,6 +103,8 @@ class Contract(unittest.TestCase):
         self.assertIn('ltfIn = input.string("Tắt — theo khung xem"',PINE)
     def test_display_defaults_and_source(self):
         self.assertIn('showHistory = input.bool(false',PINE)
+        self.assertIn('showScale = input.bool(false',PINE)
+        self.assertIn('showSTScale = input.bool(true',PINE)
         self.assertIn('filterRef = input.bool(false',PINE)
         self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
         self.assertEqual(PINE.count('display = display.price_scale'),6)
@@ -116,6 +118,11 @@ class Contract(unittest.TestCase):
             self.assertIn('alertcondition('+event+',',PINE)
         self.assertIn('varip array<string> sentAlerts',PINE)
         self.assertIn('not sentAlerts.includes(key)',PINE)
+    def test_distinct_price_colors_and_separate_scale_toggles(self):
+        colors=[assignment(k) for k in ['cBuy','cSell','cSL','cTP','cExit']]
+        self.assertEqual(len(set(colors)),5)
+        self.assertEqual(PINE.count('plot(showSTScale and confirmedTrend'),2)
+        self.assertEqual(PINE.count('plot(showScale and pos'),4)
     def test_shared_table_size_and_font(self):
         self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]

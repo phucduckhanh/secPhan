@@ -8,7 +8,8 @@ grpD = "1. Hiển thị"
 showPlan = input.bool(true, "Khuyến nghị hiện tại", group = grpD, display = display.none)
 showZone = input.bool(true, "Vùng SL / TP theo từng nến", group = grpD, display = display.none)
 showHistory = input.bool(false, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
-showScale = input.bool(true, "Giá BUY / SELL / SL / TP / Supertrend ở trục phải", group = grpD, display = display.none)
+showScale = input.bool(false, "Giá BUY / SELL / SL / TP ở trục phải", group = grpD, display = display.none)
+showSTScale = input.bool(true, "Giá Supertrend ở trục phải", group = grpD, tooltip = "Đường xác định hướng tăng/giảm và căn cứ SL/thoát. Xanh tăng, đỏ giảm. Giá Supertrend nến nguồn đã đóng.", display = display.none)
 showGood = input.bool(true, "Điểm RSI / WaveTrend tham khảo", group = grpD, display = display.none)
 showEma = input.bool(true, "EMA 50 / 200", group = grpD, display = display.none)
 showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, tooltip = "Ước tính theo ngày có dữ liệu của mã, không xác nhận quyền bán tại CTCK.", display = display.none)
@@ -68,7 +69,8 @@ sourceText = syminfo.prefix + ":" + syminfo.ticker + (sourceNote != "" ? " · " 
 cBuy = #2962ff
 cSell = #c2185b
 cSL = #f57c00
-cTP = #43a047
+cTP = #673ab7
+cExit = #607d8b
 light = color.r(chart.bg_color) + color.g(chart.bg_color) + color.b(chart.bg_color) > 382
 cText = light ? #131722 : #e8eaed
 cPanel = light ? color.new(color.white, 6) : color.new(#131722, 8)
@@ -388,7 +390,7 @@ if exitEvent and not minuteMode
         histPct.shift(), histPart.shift(), histText.shift()
     if showHistory
         float y = pos == 1 ? high + atr * 0.6 : low - atr * 0.6
-        f_ptr(bar_index, y, exitPrice, "THOÁT " + f_fmt(exitPrice) + "\n" + f_pct(pct), detail, pct >= 0 ? cTP : cMuted, pos == 1)
+        f_ptr(bar_index, y, exitPrice, "THOÁT " + f_fmt(exitPrice) + "\n" + f_pct(pct), detail, cExit, pos == 1)
     f_clearTrade()
     if showHistory and showZone
         f_zones(entry, pos, exitTime, true)
@@ -585,7 +587,7 @@ if minuteMode
                     if histPct.size() > keepN
                         histPct.shift(), histPart.shift(), histText.shift()
                     if showHistory
-                        f_ptr(bar_index, xs == 1 ? high + atr * 0.6 : low - atr * 0.6, mxp.get(j), "THOÁT " + f_fmt(mxp.get(j)) + "\n" + f_pct(pct), detail, pct >= 0 ? cTP : cMuted, xs == 1)
+                        f_ptr(bar_index, xs == 1 ? high + atr * 0.6 : low - atr * 0.6, mxp.get(j), "THOÁT " + f_fmt(mxp.get(j)) + "\n" + f_pct(pct), detail, cExit, xs == 1)
                     f_clearTrade()
                     if showHistory and showZone
                         f_zones(mxe.get(j), xs, tc, true)
@@ -645,8 +647,8 @@ f_reflow(oldLabels, oldLines)
 float confirmedST = minuteMode ? minuteST : barstate.isconfirmed ? stLine : stLine[1]
 int confirmedTrend = minuteMode ? minuteTrend : barstate.isconfirmed ? trend : trend[1]
 plot(minuteMode ? minuteST : stLine, "Supertrend", confirmedTrend == 1 ? bullColor : bearColor, 1, plot.style_steplinebr, display = display.pane)
-plot(showScale and confirmedTrend == 1 ? confirmedST : na, "ST tăng", bullColor, show_last = 1, display = display.price_scale)
-plot(showScale and confirmedTrend == -1 ? confirmedST : na, "ST giảm", bearColor, show_last = 1, display = display.price_scale)
+plot(showSTScale and confirmedTrend == 1 ? confirmedST : na, "ST tăng", bullColor, show_last = 1, display = display.price_scale)
+plot(showSTScale and confirmedTrend == -1 ? confirmedST : na, "ST giảm", bearColor, show_last = 1, display = display.price_scale)
 plot(showScale and pos == 1 ? entry : na, "BUY", cBuy, show_last = 1, display = display.price_scale)
 plot(showScale and pos == -1 ? entry : na, "SELL", cSell, show_last = 1, display = display.price_scale)
 plot(showScale and pos != 0 ? confirmedST : na, "SL", cSL, show_last = 1, display = display.price_scale)

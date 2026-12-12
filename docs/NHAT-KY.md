@@ -11509,3 +11509,10 @@ Người dùng bổ sung: “Hướng dẫn cỡ chữ giống Thông tin, có l
 
 
 Quan sát kích thước cố định30% ở vùng nến hẹp làm cắt chữ hướng dẫn và thông tin. Đổi mặc định độ rộng chung thành0=Tự động vừa chữ; có lựa chọn% để người dùng chỉnh khi cần. Cỡ chữ vẫn dùng chung. Hướng dẫn mặc định tắt; cửa sổ rất hẹp khi bật cả hai bảng nên giảm cỡ chữ/mở rộng vùng xem. Không ép kích thước phần trăm làm mặc định.
+
+
+### Hoàn thiện giá ở trục phải và màu
+
+Người dùng yêu cầu giá khuyến nghị bên cột giá có lựa chọn, mặc định không; hỏi tên đường xác định tăng/giảm và hiện số bên phải, đồng thời muốn các màu khác biệt. Đã giải thích đường là Supertrend và tách hai công tắc: giáBUY/SELL/SL/TP mặc định tắt; giáSupertrend mặc định bật. BUY xanh dương#2962ff, SELL hồng đậm#c2185b, SL cam#f57c00, TP tím chàm#673ab7; THOÁT xám xanh#607d8b. Supertrend/mũi tên hướng giữ màu nến tăng/giảm đã chọn. Bản quyền vẫn tím trần#d500f9 ở dưới. Dùng cùng màu chức năng trên nhãn/vùng/bảng/giá để tránh mâu thuẫn. Bộ kiểm25 bài.
+
+Đối chiếu mãd9f2068: nguồn1m trên chart1m/5m/15m/45m cùng SELL47665.11 vàTP47606.04; SL cập nhật theo các nến1m mới (47733.44→47725.41→47709.69). Các ô4h sau khi chỉ định1000 nến lịch sử đều tăng, cùng giờ đóng15:00. Ô5m giữ hướng ở17:45:03 khi nến15m mới chưa có nến5m mới đóng. Hai trang hướng dẫn đã nhìn trên chart, cỡNhỏ/Vừa dùng chung cho hai bảng. Đây là các quan sát cụ thể, chưa là chứng minh mọi sự kiện/alert realtime đều khớp.
