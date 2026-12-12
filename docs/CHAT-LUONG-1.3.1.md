@@ -4,6 +4,8 @@ Phạm vi bản này: hiển thị, lịch chuẩn phiên và danh sách mã. L�
 
 Kiểm tra tự động: kiểm biểu thức lịch qua đêm CN–T6, nghỉ6 phút Forex/66 phút kim loại, đầu/cuối phiên ngày/nghỉ tuần; các kiểm tra lõi1.3.0 tiếp tục chạy. Màu/nét/giá EMA, nhãn5 nến, năm khung và bản quyền phải kiểm bằng Pine gốc trước phát hành. Kết quả native chỉ hợp lệ khi SHA256 mã Pine khớp biên bản phiên bản này.
 
+Qua kiểm giao diện, bảng dưới trái tách khỏi nhãn bên phải; dòng lịch sử ẩn khi không bật và T+2 chỉ hiện cho cổ phiếu VN. Chừa khoảng ở đáy cho logo nền tảng. Nhãn TP rút gọn dấu✓ khi TP gốc đã chạm; chi tiết giữ trong tooltip. Độ giãn nhãn dùng ATR và biên200 nến gần nhất, đầu nối vẫn chỉ đúng giá. Pine không đọc pixel/trục giá đang phóng, nên khi tự kéo giãn trục hoặc đổi cỡ chữ vẫn cần kiểm bố cục thực tế.
+
 Lịch chuẩn tuần có nguồn trong [PHIEN-GIAO-DICH.md](PHIEN-GIAO-DICH.md), không chứa bộ lịch ngày lễ tự cập nhật. Mã ngoài danh mục báo chưa xác minh. Giờ từ `timenow` tại lần script chạy, không giả đồng hồ realtime lúc feed ngừng.
 
 Nghiên cứu theo nhóm/mã và vào sớm tiếp tục riêng. User ưu tiên hiệu quả/bắt nhịp, cần đo cả biên thuận/nghịch, đảo sai và nhịp bỏ lỡ. Chưa có chứng cứ để gọi10/3 hoặc một tổ hợp1m là tối đa lợi nhuận. Cá nhân hoá chỉ được đưa vào sản phẩm khi có thuật toán thực và báo cáo phạm vi; mặc định bật theo yêu cầu nếu triển khai. Việt Nam chỉ dùng dữ liệu ngày hiện có; chưa tải intraday mới. Xuất CSV và tạo danh sách thứ hai trên TV Basic hiện bị chặn nâng cấp, không có CSV ngoại để kết luận ngoài mẫu đa thị trường.

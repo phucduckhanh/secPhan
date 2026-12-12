@@ -671,6 +671,8 @@ f_reflow(activeLabels, activeLines)
 f_reflow(oldLabels, oldLines)
 
 // 5. TRỤC GIÁ VÀ VÙNG HIỆN TẠI
+// Chỉ bố cục: vùng giá gần nhất; không buộc toàn chỉ báo tính lại khi kéo chart.
+float planSpan = ta.highest(high, 200) - ta.lowest(low, 200)
 float confirmedST = minuteMode ? minuteST : barstate.isconfirmed ? stLine : stLine[1]
 int confirmedTrend = minuteMode ? minuteTrend : barstate.isconfirmed ? trend : trend[1]
 plot(minuteMode ? minuteST : stLine, "Supertrend", confirmedTrend == 1 ? bullColor : bearColor, 1, plot.style_steplinebr, display = display.pane)
@@ -704,7 +706,7 @@ if barstate.islast
             f_zones(entry, pos, time_close + int(chartSec * 2000), false)
         if showPlan
             int x = bar_index + planGap
-            float labelSpace = math.max(0.35 * atr, syminfo.mintick * 3)
+            float labelSpace = math.max(math.max(0.35 * atr, nz(planSpan) * 0.06), syminfo.mintick * 3)
             prices = array.from(entry, confirmedST, target)
             order = array.sort_indices(prices, order.ascending)
             labelYs = prices.copy()
@@ -720,7 +722,7 @@ if barstate.islast
                 labelYs.set(j, labelYs.get(j) - totalShift / 3)
             f_plan(x, entry, labelYs.get(0), entryBar, (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry), pos == 1 ? cBuy : cSell, "Tín hiệu xác nhận " + f_time(entryTime) + " · " + sourceText)
             f_plan(x, confirmedST, labelYs.get(1), bar_index + 2, "SL " + f_stfmt(confirmedST), cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
-            f_plan(x, target, labelYs.get(2), bar_index + 2, "TP " + f_fmt(target) + (reached ? " · đã chạm TP gốc" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
+            f_plan(x, target, labelYs.get(2), bar_index + 2, "TP " + f_fmt(target) + (reached ? " ✓" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
 
 // 6. BẢNG 5 Ô KHUNG + THÔNG TIN NGUỒN; KHÔNG MARGIN.
 bool activeStrong = minuteMode ? minuteStrong : f_strong(pos)
@@ -729,9 +731,10 @@ bool nearTarget = pos != 0 and not reached and (target - close) * pos > 0 and ma
 bool touchingST = pos != 0 and (pos == 1 ? low <= confirmedST : high >= confirmedST)
 string status = minuteMode and not minuteCoverage ? "Thiếu nến 1m · không tạo tín hiệu" : pos == 0 ? "Chờ tín hiệu" : pending ? "Khung nhỏ đảo · chờ xác nhận" : touchingST and not minuteMode and not barstate.isconfirmed ? "Chạm ST · chờ đóng nến" : reached ? (not activeVolume ? "Đã chạm TP gốc · thiếu volume" : activeStrong ? "Đã chạm TP gốc · còn khoẻ" : "Đã chạm TP gốc · cân nhắc chốt") : nearTarget ? "Tiếp cận TP" : activeStrong ? "Giữ · động lượng + hoạt động khoẻ" : "Giữ"
 string posName = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
-var table panel = table.new(posName, 6, 15, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1, border_width = 1, border_color = color.new(cMuted, 80))
+var table panel = table.new(posName, 6, 16, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1, border_width = 1, border_color = color.new(cMuted, 80))
 if barstate.isfirst
     panel.merge_cells(0, 0, 5, 0)
+    panel.merge_cells(0, 15, 5, 15)
     for row = 2 to 14
         panel.merge_cells(1, row, 5, row)
 f_row(int r, string key, string value, string tip, color c) =>
@@ -768,10 +771,18 @@ if barstate.islast
     if showHistory and histText.size() > 0
         for j = 0 to histText.size() - 1
             historyTip += histText.get(histText.size() - 1 - j) + "\n"
-    f_row(11, "Lịch sử", history, historyTip, cMuted)
-    f_row(12, "T+2", not isVNCash or not showT2 ? "—" : chartSec > 86400 ? "Không ước tính ở khung >1D" : settlementText, "Chỉ ước tính ngày có dữ liệu. Lịch thanh toán/quyền bán phải xác nhận tại CTCK. Trạng thái hàng chờ về độc lập với tín hiệu và nút hiển thị.\nĐang theo dõi " + str.tostring(settlementDays.size()) + " lần BUY chờ đủ 2 phiên quan sát.", cMuted)
+    if showHistory
+        f_row(11, "Lịch sử", history, historyTip, cMuted)
+    else
+        panel.clear(0, 11, 5, 11)
+    if isVNCash and showT2
+        f_row(12, "T+2", chartSec > 86400 ? "Không ước tính ở khung >1D" : settlementText, "Chỉ ước tính ngày có dữ liệu. Lịch thanh toán/quyền bán phải xác nhận tại CTCK. Trạng thái hàng chờ về độc lập với tín hiệu và nút hiển thị.\nĐang theo dõi " + str.tostring(settlementDays.size()) + " lần BUY chờ đủ 2 phiên quan sát.", cMuted)
+    else
+        panel.clear(0, 12, 5, 12)
     f_row(13, "Giờ sàn", str.format_time(timenow, "HH:mm", sessionZone) + " · " + sessionZone + "\n" + (sessionProfile == 0 ? "Cần kiểm lịch" : sessionInHours ? "Trong giờ chuẩn" : "Ngoài giờ chuẩn / nghỉ"), sessionTip, sessionProfile == 0 ? cSL : cText)
     f_row(14, "Lịch phiên", sessionHours, sessionTip, cMuted)
+    // Chừa chỗ cho watermark/logo nền tảng ở đáy chart.
+    panel.cell(0, 15, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
 
 // Bảng hướng dẫn độc lập, mặc định tắt; đặt phía đối diện bảng trạng thái.
 string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.middle_right : position.middle_left
