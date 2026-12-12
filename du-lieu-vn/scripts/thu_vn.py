@@ -3,6 +3,7 @@
 # Lưu: du-lieu-vn/tick/YYYY-MM-DD/MÃ.csv.gz, du-lieu-vn/nn/YYYY-MM-DD.csv, du-lieu-vn/m1/MÃ.parquet (nối thêm, bỏ trùng), fut/VN30F1M.parquet
 import json,subprocess,time,os,sys,datetime as dt,gzip,csv
 import pandas as pd
+from ngay_vn import thuoc_ngay_vn
 ROOT='/mnt/project-files/secphan/du-lieu-vn'
 SYMS=sorted(f[:-8] for f in os.listdir(f'{ROOT}/m1') if f.endswith('.parquet'))
 UA='Mozilla/5.0'
@@ -25,7 +26,7 @@ log=[]
 # 1) khớp lệnh từng giao dịch
 for s in SYMS:
     try:
-        d=ticks(s); d=[x for x in d if x['createdAt'][:10]==today or True]
+        d=ticks(s); d=[x for x in d if thuoc_ngay_vn(x.get('createdAt'), today)]
         rows=sorted({x['id']:x for x in d}.values(),key=lambda x:int(x['truncTime']))
         with gzip.open(f'{ROOT}/tick/{today}/{s}.csv.gz','wt',newline='') as f:
             w=csv.writer(f); w.writerow(['time_utc','side','price','volume','acc_volume'])

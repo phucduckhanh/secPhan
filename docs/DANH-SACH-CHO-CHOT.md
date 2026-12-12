@@ -1,5 +1,7 @@
 # Danh sách góp ý chờ chốt
 
+> Trạng thái mới12/12/2026: người dùng đã yêu cầu hoàn thiện/build1.3.0. Các mục cũ bên dưới giữ để truy vết; ưu tiên `NHAT-KY.md` Phần1 và5, `LOGIC.md` hiện hành. Chưa chốt tối ưu theo nhóm hoặc tỷ lệ chốt một phần tự động.
+
 Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc đã làm ghi vào LICH-SU.md và xoá khỏi đây.
 
 | # | Nội dung | Trạng thái |

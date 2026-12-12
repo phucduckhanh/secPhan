@@ -1,45 +1,67 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.2.1 (11/12/2026; 1.0.0 xây mới từ đầu, 1.0.1 lấy giao diện 3.5.0, 1.1.0 chốt lãi theo 1' và vùng theo từng nến, 1.2.0 mặc định chốt theo khung xem, 1.2.1 nhãn đúng giá/sát nến và tên khung kiểu TradingView; bản cũ v1.0.0–v3.5.0 ở nhánh `luu-tru-v3`, Releases cũ, `docs/luu-tru/` và `tradingview/luu-tru/`).
+Phiên bản: v1.3.0 (12/12/2026).
 
-secPhan là chỉ báo TradingView **phân tích kỹ thuật thuần**: không vốn, không phí sàn, không lợi nhuận tiền. Chỉ dựa vào giá, khối lượng và công cụ kỹ thuật chuẩn với tham số sách. Căn cứ chọn công cụ: `nghien-cuu/` và báo cáo https://claude.ai/artifact/VK5vXZc6265NsYqtbvKtS8 (dữ liệu VN 2012–2026). Mọi trao đổi, phản biện, thống nhất: `docs/NHAT-KY.md` (mục 77–101).
+Chỉ báo TradingView Pine v6 độc lập. Thông tin giá tín hiệu và biến động giá, không xác nhận khớp lệnh hoặc tính lợi nhuận tài khoản. Bản 1.2.1 được giữ tại [luu-tru/LOGIC-v1.2.1.md](luu-tru/LOGIC-v1.2.1.md).
 
-## 1. Tín hiệu (việc 1: một khung độc lập)
-- Supertrend(10, 3) trên chính khung đang xem, nến đã đóng. Chuyển tăng → **MUA**, chuyển giảm → **BÁN**. Vào ở giá đóng nến tín hiệu, mỗi lúc một lệnh.
-- Hệ số 3 cho mọi mã (thử 2 / 2,5 / 3 / 3,5 / 4 trên nến ngày, 45', 1 giờ, 15': 3 cân bằng và bền nhất; `nghien-cuu/ket-qua/he_so.txt`). Chỉnh tay được.
-- Chiều lệnh mặc định Cả hai (cổ phiếu VN: BÁN = bán hàng đang có).
-- ★ khi động lượng Squeeze (BB 20/2 trong Keltner 20/1,5) cùng hướng tín hiệu: lọc duy nhất cải thiện ở cả nến ngày lẫn 45'.
-- Căn cứ hiện trong tooltip: Squeeze, MACD 12/26/9, khối lượng/MA20, RSI 14, EMA 50 so EMA 200, khung trên. Không dùng ADX (làm kết quả xấu đi ở mọi khung).
-- Chấm điểm mua/bán đẹp trong xu hướng: RSI 14 thoát 30 (70), hoặc WaveTrend(10,21) cắt lên dưới −53 (cắt xuống trên +53).
+## 1. Nhóm mã và mặc định
 
-## 2. Khung trên (việc 2, tuỳ chọn)
-- Tắt (mặc định) / Hiện / Lọc. Tích từng khung 15', 45', 1 giờ, 4 giờ, Ngày, Tuần; mặc định tích 45'. Chỉ khung lớn hơn khung đang xem có tác dụng.
-- Hướng khung trên = Supertrend(10,3) nến khung trên ĐÃ ĐÓNG (không vẽ lại). Lọc: chỉ vào khi mọi khung đã tích cùng hướng; tín hiệu bị lọc vẽ ▲/▼ mờ kèm lý do.
+| Nhóm tham khảo 3.5.0 | Ví dụ | Tham chiếu khi khung xem ≤1h | Chiều theo sản phẩm |
+|---|---|---|---|
+| Vàng/bạc | XAUUSD, XAGUSD, COMEX GC/SI | 3h | Hai chiều |
+| Crypto | BTCUSDT, ETHUSD | 4h | Hai chiều |
+| Cổ phiếu Mỹ + Chỉ số | NASDAQ:AAPL, SPX | 1D | Cổ phiếu cơ sở BUY/THOÁT; chỉ số hai chiều |
+| Cổ phiếu VN | HOSE:FPT, VNINDEX | 1D | Cổ phiếu cơ sở BUY/THOÁT; chỉ số/phái sinh hai chiều |
+| Ngoại tệ/CFD/khác | OANDA:EURUSD | 3h | Hai chiều |
+
+Bộ chỉ báo/tham số cơ sở hiện dùng chung, chưa tự chọn theo ngành, vốn hoá, thanh khoản hoặc từng cổ phiếu. Input chỉnh tay thuộc bản chỉ báo trên chart và giữ khi đổi mã, không tự lưu theo từng ticker. Khác theo nhóm hiện ở nhận diện/tham chiếu/diễn giải dữ liệu và T+2; chiều tự động theo loại sản phẩm, mọi cổ phiếu/quỹ cơ sở mặc định BUY/THOÁT dù thuộc nhóm khác.
+
+Nhận tài sản gốc trước loại sản phẩm: XAUUSD vẫn là vàng dù metadata là forex. Mã cổ phiếu SOL không phải crypto. Cho phép sửa nhóm, chiều và khung tham chiếu bằng tay vì metadata của các nhà cung cấp khác nhau. Khung xem >1h dùng 1D; khung từ 1D dùng 1W. Đây là mặc định tham khảo, chưa phải tham số tối ưu được kiểm chứng. Supertrend chung 10/3 giữ làm mốc đối chiếu; không nhập ma trận tối ưu của robot cũ.
+
+## 2. Tín hiệu và đa khung
+
+Khi công tắc1m tắt (mặc định), BUY/SELL khi Supertrend khung chính đảo hướng **ở nến đã đóng**, có đủ ATR14 và BB20. Giá vào là close của nến tín hiệu. Mỗi lúc một trạng thái; cho phép thoát rồi vào chiều ngược tại cùng đóng nến nếu sản phẩm/chiều cho phép. Không thêm điều kiện bắt buộc chờ hồi hoặc nến đẹp gây bỏ nhịp. ★ là động lượng cùng chiều; RSI/WaveTrend chỉ là điểm tham khảo.
+
+Bảng cố định năm ô **1m, 5m, 15m, 45m, khung tham chiếu theo mã**; ↑/↓ theo Supertrend gần nhất đã đóng, nền cùng màu mờ. Nền xanh dương đánh dấu khung đang xem, R là tham chiếu. Tên kiểu TradingView: 1m, 45m, 3h, 4h, 1D, 1W. Pine không đọc màu nến tuỳ chỉnh; chọn màu tăng/giảm trong cài đặt cho trùng chart.
+
+Khung trên dùng giá trị `[1]` với lookahead_on; khung bằng dùng nến đã xác nhận; khung nhỏ đọc mảng nến con theo thời gian đóng, bỏ nến chưa đóng, giữ hướng gần nhất của nến cha trước khi nến cha mới chưa có nến con đóng. Bên trái dòng bảng ghi **Xu hướng**, bên phải chia năm ô theo thời gian; khung đang xem dùng nền xanh dương khác các ô còn lại, mũi tên vẫn xanh/đỏ theo hướng. Mặc định thứ tự1m→5m→15m→45m→tham chiếu; khung tham chiếu chọn tay ngắn hơn được xếp theo thời lượng. Năm ô mặc định **chỉ để xem**. Bật “Lọc vào theo khung tham chiếu” mới chặn tín hiệu khác hướng; khung tham chiếu phải lớn hơn khung chính. Không có dữ liệu thì hiện —, không giả lập hướng.
+
+### Nguồn tín hiệu1m — công tắc riêng, mặc định tắt
+
+Theo lựa chọn mới của người dùng, bật “Dùng nến1m quyết định BUY/SELL/thoát” sẽ chuyển **cả vào mới, thoát và đảo chiều** sang Supertrend nến1m đã đóng. ATR, TP, EMA, RSI/WaveTrend và động lượng/volume dùng cùng nguồn1m; năm ô hướng vẫn mô tả các khung được ghi trên từng ô. Bộ thoát LTF riêng không được dùng đồng thời. SL chính lúc này là ST1m, không còn ST của nến lớn.
+
+Khi xem5m/15m/45m, bộ tính thuần chạy trong ngữ cảnh1m qua security_lower_tf; đọc các nến con đóng theo thời gian, ghi đủ các sự kiện, kể cả nhiều vào/thoát trong một nến lớn. Không đợi nến cha đóng. Giá và giờ lấy từ1m; nhãn trên chart lớn quy về vị trí nến cha, tooltip giữ giờ thật. Thiếu1m thì báo thiếu và không âm thầm tạo tín hiệu bằng nến cha. Trên chart1m dùng trực tiếp bộ tính của chart. Dùng alert() theo ID từng sự kiện, không chỉ giữ ID cuối, để không gửi lại nhiều sự kiện cũ mỗi lần nến cha cập nhật. Tham chiếu tự động tính theo nguồn tín hiệu; khi bật1m không đổi chỉ vì chuyển khung hiển thị.
+
+Đây là lựa chọn kỹ thuật, chưa phải kết luận1m giữ nhịp/tối đa lợi nhuận tốt hơn. Cần kiểm Pine realtime và dữ liệu từng nhóm.
 
 ## 3. SL và thoát
-- SL = đường Supertrend, dời theo giá, chỉ dời theo hướng có lợi. Nến đóng qua đường → thoát hết (cùng nến vào lệnh ngược).
-- Thoát sớm theo khung dưới khi đang lời: Supertrend(10,3) khung dưới đổi chiều (chạm 1 lần) → chờ; nến khung dưới thứ 2 vẫn ngược → báo thoát ở giá đóng nến đó; quay lại thì huỷ. Từ 1.2.0 (người dùng 11/12 23:12): MẶC ĐỊNH TẮT, chốt theo Supertrend khung xem; chốt theo khung nhỏ là tuỳ chọn CHƯA HOÀN THIỆN: chọn tay 1 / 2 / 3 / 5 / 15 hoặc «Theo loại mã» (ma trận 2026, nghien-cuu/ket-qua/ma_tran_ngoai.txt + ma_tran_ltf.txt): Crypto, vàng/bạc, CP Mỹ → khung xem (vàng khung 15' → 5'); Ngoại tệ → 5'; CP VN → 2' (khung ≤ 30'), 5' (45'), 1' (≥ 1 giờ, D). Bảng có dòng «Chốt lãi»: đang theo khung xem (chưa chọn, kèm gợi ý theo mã) hay khung nhỏ bao nhiêu phút.
-- Chưa báo thoát sớm khi xu hướng + khối lượng khoẻ (mục 86): động lượng Squeeze cùng hướng và đang mạnh lên, khối lượng ≥ MA20, khung trên đã tích cùng hướng. Đường Supertrend luôn có hiệu lực.
 
-## 4. Mục tiêu kỳ vọng
-- Một mục tiêu, tính lại mỗi nến: vùng có ≥ 2 công cụ cách nhau ≤ 0,5 ATR trong các ứng viên đỉnh/đáy xoay (5/5, 12 gần nhất), dải Bollinger 20/2, đỉnh/đáy 52 nến, Fibonacci 1,272 / 1,618 (từ đáy/đỉnh 20 nến trước khi vào tới giá thuận nhất). Không có vùng trùng thì lấy ứng viên gần nhất cách ≥ 1 ATR; không có thì giá ± 3 ATR. Mục tiêu chỉ dời theo hướng lệnh; giá vượt thì dời lên mức kế tiếp. Chỉ để tham khảo, không phải lệnh bán.
-- Vùng từ giá vào tới mục tiêu chia 5 phần bằng nhau, màu nhạt dần, vạch chấm mờ. Tỉ lệ đạt = phần cao nhất giá đã chạm (k/5).
+SL là Supertrend, dời thuận chiều trong một xu hướng. Chạm trong nến là cảnh báo; thoát chính khi Supertrend khung xem xác nhận đảo tại đóng nến. Giá ST đã đóng hiện riêng ở trục phải; đường ST đang hình thành vẫn có thể thay đổi. Đây không phải stop order tại broker.
 
-## 5. Trạng thái từng nến
-Chờ tín hiệu · Giữ · Giữ – SL đã qua giá vào · Giữ – xu hướng + KL khoẻ · Cảnh báo: khung dưới đảo chiều, chờ nến xác nhận · Cân nhắc chốt ⅓ (đã tới mục tiêu mà xu hướng/KL không còn khoẻ) · Thoát.
+LTF mặc định tắt. Khi chọn 1/2/3/5/15 nhỏ hơn khung xem: chỉ duyệt nến con đã đóng sau giờ vào. Nến con thứ nhất đảo và còn lời → chờ; nến kế vẫn ngược và **vẫn còn lời** → thoát, trừ khi hoãn vì động lượng + hoạt động còn khoẻ. Quay lại/không còn lời huỷ chờ. Hoãn dùng trạng thái nến cha trước, không dùng tương lai của nến cha đang chạy. Sau thoát dừng đọc cực trị của các nến con tiếp theo. Thiếu mảng nến con quay về ST khung chính và báo trên bảng. Đây là chế độ thử nghiệm, không tự chọn khung nhỏ theo ma trận chưa kiểm chứng.
 
-## 6. Cổ phiếu VN: T+2 (cả hai chiều)
-- Mũi tên T0 (nến vào), T1 (nến đầu ngày giao dịch kế tiếp), T2 (nến đầu phiên chiều 13:00 ngày giao dịch thứ hai; biểu đồ ngày: nến ngày thứ hai). Thoát trước T2 → "Thoát – chưa bán được (T+2)", báo lại khi tới T2.
+## 4. TP và dấu mốc
 
-## 7. Hiển thị và thông báo
-- Giao diện theo 3.5.0 (chỉ hiển thị, logic không đổi): màu MUA xanh dương / BÁN hồng sẫm / SL cam / mục tiêu xanh lá. Nhãn vào lệnh đặt ngoài SL, cách xa nến, đường chấm + mũi tên ngang chỉ đúng giá vào; nhãn đóng ✓/✕ ngoài vùng nến của cả lệnh, mũi tên chỉ đúng giá đóng.
-- Lệnh đang chạy: vùng SL (giá vào → đường Supertrend của từng nến) và 5 phần mục tiêu (giá vào → mục tiêu của từng nến) tô theo TỪNG NẾN: SL dời / mục tiêu tính lại thì vùng đổi ngay ở nến đó. 5 phần phân biệt bằng màu đậm (gần giá vào) nhạt dần, không ghi chữ; vạch chấm mờ mảnh ở giá vào, ranh giới 5 phần và mục tiêu. Vùng SL luôn cam.
-- Cột khuyến nghị bên phải như 3.5.0 (cách nến hiện tại 18 nến): Mục tiêu / MUA-BÁN / SL theo thứ tự giá tự nhiên, mỗi nhãn đặt đúng giá (kiểu nhãn chỉ trái), mũi tên ngang thẳng (MUA/BÁN chỉ về nến vào lệnh, SL và Mục tiêu chỉ vào mép vùng). Nhãn SL luôn màu cam, ghi "SL giá (%)". Chỉ khi hai mức trùng/quá gần mới giãn nhãn và nối góc vuông. Không mũi tên chéo.
-- Nhãn vào/đóng không chèn nến, không chèn nhau: đặt ngoài 20 nến trước và SL; nến kế tiếp (20 nến, kể cả khi lệnh đã đóng) chạm vào thì dời xa thêm; nhãn cùng phía gần nhau (< 30 nến) thì giãn 1,8 lần khoảng đệm; mũi tên vẫn chỉ đúng giá.
-- Lệnh đã qua: giữ hình vùng theo từng nến, mờ. Đường SL (Supertrend), vạch vùng và mục tiêu vẽ dạng BẬC THANG theo từng nến, không nối chéo. SL đã qua giá vào thì không tô cam đè vùng mục tiêu.
-- Giới hạn tính toán (gói Basic): chỉ tính 2500 nến gần nhất; khung dưới 1' chỉ tính 5000 nến 1' gần nhất; khung trên nhỏ hơn khung đang xem không tải.
-- Bảng tiêu đề xanh dương, dòng xen kẽ, cỡ chữ chọn được; dòng bản quyền "secPhan vX.Y.Z · © @phucduckhanh". Thông số ẩn khỏi dòng trạng thái. Menu cài đặt: 1. Hiển thị, 2. Lệnh và thoát, 3. Khung trên (lựa chọn) trước; 4. Thông số (Supertrend, khoảng cách cột nhãn, số lệnh giữ, đòn bẩy) ở cuối.
-- Bảng gọn 9 dòng (rê chuột xem đủ, chữ ngắn để không tràn bảng; dòng Lệnh: giá vào → mục tiêu): tiêu đề, Hướng, Lệnh, Trạng thái, Thoát khi, Đã qua, Giờ, Ký quỹ, T+2.
-- Lệnh đã qua (giữ 20): % giá đổi, số bước giá, đạt k/5, lý do thoát. Không ghi tiền.
-- Ký quỹ chỉ để xem: VN 1:1, vàng/crypto/ngoại tệ 1:100, cổ phiếu Mỹ 1:5, mã khác 1:10; chỉnh tay được.
-- Thông báo: MUA/BÁN (đóng nến), THOÁT (trong nến), tới T2.
+Mỗi nến đóng tính ứng viên từ pivot 5/5 đã xác nhận (12 gần nhất), Bollinger20/2, đỉnh/đáy52 nến, Fibonacci1.272/1.618. Hội tụ phải thuộc **hai họ công cụ khác nhau**, cách nhau ≤0.5ATR. Hai mức Fibonacci hoặc hai pivot cùng họ không tự thành hai xác nhận. Không có hội tụ: mức đơn cách ít nhất1ATR; hết ứng viên: 3ATR từ mốc thuận nhất/close. Làm tròn bước giá.
+
+Chỉ nhận mục tiêu mới dời **thuận chiều** và phía trước giá thuận nhất. Ghi nhận chạm mục tiêu đang có hiệu lực **trước khi dời**. TP gốc cố định cho cả lệnh; `reached`, thời điểm chạm và phần cao nhất đạt k/5 không lùi khi TP động thay đổi. Cực trị nến vào trước giờ vào không được tính thành thành tích. Mục tiêu động và TP gốc đã chạm là hai thông tin riêng.
+
+“Tiếp cận TP” trong khoảng mặc định0.1ATR chỉ là thông tin, không tính chạm. Chạm TP không tự thoát. Nếu động lượng + hoạt động còn khoẻ hiển thị giữ; yếu đi hiển thị cân nhắc chốt. Thiếu volume ghi rõ thiếu, không tự coi là suy yếu. Chưa đặt tỷ lệ chốt một phần tự động.
+
+## 5. Hiển thị và cảnh báo
+
+BUY xanh dương, SELL hồng đậm, SL cam, TP tím chàm; nhãn THOÁT xám xanh trung tính. Supertrend tăng xanh/giảm đỏ theo màu nến đã chọn. Trục phải: **Giá BUY/SELL/SL/TP mặc định tắt**, có công tắc; **Giá Supertrend mặc định bật**, công tắc riêng. Bật thì hiện các mức ở giá thật. Giá ST dùng một plot đổi màu, chỉ hiện giá hướng hiện tại, không giữ nhãn cuối của hướng trước. Bảng/nhãn ST ghi theo độ lẻ của trục, không làm tròn sang bước giao dịch (ví dụ ST49879 không ghi thành49900 khi bước giá50). ST là mức kỹ thuật liên tục, không phải xác nhận giá đặt lệnh hợp lệ. Đường xác định hướng tăng/giảm chính là Supertrend; khi SL trùng ST, hai giá trị có cùng mức nhưng khác tên/màu nếu cùng bật. Nhãn kế hoạch đặt đúng giá, giãn ngang khi gần nhau. Nhãn quanh nến có đường đứng chấm + mũi tên ngang; dời khi 20 nến tiếp chạm. Vùng SL/TP vẽ bậc thang theo các mức có hiệu lực sau đóng nến; TP chia5 dải mờ dần. Mặc định chỉ lệnh hiện tại, bật Hiện lịch sử để xem lệnh đã qua; nút này không đổi tín hiệu hoặc sự kiện.
+
+Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; nằm cuối các lựa chọn hiện/ẩn; **Độ rộng các bảng (%, 0 = tự động)** và **Cỡ chữ các bảng** dùng chung cho bảng thông tin/hướng dẫn, chữ mặc định cùng cỡ; độ rộng0 tự vừa nội dung, tránh cắt chữ, hoặc chọn% khi cần cố định; chọn trang Tổng quan hoặc Nhóm mã và tham số. Bảng hướng dẫn đặt giữa bên đối diện bảng trạng thái để tránh tiêu đề/legend của chart. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
+
+Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền ở hàng cuối bảng thông tin, tránh đè T+2 ở cửa sổ hẹp: **secPhan ver 1.3.0**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
+
+Nhãn, lịch sử và alert dùng chung sự kiện BUY/SELL/THOÁT/CHẠM TP. `alert()` khử lặp bằng tập ID lệnh + loại sự kiện + thời điểm/mức TP; varip chỉ phục vụ khử lặp, không quyết định giao dịch. Chọn “Any alert() function call” để nhận giá/giờ chính xác; alertcondition thông thường không chứa giá thoát LTF chính xác. Chưa tự tạo alert cho tài khoản người dùng.
+
+## 6. VN T+2 và giới hạn
+
+Chỉ ước tính T0/T1/T+2 theo ngày **có dữ liệu của mã**, không phải lịch thanh toán pháp lý/quyền bán tại CTCK. Hàng chờ theo dõi độc lập với tín hiệu, không bị xoá khi đảo hướng hoặc tắt dòng hiển thị. Khung >1D không ước tính. Không khẳng định tự bán được vào13h.
+
+Chỉ tính2500 nến khung chính, tối đa5000 nến nhỏ mỗi yêu cầu; lưu tối đa12 lệnh lịch sử và150 nến vùng chi tiết mặc định. Lịch sử sâu có thể thiếu nến con. Biểu đồ chuẩn thời gian/OHLC là mốc kiểm tra; Renko/Heikin Ashi có giá tổng hợp. Pine không biết kích thước pixel vùng nến: chỉnh “Tỉ lệ vùng biểu đồ (rộng/cao)” để năm ô vuông theo cửa sổ thực tế.
+
+Kiểm tra Python gồm biểu thức thuần/điều kiện nguồn và công thức nghiên cứu. Không thay cho biên dịch Pine, rollback thời gian thực, kiểm thử alert hoặc quan sát bố cục trên TradingView. Các kết quả nghiên cứu cũ chưa được chạy lại toàn bộ sau sửa RMA/Supertrend; không dùng để tuyên bố tối ưu hay độ chính xác mới.

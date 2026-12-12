@@ -1,0 +1,51 @@
+{
+  "version": "1.3.0",
+  "status": "passed",
+  "scope": "Native Pine compile and observed UI smoke checks only; not full event equivalence, alert-realtime or profitability certification",
+  "pine_sha256": "49a75821839fd056124d2c30bfd3ebce9d3eadee849bdcc80598f167cc400eeb",
+  "source_commit": "14ed1e7ed819472e85e87d58fd3719cacace2ed4",
+  "compiled_at_vn": "2026-12-12T17:59:47+07:00",
+  "last_observed_vn": "2026-12-12T18:00:49+07:00",
+  "method": "Read exact GitHub file at source_commit in browser DOM; paste into independent Untitled indicator, Cmd+Enter; observe running chart and settings",
+  "final_exact_source": [
+    "Pine Editor accepted source and rendered secPhan v1.3.0 on BINANCE:BTCUSDT 15m with no compiler/runtime error observed",
+    "Final settings: history=false, guide=false, minute source=false, recommendation scale=false, Supertrend scale=true, shared font=Vừa, table width=0 auto",
+    "One current Supertrend price label, purple TP, distinct BUY/SELL/SL colors",
+    "Copyright is separate final table row below T+2; tooltip email and Telegram match user text"
+  ],
+  "additional_observations_on_ancestor_sources": [
+    {
+      "commit": "d9f2068",
+      "checks": [
+        "BTC 1m source displayed consistently on native 1m and 5m/15m/45m charts; observed SELL47665.11 / TP47606.04, SL advanced on new 1m closes",
+        "Reference4h direction consistent after explicit1000-bar history; same15:00 close stamp",
+        "5m direction retained at17:45:03 when new15m parent had no newly closed5m child",
+        "Guide pages Tổng quan and Nhóm mã và tham số observed; Nhỏ/Vừa font changes shared across both tables"
+      ]
+    },
+    {
+      "commit": "47ed9e4",
+      "checks": [
+        "OANDA:EURUSD15m => Forex/ref3h; OANDA:XAUUSD15m => metals/ref3h",
+        "AAPL15m selectedNASDAQ but TradingView suppliedBATS/CboeOne; table correctly showedBATS:AAPL, US group/ref1D and no short entry for cash stock",
+        "HOSE:FPT was automatically moved to1D by Basic intraday restriction; VN group/ref1W/T+2 estimate visible; no upgrade purchased"
+      ]
+    },
+    {
+      "commit": "810e2f0",
+      "checks": [
+        "HOSE:FPT1D tableST49879 matched single red scale49879; inactive old up-ST label removed",
+        "BTC15m minute source and recommendation scale on: observed BUY47688.96 at17:52, ST/SL47638.65, TP47734.89; colors and values matched table/axis",
+        "History toggled on rendered10 records plus labels/zones without runtime error observed"
+      ]
+    }
+  ],
+  "limits": [
+    "No alert was created or delivered; deduplication requires longer live validation",
+    "No full bar-by-bar Pine/Python event parity or all-feed stress test",
+    "Charts displayed Indicative data; this verifies indicator behavior/source labels, not official feed entitlement or real-time accuracy",
+    "VN intraday chart unavailable with current Basic plan; native FPT check was1D",
+    "No group/sector/symbol defaults proven optimal; study covers existing26 VN cash-stock files only",
+    "No script published on TradingView; no other cloud script overwritten; active test uses an unsaved independent indicator"
+  ]
+}

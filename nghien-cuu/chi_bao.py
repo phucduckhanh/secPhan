@@ -21,7 +21,21 @@ def doc_ngay(sym): return pd.read_parquet(f'{ROOT}/ngay/{sym}.parquet')
 
 # ---------- chỉ báo ----------
 def ema(s,n): return s.ewm(span=n,adjust=False).mean()
-def rma(s,n): return s.ewm(alpha=1/n,adjust=False).mean()
+def rma(s,n):
+    """Wilder RMA: SMA of first n non-NA observations, then alpha=1/n.
+
+    Pine ta.rma ignores NA source values. No early ewm(first) seed.
+    """
+    if n < 1: raise ValueError("n must be positive")
+    out=np.full(len(s),np.nan); seed=[]; previous=np.nan
+    for i,value in enumerate(s.to_numpy(dtype=float)):
+        if not np.isnan(value):
+            if np.isnan(previous):
+                seed.append(value)
+                if len(seed)==n: previous=float(np.mean(seed))
+            else: previous=(previous*(n-1)+value)/n
+        out[i]=previous
+    return pd.Series(out,index=s.index,name=s.name)
 def atr(d,n=14):
     pc=d.close.shift(); tr=pd.concat([d.high-d.low,(d.high-pc).abs(),(d.low-pc).abs()],axis=1).max(axis=1)
     return rma(tr,n)
@@ -39,16 +53,30 @@ def dmi(d,n=14):
     a=atr(d,n); pdi=100*rma(pd.Series(pdm,d.index),n)/a; mdi=100*rma(pd.Series(mdm,d.index),n)/a
     dx=100*(pdi-mdi).abs()/(pdi+mdi).replace(0,np.nan); return pdi,mdi,rma(dx,n)
 def supertrend(d,n=10,f=3.0):
-    a=atr(d,n).values; hl=((d.high+d.low)/2).values; c=d.close.values; N=len(d)
-    up=hl-f*a; dn=hl+f*a; fu=np.full(N,np.nan); fd=np.full(N,np.nan); dr=np.ones(N); line=np.full(N,np.nan)
+    """TradingView published band recurrence; +1=up, -1=down, 0=warm-up.
+
+    Direction uses CURRENT finalized bands, not previous bands.
+    Reference: https://www.tradingview.com/support/solutions/43000634738-supertrend/
+    This Python implementation is a research reference, not a Pine runtime.
+    """
+    a=atr(d,n).to_numpy(); hl=((d.high+d.low)/2).to_numpy()
+    c=d.close.to_numpy(); N=len(d)
+    upper=np.full(N,np.nan); lower=np.full(N,np.nan)
+    dr=np.zeros(N,dtype=int); line=np.full(N,np.nan)
     for i in range(N):
         if np.isnan(a[i]): continue
-        if i==0 or np.isnan(fu[i-1]): fu[i]=up[i]; fd[i]=dn[i]; dr[i]=1; line[i]=fu[i]; continue
-        fu[i]=max(up[i],fu[i-1]) if c[i-1]>fu[i-1] else up[i]
-        fd[i]=min(dn[i],fd[i-1]) if c[i-1]<fd[i-1] else dn[i]
-        dr[i]=1 if (dr[i-1]==-1 and c[i]>fd[i-1]) else (-1 if (dr[i-1]==1 and c[i]<fu[i-1]) else dr[i-1])
-        line[i]=fu[i] if dr[i]==1 else fd[i]
-    return pd.Series(dr,d.index), pd.Series(line,d.index)
+        ub=hl[i]+f*a[i]; lb=hl[i]-f*a[i]
+        if i==0 or np.isnan(a[i-1]):
+            upper[i]=ub; lower[i]=lb; dr[i]=-1
+        else:
+            upper[i]=ub if ub<upper[i-1] or c[i-1]>upper[i-1] else upper[i-1]
+            lower[i]=lb if lb>lower[i-1] or c[i-1]<lower[i-1] else lower[i-1]
+            if line[i-1]==upper[i-1]:
+                dr[i]=1 if c[i]>upper[i] else -1
+            else:
+                dr[i]=-1 if c[i]<lower[i] else 1
+        line[i]=lower[i] if dr[i]==1 else upper[i]
+    return pd.Series(dr,d.index),pd.Series(line,d.index)
 def psar(d,st=0.02,mx=0.2):
     h=d.high.values; l=d.low.values; N=len(d); sar=np.zeros(N); dr=np.ones(N)
     if N<2: return pd.Series(dr,d.index),pd.Series(sar,d.index)
@@ -90,7 +118,7 @@ def obv(d): return (np.sign(d.close.diff()).fillna(0)*d.volume).cumsum()
 
 # ---------- tín hiệu: +1 MUA, -1 BÁN tại nến đóng, 0 không ----------
 def cat(a,b): return ((a>b)&(a.shift()<=b.shift())).astype(int)-((a<b)&(a.shift()>=b.shift())).astype(int)
-def lat(dr): return (dr.diff().fillna(0)!=0).astype(int)*np.sign(dr)
+def lat(dr): return ((dr.diff().fillna(0)!=0)&(dr!=0)&(dr.shift().fillna(0)!=0)).astype(int)*np.sign(dr)
 def tin_hieu(d):
     c=d.close; S={}
     S['Supertrend 10/3']=lat(supertrend(d)[0])

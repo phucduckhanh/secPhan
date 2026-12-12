@@ -1,93 +1,11 @@
-name: Build secPhan (TradingView + MT5)
-# Bản cũ (robot MT5 v3.x). Từ secPhan 1.0.0 chỉ chạy tay; robot ở kho robPhan.
+name: MT5 đã chuyển sang robPhan (lưu dấu workflow cũ)
+# Mã workflow cũ và bản MT5 vẫn còn nguyên trong lịch sử git/releases.
 on:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  build:
-    runs-on: windows-latest
-    timeout-minutes: 30
+  thong-bao:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Cài MetaTrader 5 (có MetaEditor)
-        shell: pwsh
-        run: |
-          $ProgressPreference = 'SilentlyContinue'
-          Invoke-WebRequest -Uri "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe" -OutFile mt5setup.exe
-          $p = Start-Process .\mt5setup.exe -ArgumentList "/auto" -PassThru
-          $dir = "C:\Program Files\MetaTrader 5"
-          for ($i = 0; $i -lt 120; $i++) {
-            if (Test-Path "$dir\metaeditor64.exe") { break }
-            Start-Sleep -Seconds 5
-          }
-          Start-Sleep -Seconds 20
-          Get-Process terminal64, mt5setup -ErrorAction SilentlyContinue | Stop-Process -Force
-          if (!(Test-Path "$dir\metaeditor64.exe")) { Write-Error "Không cài được MetaEditor"; exit 1 }
-          Get-ChildItem $dir | Select-Object Name
-      - name: Dịch secPhan.mq5
-        shell: pwsh
-        run: |
-          $dir = "C:\Program Files\MetaTrader 5"
-          # Tìm thư mục MQL5 có thư viện chuẩn (Include\Trade\Trade.mqh)
-          $inc = Get-ChildItem -Path "$dir", "$env:APPDATA\MetaQuotes" -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (!$inc) {
-            Start-Process "$dir\terminal64.exe" -ArgumentList "/portable"
-            Start-Sleep -Seconds 40
-            Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
-            $inc = Get-ChildItem -Path "$dir", "$env:APPDATA\MetaQuotes" -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
-          }
-          if (!$inc) { Write-Error "Không tìm thấy thư viện chuẩn MQL5"; exit 1 }
-          $mql5 = $inc.Directory.Parent.Parent.FullName
-          Write-Host "Thư mục MQL5: $mql5"
-          New-Item -ItemType Directory -Force "$mql5\Experts\secPhan" | Out-Null
-          Copy-Item mt5\secPhan.mq5 "$mql5\Experts\secPhan\secPhan.mq5"
-          $p = Start-Process "$dir\metaeditor64.exe" -ArgumentList "/compile:`"$mql5\Experts\secPhan\secPhan.mq5`"", "/inc:`"$mql5`"", "/log:`"$PWD\build.log`"" -Wait -PassThru
-          $log = Get-Content build.log -Encoding Unicode -ErrorAction SilentlyContinue
-          if (!$log) { $log = Get-Content build.log }
-          $log | Write-Host
-          New-Item -ItemType Directory -Force out | Out-Null
-          if (Test-Path "$mql5\Experts\secPhan\secPhan.ex5") { Copy-Item "$mql5\Experts\secPhan\secPhan.ex5" out\ }
-          $last = ($log | Select-String -Pattern "result" | Select-Object -Last 1).Line
-          Write-Host "Kết quả: $last"
-          if (!(Test-Path out\secPhan.ex5) -or ($last -notmatch "\b0 errors?")) { Write-Error "Dịch lỗi"; exit 1 }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: secPhan-mt5
-          path: |
-            out/secPhan.ex5
-            build.log
-      - name: Đưa lên Releases theo phiên bản (secPhan vX.Y.Z)
-        if: success() && github.ref == 'refs/heads/main'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $m = Select-String -Path tradingview\secPhan.pine -Pattern 'indicator\("secPhan v([0-9.]+)"' | Select-Object -First 1
-          $ver = $m.Matches[0].Groups[1].Value
-          $tag = "v$ver"
-          Write-Host "Phiên bản: $tag"
-          $b = "secPhan-$tag"
-          Copy-Item out\secPhan.ex5 "out\$b-MT5.ex5"
-          Copy-Item tradingview\secPhan.pine "out\$b-TradingView.txt"
-          Copy-Item mt5\secPhan.mq5 "out\$b-MT5-ma-nguon.mq5"
-          Copy-Item docs\LOGIC.md "out\$b-LOGIC.md"
-          $files = @("out/$b-MT5.ex5", "out/$b-TradingView.txt", "out/$b-MT5-ma-nguon.mq5", "out/$b-LOGIC.md")
-          $notes = @"
-          **secPhan $tag** gồm 2 sản phẩm dùng chung một logic, tự build từ commit ${{ github.sha }}.
-
-          | Tệp | Dùng cho | Cách cài |
-          |---|---|---|
-          | **$b-TradingView.txt** | TradingView (chỉ báo) | Mở tệp, chọn hết, chép, dán vào Pine Editor trên TradingView, Save rồi Add to chart |
-          | **$b-MT5.ex5** | MetaTrader 5 (robot tự giao dịch) | MT5: File > Open Data Folder > MQL5 > Experts, chép tệp vào, khởi động lại MT5, kéo robot vào biểu đồ, bật Algo Trading |
-          | $b-MT5-ma-nguon.mq5 | Mã nguồn robot (không cần tải) | Chỉ dùng khi muốn tự sửa trong MetaEditor |
-          | $b-LOGIC.md | Mô tả logic chung | Đọc để hiểu điều kiện vào lệnh, SL, TP |
-          "@
-          gh release view $tag 2>$null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag @files --title "secPhan $tag" --notes "$notes" --latest
-          } else {
-            gh release upload $tag @files --clobber
-            gh release edit $tag --title "secPhan $tag" --notes "$notes" --latest
-          }
+      - run: echo 'secPhan chỉ là chỉ báo TradingView. Build robot tại kho robPhan; workflow này không biên dịch hoặc phát hành MT5.'

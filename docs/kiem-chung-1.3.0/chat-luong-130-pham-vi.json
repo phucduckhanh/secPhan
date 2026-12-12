@@ -1,0 +1,198 @@
+{
+  "scope": "26 VN cash stocks only; existing data; ST BUY-only baseline; not full secPhan Pine/TP/MTF/1m-mode execution parity",
+  "split": "70% observation dates train / last30% holdout for each symbol, no candidate selected automatically",
+  "warmup": 200,
+  "long_gap_reset_days": 4,
+  "aggregation": "session anchored 09:15/13:00; stamp=last observed minute, not proof of identical TradingView bars",
+  "weights": "equal weight available symbol/segment rows; examine detailed counts before comparing",
+  "limitations": [
+    "No realistic fills/fees/slippage/settlement/sell rights",
+    "Survivorship and adjustment/source quality not independently certified",
+    "Fixed holdout has been viewed; later tuning needs a fresh untouched period",
+    "Incomplete minute sessions and gaps remain; study does not certify any default as optimal"
+  ],
+  "inputs": [
+    {
+      "symbol": "ACB",
+      "rows": 29302,
+      "days": 131,
+      "sha256": "947d9944a80fe7642be3753f8928a4aec03c86adfb8c09c98ad8ba071221bf16",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "BVH",
+      "rows": 24289,
+      "days": 131,
+      "sha256": "62f216b3d2b143b1b45d75c10b5632799776742cba1ec9e2577e272c07c88712",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "CTG",
+      "rows": 29385,
+      "days": 131,
+      "sha256": "e551d56c318afd50ab4d42bec4a3a05f4fcb06c0fd84e9999c2c8bbbf02f3189",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "DPM",
+      "rows": 27311,
+      "days": 131,
+      "sha256": "a7dff94091f3ec6f6618775f4f0227c28eba893222a34ef789493ce7d28a97a3",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "DXG",
+      "rows": 28667,
+      "days": 131,
+      "sha256": "6cc77f12136b2424306b2b0d313832ca5fb81405f8e0f2c31fc7375d879b6200",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "EIB",
+      "rows": 26273,
+      "days": 131,
+      "sha256": "66a7ca093b45883dfb10aa4647b1661260dc6a63a2ab4a219bf1bcc5b3776566",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "FPT",
+      "rows": 29594,
+      "days": 131,
+      "sha256": "df966e8273a8b27e2b6ab01822e015cb6adf5f57045f4105c36c8c026fc4bfeb",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "GMD",
+      "rows": 27094,
+      "days": 131,
+      "sha256": "8dcc25b4ca89894a5f5ccfae778ea800ae465472e1e19b0de0dfeb79c6961baa",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "HAG",
+      "rows": 21481,
+      "days": 131,
+      "sha256": "0cc7526fbdd634140873ec58df0a31c8d00971c8e32e451ddfe55d4160fd4bfc",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "HCM",
+      "rows": 27091,
+      "days": 131,
+      "sha256": "e81c0bffe599b83ef12d343cce0fdfc0e061aeec3d353ee0e2db9f633fcf57b5",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "HPG",
+      "rows": 29594,
+      "days": 131,
+      "sha256": "a88d03a6f385eeff4642a877dae046fcc1f11730a4299312ed6d8d54e9df6f1d",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "KBC",
+      "rows": 23781,
+      "days": 131,
+      "sha256": "d1da8ea47ae0f3f460b81a66f6242b5d87edb8ebac827fe840cd128a44ad0ddf",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "KDH",
+      "rows": 28402,
+      "days": 131,
+      "sha256": "287783ae44bafce1d04ca5946101fd3828ebd404bf2d2f649edc9d9d9552a616",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "MBB",
+      "rows": 29583,
+      "days": 131,
+      "sha256": "ab7903b1dc223c1654b78bb3f865838197858583b3c632a6611f9c8e9c507cd2",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "MSN",
+      "rows": 29240,
+      "days": 131,
+      "sha256": "d55bf9bb7a0973c74fc0537b6e167dae07420ac07058296024d6860a128a2f53",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "PVD",
+      "rows": 28021,
+      "days": 131,
+      "sha256": "2d15f316b788863389a9aba92f58fb7aecdd6af648cfaad2f429544265801c4b",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "REE",
+      "rows": 20996,
+      "days": 131,
+      "sha256": "5d2459a2ffa0df8191b7ed487f110aa228b6365f4fd3a34e95d58f2abb5c7b9b",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "SBT",
+      "rows": 17427,
+      "days": 131,
+      "sha256": "1979451b03fa783175e901c0946f36ad780534e64b1e6112d8a5f784ac96a1c0",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "SHB",
+      "rows": 29561,
+      "days": 131,
+      "sha256": "2384a1f5a9e44d80d639cc9208156999139d05f6b9d7b6c2c94c3bb8eb548725",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "SSI",
+      "rows": 29594,
+      "days": 131,
+      "sha256": "4f0f657c4f779fb157da7b98e79914e7061477fe4c5db098658610639df9b01f",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "STB",
+      "rows": 28420,
+      "days": 131,
+      "sha256": "608c591396b2945aca8a6ed79a7a16daf0b53b713ca1899312f3064987f881ca",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "VCB",
+      "rows": 29487,
+      "days": 131,
+      "sha256": "5c80424127c5e8fce1ef347a9fed7bf031f232cd9977ed81c30f7ef695cc8ab2",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "VIX",
+      "rows": 29594,
+      "days": 131,
+      "sha256": "ba286934b3336f8e2c2179af47853b3fd1b50b8e038991c7af6549adaf703878",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "VND",
+      "rows": 29359,
+      "days": 131,
+      "sha256": "e6e6751a9ef75f1a1d3d1ab10b446fe75ddb93122f098c84f615bf5dab49547c",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "VNM",
+      "rows": 29083,
+      "days": 131,
+      "sha256": "7b6239798c46ec33760dc3602c403750129a58bb38bdd6c5958bcc4ffcbd813d",
+      "cut": "2026-10-16 00:00:00+07:00"
+    },
+    {
+      "symbol": "VPL",
+      "rows": 23299,
+      "days": 131,
+      "sha256": "8309af3918f47cc6cf05a2a7dd1812cb46ecfc5cd804cb10e82aba308cd365e3",
+      "cut": "2026-10-16 00:00:00+07:00"
+    }
+  ]
+}
