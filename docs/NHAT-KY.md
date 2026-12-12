@@ -11533,3 +11533,10 @@ Chuẩn hoá thêm giới hạn nhãn lịch sử theo2 nhãn vào/thoát mỗi 
 
 
 Lượt chốt mặc định trên BTC15m: lịch sử/hướng dẫn/nguồn1m/giákhuyếnnghị tắt; giáSupertrend bật, cỡVừa/độrộngTựđộng. Thấy dòng bản quyền bottom_center đèT+2 khi vùng chart hẹp; đưa thành hàng cuối gộp toàn bảng thông tin, vẫn tím trần/tooltip liên hệ, tránh chồng chữ. Không đổi logic. Cần biên dịch lại hash cuối rồi mới ghi biên bảnđạt.
+
+
+### Biên bản cuối — 12/12/2026 18:00 (giờ Việt Nam)
+
+Đã biên dịch đúng mã14ed1e7 trong Pine Editor riêng lúc17:59:47, chờ bản chạy hoàn chỉnh rồi quan sát đến18:00:49. BTCUSDT15m hiện bảng đủ, hàng bản quyền tím trần riêng dướiT+2 và tooltip đúng liên hệ. Trục chỉ cóST hiện tại khi giákhuyếnnghị tắt. Kiểm cài đặt: lịch sử/hướng dẫn/nguồn1m/giáBUY-SELL-SL-TP đều tắt; giáSupertrend bật; cỡVừa và độrộng0 tựđộng. Không xuất bảnTradingView, không ghi đèbitPhan hoặc lưu đè scriptcloud khác. Chart giữ indicator thử độc lập chưa Savecloud.
+
+Biên bản `kiem-thu/chi-bao/native-1.3.0.json` ghi hash chính xác, thời gian, kiểm trên mã cuối và các quan sát ở mã cha, cùng giới hạn chưa kiểm (alertrealtime, so mọi sự kiện, nguồn chính thống đủ5 nhóm và tối ưu ngoài mẫu). Trạng tháiđạt nghĩa là biên dịch/kiểm giao diện đã quan sát, không phải chứng nhận tối đa lợi nhuận. Bộ26 bàiPython và CI kiểm mã nguồn đã đạt. Tiếp theo đóng gói manifest và phát hànhsecPhan-1.3.0, giữ nguyên mọi release/tag cũ.

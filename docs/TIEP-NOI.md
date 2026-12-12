@@ -1,6 +1,6 @@
 # Tiếp nối secPhan
 
-Bản1.3.0 đang được chốt kiểm gốc/phát hành; kiểm trạng thái biên bản trước khi tiếp nối. Phiên bản: **1.3.0**, ngày12/12/2026. Đọc đầu `NHAT-KY.md`, `LOGIC.md`, rồi biên bản `kiem-thu/chi-bao/native-1.3.0.json`. Người dùng đã yêu cầu “hoàn thiện luôn”, “build”, và tiếp tục sau gián đoạn; không quay lại trạng thái chỉ thảo luận.
+Đã kiểm biên dịch gốc và giao diện theo phạm vi biên bản `native-1.3.0.json`; đang đóng gói/phát hành. Phiên bản: **1.3.0**, ngày12/12/2026. Đọc đầu `NHAT-KY.md`, `LOGIC.md`, rồi biên bản `kiem-thu/chi-bao/native-1.3.0.json`. Người dùng đã yêu cầu “hoàn thiện luôn”, “build”, và tiếp tục sau gián đoạn; không quay lại trạng thái chỉ thảo luận.
 
 Yêu cầu bổ sung: công tắc1m thay toàn bộ vào/thoát/đảo chiều (người dùng đã chọn rõ), các chỉ số cùng nguồn; bảng hướng dẫn hai trang mặc định tắt, giải thích5 nhóm và phần chỉ số dùng chung/chưa tối ưu từng cổ phiếu; dòng Xu hướng bên trái, năm ô bên phải theo thời gian, nền riêng khung đang xem.
 
