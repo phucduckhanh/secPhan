@@ -2,6 +2,8 @@
 
 Kiểm nguồn13/12/2026. Dòng Giờ sàn hiển thị giờ địa phương tại lần Pine chạy gần nhất. Dòng Lịch phiên mô tả lịch chuẩn tuần; “Trong giờ chuẩn” không xác nhận sàn đang mở, có thanh khoản hoặc đang được phép đặt lệnh. Ngày lễ, đóng sớm, bảo trì, tạm ngừng từng mã chưa tự cập nhật. Pine không có đồng hồ chạy độc lập lúc ngừng nhận dữ liệu.
 
+Nhãn giờ dùng ET (New York, tự đổi giờ hè), VN (Việt Nam) hoặc UTC cho gọn; tooltip có múi giờ IANA đầy đủ và thời điểm cập nhật.
+
 | Phạm vi chính xác | Lịch chuẩn địa phương | Nguồn |
 |---|---|---|
 | BINANCE:BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, spot |24/7, UTC; trừ bảo trì/tạm ngừng |[Binance Academy](https://www.binance.com/en/academy/articles/what-is-a-cryptocurrency) |

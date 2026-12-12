@@ -79,6 +79,7 @@ isBatsCash = isStock and syminfo.prefix == "BATS" and syminfo.currency == "USD"
 isVNSessionCash = isStock and (syminfo.prefix == "HOSE" or syminfo.prefix == "HNX" or syminfo.prefix == "UPCOM")
 sessionProfile = isBinanceSpot ? 1 : isOandaFX ? 2 : isOandaMetal ? 3 : isVNSessionCash ? (syminfo.prefix == "UPCOM" ? 8 : syminfo.prefix == "HNX" ? 7 : 6) : isNasdaqCash ? (syminfo.session == "extended" ? 5 : 4) : (isNyseCash or isBatsCash) and syminfo.session == "regular" ? 4 : 0
 sessionZone = sessionProfile == 1 ? "Etc/UTC" : sessionProfile >= 2 and sessionProfile <= 5 ? "America/New_York" : sessionProfile >= 6 ? "Asia/Ho_Chi_Minh" : syminfo.timezone
+sessionShortZone = sessionProfile == 1 ? "UTC" : sessionProfile >= 2 and sessionProfile <= 5 ? "ET" : sessionProfile >= 6 ? "VN" : syminfo.timezone
 // start > finish: ngày giao dịch bắt đầu tối hôm trước; CN mở, T6 đóng.
 f_weekSession(int dow, int minuteOfDay, int start, int finish) =>
     (dow == dayofweek.sunday and minuteOfDay >= start) or (dow >= dayofweek.monday and dow <= dayofweek.thursday and (minuteOfDay < finish or minuteOfDay >= start)) or (dow == dayofweek.friday and minuteOfDay < finish)
@@ -779,7 +780,7 @@ if barstate.islast
         f_row(12, "T+2", chartSec > 86400 ? "Không ước tính ở khung >1D" : settlementText, "Chỉ ước tính ngày có dữ liệu. Lịch thanh toán/quyền bán phải xác nhận tại CTCK. Trạng thái hàng chờ về độc lập với tín hiệu và nút hiển thị.\nĐang theo dõi " + str.tostring(settlementDays.size()) + " lần BUY chờ đủ 2 phiên quan sát.", cMuted)
     else
         panel.clear(0, 12, 5, 12)
-    f_row(13, "Giờ sàn", str.format_time(timenow, "HH:mm", sessionZone) + " · " + sessionZone + "\n" + (sessionProfile == 0 ? "Cần kiểm lịch" : sessionInHours ? "Trong giờ chuẩn" : "Ngoài giờ chuẩn / nghỉ"), sessionTip, sessionProfile == 0 ? cSL : cText)
+    f_row(13, "Giờ sàn", str.format_time(timenow, "HH:mm", sessionZone) + " " + sessionShortZone + " · " + (sessionProfile == 0 ? "kiểm lịch" : sessionProfile == 1 ? "24/7" : sessionInHours ? "trong giờ chuẩn" : "nghỉ"), sessionTip, sessionProfile == 0 ? cSL : cText)
     f_row(14, "Lịch phiên", sessionHours, sessionTip, cMuted)
     // Chừa chỗ cho watermark/logo nền tảng ở đáy chart.
     panel.cell(0, 15, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
