@@ -1,0 +1,44 @@
+{
+  "version": "1.3.1",
+  "status": "passed",
+  "scope": "Native Pine compile and observed UI smoke checks; not full execution equivalence, live-alert or optimal-profit certification",
+  "pine_sha256": "7d42106b566fab69187bbfd0fb7c4fdfc741a268914872e5c2113a45ad472827",
+  "source_commit": "5775c8cbd4f9a9a866a85c9f2e9adb89e81778d4",
+  "compiled_observed_by_vn": "2026-12-13T01:38:13+07:00",
+  "last_observed_vn": "2026-12-13T01:40:09+07:00",
+  "method": "Read exact GitHub source_commit textarea in browser UI, paste into independent Untitled indicator and Cmd+Enter. Observe rendered chart/settings. Save chart layout and reload once to verify retention. No Publish or cloud-script overwrite.",
+  "final_exact_source": [
+    "HOSE:FPT1D rendered without observed runtime error; ST49879 matched scale49879; EMA50/200 values51591/63535 matched distinct teal/brown axis labels; VN01:38 and09:00-11:30/13:00-14:45 schedule visible",
+    "Final settings observed: history=false, guide=false, minute-source=false, recommendation-scale=false, EMA-scale=true, table=bottom-left, copyright=top-right, font=Vua, plan-gap=5",
+    "BINANCE:BTCUSDT15m showed five lower/reference direction cells, UTC18:39 and24/7 spot; no T+2 or hidden-history row; BUY/SELL/SL/TP labels and EMA values visible",
+    "OANDA:XAUUSD45m showed1m/5m/15m/45m/3h directions, active45m cell, NewYork13:39 and metal pause16:59-18:05; TP3798.270 check-mark retained original target touch, BUY3709.505 and SL3683.637 separated from information table",
+    "Purple secPhan ver1.3.1 top-right copyright visible; compact TP label no longer covered it in final XAU layout",
+    "Chart layout reported All changes saved; reload restored secPhan v1.3.1 with calculated2500 bars and values, replacing saved1.2.1",
+    "Watchlist UI verified26 qualified tickers:22 preferred-feed tickers plus4 existing alternate feeds retained; renamed list from secPhan v2.1.1 to secPhan"
+  ],
+  "additional_observations_on_ancestor_sources": [
+    {
+      "commit": "7bbcde7",
+      "checks": ["XAU45m/5m compile and lower-frame directions", "EMA scale toggle off retained both plotted lines", "Copyright tooltip email and Telegram matched user text"]
+    },
+    {
+      "commit": "812b1f2",
+      "checks": ["XAU1h title and signal row used1h, not1g", "EURUSD15m with minute-source enabled rendered1m BUY/SELL/exit, EMA values and OANDA six-minute pause"]
+    },
+    {
+      "commit": "38738a2",
+      "checks": ["EURUSD15m default source rendered all plan labels, EMA scales and five directions", "FPT1D regular schedule and ST precision confirmed before compact-clock-only change"]
+    }
+  ],
+  "limits": [
+    "No live alert created or delivered; full rollback/deduplication validation remains open",
+    "No full Pine/Python bar-by-bar event parity or all-feed stress test",
+    "Charts displayed Indicative data; these checks do not certify real-time accuracy or official exchange-data entitlement",
+    "VN intraday chart request redirected to1D by Basic; no new VN intraday raw data downloaded",
+    "Session catalog describes normal weekly hours, excluding holidays, early closes, maintenance and instrument halts; unknown feeds remain explicitly unverified",
+    "Native minute-source toggle behavior observed on ancestor source; final display-only changes were not a fresh full minute-engine validation",
+    "No parameters proven optimal for all groups/sectors/symbols; daily VN diagnostic is not an execution/profit backtest",
+    "Pine does not read chart pixel height or manually stretched price scale, so label spacing still requires visual review under unusual zoom/font settings",
+    "No TradingView script published or another cloud script overwritten"
+  ]
+}

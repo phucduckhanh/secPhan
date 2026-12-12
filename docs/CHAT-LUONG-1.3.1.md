@@ -2,6 +2,8 @@
 
 Phạm vi bản này: hiển thị, lịch chuẩn phiên và danh sách mã. Lõi sự kiện vào/thoát/TP của1.3.0 không đổi. [Bằng chứng và giới hạn nền1.3.0](CHAT-LUONG-1.3.0.md) được giữ trong gói cùng các tệp kiểm chứng, không lấy biên bản native cũ để xác nhận mã mới.
 
+**Đã kiểm Pine gốc mã cuối5775c8c**, SHA256 `7d42106b566fab69187bbfd0fb7c4fdfc741a268914872e5c2113a45ad472827`, quan sát tới01:40:09 ngày13/12/2026: FPT1D, BTC15m, XAU45m. Cài đặt mặc định đúng; lưu bố cục rồi tải lại vẫn giữ1.3.1. [Biên bản và giới hạn](../kiem-thu/chi-bao/native-1.3.1.json). Ba mươi hai kiểm tra Python đạt. Đây là kiểm biên dịch/giao diện, không chứng nhận lợi nhuận tối ưu.
+
 Kiểm tra tự động: kiểm biểu thức lịch qua đêm CN–T6, nghỉ6 phút Forex/66 phút kim loại, đầu/cuối phiên ngày/nghỉ tuần; các kiểm tra lõi1.3.0 tiếp tục chạy. Màu/nét/giá EMA, nhãn5 nến, năm khung và bản quyền phải kiểm bằng Pine gốc trước phát hành. Kết quả native chỉ hợp lệ khi SHA256 mã Pine khớp biên bản phiên bản này.
 
 Qua kiểm giao diện, bảng dưới trái tách khỏi nhãn bên phải; dòng lịch sử ẩn khi không bật và T+2 chỉ hiện cho cổ phiếu VN. Chừa khoảng ở đáy cho logo nền tảng. Nhãn TP rút gọn dấu✓ khi TP gốc đã chạm; chi tiết giữ trong tooltip. Độ giãn nhãn dùng ATR và biên200 nến gần nhất, đầu nối vẫn chỉ đúng giá. Pine không đọc pixel/trục giá đang phóng, nên khi tự kéo giãn trục hoặc đổi cỡ chữ vẫn cần kiểm bố cục thực tế.
