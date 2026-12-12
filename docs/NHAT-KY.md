@@ -10,7 +10,17 @@ Cách đọc:
 
 Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-12-2026.md` (đã gộp vào đây; bản cũ vẫn còn trong lịch sử git).
 
-## Phần 1. Đã thống nhất (cập nhật tới 12/12/2026)
+## Phần 1. Đã thống nhất (cập nhật tới 13/12/2026)
+
+**Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
+
+- Người dùng cho phép chủ động triển khai tiếp để build. Khuyến nghị mặc định cách nến cuối5 nến; hai EMA50/200 đậm/nét hơn, mặc định có giá trục phải và công tắc ẩn riêng. Bản quyền mặc định trên phải, màu tím trần, giữ tooltip liên hệ.
+- Bảng Xu hướng phải đủ khung thấp hơn, tên giờ dùng1h theo TradingView. Chart đang lưu thực tế còn1.2.1; không coi các lỗi hiển thị bản cũ là bằng chứng lõi1.3.0 sai.
+- Trạng thái từng mã có giờ, múi giờ, lịch/phiên và khoảng nghỉ theo đúng sàn/feed/sản phẩm. Không gán24/7 cho mọi crypto CFD, không dùng một lịch chung cho mọi cổ phiếu. Lịch chuẩn phải phân biệt ngày lễ, bảo trì, phiên mở rộng và dữ liệu cập nhật thực tế.
+- Mục tiêu nghiên cứu: tối đa phần biến động giữ được, giảm độ trễ và bỏ nhịp; đánh đổi với đảo sai phải đo riêng. Nghiên cứu phối hợp nến khung nhỏ, mẫu nến và công cụ khác, theo loại→nhóm→mã/khung. Nếu đưa cách vào sớm vào sản phẩm, đặt dưới lựa chọn **Cá nhân hoá, mặc định bật**; tắt trả về cách xác nhận chuẩn. Chưa có thuật toán được kiểm chứng để tự áp dụng đại trà; không thêm công tắc giả hoặc gọi một bộ tham số là tối ưu khi chưa có bằng chứng.
+- VN dùng dữ liệu ngày đã tổng hợp; **chưa tải intraday mới**, ghi công việc intraday để hoàn thiện sau nhằm giảm usage. Nguồn khác có thể xem trên TradingView theo yêu cầu người dùng, chỉ lưu nguồn/phạm vi và kết quả tổng hợp trong repo.
+- Danh sách theo dõi có EURUSD, XAUUSD, XAGUSD, ETH, BTC và mã thường giao dịch. Tài khoản đúng phucduckhanh. Basic chặn tạo danh sách thứ hai và xuất CSV; không mua gói. Bổ sung vào danh sách hiện có secPhan v2.1.1, giữ mã cũ, kèm tệp danh sách nguồn chuẩn trong repo.
+
 
 **Cập nhật 12/12/2026 — ưu tiên khi khác ghi chú cũ; chi tiết và trạng thái ở [Phần 4](#tong-hop-2026-12-12)**
 
@@ -11540,3 +11550,17 @@ Lượt chốt mặc định trên BTC15m: lịch sử/hướng dẫn/nguồn1m/
 Đã biên dịch đúng mã14ed1e7 trong Pine Editor riêng lúc17:59:47, chờ bản chạy hoàn chỉnh rồi quan sát đến18:00:49. BTCUSDT15m hiện bảng đủ, hàng bản quyền tím trần riêng dướiT+2 và tooltip đúng liên hệ. Trục chỉ cóST hiện tại khi giákhuyếnnghị tắt. Kiểm cài đặt: lịch sử/hướng dẫn/nguồn1m/giáBUY-SELL-SL-TP đều tắt; giáSupertrend bật; cỡVừa và độrộng0 tựđộng. Không xuất bảnTradingView, không ghi đèbitPhan hoặc lưu đè scriptcloud khác. Chart giữ indicator thử độc lập chưa Savecloud.
 
 Biên bản `kiem-thu/chi-bao/native-1.3.0.json` ghi hash chính xác, thời gian, kiểm trên mã cuối và các quan sát ở mã cha, cùng giới hạn chưa kiểm (alertrealtime, so mọi sự kiện, nguồn chính thống đủ5 nhóm và tối ưu ngoài mẫu). Trạng tháiđạt nghĩa là biên dịch/kiểm giao diện đã quan sát, không phải chứng nhận tối đa lợi nhuận. Bộ26 bàiPython và CI kiểm mã nguồn đã đạt. Tiếp theo đóng gói manifest và phát hànhsecPhan-1.3.0, giữ nguyên mọi release/tag cũ.
+
+## Phần 6. Tiếp nối 13/12/2026
+
+- Bản1.3.0 đã merge PR1 vào main b8fb3b1 và phát hành tag secPhan-1.3.0. Tải lại gói phát hành, đối chiếu SHA256 ngoài gói, manifest bên trong, mã Pine và biên bản native đều khớp. Giữ release cũ bất biến.
+- Sau gián đoạn, chart phucduckhanh thực tế vẫn lưu1.2.1 nên còn1g/thiếu năm khung. Làm bản mới riêng, không ghi đè bitPhan. Người dùng xác nhận tài khoản đúng và cho phép chủ động triển khai/build.
+- Đã triển khai nhãn5 nến cùng cột, EMA nét2/màu đậm/trục giá có nút tắt riêng, bản quyền mặc định trên phải. Bảng thêm giờ và lịch phiên theo feed/sản phẩm, không đoán24/7 từ nhóm tài sản. Ba mươi bài Python đạt trước kiểm Pine gốc.
+- Thao tác thêm các mã đại diện vào danh sách hiện có secPhan v2.1.1, giữ mã cũ. Basic chặn danh sách thứ hai và xuất CSV bằng cửa sổ nâng cấp; không mua hoặc vượt giới hạn. Lưu tệp22 mã nguồn chuẩn để nhập/đối chiếu. Watchlist không chứng minh mã có lợi thế đầu tư.
+- Nghiên cứu tiếp: mục tiêu tối đa phần biến động giữ được, giảm vào muộn/bỏ nhịp; phải đo cả đảo sai/biên bất lợi. Kết hợp nến nhỏ và chỉ báo khác cần thống kê riêng theo sản phẩm/nhóm/mã/khung, không chỉ chọn các đảo chiều sau này thành công. Nếu triển khai cách mới thì Cá nhân hoá mặc định bật; tắt về cách chuẩn. Chưa thêm công tắc không có thuật toán thực.
+- VN dùng dữ liệu ngày đã tổng hợp; không tải intraday mới, ghi việc này cho giai đoạn sau để giảm usage. Được xem dữ liệu TV cho mã ngoại; hiện CSV bị chặn nên chưa có tập OHLC xuất từTV để chứng nhận đa khung ngoài mẫu. Không dùng giá nhìn trên màn hình thay cho lịch sử đầy đủ.
+- Khảo sát26 tệp ngày:355 bản ghi OHLC không hợp lệ; giữ dữ liệu gốc và lấy đoạn hợp lệ sau lỗi cuối, warmup lại200 nến. VPL chỉ398 nến bị loại do ngưỡng600, còn25 mã. RSI/WaveTrend hồi từ vùng thấp đáng nghiên cứu tiếp nhưng số mẫu từng mã nhỏ, chưa chuyển thành bộ tham số tối ưu; kết quả/nguồn/phạm vi đã lưu riêng.
+- Pine nguồn7bbcde7 đã biên dịch và chạy trên XAUUSD45m/5m, năm ô có hướng khung thấp, EMA nét2 có trục giá. Tắt giá EMA vẫn giữ đường. Copyright trên phải và tooltip liên hệ quan sát được ở5m. Phát hiện bảng dưới phải che nhãn BUY/SL khi nhãn cách5 nến; đổi mặc định bảng dưới trái, có lựa chọn vị trí. Sửa prefix alert cho khớp1.3.1; cần kiểm lại hash cuối trước phát hành.
+- Nguồn812b1f2 kiểm thêm XAU1h: chữ1h đúng, đủ hướng khung thấp; BinanceBTC15m: giờUTC/24-7; EURUSD15m bật nguồn1m: BUY/SELL/thoát1m, lịch nghỉ6 phút theoNewYork. Trục EMA có hai giá khi bật. Hoàn thiện bố cục: bỏ dòng lịch sử khi tắt/T+2 không áp dụng, chừa đáy tránh logoTV, nhãn TP dùng✓ và tooltip, giãn nhãn theo biên giá gần nhất. Không dùng chart.visible_time để tránh kéo/zoom chart làm tính lại toàn bộ chỉ báo.
+- Nguồn38738a2 biên dịch13/12 lúc01:35:08: EURUSD15m mặc định chạy, bảng dưới trái/nhãn5 nến/EMA trục rõ; FPT đượcTV tự chuyển1D vìBasic, ST49879 khớp trục, giờVN và phiên09:00–11:30/13:00–14:45 đúng danh mục. Rút gọn giờET/VN/UTC trên bảng, IANA đầy đủ giữ tooltip để bảng cóT+2 vẫn không đèlegend; biên dịch hash sau thay đổi cuối mới dùng cho release.
+- Biên bản cuối5775c8c/SHA7d42106b: Pine gốc chạy trước01:38:13, quan sát FPT1D/BTC15m/XAU45m tới01:40:09 ngày13/12/2026. Bảng trái, bản quyền trên phải, giáEMA bật, nhãn5 nến, hướng thấp và lịch phiên đúng các kiểm tra đã ghi. Lưu layout, thấy All changes saved; tải lại vẫnsecPhan1.3.1. Không Publish/ghi đèbitPhan. Watchlist xác minh đủ26 mã (22 nguồn chuẩn+4 feed cũ), đổi tên thànhsecPhan. Chi tiết và phần chưa kiểm ở native-1.3.1.json; không coi đạt giao diện là tối đa lợi nhuận.
