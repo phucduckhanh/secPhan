@@ -17,7 +17,7 @@ showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, toolt
 showCredit = input.bool(true, "Dòng bản quyền", group = grpD, display = display.none)
 showGuide = input.bool(false, "Bảng hướng dẫn", group = grpD, display = display.none)
 guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Nhóm mã và tham số"], group = grpD, display = display.none)
-tblPos = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
+tblPos = input.string("Dưới trái", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, tooltip = "Mặc định bên trái để không che nhãn khuyến nghị cách nến cuối5 nến. Đổi vị trí được.", display = display.none)
 creditPos = input.string("Trên phải", "Vị trí bản quyền", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, tooltip = "Chọn khác vị trí bảng để hai bảng không chồng nhau.", display = display.none)
 tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)", minval = 0, maxval = 60, step = 5, group = grpD, tooltip = "Dùng chung cho hai bảng. Mặc định0 tự vừa chữ, tránh cắt chữ ở cửa sổ hẹp. Chọn20–60% khi cần cố định độ rộng; cỡ chữ ở mục dưới.", display = display.none)
 tblSz = input.string("Vừa", "Cỡ chữ các bảng", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
@@ -478,7 +478,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 1.3.0 · " + sourceText + " · tín hiệu " + (useMinute ? "1m" : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 1.3.1 · " + sourceText + " · tín hiệu " + (useMinute ? "1m" : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))

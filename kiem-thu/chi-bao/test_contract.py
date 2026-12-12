@@ -119,6 +119,7 @@ class Contract(unittest.TestCase):
             self.assertIn('alertcondition('+event+',',PINE)
         self.assertIn('varip array<string> sentAlerts',PINE)
         self.assertIn('not sentAlerts.includes(key)',PINE)
+        self.assertIn('string prefix = "secPhan '+VERSION+' · "',PINE)
     def test_distinct_price_colors_and_separate_scale_toggles(self):
         colors=[assignment(k) for k in ['cBuy','cSell','cSL','cTP','cExit']]
         self.assertEqual(len(set(colors)),5)

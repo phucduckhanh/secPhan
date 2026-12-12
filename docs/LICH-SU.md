@@ -3,6 +3,7 @@
 ## 1.3.1 — 13/12/2026 [hiển thị]
 
 - Nhãn khuyến nghị cách5 nến, cùng cột; giãn dọc và nối góc vuông khi cần, đầu mũi tên vẫn đúng giá.
+- Bảng thông tin mặc định dưới trái để không che cột giá khuyến nghị bên phải; vẫn chọn vị trí khác được.
 - EMA50/200 đậm, nét2, giá trục phải mặc định bật, có nút ẩn riêng. Bản quyền bảng riêng mặc định trên phải.
 - Giờ sàn và lịch phiên theo feed/sản phẩm: Binance spot, OANDA FX/vàng/bạc, phiên chính Mỹ/Nasdaq mở rộng, cổ phiếu VN; múi giờ IANA, nghỉ tuần/nghỉ hằng ngày và giới hạn lịch chuẩn. Không đổi lõi tín hiệu1.3.0.
 - Kèm danh sách22 mã nguồn chuẩn. VN tiếp tục dùng dữ liệu ngày, chưa tải intraday mới.

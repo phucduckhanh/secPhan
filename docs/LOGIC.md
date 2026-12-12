@@ -68,7 +68,7 @@ Kiểm tra Python gồm biểu thức thuần/điều kiện nguồn và công t
 
 ## 7. Cập nhật hiển thị1.3.1
 
-Nhãn kế hoạch cùng cột cách nến cuối5 nến mặc định; gần nhau mới giãn dọc và nối góc vuông về đúng mức, không chéo. EMA50/200 nét2, màu đậm khác nhau; cùng series cho đường và trục giá. Có công tắc giá EMA riêng; tắt EMA ẩn cả đường và giá.
+Nhãn kế hoạch cùng cột cách nến cuối5 nến mặc định; gần nhau mới giãn dọc và nối góc vuông về đúng mức, không chéo. Bảng thông tin mặc định dưới trái để không che nhãn bên phải, có lựa chọn vị trí. EMA50/200 nét2, màu đậm khác nhau; cùng series cho đường và trục giá. Có công tắc giá EMA riêng; tắt EMA ẩn cả đường và giá.
 
 [Lịch phiên và nguồn](PHIEN-GIAO-DICH.md) nhận diện feed/sản phẩm độc lập nhóm chọn tay. Giờ theo `timenow` và múi giờ IANA; lịch chuẩn tuần, không phải xác nhận sàn mở, lịch lễ/đóng sớm hoặc quyền đặt lệnh. Mã chưa xác minh báo rõ. VN tiếp tục dữ liệu ngày, chưa lấy intraday mới.
 
