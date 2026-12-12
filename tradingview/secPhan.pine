@@ -16,7 +16,8 @@ showCredit = input.bool(true, "Dòng bản quyền", group = grpD, display = dis
 showGuide = input.bool(false, "Bảng hướng dẫn", group = grpD, display = display.none)
 guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Nhóm mã và tham số"], group = grpD, display = display.none)
 tblPos = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, display = display.none)
-tblSz = input.string("Vừa", "Cỡ chữ", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
+tblWidth = input.int(30, "Độ rộng các bảng (%)", minval = 20, maxval = 60, step = 5, group = grpD, tooltip = "Dùng chung cho bảng thông tin và bảng hướng dẫn. Cỡ chữ chọn riêng ở mục ngay dưới.", display = display.none)
+tblSz = input.string("Vừa", "Cỡ chữ các bảng", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 bullColor = input.color(#26a69a, "Màu nến tăng / ô hướng tăng", group = grpD, tooltip = "Pine không đọc màu nến tuỳ chỉnh của chart; chọn cùng màu nến bạn đang dùng.", display = display.none)
 bearColor = input.color(#ef5350, "Màu nến giảm / ô hướng giảm", group = grpD, display = display.none)
 paneAspect = input.float(1.6, "Tỉ lệ vùng biểu đồ (rộng/cao)", minval = 0.3, maxval = 5, step = 0.1, group = grpD, tooltip = "Pine không đọc kích thước màn hình. Chỉnh theo vùng nến để 5 ô khung vuông: màn hình rộng khoảng 1.6, bảng hẹp khoảng 0.7.", display = display.none)
@@ -692,16 +693,16 @@ if barstate.isfirst
         panel.merge_cells(1, row, 5, row)
 f_row(int r, string key, string value, string tip, color c) =>
     color bg = r % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel
-    panel.cell(0, r, key, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg, tooltip = tip)
-    panel.cell(1, r, value, text_color = c, text_size = tSz, text_halign = text.align_left, bgcolor = bg, tooltip = tip)
+    panel.cell(0, r, key, width = tblWidth * 0.26, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = bg, tooltip = tip)
+    panel.cell(1, r, value, width = tblWidth * 0.74, text_color = c, text_size = tSz, text_halign = text.align_left, bgcolor = bg, tooltip = tip)
 f_frameCell(int col, string tf, int d, int stamp, bool reference) =>
     bool main = timeframe.in_seconds(tf) == chartSec
     color c = d == 1 ? bullColor : d == -1 ? bearColor : cMuted
     string caption = f_tf(tf) + (reference ? " R" : "") + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
-    panel.cell(col, 1, caption, width = 6.4 / paneAspect, height = 6.4, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, light ? 78 : 55) : color.new(c, cellFade), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Hướng Supertrend nến đã đóng.\nXác nhận " + f_time(stamp) + (d == 0 ? "\nThiếu dữ liệu." : ""))
+    panel.cell(col, 1, caption, width = tblWidth * 0.74 / 5, height = tblWidth * 0.74 / 5 * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, light ? 78 : 55) : color.new(c, cellFade), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Hướng Supertrend nến đã đóng.\nXác nhận " + f_time(stamp) + (d == 0 ? "\nThiếu dữ liệu." : ""))
 if barstate.islast
-    panel.cell(0, 0, "secPhan v1.3.0 · " + syminfo.ticker + " · " + f_tf(timeframe.period), text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cBuy)
-    panel.cell(0, 1, "Xu hướng", text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = cPanel, tooltip = "Các khung theo thứ tự thời gian. Nền xanh dương đánh dấu khung đang xem; mũi tên xanh/đỏ là hướng nến đã đóng.")
+    panel.cell(0, 0, "secPhan v1.3.0 · " + syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth, text_color = color.white, text_size = tSz, text_halign = text.align_left, bgcolor = cBuy)
+    panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cMuted, text_size = tSz, text_halign = text.align_left, bgcolor = cPanel, tooltip = "Các khung theo thứ tự thời gian. Nền xanh dương đánh dấu khung đang xem; mũi tên xanh/đỏ là hướng nến đã đóng.")
     frameNames = array.from("1", "5", "15", "45", refTf)
     frameDirs = array.from(d1, d5, d15, d45, dRef)
     frameTimes = array.from(t1, t5, t15, t45, tRef)
@@ -731,7 +732,7 @@ if barstate.islast
 string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.middle_right : position.middle_left
 var table guide = table.new(guidePos, 1, 12, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1)
 f_guide(int row, string caption, string tip) =>
-    guide.cell(0, row, caption, text_color = row == 0 ? color.white : cText, text_size = size.small, text_halign = text.align_left, bgcolor = row == 0 ? cBuy : row % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel, tooltip = tip)
+    guide.cell(0, row, caption, width = tblWidth, text_color = row == 0 ? color.white : cText, text_size = tSz, text_halign = text.align_left, bgcolor = row == 0 ? cBuy : row % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel, tooltip = tip)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
         f_guide(0, "secPhan 1.3.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")

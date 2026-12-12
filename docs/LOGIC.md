@@ -52,7 +52,7 @@ Chỉ nhận mục tiêu mới dời **thuận chiều** và phía trước giá
 
 BUY xanh dương, SELL hồng đậm, SL cam, TP xanh lá. Trục phải có BUY/SELL, SL, TP và ST xanh/đỏ ở giá thật. Nhãn kế hoạch đặt đúng giá, giãn ngang khi gần nhau. Nhãn quanh nến có đường đứng chấm + mũi tên ngang; dời khi 20 nến tiếp chạm. Vùng SL/TP vẽ bậc thang theo các mức có hiệu lực sau đóng nến; TP chia5 dải mờ dần. Mặc định chỉ lệnh hiện tại, bật Hiện lịch sử để xem lệnh đã qua; nút này không đổi tín hiệu hoặc sự kiện.
 
-Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; nằm cuối các lựa chọn hiện/ẩn; chọn trang Tổng quan hoặc Nhóm mã và tham số. Bảng hướng dẫn đặt giữa bên đối diện bảng trạng thái để tránh tiêu đề/legend của chart. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
+Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; nằm cuối các lựa chọn hiện/ẩn; **Độ rộng các bảng (%)** và **Cỡ chữ các bảng** dùng chung cho bảng thông tin/hướng dẫn, chữ mặc định cùng cỡ; chọn trang Tổng quan hoặc Nhóm mã và tham số. Bảng hướng dẫn đặt giữa bên đối diện bảng trạng thái để tránh tiêu đề/legend của chart. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
 
 Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền dưới chart **secPhan ver 1.3.0**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
 
