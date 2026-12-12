@@ -107,7 +107,7 @@ class Contract(unittest.TestCase):
         self.assertIn('showSTScale = input.bool(true',PINE)
         self.assertIn('filterRef = input.bool(false',PINE)
         self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
-        self.assertEqual(PINE.count('display = display.price_scale'),6)
+        self.assertEqual(PINE.count('display = display.price_scale'),4)
         for tf in ['1','5','15','45']: self.assertIn('f_frame("'+tf+'")',PINE)
         self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
     def test_history_does_not_gate_events_or_settlement(self):
@@ -121,8 +121,12 @@ class Contract(unittest.TestCase):
     def test_distinct_price_colors_and_separate_scale_toggles(self):
         colors=[assignment(k) for k in ['cBuy','cSell','cSL','cTP','cExit']]
         self.assertEqual(len(set(colors)),5)
-        self.assertEqual(PINE.count('plot(showSTScale and confirmedTrend'),2)
-        self.assertEqual(PINE.count('plot(showScale and pos'),4)
+        self.assertEqual(PINE.count('plot(barstate.islast and showSTScale'),1)
+        self.assertEqual(PINE.count('plot(barstate.islast and showScale and pos'),3)
+    def test_supertrend_precision_not_cash_tick_rounding(self):
+        self.assertIn('f_stfmt(float x)',PINE)
+        self.assertIn('syminfo.pricescale <= 1 ? "#"',PINE)
+        self.assertIn('" · ST " + f_stfmt(confirmedST)',PINE)
     def test_shared_table_size_and_font(self):
         self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]

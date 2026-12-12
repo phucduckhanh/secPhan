@@ -77,6 +77,8 @@ cPanel = light ? color.new(color.white, 6) : color.new(#131722, 8)
 cMuted = light ? #787b86 : #9699a3
 tSz = tblSz == "Nhỏ" ? size.small : tblSz == "Lớn" ? size.large : size.normal
 f_fmt(float x) => str.tostring(x, format.mintick)
+// Giá ST là mức kỹ thuật liên tục; định dạng theo số lẻ của trục, không làm tròn sang lô bước giá.
+f_stfmt(float x) => str.tostring(x, syminfo.pricescale <= 1 ? "#" : "#." + str.repeat("0", int(math.round(math.log10(syminfo.pricescale)))))
 f_pct(float x) => (x >= 0 ? "+" : "") + str.tostring(x, "#.##") + "%"
 f_time(int t) => na(t) ? "—" : str.format_time(t, "dd/MM HH:mm", "Asia/Ho_Chi_Minh")
 f_tf(string tf) =>
@@ -424,7 +426,7 @@ if not minuteMode and barstate.isconfirmed and flip and sideOk and f_agree(trend
     zoneTime.clear(), zoneSL.clear(), zoneTP.clear()
     float y = pos == 1 ? math.min(lo20, math.min(low, stLine)) - atr * 0.6 : math.max(hi20, math.max(high, stLine)) + atr * 0.6
     string labelText = (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + (entryStar ? " ★" : "") + "\n" + f_time(entryTime)
-    f_ptr(bar_index, y, entry, labelText, "SL " + f_fmt(initialSL) + " · " + assetName + " · " + sourceText, pos == 1 ? cBuy : cSell, pos == -1)
+    f_ptr(bar_index, y, entry, labelText, "SL " + f_stfmt(initialSL) + " · " + assetName + " · " + sourceText, pos == 1 ? cBuy : cSell, pos == -1)
     if isVNCash and pos == 1
         settlementDays.push(dayIndex)
         newestBuyDay := dayIndex
@@ -456,7 +458,7 @@ if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
     if buyEvent or sellEvent
-        f_notify(str.tostring(entryTime) + ":ENTRY:" + str.tostring(pos), prefix + (buyEvent ? "BUY " : "SELL ") + f_fmt(entry) + " · SL " + f_fmt(initialSL) + " · TP " + f_fmt(target))
+        f_notify(str.tostring(entryTime) + ":ENTRY:" + str.tostring(pos), prefix + (buyEvent ? "BUY " : "SELL ") + f_fmt(entry) + " · SL " + f_stfmt(initialSL) + " · TP " + f_fmt(target))
     if tpEvent
         f_notify(str.tostring(oldEntryTime) + ":TP:" + f_fmt(tpEventPrice), prefix + "ĐÃ CHẠM TP " + f_fmt(tpEventPrice) + " · cân nhắc xu hướng trước khi chốt")
 
@@ -603,13 +605,13 @@ if minuteMode
                     buyEvent := buyEvent or es == 1
                     sellEvent := sellEvent or es == -1
                     float y = es == 1 ? math.min(low, msl.get(j)) - atr * 0.6 : math.max(high, msl.get(j)) + atr * 0.6
-                    f_ptr(bar_index, y, me.get(j), (es == 1 ? "BUY " : "SELL ") + f_fmt(me.get(j)) + "\n1m · " + f_time(tc), "SL " + f_fmt(mis.get(j)) + " · tín hiệu 1m · " + sourceText, es == 1 ? cBuy : cSell, es == -1)
+                    f_ptr(bar_index, y, me.get(j), (es == 1 ? "BUY " : "SELL ") + f_fmt(me.get(j)) + "\n1m · " + f_time(tc), "SL " + f_stfmt(mis.get(j)) + " · tín hiệu 1m · " + sourceText, es == 1 ? cBuy : cSell, es == -1)
                     zoneTime.clear(), zoneSL.clear(), zoneTP.clear()
                     if isVNCash and es == 1
                         settlementDays.push(dayIndex)
                         newestBuyDay := dayIndex
                         settlementText := "T0 dự kiến · kiểm CTCK"
-                    f_notify(str.tostring(met.get(j)) + ":ENTRY:" + str.tostring(es), prefix + (es == 1 ? "BUY " : "SELL ") + f_fmt(me.get(j)) + " · SL " + f_fmt(mis.get(j)) + " · TP " + f_fmt(mtp.get(j)) + " · " + f_time(tc))
+                    f_notify(str.tostring(met.get(j)) + ":ENTRY:" + str.tostring(es), prefix + (es == 1 ? "BUY " : "SELL ") + f_fmt(me.get(j)) + " · SL " + f_stfmt(mis.get(j)) + " · TP " + f_fmt(mtp.get(j)) + " · " + f_time(tc))
                 pos := mp.get(j)
                 entry := me.get(j)
                 entryTime := met.get(j)
@@ -647,12 +649,11 @@ f_reflow(oldLabels, oldLines)
 float confirmedST = minuteMode ? minuteST : barstate.isconfirmed ? stLine : stLine[1]
 int confirmedTrend = minuteMode ? minuteTrend : barstate.isconfirmed ? trend : trend[1]
 plot(minuteMode ? minuteST : stLine, "Supertrend", confirmedTrend == 1 ? bullColor : bearColor, 1, plot.style_steplinebr, display = display.pane)
-plot(showSTScale and confirmedTrend == 1 ? confirmedST : na, "ST tăng", bullColor, show_last = 1, display = display.price_scale)
-plot(showSTScale and confirmedTrend == -1 ? confirmedST : na, "ST giảm", bearColor, show_last = 1, display = display.price_scale)
-plot(showScale and pos == 1 ? entry : na, "BUY", cBuy, show_last = 1, display = display.price_scale)
-plot(showScale and pos == -1 ? entry : na, "SELL", cSell, show_last = 1, display = display.price_scale)
-plot(showScale and pos != 0 ? confirmedST : na, "SL", cSL, show_last = 1, display = display.price_scale)
-plot(showScale and pos != 0 ? target : na, "TP", cTP, show_last = 1, display = display.price_scale)
+// Một plot ST đổi màu, tránh giữ nhãn cuối của hướng cũ. Giá khuyến nghị chỉ xuất ở nến cuối.
+plot(barstate.islast and showSTScale ? confirmedST : na, "Supertrend đã đóng", confirmedTrend == 1 ? bullColor : bearColor, show_last = 1, display = display.price_scale)
+plot(barstate.islast and showScale and pos != 0 ? entry : na, "BUY / SELL", pos == 1 ? cBuy : cSell, show_last = 1, display = display.price_scale)
+plot(barstate.islast and showScale and pos != 0 ? confirmedST : na, "SL", cSL, show_last = 1, display = display.price_scale)
+plot(barstate.islast and showScale and pos != 0 ? target : na, "TP", cTP, show_last = 1, display = display.price_scale)
 plot(showEma ? (minuteMode ? minuteEma50 : ema50) : na, "EMA 50", color.new(color.orange, 65), display = display.pane)
 plot(showEma ? (minuteMode ? minuteEma200 : ema200) : na, "EMA 200", color.new(color.purple, 65), display = display.pane)
 plotshape(showHistory and showGood and (minuteMode ? minuteGoodBuy : barstate.isconfirmed and trend == 1 and goodBuy and not flip), "Điểm BUY", shape.circle, location.belowbar, color.new(cBuy, 30), size = size.tiny, display = display.pane)
@@ -678,7 +679,7 @@ if barstate.islast
             int slX = math.abs(confirmedST - entry) < labelSpace ? x + 6 : x
             int tpX = math.min(math.abs(target - entry), math.abs(target - confirmedST)) < labelSpace ? x + 12 : x
             f_plan(x, entry, entryBar, (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry), pos == 1 ? cBuy : cSell, "Tín hiệu xác nhận " + f_time(entryTime) + " · " + sourceText)
-            f_plan(slX, confirmedST, bar_index + 2, "SL " + f_fmt(confirmedST), cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_fmt(initialSL))
+            f_plan(slX, confirmedST, bar_index + 2, "SL " + f_stfmt(confirmedST), cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
             f_plan(tpX, target, bar_index + 2, "TP " + f_fmt(target) + (reached ? " · đã chạm TP gốc" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
 
 // 6. BẢNG 5 Ô KHUNG + THÔNG TIN NGUỒN; KHÔNG MARGIN.
@@ -715,9 +716,9 @@ if barstate.islast
         f_frameCell(j + 1, frameNames.get(k), frameDirs.get(k), frameTimes.get(k), k == 4)
     f_row(2, "Nguồn", sourceText, "Mã/feed đang mở, không bảo đảm mọi feed cùng giá/volume.\n" + volumeKind + ".\n" + (activeVolume ? "Hoạt động/MA20: " + str.tostring(minuteMode ? minuteRatio : volume / volMA, "#.##") : "Không có volume đủ dùng."), cText)
     f_row(3, "Nhóm", assetName + (groupIn != "Tự động" ? " · chọn tay" : ""), "Phân nhóm tham khảo 3.5.0.\nKhung tham chiếu cơ sở, chưa phải kết luận tối ưu.\nChiều tín hiệu: " + side + ".", cText)
-    f_row(4, "ST nguồn", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · ST " + f_fmt(confirmedST), "Nến đã đóng. Giá ST đang hình thành chỉ là tham khảo trên đường chart.\nSupertrend " + str.tostring(stN) + "/" + str.tostring(stF), confirmedTrend == 1 ? bullColor : bearColor)
+    f_row(4, "ST nguồn", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · ST " + f_stfmt(confirmedST), "Nến đã đóng. Giá ST đang hình thành chỉ là tham khảo trên đường chart.\nSupertrend " + str.tostring(stN) + "/" + str.tostring(stF), confirmedTrend == 1 ? bullColor : bearColor)
     f_row(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry), "Vào tại đóng nến " + f_time(entryTime) + ". Giá tín hiệu, không phải xác nhận khớp thực tế.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
-    f_row(6, "SL", pos == 0 ? "—" : f_fmt(confirmedST), "Thoát khi đóng nến qua ST hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
+    f_row(6, "SL", pos == 0 ? "—" : f_stfmt(confirmedST), "Thoát khi đóng nến qua ST hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
     f_row(7, "TP", pos == 0 ? "—" : f_fmt(target) + " · đạt " + str.tostring(maxPart) + "/5 gốc", "TP gốc " + f_fmt(firstTarget) + "\n" + targetWhy + "\n" + (reached ? "Đã chạm " + f_time(reachedTime) : "Chưa chạm TP gốc"), cTP)
     f_row(8, "Trạng thái", status, "Tiếp cận khác đã chạm. Chạm không tự động thoát. Dấu mốc TP gốc được giữ sau khi TP mới dời.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
     f_row(9, "Tín hiệu", useMinute ? "1m · BUY/SELL/thoát" : useLtf ? f_tf(ltf) + (ltfCoverage ? " · thử nghiệm" : " · thiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem", "Bật nguồn 1m: cả BUY/SELL/thoát theo ST 1m đóng; không cần đợi nến cha đóng. Tắt: theo khung xem. LTF riêng khi tắt 1m: hai nến đã đóng đảo chiều, nến xác nhận còn lời; hoãn khi khoẻ nếu đã bật. Không tự chọn LTF từ ma trận chưa đủ bằng chứng.", useLtf ? cSL : cText)
