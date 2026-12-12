@@ -176,6 +176,6 @@ class Contract(unittest.TestCase):
         self.assertIn('secPhan ver 1.3.0',PINE)
         self.assertIn('Email: phucduckhanh@gmail.com',PINE)
         self.assertIn('Telegram: te.me/phucduckhanh',PINE)
-        self.assertIn('var table credit',PINE)
+        self.assertIn('panel.cell(0, 13, "secPhan ver 1.3.0"',PINE)
 
 if __name__=='__main__': unittest.main()

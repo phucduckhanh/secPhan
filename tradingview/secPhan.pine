@@ -689,9 +689,10 @@ bool nearTarget = pos != 0 and not reached and (target - close) * pos > 0 and ma
 bool touchingST = pos != 0 and (pos == 1 ? low <= confirmedST : high >= confirmedST)
 string status = minuteMode and not minuteCoverage ? "Thiếu nến 1m · không tạo tín hiệu" : pos == 0 ? "Chờ tín hiệu" : pending ? "Khung nhỏ đảo · chờ xác nhận" : touchingST and not minuteMode and not barstate.isconfirmed ? "Chạm ST · chờ đóng nến" : reached ? (not activeVolume ? "Đã chạm TP gốc · thiếu volume" : activeStrong ? "Đã chạm TP gốc · còn khoẻ" : "Đã chạm TP gốc · cân nhắc chốt") : nearTarget ? "Tiếp cận TP" : activeStrong ? "Giữ · động lượng + hoạt động khoẻ" : "Giữ"
 string posName = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
-var table panel = table.new(posName, 6, 13, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1, border_width = 1, border_color = color.new(cMuted, 80))
+var table panel = table.new(posName, 6, 14, bgcolor = cPanel, frame_color = color.new(cBuy, 45), frame_width = 1, border_width = 1, border_color = color.new(cMuted, 80))
 if barstate.isfirst
     panel.merge_cells(0, 0, 5, 0)
+    panel.merge_cells(0, 13, 5, 13)
     for row = 2 to 12
         panel.merge_cells(1, row, 5, row)
 f_row(int r, string key, string value, string tip, color c) =>
@@ -766,7 +767,6 @@ if barstate.islast
     else
         guide.clear(0, 0, 0, 11)
 
-// 7. BẢN QUYỀN: chữ tím trần ở dưới; chi tiết trong tooltip.
-var table credit = table.new(position.bottom_center, 1, 1)
-if barstate.islast
-    credit.cell(0, 0, showCredit ? "secPhan ver 1.3.0" : "", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), tooltip = "© 2026 @phucduckhanh · secPhan ver 1.3.0\nBảo lưu mọi quyền.\nEmail: phucduckhanh@gmail.com\nTelegram: te.me/phucduckhanh\nChỉ báo phân tích kỹ thuật độc lập.")
+// 7. BẢN QUYỀN: hàng cuối bảng thông tin, không chồng T+2 khi cửa sổ hẹp.
+if barstate.islast and showCredit
+    panel.cell(0, 13, "secPhan ver 1.3.0", text_size = size.small, text_color = #d500f9, bgcolor = cPanel, text_halign = text.align_center, tooltip = "© 2026 @phucduckhanh · secPhan ver 1.3.0\nBảo lưu mọi quyền.\nEmail: phucduckhanh@gmail.com\nTelegram: te.me/phucduckhanh\nChỉ báo phân tích kỹ thuật độc lập.")

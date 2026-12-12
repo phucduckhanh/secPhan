@@ -11530,3 +11530,6 @@ Phát hiện nhãn trụcST chia hai plot tăng/giảm còn giữ giá cuối c�
 Đã biên dịch bản810e2f0, quan sát FPT còn đúng một nhãnST49879 màu đỏ, khớpST49879 trong bảng; không còn nhãn tăng62834 cũ. BTC15m bật nguồn1m và giákhuyếnnghị: BUY47688.96 lúc17:52, SL/ST47638.65, TP47734.89; các mức/màu đúng bảng và trục. Sau nến1m mới SL/TP cập nhật thuận; TP gốc đạt được giữ. Bật Hiện lịch sử: đã hiện10 bản ghi và nhãn/vùng, không có lỗi chạy trong quan sát; chưa kiểm toàn bộ alert realtime. Bản quyền/tooltip đúng email/Telegram.
 
 Chuẩn hoá thêm giới hạn nhãn lịch sử theo2 nhãn vào/thoát mỗi lệnh và4 đoạn chỉ giá, khớp số lệnh lưu và giảm đối tượng dư; không đổi sự kiện/tính toán. Mã thay đổi này cần biên dịch cuối lại. Biên bản sẽ chỉ ghi những gì đã thật sự xem; các kiểm tra ngoài mẫu5 nhóm/tối ưu từng mã/alert dài hạn vẫn chưa được chứng minh. Sau kiểm xong trả lịch sử/hướng dẫn/nguồn1m/giákhuyếnnghị về tắt, giáSupertrend bật như mặc định.
+
+
+Lượt chốt mặc định trên BTC15m: lịch sử/hướng dẫn/nguồn1m/giákhuyếnnghị tắt; giáSupertrend bật, cỡVừa/độrộngTựđộng. Thấy dòng bản quyền bottom_center đèT+2 khi vùng chart hẹp; đưa thành hàng cuối gộp toàn bảng thông tin, vẫn tím trần/tooltip liên hệ, tránh chồng chữ. Không đổi logic. Cần biên dịch lại hash cuối rồi mới ghi biên bảnđạt.
