@@ -11500,3 +11500,6 @@ Vùng TradingView đã mở rộng, Pine Editor dùng được. Đã dán đúng
 Quan sát phát hiện hai điểm hiển thị cần sửa: bảng hướng dẫn ở góc trên bị title/legend đè; dòng hướng khung nhỏ có thể hiện — ở đầu nến cha mới khi chưa có nến con đóng. Đã đưa hướng dẫn vào giữa cạnh đối diện bảng chính, lưu hướng/timestamp LTF gần nhất qua nến cha, bỏ dấu● khỏi chữ ô vì đã có nền riêng. Nguồn1m giữ timestamp đóng gần nhất thay vì báo thiếu ngay những giây đầu nến cha.
 
 Yêu cầu mới nhất: hướng dẫn mặc định tắt và đặt cuối các lựa chọn hiện/ẩn; đã chuyển sau Dòng bản quyền. Mã lại thay đổi nên phải biên dịch đúng hash mới trước phát hành. Bộ kiểm tăng23 bài.
+
+
+Trong đối chiếu tiếp: BTCUSDT nguồn1m trên chart1m/5m cùng SELL47665.11, SL47733.44, TP47606.04; nhưng ô4h cùng mốc đóng15:00 có khác hướng khi chuyển khung chart. Đang kiểm nguyên nhân/chuẩn hoá lịch sử khởi tạo HTF (đặt rõ1000 nến cho cả bảng và bộ lọc trong nguồn1m); chưa tự coi lỗi đã hết trước quan sát lại. Đây là phát hiện trong kiểm Pine, không được dùng kết quả23 bàiPython thay thế.

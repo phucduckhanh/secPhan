@@ -96,6 +96,7 @@ class Contract(unittest.TestCase):
     def test_no_future_or_pre_entry_children(self):
         self.assertIn('tc > entryTime and tc <= timenow and not exitEvent',PINE)
         self.assertIn('[f_dir()[1], time_close[1]]',PINE)
+        self.assertEqual(PINE.count('lookahead = barmerge.lookahead_on, calc_bars_count = 1000'),2)
         self.assertIn('barstate.isconfirmed and flip',PINE)
     def test_ltf_confirm_still_profitable(self):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)

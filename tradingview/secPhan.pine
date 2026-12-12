@@ -90,7 +90,7 @@ f_frame(string tf) =>
     var int stamp = na
     float s = timeframe.in_seconds(tf)
     if s > chartSec
-        [d, t] = request.security(syminfo.tickerid, tf, [f_dir()[1], time_close[1]], lookahead = barmerge.lookahead_on)
+        [d, t] = request.security(syminfo.tickerid, tf, [f_dir()[1], time_close[1]], lookahead = barmerge.lookahead_on, calc_bars_count = 1000)
         direction := d
         stamp := t
     else if s == chartSec
@@ -479,7 +479,7 @@ f_engine1m() =>
         lows.push(pl1)
         if lows.size() > 12
             lows.shift()
-    [rd, _] = request.security(syminfo.tickerid, refTf, [f_dir()[1], time_close[1]], lookahead = barmerge.lookahead_on)
+    [rd, _] = request.security(syminfo.tickerid, refTf, [f_dir()[1], time_close[1]], lookahead = barmerge.lookahead_on, calc_bars_count = 1000)
     bool refOK = not filterRef or (timeframe.in_seconds(refTf) > 60 and rd == dir)
     float base = (math.avg(ta.highest(high, 20), ta.lowest(low, 20)) + ta.sma(close, 20)) / 2
     float m = ta.linreg(close - base, 20, 0)
