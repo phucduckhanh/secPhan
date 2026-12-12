@@ -1,7 +1,18 @@
 {
   "version": "1.3.0",
-  "status": "pending",
-  "pine_sha256": null,
+  "status": "blocked_ui",
+  "pine_sha256": "bc67e1d78921a4ca0d5a045afb6c9243d6dfed9b3474898609afbe23faf73027",
+  "source_commit": "6d6e7ba",
+  "observed_date_vn": "2026-12-12",
   "method": "TradingView Pine Editor UI; no cloud script overwrite or public publication",
-  "notes": ["Earlier feature source compiled after fixing reserved identifier text. Final source changed subsequently and must be compiled again."]
+  "blocker": "Current in-app TradingView viewport 487x688 hides Pine Editor. Quick search and indicator Source code are disabled. Browser viewport override did not change page size. Need a wide viewport or Pine Editor opened by the user.",
+  "previous_observation": "Earlier feature buffer compiled after renaming reserved text identifier and ran on BINANCE:BTCUSDT 15m; final source including new 1m signal mode and guide has NOT been compiled.",
+  "required_checks": [
+    "Compile exact SHA256 above in an independent indicator",
+    "Default mode on BTCUSDT/EURUSD/XAUUSD/VN and US stock feeds",
+    "1m source enabled on 5m/15m/45m: compare event prices/times with native 1m chart, including multiple flips in one parent",
+    "Guide off/on and both pages; trend label left and 5 chronological right cells with distinct current-frame background",
+    "Purple ceiling-color credit and copyright/contact tooltip",
+    "Alerts deduplicated realtime; no pre-entry extremes or retreating target/milestones"
+  ]
 }
