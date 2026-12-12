@@ -6,7 +6,7 @@ Cách đọc:
 - **Phần 1:** tóm tắt những gì đã thống nhất, đọc trước khi làm tiếp.
 - **Phần 2:** bảng ghi chú mục 1–96 (chép từ Claude Doc https://claude.ai/artifact/HhQ8mvkPvpJKTQ6SRrDotN). Mỗi mục ghi ý người dùng, phân tích/phản biện và trạng thái chốt.
 - **Phần 3:** nguyên văn toàn bộ trao đổi, theo thứ tự thời gian: thread cũ 08–11/12 (tới 16:44) và thread xây mới 1.0.0 ngày 11/12 (09:18–17:14).
-- **Phần 4:** [tổng hợp rà soát, yêu cầu đã chốt và đề xuất ngày 12/12/2026](#tong-hop-2026-12-12); chưa triển khai Pine/TradingView.
+- **Phần 4:** [tổng hợp rà soát, yêu cầu đã chốt và đề xuất ngày 12/12/2026](#tong-hop-2026-12-12); trạng thái triển khai mới nhất ở Phần5.
 
 Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-12-2026.md` (đã gộp vào đây; bản cũ vẫn còn trong lịch sử git).
 
@@ -20,8 +20,9 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 - Hiển thị BUY, SELL, SL, TP; trục giá bên phải hiện các mức đó và giá trị đường Supertrend xanh/đỏ dùng làm ngưỡng đổi hướng.
 - Mặc định ẩn lịch sử cũ; có lựa chọn **Hiện lịch sử** để bật lại, chỉ tác động hiển thị.
 - Bảng hướng gồm 5 ô vuông **1m · 5m · 15m · 45m · tham chiếu theo mã**. Tên khung theo TradingView; mỗi ô có mũi tên ↑/↓, màu theo nến tăng/giảm và nền cùng màu tô mờ; đánh dấu khung chính đang xem.
-- Nội dung về TP chạm rồi dời, cách chốt một phần, mặc định nhóm và logo ảnh là đề xuất/khảo sát, chưa tự coi đã được chốt thuật toán. Mặc định thoát theo khung xem của 1.2.0 vẫn là mốc hiện hành, không khôi phục yêu cầu cũ dùng 1m cho mọi khung.
-- Người dùng yêu cầu tổng hợp vào nhật ký; đợt này chỉ cập nhật tài liệu, chưa sửa Pine, TradingView hoặc phát hành.
+- Sau tổng hợp, người dùng nói “hoàn thiện luôn”, “build”, “tiếp tục”, “Vừa rồi bị gián đoạn, kiểm tra lại ghi chú và hoàn thiện đúng yêu cầu”: đã cho phép triển khai1.3.0. TP phải giữ dấu mốc chạm trước khi dời; chưa tự đặt tỷ lệ chốt một phần. Mặc định thoát theo khung xem, LTF thử nghiệm tắt. Mặc định nhóm là mốc tham khảo, chưa tuyên bố tối ưu.
+- Yêu cầu bản quyền mới nhất: bỏ logo ảnh; giữ dòng secPhan ver 1.3.0 ở dưới, màu tím trần (#d500f9), tooltip có ©2026 @phucduckhanh, Email: phucduckhanh@gmail.com, Telegram: te.me/phucduckhanh. Màu tím thay yêu cầu vàng trước đó.
+- Giai đoạn chỉ ghi nhật ký kết thúc khi có yêu cầu hoàn thiện/build; xem Phần5 và biên bản kiểm tra để biết kết quả thật.
 
 **Các thống nhất trước đây (giữ để truy vết; đối chiếu cập nhật phía trên và các ghi nhận mới hơn ở Phần 3/4)**
 
@@ -11452,3 +11453,30 @@ Về T+2: [VSDC](https://vsdc.vn/vi/sd/XAz40d2Q-9j569TvBgLQaQ) nêu chu kỳ T+2
 Người dùng hỏi TradingView có chèn icon làm logo bản quyền không và cung cấp ảnh `icon.png` làm mẫu. Chưa chọn kích thước, vị trí, cách dựng hoặc cho phép làm nặng phần hiển thị.
 
 Pine hỗ trợ [Unicode trong chữ/nhãn/bảng](https://www.tradingview.com/pine-script-docs/visuals/text-and-shapes/). Không có cách trực tiếp đặt tệp PNG vào ô chữ như HTML; có cách dựng dữ liệu ảnh thành các ô màu, ví dụ thư viện cộng đồng [imlib](https://www.tradingview.com/script/7MP89RMJ-imlib/). Với ảnh chân dung nhiều chi tiết, cần thử độ rõ ở kích thước nhỏ, độ méo và tải thực thi trước khi đề xuất dùng trên secPhan. Chưa chuyển ảnh, nhúng thư viện, sửa script hoặc triển khai logo trong đợt ghi nhật ký này.
+
+
+## Phần 5. Triển khai secPhan1.3.0 sau rà soát — 12/12/2026
+
+### Ủy quyền và yêu cầu mới
+
+Sau Phần4 người dùng cung cấp icon.png và yêu cầu “hoàn thiện luôn”, “build”, tiếp tục sau gián đoạn, kiểm tra lại ghi chú. Vì vậy triển khai mã, tài liệu, kiểm tra và build trong phạm vi đã yêu cầu, không còn chỉ đề xuất. Không xuất bản script công khai trên TradingView và không ghi đè bitPhan.
+
+Người dùng xem logo pixel chưa nét: yêu cầu chữ secPhan ver1.3.0 dưới chart, tooltip bản quyền/email/Telegram; ban đầu vàng, xác nhận giữ chữ như cũ khi bỏ ảnh, sau cùng đổi sang “màu tím trần cho ý nghĩa”. Đã bỏ toàn bộ1024 ô pixel và script sinh logo khỏi mã hiện hành; ảnh gốc trong assets giữ làm tư liệu. Chuỗi liên hệ giữ đúng: phucduckhanh@gmail.com; te.me/phucduckhanh.
+
+### Nội dung mã và tài liệu
+
+- Năm nhóm có chọn tay; phân loại tài sản gốc trước sản phẩm, XAUUSD vào vàng, EURUSD vào Forex, SOL cổ phiếu không bị nhận crypto, chỉ số VN không sang nhóm Mỹ. Cổ phiếu cơ sở theo sản phẩm mặc định BUY/THOÁT. Tham chiếu crypto4h, vàng/Forex3h, cổ phiếu/chỉ số1D khi khung xem≤1h; không nhận đây là kết quả tối ưu.
+- Bảng5 ô1m/5m/15m/45m/tham chiếu, hướng nến đóng, mũi tên/màu/nền mờ, ● khung chính/R tham chiếu. Gộp toàn bộ5 cột cho phần thông tin để nhãn dài không làm ô đầu phình ra. Pine không đọc kích thước vùng nến; có tỉ lệ rộng/cao để chỉnh ô vuông theo cửa sổ.
+- Nguồn prefix:ticker theo chart, BUY/SELL, SL/TP/ST tại trục phải; Hiện lịch sử mặc định tắt; bỏ mọi đầu vào/tính ký quỹ. Công cụ độc lập, không tự đổi feed/đặt lệnh.
+- Chạm TP được ghi trước dời mục tiêu; TP gốc cố định, phần cao nhất đạt giữ lại; TP chỉ đi thuận. Không nhận cực trị nến vào trước giờ vào. Hai mức cùng họ công cụ không thành hai xác nhận hội tụ. Tiếp cận chỉ là cảnh báo, chưa chạm. Không ép chốt một tỷ lệ khi chưa chốt công thức.
+- LTF tắt mặc định; chỉ nến con đóng, cả nến chờ lẫn nến xác nhận phải còn lời; dừng cực trị sau thoát. Điều kiện giữ dùng nến cha trước. Nhãn/lịch sử/alert chung sự kiện; varip chỉ chống alert lặp. Hàng chờ T+2 ước tính độc lập với hướng và nút hiển thị; chưa xác nhận quyền bán theo lịch CTCK.
+- RMA nghiên cứu sửa seed SMA; Supertrend theo dải hiện tại như công thức TradingView. Sửa `or True` từng làm lọc ngày tick VN vô hiệu, chuyển sang ngày VN có timezone và từ chối timestamp không rõ timezone. Không chạy tải dữ liệu mới. Kết quả nghiên cứu cũ giữ nguyên nhưng gắn cảnh báo chưa kiểm lại, chưa đủ chốt tối ưu5 nhóm.
+- README/LOGIC/HUONG-DAN/TIEP-NOI/nguồn/lịch sử đồng bộ1.3.0; giữ bản cũ trong luu-tru. Build kiểm phiên bản, chạy17 bài kiểm biểu thức/điều kiện và công thức nghiên cứu, đóng gói Pine/docs/manifestSHA256. CI chạy cùng lệnh. Phát hành yêu cầu biên bản Pine khớp hash; cấm ghi đè release/tag đã có. WorkflowMT5 cũ chỉ hiện thông báo chuyển sang robPhan; không sửa mt5/.
+
+### Kiểm chứng và việc chưa có bằng chứng
+
+17 bài Python đã chạy đạt sau sửa lỗi chính bản kiểm (tên tham số hàm đánh giá trùng biến hướng; phép tính tay dải cuối98 chứ không99). Chúng là kiểm biểu thức thuần/điều kiện nguồn, kiểm RMA/ST và ngày VN, **không** là Pine runtime hoặc bằng chứng có lợi thế giao dịch.
+
+Bản nguồn tính năng trước đã biên dịch trong Pine Editor sau sửa định danh dành riêng `text`; có quan sát chỉ báo trên BTCUSDT15m. Mã thay đổi tiếp sau đó nên cần biên dịch lại đúng hash cuối. Trạng thái biên dịch gốc và các chart thật đã xem ghi tại `kiem-thu/chi-bao/native-1.3.0.json`; không lấy kiểm Python thay cho kết quả Pine.
+
+Còn cần nghiên cứu ngoài phạm vi một lần build: nguồn đúng sản phẩm và đủ phiên cho5 nhóm, kiểm tra ngoài mẫu, so từng sự kiện Pine/Python và alert realtime. Dữ liệu VN hiện có26 mã m1/131 ngày mỗi mã, có khoảng trống dài. Chưa tự chọn mặc định theo các kết quả robot cũ hoặc nói đã tối ưu thực tế.

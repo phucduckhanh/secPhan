@@ -1,0 +1,7 @@
+{
+  "version": "1.3.0",
+  "status": "pending",
+  "pine_sha256": null,
+  "method": "TradingView Pine Editor UI; no cloud script overwrite or public publication",
+  "notes": ["Earlier feature source compiled after fixing reserved identifier text. Final source changed subsequently and must be compiled again."]
+}

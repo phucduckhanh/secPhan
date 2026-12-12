@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.3.0 — 12/12/2026
+
+- Năm nhóm tham khảo3.5.0; năm ô1m/5m/15m/45m/tham chiếu, nguồn theo mã, BUY/SELL/SL/TP và ST trên trục phải. Ẩn lịch sử mặc định; bỏ ký quỹ.
+- TP gốc/dấu mốc đạt giữ riêng, kiểm chạm trước dời, mục tiêu chỉ đi thuận; nến vào không nhận cực trị trước lúc vào. LTF kiểm nến xác nhận còn lời, dừng cực trị sau thoát; mặc định tắt.
+- Hàng chờ T+2 ước tính độc lập; kiểm tra hồi quy, RMA/Supertrend nghiên cứu theo công thức công bố; sửa lọc ngày tick VN.
+- Không dùng ảnh logo; dòng secPhan ver1.3.0 tím trần ở dưới, tooltip bản quyền/email/Telegram. Build mã nguồn có manifest; workflow không ghi đè release cũ, dừng build MT5 tại kho này.
+
+
 Từ secPhan 1.0.0 (11/12/2026) chỉ còn chỉ báo TradingView; robot ở kho robPhan. Dòng cũ: secPhan gồm hai sản phẩm dùng chung một logic (docs/LOGIC.md): chỉ báo TradingView (`tradingview/secPhan.pine`) và robot MT5 (`mt5/secPhan.mq5`). Mỗi lần sửa ra một bộ cùng số phiên bản cho cả hai.
 
 Đánh số `A.B.C`: A đổi nền lớn, B thêm chức năng, C sửa lỗi/chỉnh nhỏ. Bản đầu tiên là 1.0.0 (09/12/2026).

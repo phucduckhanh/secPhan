@@ -1,13 +1,21 @@
-name: Kiểm tra số phiên bản secPhan
+name: Kiểm tra và đóng gói secPhan
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  phien-ban:
+  kiem-tra:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pine và LOGIC cùng số phiên bản
-        run: |
-          PV=$(grep -oP 'indicator\("secPhan v\K[0-9.]+' tradingview/secPhan.pine | head -1)
-          LV=$(grep -oP 'Phiên bản: v\K[0-9.]+' docs/LOGIC.md | head -1)
-          echo "TradingView $PV · LOGIC $LV"
-          if [ "$PV" != "$LV" ]; then echo "::error::Số phiên bản không khớp: TradingView $PV, LOGIC $LV"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas
+      - run: python scripts/build.py --output out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secPhan-TradingView
+          path: |
+            out/*.zip
+            out/*.txt
+            out/*manifest.json

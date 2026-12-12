@@ -1,0 +1,124 @@
+"""Source-contract checks and evaluation of pure Pine expressions.
+
+Does not emulate Pine rollback, security() or its renderer; native chart review
+is recorded separately. No test claims profitable or optimal parameters.
+"""
+import math
+import re
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[2]
+PINE = (ROOT/'tradingview/secPhan.pine').read_text()
+
+def split_top(s, char):
+    depth=0; quote=False; out=[]; start=0
+    for i,c in enumerate(s):
+        if c=='"' and (i==0 or s[i-1]!='\\'): quote=not quote
+        if quote: continue
+        if c=='(': depth+=1
+        elif c==')': depth-=1
+        elif c==char and depth==0: out.append(s[start:i]); start=i+1
+    return out+[s[start:]]
+
+def translate(s):
+    # Recurse through parentheses first, preserving function argument commas.
+    out=''; i=0
+    while i<len(s):
+        if s[i]=='"':
+            j=i+1
+            while j<len(s) and (s[j]!='"' or s[j-1]=='\\'): j+=1
+            out+=s[i:j+1]; i=j+1
+        elif s[i]=='(':
+            depth=1; j=i+1; quote=False
+            while depth:
+                c=s[j]
+                if c=='"' and s[j-1]!='\\': quote=not quote
+                if not quote: depth += (c=='(')-(c==')')
+                j+=1
+            out+='('+','.join(translate(x) for x in split_top(s[i+1:j-1],','))+')'; i=j
+        else: out+=s[i]; i+=1
+    parts=split_top(out,'?')
+    if len(parts)==1: return out
+    condition=parts[0]; rest='?'.join(parts[1:]); depth=0; quote=False
+    for i,c in enumerate(rest):
+        if c=='"' and (i==0 or rest[i-1]!='\\'): quote=not quote
+        if quote: continue
+        if c=='?': depth+=1
+        elif c==':':
+            if depth: depth-=1
+            else: return '('+translate(rest[:i])+' if '+condition+' else '+translate(rest[i+1:])+')'
+    raise ValueError(s)
+
+STR=SimpleNamespace(contains=lambda a,b:b in a, startswith=lambda a,b:a.startswith(b))
+MATH=SimpleNamespace(abs=abs,min=min,max=max,floor=math.floor)
+def expr(formula, **env):
+    return eval(translate(formula), {'__builtins__':{}}, dict(str=STR,math=MATH,int=int,**env))
+def assignment(name): return re.search(r'^'+name+r' = (.+)$',PINE,re.M).group(1)
+def classify(kind,ticker,prefix,currency,root=''):
+    env={'syminfo':SimpleNamespace(type=kind,ticker=ticker,prefix=prefix,currency=currency,root=root)}
+    for k in ['isStock','isIndex','isVNMarket','isVN','isMetal','isCoin','isUSIndex','clsAuto']:
+        env[k]=expr(assignment(k),**env)
+    return env['clsAuto']
+
+class Contract(unittest.TestCase):
+    def test_five_groups_from_actual_expressions(self):
+        cases=[('forex','EURUSD','OANDA','USD','',4),('forex','XAUUSD','OANDA','USD','',0),('forex','XAGUSD','OANDA','USD','',0),('futures','GC1!','COMEX','USD','GC',0),('crypto','BTCUSDT','BINANCE','USDT','',1),('cfd','ETHUSD','BROKER','USD','',1),('stock','SOL','NYSE','USD','',2),('stock','XAU','NYSE','USD','',2),('index','SPX','SP','USD','',2),('stock','FPT','HOSE','VND','',3),('index','VNINDEX','HOSE','VND','',3),('futures','VN30F1M','HNX','VND','',3),('forex','GBPJPY','OANDA','JPY','',4)]
+        for *args,expected in cases:
+            with self.subTest(args=args): self.assertEqual(classify(*args),expected)
+    def test_reference_defaults(self):
+        for cls,sec,expected in [(0,60,'180'),(1,900,'240'),(2,2700,'D'),(3,60,'D'),(4,300,'180'),(0,14400,'D'),(1,86400,'W')]:
+            self.assertEqual(expr(assignment('refAuto'),cls=cls,chartSec=sec),expected)
+    def test_target_progress_real_expression(self):
+        block=PINE.split('f_part(',1)[1].split('f_ptr(',1)[0]
+        formula=block.strip().splitlines()[-1].strip()
+        for side,entry,target,best,want in [(1,100,110,106,3),(1,100,110,111,5),(-1,100,90,94,3),(-1,100,90,89,5),(1,100,110,99,0),(1,100,100,120,0)]:
+            self.assertEqual(expr(formula,s=side,e=entry,b=best,tp=target,dist=abs(target-entry)),want)
+    def test_monotonic_target_actual_guard(self):
+        guard=re.search(r'if (\(nt - target\) \* pos > 0)',PINE).group(1)
+        for side,start,sequence in [(1,110,[108,113,111,118,116]),(-1,90,[92,87,89,82,84])]:
+            current=start
+            for candidate in sequence:
+                old=current
+                if expr(guard,nt=candidate,target=current,pos=side): current=candidate
+                self.assertGreaterEqual((current-old)*side,0)
+            self.assertEqual(current,118 if side==1 else 82)
+    def test_touch_before_retarget_and_fixed_origin(self):
+        self.assertLess(PINE.index('if canObserve'), PINE.index('if pos != 0 and barstate.isconfirmed'))
+        self.assertIn('bar_index > entryBar',PINE)
+        self.assertEqual(PINE.count('firstTarget := nt'),1)
+        self.assertEqual(PINE.count('maxPart := math.max'),2)
+        self.assertIn('f_part(pos, entry, best, firstTarget)',PINE)
+    def test_no_future_or_pre_entry_children(self):
+        self.assertIn('tc > entryTime and tc <= timenow and not exitEvent',PINE)
+        self.assertIn('[f_dir()[1], time_close[1]]',PINE)
+        self.assertIn('barstate.isconfirmed and flip',PINE)
+    def test_ltf_confirm_still_profitable(self):
+        self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
+        self.assertIn('ltfIn = input.string("Tắt — theo khung xem"',PINE)
+    def test_display_defaults_and_source(self):
+        self.assertIn('showHistory = input.bool(false',PINE)
+        self.assertIn('filterRef = input.bool(false',PINE)
+        self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
+        self.assertEqual(PINE.count('display = display.price_scale'),6)
+        for tf in ['1','5','15','45']: self.assertIn('f_frame("'+tf+'")',PINE)
+        self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
+    def test_history_does_not_gate_events_or_settlement(self):
+        self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('if exitEvent\n')])
+        self.assertNotIn('showT2',PINE[PINE.index('var int dayIndex'):PINE.index('ltf =')])
+    def test_alerts_use_same_events(self):
+        for event in ['buyEvent','sellEvent','exitEvent','tpEvent']:
+            self.assertIn('alertcondition('+event+',',PINE)
+        self.assertIn('varip string lastExitAlert',PINE)
+    def test_square_cells_and_copyright(self):
+        self.assertIn('width = 6.4 / paneAspect, height = 6.4',PINE)
+        self.assertIn('panel.merge_cells(0, row, 4, row)',PINE)
+        self.assertNotIn('f_hex(',PINE)
+        self.assertIn('text_color = #d500f9',PINE)
+        self.assertIn('secPhan ver 1.3.0',PINE)
+        self.assertIn('Email: phucduckhanh@gmail.com',PINE)
+        self.assertIn('Telegram: te.me/phucduckhanh',PINE)
+        self.assertIn('var table credit',PINE)
+
+if __name__=='__main__': unittest.main()

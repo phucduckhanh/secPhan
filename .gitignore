@@ -1,2 +1,6 @@
 .DS_Store
 *.ex5
+
+__pycache__/
+*.pyc
+out/

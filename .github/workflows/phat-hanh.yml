@@ -2,27 +2,46 @@ name: Phát hành secPhan (TradingView)
 on:
   push:
     branches: [main]
-    paths: ['tradingview/secPhan.pine', 'docs/LOGIC.md']
+    paths: ['tradingview/secPhan.pine', 'docs/LOGIC.md', 'kiem-thu/chi-bao/native-*.json']
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: secPhan-release
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tạo hoặc cập nhật Release secPhan-X.Y.Z
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas
+      - name: Kiểm tra, xác minh biên bản Pine gốc và đóng gói
+        run: python scripts/build.py --output out --require-native
+      - name: Tạo release mới; không ghi đè bản đã có
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          VER=$(grep -oP 'indicator\("secPhan v\K[0-9.]+' tradingview/secPhan.pine | head -1)
+          VER=$(python -c 'import json; from pathlib import Path; print(json.loads(next(Path("out").glob("*-manifest.json")).read_text())["version"])')
           TAG="secPhan-$VER"
-          mkdir -p out
-          cp tradingview/secPhan.pine "out/secPhan-$VER-TradingView.txt"
-          cp docs/LOGIC.md "out/secPhan-$VER-LOGIC.md"
-          NOTES="secPhan $VER cho TradingView (chỉ báo kỹ thuật thuần). Mở tệp TradingView.txt, chép, dán vào Pine Editor, Save, Add to chart. Bản cũ v1.0.0–v3.5.0 vẫn giữ ở các Release cũ."
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/* --clobber
-          else
-            gh release create "$TAG" out/* --title "secPhan $VER (TradingView)" --notes "$NOTES" --latest
+            echo "::error::Release $TAG đã có; tăng phiên bản, không ghi đè."
+            exit 1
           fi
+          if git rev-parse "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "::error::Tag $TAG đã có; không đổi đích tag cũ."
+            exit 1
+          fi
+          cat > /tmp/secphan-release-notes.md <<'NOTES'
+          Chỉ báo TradingView độc lập: năm nhóm/năm ô khung, nguồn theo mã, BUY/SELL/SL/TP/ST trên trục giá; ẩn lịch sử mặc định; TP giữ dấu mốc đã chạm; chữ bản quyền tím trần ở dưới.
+
+          Tải ZIP hoặc TradingView.txt, tạo indicator riêng trong Pine Editor, dán mã và Add to chart. Biên bản kiểm tra gốc cùng hash mã nằm trong ZIP. Không dùng để ghi đè bitPhan; không Publish script.
+
+          LTF thử nghiệm mặc định tắt; tham số theo nhóm chưa được xác nhận tối ưu. Không thay đổi MT5 hoặc các release cũ.
+          NOTES
+          gh release create "$TAG" out/*.zip out/*.txt out/*manifest.json --target "$GITHUB_SHA" --title "secPhan $VER (TradingView)" --notes-file /tmp/secphan-release-notes.md --latest
