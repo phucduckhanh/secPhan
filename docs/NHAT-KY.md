@@ -1,15 +1,29 @@
 # secPhan – nhật ký trao đổi, phản biện và thống nhất
 
-File này gom **mọi ghi chú và mọi cuộc trò chuyện** về secPhan vào một chỗ, để cài lại máy hay mất lịch sử trò chuyện vẫn lục lại được. Giờ ghi theo giờ Việt Nam. Cập nhật lần cuối: 11/12/2026 17:20. Từ nay mỗi lần trao đổi mới đều ghi thêm vào file này.
+File này gom **mọi ghi chú và mọi cuộc trò chuyện** về secPhan vào một chỗ, để cài lại máy hay mất lịch sử trò chuyện vẫn lục lại được. Giờ ghi theo giờ Việt Nam. Cập nhật lần cuối: 12/12/2026 (giờ Việt Nam). Từ nay mỗi lần trao đổi mới đều ghi thêm vào file này.
 
 Cách đọc:
 - **Phần 1:** tóm tắt những gì đã thống nhất, đọc trước khi làm tiếp.
 - **Phần 2:** bảng ghi chú mục 1–96 (chép từ Claude Doc https://claude.ai/artifact/HhQ8mvkPvpJKTQ6SRrDotN). Mỗi mục ghi ý người dùng, phân tích/phản biện và trạng thái chốt.
 - **Phần 3:** nguyên văn toàn bộ trao đổi, theo thứ tự thời gian: thread cũ 08–11/12 (tới 16:44) và thread xây mới 1.0.0 ngày 11/12 (09:18–17:14).
+- **Phần 4:** [tổng hợp rà soát, yêu cầu đã chốt và đề xuất ngày 12/12/2026](#tong-hop-2026-12-12); chưa triển khai Pine/TradingView.
 
 Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-12-2026.md` (đã gộp vào đây; bản cũ vẫn còn trong lịch sử git).
 
-## Phần 1. Đã thống nhất (tới 11/12/2026 21:52)
+## Phần 1. Đã thống nhất (cập nhật tới 12/12/2026)
+
+**Cập nhật 12/12/2026 — ưu tiên khi khác ghi chú cũ; chi tiết và trạng thái ở [Phần 4](#tong-hop-2026-12-12)**
+
+- secPhan độc lập: bỏ hoàn toàn Margin/Ký quỹ, đòn bẩy và các mục cài đặt/tooltip/tính toán liên quan.
+- Phân tích để chọn mặc định theo 5 nhóm tham khảo 3.5.0: Vàng/bạc; Crypto; Cổ phiếu Mỹ + Chỉ số; Cổ phiếu VN; Ngoại tệ/CFD/khác. EUR/USD thuộc Forex. Chưa chốt thông số tối ưu hoặc khung tham chiếu cho từng mã.
+- Dùng nguồn dữ liệu chính thống, ghi nguồn theo từng mã trên dòng trạng thái/thông tin. Nhà cung cấp cụ thể ở Phần 4 là đề xuất cần kiểm quyền truy cập và đối chiếu feed thực tế.
+- Hiển thị BUY, SELL, SL, TP; trục giá bên phải hiện các mức đó và giá trị đường Supertrend xanh/đỏ dùng làm ngưỡng đổi hướng.
+- Mặc định ẩn lịch sử cũ; có lựa chọn **Hiện lịch sử** để bật lại, chỉ tác động hiển thị.
+- Bảng hướng gồm 5 ô vuông **1m · 5m · 15m · 45m · tham chiếu theo mã**. Tên khung theo TradingView; mỗi ô có mũi tên ↑/↓, màu theo nến tăng/giảm và nền cùng màu tô mờ; đánh dấu khung chính đang xem.
+- Nội dung về TP chạm rồi dời, cách chốt một phần, mặc định nhóm và logo ảnh là đề xuất/khảo sát, chưa tự coi đã được chốt thuật toán. Mặc định thoát theo khung xem của 1.2.0 vẫn là mốc hiện hành, không khôi phục yêu cầu cũ dùng 1m cho mọi khung.
+- Người dùng yêu cầu tổng hợp vào nhật ký; đợt này chỉ cập nhật tài liệu, chưa sửa Pine, TradingView hoặc phát hành.
+
+**Các thống nhất trước đây (giữ để truy vết; đối chiếu cập nhật phía trên và các ghi nhận mới hơn ở Phần 3/4)**
 
 **Nguyên tắc hiển thị ĐÃ CHỐT (người dùng 21:52: "Những cái này đã chốt rồi, sao cứ phải nhắc lại mãi") — áp dụng đủ, tự kiểm trên chart trước khi báo**
 - Giao diện theo nguyên tắc 3.5.0; logic mới, không lấy bộ lọc 3.5.0.
@@ -11323,3 +11337,118 @@ Phù hợp thiết kế 22:47: mặc định chốt theo khung xem, tuỳ chọn
 - 23:49 Người dùng: "Làm" → 23:54 "hoàn thiện". → secPhan 1.2.1 [hiển thị]: (1) cột khuyến nghị nhãn đúng giá, chỉ giãn + góc vuông khi hai nhãn chồng (ngưỡng 3,5% biên độ 300 nến thay 2 ATR); (2) nhãn vào/đóng đã qua sát nến: ngoài đỉnh/đáy 10 nến, đệm 0,5 ATR, cùng phía chỉ giãn khi chồng (5,5% biên độ); (3) khung ghi kiểu TradingView (5m, 45m, 1h, 1D); (4) dòng Chốt lãi «khung xem · chưa chọn (45m)», bỏ chữ «gợi ý». TradingView bản lưu 219, biên dịch không lỗi, script đổi tên «secPhan 1.2.1»; kiểm trên ETHUSD 45m: BÁN 1472,58 và SL 1471,01 trùng nên BÁN giãn lên, nối góc vuông; Mục tiêu mũi tên thẳng đúng giá.
 - 23:57 Người dùng: "Thôi, giờ để thử nghiệm rồi note lại sau. Cảm ơn bạn!" → Dừng sửa; người dùng tự dùng thử 1.2.1 rồi ghi chú sau. Việc mở: dòng bản quyền giữa dưới có thể đè nhãn cũ sát đáy (chưa quyết).
 - 12/12 08:13 Người dùng: "3.5.0 đã chia nhóm các cổ phiếu, bạn xem lại gồm những nhóm nào?" → 3.5.0 (dòng 98–100, biến cls) chia 5 nhóm: 0 Vàng/bạc (XAU, XAG), 1 Crypto, 2 Cổ phiếu Mỹ + Chỉ số, 3 Cổ phiếu VN (VND), 4 Ngoại tệ/CFD/khác. Đòn bẩy mặc định VN 1:1, crypto 1:10, CP Mỹ 1:20, khác 1:200. Đề xuất (chờ chốt): secPhan dùng đúng 5 nhóm này cho khung chốt theo loại mã và bảng.
+
+<a id="tong-hop-2026-12-12"></a>
+
+## Phần 4. Tổng hợp rà soát và yêu cầu mới ngày 12/12/2026
+
+### 4.1. Phạm vi và trạng thái
+
+Người dùng yêu cầu “Nghiên cứu hoàn thiện secPhan”, chọn “Rà soát toàn diện, đề xuất ưu tiên trước”, rồi làm rõ: “Rà soát để xây dựng tối ưu, phù hợp với thực tế nhất”. Sau các trao đổi, người dùng yêu cầu: “Trong repo có nhật ký, tổng hợp vào đó”.
+
+Bản đã rà soát: secPhan 1.2.1 trên main, commit `aba41c2df9a243d47f22770b3dd955b5ea355cd2` (đã đối chiếu lại GitHub trước khi tổng hợp). Đợt này là nghiên cứu và ghi nhật ký; chưa sửa Pine, chưa áp dụng cấu hình mặc định mới, chưa đổi script TradingView, chưa phát hành bản mới. Yêu cầu ghi nhật ký cho phép cập nhật tài liệu này; không được hiểu thành lệnh triển khai mọi đề xuất bên dưới.
+
+### 4.2. Những yêu cầu người dùng đã thống nhất
+
+**Tính độc lập của secPhan**
+
+- Chỉ báo phân tích kỹ thuật độc lập. Bỏ toàn bộ Margin/Ký quỹ, đòn bẩy, tooltip và tính toán chỉ phục vụ các thông tin đó; không chỉ ẩn mặc định. Không vốn, phí sàn hoặc lợi nhuận tiền.
+- Tập trung vào giá, tín hiệu BUY/SELL, SL, TP, hướng xu hướng và nguồn dữ liệu.
+
+**Phân nhóm để chọn mặc định**
+
+Người dùng: “Các phân tích tách theo nhóm để cấu hình mặc định, không phải tất cả mã đều giống nhau”; “Chia các nhóm tham khảo 3.5.0”. Giữ 5 nhóm tham khảo theo `cls` của 3.5.0:
+
+| Thứ tự hiển thị | Nhóm | `cls` cũ |
+|---|---|---:|
+| 1 | Vàng/bạc | 0 |
+| 2 | Crypto | 1 |
+| 3 | Cổ phiếu Mỹ + Chỉ số | 2 |
+| 4 | Cổ phiếu Việt Nam | 3 |
+| 5 | Ngoại tệ/CFD/khác | 4 |
+
+EUR/USD thuộc Ngoại tệ (Forex) trong nhóm 5; XAU/USD thuộc Vàng/bạc. CFD phải phân biệt thêm tài sản gốc và loại sản phẩm. Bản 3.5.0 là mốc tham khảo, không tự chuyển toàn bộ tham số/logic cũ sang lõi 1.2.1. Khung tham chiếu và ngoại lệ từng mã còn phải nghiên cứu; chưa chốt một cấu hình chung cho mọi mã.
+
+**Nguồn dữ liệu**
+
+- Người dùng yêu cầu lựa chọn nguồn chính thống và ghi nguồn trên dòng trạng thái/thông tin đối với từng mã.
+- Dòng thông tin dự kiến: `EURUSD · Forex · OANDA · 45m`; nguồn lấy từ mã/feed thực tế, không suy đoán chỉ từ đuôi USD. Những chi tiết feed không xác minh được phải ghi rõ.
+- Nếu dữ liệu nghiên cứu khác nguồn chart, báo cáo phải ghi nguồn và đối chiếu sai khác. Không ghép các loại sản phẩm hoặc nguồn khác nhau thành một chuỗi rồi coi như tương đương.
+
+**Chữ và giá hiển thị**
+
+- MUA → **BUY**; BÁN → **SELL**; Giá mục tiêu/Mục tiêu → **TP**; giữ **SL**. Dùng thống nhất cho nhãn, bảng, dấu giá và cảnh báo khi triển khai.
+- Trục giá bên phải phải hiện giá vào BUY/SELL, SL, TP và giá trị đường Supertrend xanh/đỏ dùng làm căn cứ đổi hướng. Đặt đúng mức giá, đúng độ chính xác bước giá và màu tương ứng.
+- Phân biệt giá trị đang hình thành với mức đã xác nhận. Việc “chạm” và “đóng nến qua đường” cần thể hiện đúng hai trạng thái, không đánh đồng cảnh báo chạm với xác nhận đảo chiều.
+
+**Lịch sử**
+
+- Mặc định ẩn lịch sử tín hiệu/lệnh cũ. Có lựa chọn **Hiện lịch sử**, mặc định Tắt, để hiện lại nhãn, đường dẫn và vùng của các tín hiệu/lệnh đã qua.
+- Ẩn/hiện chỉ tác động hiển thị, không thay đổi lõi tính toán hoặc trạng thái tín hiệu hiện tại.
+
+**Bảng hướng đa khung**
+
+- Chốt 5 ô: **1m · 5m · 15m · 45m · khung tham chiếu theo từng mã**. Danh sách này thay ý trước đó về tự chọn 2 khung thấp hơn và 2 khung cao hơn.
+- Mỗi khung là một ô vuông, ghi tên khung và mũi tên **↑ tăng / ↓ giảm**. Tăng dùng xanh theo màu nến tăng, giảm dùng màu nến giảm; nền ô lấp màu cùng hướng với độ mờ để chữ/mũi tên rõ.
+- Tên theo cách hiển thị TradingView: 1m, 5m, 15m, 45m; ô tham chiếu ghi khung thực tế, ví dụ 1h/3h/4h/1D, không ghi mã nội bộ 60/180/240. Đây là ví dụ định dạng, không phải đã chốt một khung tham chiếu cụ thể.
+- Đánh dấu khung chính đang xem. Hướng trong ô là hướng của khung, không chỉ là màu của cây nến mới nhất. Hiển thị đa khung không tự động bật lọc tín hiệu.
+- Chưa chốt mã màu/độ mờ, khung tham chiếu từng mã hoặc cách xử lý trường hợp tham chiếu trùng một trong bốn khung cố định.
+
+### 4.3. Phương án TP để hạn chế bỏ lỡ cơ hội — đề xuất, chưa triển khai
+
+Người dùng yêu cầu góp ý cách thuận nhất, tránh giá hơi vượt mục tiêu rồi bỏ lỡ cơ hội. Đề xuất:
+
+1. Dùng mục tiêu đã có hiệu lực trước diễn biến giá mới để xét chạm.
+2. Tách **tiếp cận vùng TP → đã chạm TP → giữ/cân nhắc chốt → TP kế tiếp**. Độ rộng vùng tiếp cận phải thử theo nhóm, bước giá và nguồn giá; chưa chốt một ATR chung.
+3. BUY: high chạm mức có hiệu lực; SELL: low chạm mức có hiệu lực. Không yêu cầu close đúng TP. Không tính râu nến diễn ra trước lúc vào hoặc sau lúc thoát.
+4. Ghi cờ đã chạm và thời điểm trước khi cập nhật TP; TP mới không xoá dấu mốc cũ. Ví dụ TP 100, high 100,05, close 99,8 vẫn ghi đã chạm 100. Nếu chỉ tới gần thì ghi tiếp cận, không ghi giả đã đạt.
+5. Chạm khi xu hướng còn khoẻ: xem xét giữ và dời ngưỡng bảo vệ; khi suy yếu: cân nhắc chốt một phần hoặc thoát theo quy tắc đã xác nhận. Chưa chốt tỷ trọng chốt, số nến xác nhận hoặc công thức dời bảo vệ mới.
+6. So các phương án bằng phần nhịp giữ được, mức trả lại, chốt non và nhịp mạnh bị bỏ, theo từng nhóm; không chỉ tối đa hoá tỷ lệ giá thoát thuận.
+
+### 4.4. Nguồn dữ liệu được đề xuất sau xác minh tài liệu
+
+Yêu cầu nguồn chính thống đã chốt; các nhà cung cấp cụ thể dưới đây là **đề xuất nghiên cứu**, chưa đăng ký, mua gói hoặc tải bộ dữ liệu ngoại thị trường mới trong đợt này.
+
+| Nhóm | Nguồn đề xuất | Điều kiện đối chiếu |
+|---|---|---|
+| Vàng/bạc | [OANDA REST v20](https://developer.oanda.com/rest-live-v20/pricing-ep/) với sản phẩm được tài khoản hỗ trợ; [CME DataMine](https://www.cmegroup.com/datamine.html) nếu nghiên cứu futures | Không thay XAUUSD bằng futures; bid/ask/mid và cách chuyển tháng phải rõ. Đối chiếu nguồn broker thực tế trước áp dụng. |
+| Crypto | [Binance Public Data chính thức](https://github.com/binance/binance-public-data) | Đúng spot/USD-M/COIN-M; xác minh CHECKSUM, phiên bản và đơn vị thời gian. Khác sàn/CFD phải kiểm riêng. |
+| Cổ phiếu Mỹ + Chỉ số | [NYSE Daily TAQ](https://beta.nyse.com/data-products/catalog/daily-taq), [Nasdaq GIDS](https://www.nasdaq.com/products/global-indexes/data/gids) và chủ sở hữu của chỉ số tương ứng | Kiểm quyền truy cập và cách tạo nến; không thay dữ liệu chỉ số cho sản phẩm thực tế giao dịch. |
+| Việt Nam | [DNSE OpenAPI OHLC](https://developers.dnse.com.vn/docs/dnse/get-ohlc-history/), [WebSocket](https://developers.dnse.com.vn/docs/guide/market-data/connect/); sàn/VSDC cho lịch, phiên và thanh toán | Dùng API được công bố, đúng STOCK/DERIVATIVE/INDEX. DNSE là nguồn broker, không mô tả là tải trực tiếp từ sở. |
+| Ngoại tệ/CFD/khác | OANDA API hoặc nguồn chính thức của broker đang dùng | Dùng EUR/USD thật, không EURUSDT thay thế. Giá OANDA không phải giá duy nhất của toàn thị trường Forex. |
+
+Volume cần diễn giải theo nguồn: [OANDA](https://developer.oanda.com/rest-live-v20/instrument-df/) định nghĩa volume là số giá được tạo trong khoảng nến, khác khối lượng khớp lệnh cổ phiếu/crypto. Vì vậy điều kiện “khối lượng khoẻ” phải kiểm riêng theo nhóm/feed. [TradingView](https://www.tradingview.com/support/solutions/43000473924-is-us-stock-market-data-free-by-default/) cũng nêu feed Mỹ mặc định Cboe có thể khác nguồn sàn chính; tiền tố ticker chưa đủ xác minh toàn bộ giá/volume.
+
+### 4.5. Các phát hiện kỹ thuật cần xử lý theo ưu tiên
+
+Các số dòng bên dưới tham chiếu Pine 1.2.1 ở commit nêu tại 4.1; không tự hiểu là đã sửa hoặc đã xảy ra trên một alert thật.
+
+| Ưu tiên | Phát hiện và bằng chứng | Hướng hoàn thiện đề xuất |
+|---|---|---|
+| P0 | Dòng 324–396 chưa có `barstate.isconfirmed`; vào alert theo đóng nến nhưng thoát `once_per_bar`. Hai `alertcondition` dòng 588–589 dùng flip thô, bỏ qua chiều lệnh và lọc khung trên. | Dùng cùng sự kiện cho bảng/nhãn/lịch sử/alert, chống trùng; phân biệt cảnh báo chạm với xác nhận đóng nến. Kiểm lại realtime và tải lại. |
+| P0 | Dòng 436 chặn TP dời thuận nhưng dòng 438 gán lại trực tiếp. Phản ví dụ: TP 110, best 111, close 101, ATR 1, cụm 102/102,2 → TP 102,1. `part` dùng TP động nên có thể từ 4/5 thành 2/5 khi TP kéo xa. | Ghi dấu mốc trước khi đổi TP; tách tiến độ mục tiêu hiện tại và mốc cao nhất đã đạt; giữ quy tắc dời có lợi. |
+| P1 | Vào ở close nhưng `best` lấy high/low cả nến vào; khi thoát, `f_close()` chạy trước cập nhật cực trị nến thoát. Giờ dùng `time` của mở nến. | Sửa thứ tự thời gian, giá và giờ xác nhận; không ghi nhận biến động ngoài khoảng thực sự theo dõi. |
+| P1 | Nhận kim loại mới yêu cầu `isCfd`; ca đầu vào XAUUSD mang metadata forex sẽ bị đưa sang hồ sơ Forex. Chưa khẳng định metadata của feed cụ thể. Chỉ số chưa có nhánh rõ. | Nhận nhóm theo tài sản gốc + sản phẩm; cho sửa tay và hiện nhóm hiệu lực. |
+| P1 | Nến LTF đầu còn lời nhưng nến xác nhận có thể đã lỗ (entry 100, nến đầu 101, nến sau 99). Lịch sử quá 5000 nến LTF trở lại thoát khung xem. | Quy định rõ thoát do suy yếu hay chỉ chốt lãi, báo độ phủ dữ liệu; không mô tả toàn bộ lịch sử đều dùng LTF. |
+| P1 | `f_agree()` vẫn ảnh hưởng “khoẻ” khi khung trên để Tắt; tham số `f_dir()` khung trên/dưới cố định 10/3 khác tham số khung xem có thể chỉnh. | Làm rõ Tắt/Hiện/Lọc và cấu hình hiệu lực, tách hiển thị hướng khỏi bộ lọc. |
+| P1 | Hai pivot cùng họ công cụ gần nhau được tính là “hai công cụ hội tụ” (106 và 106,2 → 106,1). | Gắn họ nguồn cho từng ứng viên; nếu ghi hai công cụ thì phải có ít nhất hai họ khác nhau; phân biệt TP dự phòng. |
+| P1 | Ma trận ngoại thị trường có EURUSDT thay EUR/USD, vàng 152 ngày, AAPL 38 ngày; `dung=float(g>0)` là giá thoát thuận so giá vào, không phải xác suất dự báo sau 5/10/20 nến. | Đổi tên thước đo chính xác, bổ sung dữ liệu đúng sản phẩm và kiểm định theo thời gian/mã chưa dùng chọn cấu hình. |
+| P1 | Kiểm kê 26 file m1 VN: mỗi mã 131 ngày quan sát, khoảng đầu–cuối 31/12/2025–11/12/2026, khoảng cách tối đa 90 ngày lịch. Không thấy timestamp trùng/OHLC sai quan hệ, nhưng không đủ kết luận đầy đủ. Bộ thu tick có `or True` vô hiệu lọc ngày. | Kiểm nguồn, phiên, độ phủ và dữ liệu điều chỉnh; sửa bộ thu, không coi nhãn 2026 là dữ liệu liên tục cả năm. |
+| P1 | `waitT2` bị xoá khi đảo chiều cùng nến; trạng thái phụ thuộc `showT2`; đếm ngày có nến và khung tuần/tháng không tương đương lịch thanh toán. | Tách trạng thái kỹ thuật/hiển thị/hàng chờ về. Kiểm quy chế và quyền bán thực tế, không khẳng định giờ bán từ ước lượng ngày có nến. |
+| P2 | Nhãn giãn theo biên độ 300 nến, chỉ theo dõi 6 nhãn mới nhất; bảng/bản quyền có thể cùng góc. README/hướng dẫn còn lẫn 1.0.0,3.5.0 và robot. Workflow robot chạy tay có upload `--clobber` tag cũ. | Kiểm nhiều kích thước/zoom; đồng bộ tài liệu đang hiệu lực, giữ nguyên lưu trữ; ngăn thao tác nhầm release cũ. |
+
+Về T+2: [VSDC](https://vsdc.vn/vi/sd/XAz40d2Q-9j569TvBgLQaQ) nêu chu kỳ T+2; [bài phỏng vấn 24/06/2026](https://vsdc.vn/vi/ad/197254) mô tả sáng T+2. Không suy từ một bài phỏng vấn thành giờ được bán mới; cần kiểm quy chế đang áp dụng và thời điểm CTCK cấp quyền bán. Mốc 13h trong mô tả cũ cần được xác minh lại.
+
+### 4.6. Đã kiểm tra gì và giới hạn kết luận
+
+- Đọc Pine 589 dòng, logic, nhật ký, phân nhóm 3.5.0, nghiên cứu, bộ thu và workflow.
+- Bộ chẩn đoán tại máy tái hiện 14 ca kiểm tĩnh/phản ví dụ tối giản, không phải 14 lỗi độc lập hoặc 14 kiểm thử Pine gốc.
+- So công thức Supertrend Python với [công thức công bố của TradingView](https://www.tradingview.com/support/solutions/43000634738-supertrend/) trên FPT/HPG/VCB ở 15m/45m: không thấy khác hướng/flip sau bỏ 200 nến khởi động trong 6 chuỗi mẫu. Có phản ví dụ nến biên độ cực lớn tạo khác biệt khi xét dải hiện tại/dải trước; khởi tạo ATR cũng khác. Đây là lý do cần kiểm Python so Pine gốc, không phải bằng chứng sai hàng loạt trên mẫu thực.
+- Đã kiểm độ phủ 26 file m1 VN, timestamp và quan hệ OHLC. Không tải mới rổ ngoại thị trường, chưa kiểm quyền truy cập/mua gói dữ liệu mới, chưa biên dịch hoặc đo alert realtime trong đợt này; chưa có cấu hình tối ưu mới cho 5 nhóm.
+- Hướng kiểm chứng tiếp: nguồn đúng → sự kiện/giá/thời gian đúng → so một số ít cấu hình từng nhóm → giữ lại giai đoạn/mã chưa dùng chọn → đối chiếu Pine/replay/realtime → chốt mặc định và ngoại lệ có bằng chứng.
+
+### 4.7. Logo bản quyền — yêu cầu khảo sát mới
+
+Người dùng hỏi TradingView có chèn icon làm logo bản quyền không và cung cấp ảnh `icon.png` làm mẫu. Chưa chọn kích thước, vị trí, cách dựng hoặc cho phép làm nặng phần hiển thị.
+
+Pine hỗ trợ [Unicode trong chữ/nhãn/bảng](https://www.tradingview.com/pine-script-docs/visuals/text-and-shapes/). Không có cách trực tiếp đặt tệp PNG vào ô chữ như HTML; có cách dựng dữ liệu ảnh thành các ô màu, ví dụ thư viện cộng đồng [imlib](https://www.tradingview.com/script/7MP89RMJ-imlib/). Với ảnh chân dung nhiều chi tiết, cần thử độ rõ ở kích thước nhỏ, độ méo và tải thực thi trước khi đề xuất dùng trên secPhan. Chưa chuyển ảnh, nhúng thư viện, sửa script hoặc triển khai logo trong đợt ghi nhật ký này.
