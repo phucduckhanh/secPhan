@@ -11523,3 +11523,10 @@ Người dùng yêu cầu giá khuyến nghị bên cột giá có lựa chọn,
 Trên chart đã quan sát OANDA:EURUSD15m nhận Ngoại tệ/ref3h, OANDA:XAUUSD15m nhận Vàng/bạc/ref3h, AAPL15m nhận Mỹ+Chỉ số/ref1D và đang chờ khi hướng giảm (cổ phiếu cơ sởBUY/THOÁT), HOSE:FPT1D nhận Cổ phiếuVN/ref1W và T+2 dự kiến. ChọnNASDAQ:AAPL nhưng TradingView cung cấpBATS/CboeOne ở tài khoản này; dòng Nguồn ghi đúngBATS:AAPL. GóiBasic không cho FPT khung trong ngày, tự về1D và hiện đề nghị nâng cấp; không nâng cấp hoặc bỏ qua giới hạn.
 
 Phát hiện nhãn trụcST chia hai plot tăng/giảm còn giữ giá cuối của hướng cũ (ví dụ FPT tăng62834 và giảm49879 cùng hiện). Đổi thành một plotST đổi màu, chỉ xuất giá nến cuối; BUY/SELL cũng dùng chung một plot đổi màu, SL/TP riêng. FPTbướcgiá50 khiến format.mintick ghiST49900 trong bảng trong khi trục49879; sửa định dạngST theo pricescale/số lẻ của trục, giữ mức kỹ thuật thật, không thay ngưỡng tính toán/logic. Giá vào/TP vẫn làm tròn mintick theo quy tắc đã có. Bộ kiểm26 bài; cần biên dịch lại đúng mã mới.
+
+
+### Hoàn tất kiểm giao diện và chuẩn bị phát hành
+
+Đã biên dịch bản810e2f0, quan sát FPT còn đúng một nhãnST49879 màu đỏ, khớpST49879 trong bảng; không còn nhãn tăng62834 cũ. BTC15m bật nguồn1m và giákhuyếnnghị: BUY47688.96 lúc17:52, SL/ST47638.65, TP47734.89; các mức/màu đúng bảng và trục. Sau nến1m mới SL/TP cập nhật thuận; TP gốc đạt được giữ. Bật Hiện lịch sử: đã hiện10 bản ghi và nhãn/vùng, không có lỗi chạy trong quan sát; chưa kiểm toàn bộ alert realtime. Bản quyền/tooltip đúng email/Telegram.
+
+Chuẩn hoá thêm giới hạn nhãn lịch sử theo2 nhãn vào/thoát mỗi lệnh và4 đoạn chỉ giá, khớp số lệnh lưu và giảm đối tượng dư; không đổi sự kiện/tính toán. Mã thay đổi này cần biên dịch cuối lại. Biên bản sẽ chỉ ghi những gì đã thật sự xem; các kiểm tra ngoài mẫu5 nhóm/tối ưu từng mã/alert dài hạn vẫn chưa được chứng minh. Sau kiểm xong trả lịch sử/hướng dẫn/nguồn1m/giákhuyếnnghị về tắt, giáSupertrend bật như mặc định.

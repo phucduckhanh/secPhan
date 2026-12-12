@@ -9,9 +9,9 @@
 | Phân loại5 nhóm, ca EURUSD/XAUUSD/SOL/VNINDEX | Biểu thức thực trong Pine được đánh giá với metadata mẫu |
 | RMA/Supertrend nghiên cứu | SeedSMA, dải hiện tại, warm-up/causal-prefix có bài kiểm; tham chiếu công thức công bố |
 | TP chỉ thuận, gốc cố định, chạm trước dời | Kiểm biểu thức và điều kiện/thứ tự mã; chưa thay cho replay Pine realtime |
-| Tín hiệu1m và chỉ số cùng nguồn | Đã viết bộ tính trong ngữ cảnh1m, đọc nến con đóng; cần biên dịch và đối chiếu sự kiện gốc |
+| Tín hiệu1m và chỉ số cùng nguồn | Đã biên dịch gốc, so giá mẫu BTC trên1m/5m/15m/45m; chưa đối chiếu mọi sự kiện/từng feed |
 | Cảnh báo nhiều đảo chiều trong một nến cha | Đã dùng tậpID chống lặp; cần quan sát alert realtime trong Pine |
-| Bảng hướng dẫn/trend/bản quyền mới nhất | Mã đã cập nhật; bố cục cuối cần quan sát bản biên dịch đúng hash |
+| Bảng hướng dẫn/trend/bản quyền mới nhất | Đã quan sát chart: hai trang hướng dẫn, cỡNhỏ/Vừa chung, tooltip; kiểm màu và công tắc giá; xem hash biên bản |
 | Lợi thế từng thị trường/từng cổ phiếu | Chưa xác nhận; hiện có khảo sát kỹ thuật26 cổ phiếu VN |
 
 ## Khảo sát trên dữ liệu VN đang có
@@ -37,7 +37,11 @@ Bảng kết quả: [tổng hợp](kiem-chung-1.3.0/chat-luong-130-tong-hop.csv)
 
 ## Việc cần hoàn tất trước kết luận chất lượng thực tế
 
-Biên dịch đúng mã cuối trong Pine Editor; so giá/giờ từng BUY/SELL/thoát/TP giữa chart1m và chế độ nguồn1m trên5m/15m/45m; kiểm nhiều sự kiện trong nến cha và alert không lặp. Quan sát cả hai trang hướng dẫn, dòng Xu hướng, nền ô khung chính, trục giá, tooltip bản quyền. Biên bản và hash tại `kiem-thu/chi-bao/native-1.3.0.json`.
+Đã biên dịch gốc các lượt mã trong Pine Editor độc lập, xem hai trang hướng dẫn, cỡ chữ chung và các công tắc. Giá mẫu BTC nguồn1m đã đối chiếu trên1m/5m/15m/45m. Sửa được hướng4h phụ thuộc lịch sử khởi tạo bằng cách chỉ định1000 nến, ôLTF giữ hướng khi chưa có nến con mới, nhãnST cũ và làm trònST không khớp trục ở FPT. Biên bản của đúng hash cuối tại `kiem-thu/chi-bao/native-1.3.0.json`.
+
+Đã quan sát đủ5 nhóm: BTCUSDT, OANDA:EURUSD, OANDA:XAUUSD, AAPL (TradingView trảBATS/CboeOne dù chọnNASDAQ) vàHOSE:FPT. FPT chỉ kiểm1D vì góiBasic hiện chặn khung trong ngày và tự chuyển1D; không nâng cấp. Tất cả chart đang có nhãn Indicative data, nên kiểm này là kiểm chức năng chỉ báo và nguồn hiển thị, không chứng nhận feed chính thức/realtime.
+
+Còn cần so giá/giờ **mọi** sự kiện trên nhiều giai đoạn/feed, kiểm alert realtime không lặp, hiệu năng góiBasic và layout trên các kích thước màn hình. Chưa tạo alert hoặc lưu đè script khác của người dùng.
 
 Tiếp đó cần nguồn chính thống đủ5 nhóm và đủ chu kỳ thị trường, tách sản phẩm/phiên, đo độ trễ/nhiễu/biên thuận-nghịch/phần nhịp giữ được ngoài mẫu; khi đánh giá khả năng tạo lợi nhuận thực tế còn phải có giả định phí/trượt giá/quyền giao dịch riêng, không trộn vào chỉ báo thuần này hoặc hứa tối đa lợi nhuận.
 

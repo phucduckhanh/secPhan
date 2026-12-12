@@ -253,9 +253,9 @@ f_clearTrade() =>
             oldLines.push(ln)
         else
             ln.delete()
-    while oldLabels.size() > keepN * 3
+    while oldLabels.size() > keepN * 2
         oldLabels.shift().delete()
-    while oldLines.size() > keepN * 6
+    while oldLines.size() > keepN * 4
         oldLines.shift().delete()
 
 // Dời nhãn khi 20 nến tiếp theo chạm; đường chỉ vẫn giữ đúng giá.

@@ -2,6 +2,7 @@
 
 ## 1.3.0 — 12/12/2026
 
+- Giá khuyến nghị ở trục phải mặc định tắt; Supertrend mặc định bật riêng, chỉ hiện giá hiện tại, định dạng khớp bảng/trục. Màu chức năng tách biệt; hai bảng dùng chung cỡ chữ và độ rộng tự động/chọn%.
 - Theo lựa chọn mới: công tắc nguồn1m cho cả BUY/SELL/thoát/đảo chiều và chỉ số cùng nguồn; mặc định tắt. Bảng hướng dẫn hai trang mặc định tắt. Dòng Xu hướng có nhãn trái, năm ô thời gian bên phải; khung đang xem có nền riêng.
 
 - Năm nhóm tham khảo3.5.0; năm ô1m/5m/15m/45m/tham chiếu, nguồn theo mã, BUY/SELL/SL/TP và ST trên trục phải. Ẩn lịch sử mặc định; bỏ ký quỹ.
