@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.4.0 — 13/12/2026
+
+- Nền bảng thông tin mặc định trong90%, có thanh chỉnh. Tooltip trái giải thích ý nghĩa/công thức, tooltip phải đối chiếu số liệu/tiêu chí/kịch bản có điều kiện; chọn Gọn hoặc Đầy đủ tiêu chí.
+- Hướng dẫn4 trang cụ thể hơn; hai bảng có rộng/cao dòng/cỡ chữ, mặc định dùng chung hoặc chỉnh riêng hướng dẫn.
+- HT/KC mặc định tắt; chọn Ngắn/Trung/Dài, vùng rất nhạt từ pivot đã xác nhận và ghi rõ khung tính. Không đổi điều kiện BUY/SELL/SL/TP.
+- Tiêu chí hiển thị dùng giá/ATR/EMA/động lượng cùng nguồn nến đóng, kể cả1m; sửa tiếp cậnTP dùng ATR nguồn. Nghiên cứu ưu tiên dữ liệuTV sẵn có, theo ngành/nhóm/mã/khung; VN để cuối.
+- Danh mục 31 cổ phiếu TV, chia 15 nhóm nghiên cứu; quan sátAVG30 và đúng nguồnCboe One trên giao diệnTV, kèmCSV/JSON/watchlist tham chiếu. Chưa xếp lợi nhuận hoặc chọn tham số riêng trước kiểm chứng trên TV.
+
 ## 1.3.1 — 13/12/2026 [hiển thị]
 
 - Nhãn khuyến nghị cách5 nến, cùng cột; giãn dọc và nối góc vuông khi cần, đầu mũi tên vẫn đúng giá.
