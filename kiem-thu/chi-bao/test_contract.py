@@ -165,7 +165,8 @@ class Contract(unittest.TestCase):
         for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
             self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
         self.assertIn('personalOn = input.bool(true',PINE)
-        self.assertEqual(PINE.count('ta.supertrend(stF, stN)'),1)
+        self.assertEqual(PINE.count('ta.supertrend('),1)
+        self.assertIn('simple int profile = f_profile(timeframe.period)',PINE)
         self.assertEqual(PINE.count('= f_st()'),3)
         self.assertIn('f_profile(timeframe.period)',PINE)
     def test_minute_mode_is_opt_in(self):

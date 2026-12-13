@@ -18,3 +18,5 @@ TV từng báo ngắt phiên do tài khoản đang hoạt động trong Chrome. 
 ## Giới hạn phải giữ
 
 Không có xác nhận tối đa lợi nhuận. Phép thử ST dùng mở nến sau, thoát ST; khác sản phẩm vào close và TP động/thoát1m tuỳ chọn. Các đoạn đã xem, ngưỡng sàng xây sau khi xem; cần đoạn mới và mẫu lớn hơn. DD chỉ chuỗi lệnh đóng; Noise3 không bao trùm mọi tín hiệu nhiễu. RSI/WT/EMA/TP chưa được hiệu chỉnh riêng từ lưới này. Chưa đầy đủ parity Pine/Python, alert realtime và rollback. VN nghiên cứu sau cùng, không tải intraday mới. Không Publish hoặc ghi đè script cloud.
+
+Ghi nhận native trung gian88e7879 (13/12 khoảng21:47–21:50 VN): compile/vẽ BTC45m và ETH45m, hồ sơ ETH ON ST1486,80; OFF ST1470,97 theo cùng Close nguồn1483,25; tooltip ATR14=7,97. Bảng đầy đủ, hướng dẫn Tổng quan/Công thức và HT/KC45m/4h đã hiện. Sau thay input TV báo quá thời gian tính Basic; không đánh dấu đạt bản trung gian. Bản sửa giảm tính ST thừa và thoát tìm TP sớm cần kiểm mới.

@@ -14,6 +14,10 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- Bổ sung lúc kiểm 1.4.0: xếp công tắc theo mức quan trọng, cấu hình khuyến nghị/mặc định trước, các lựa chọn sau theo mức ưu tiên; hình thức để sau. Phần chức năng ưu tiên tín hiệu/Cá nhân hoá → lọc → thoát → thông số → hiển thị; không tự xếp mọi lựa chọn LTF thành thứ hạng lợi nhuận khi chưa có số liệu. Riêng bảng người dùng yêu cầu ngay: tên mã căn phải, secPhan version bôi đậm, chữ nhãn cột trái nổi hơn.
+- Kiểm native mã88e7879: biên dịch/vẽ được BTC45m và ETH45m, ETH bật14/2/off10/3 đổi ST đúng; tooltip trái/phải, bảng đầy đủ, hướng dẫn Tổng quan/Công thức, HT/KC ngắn/trung có kết quả. Sau đổi nhiều input, TV báo Script takes too long to calculate trên ETH45m/gói Basic. Chưa đánh dấu đạt; đang giảm tính ST thừa và thoát vòng tìm TP khi đã có đáp án, giữ nguyên quy tắc chọn mức. Đã ẩn bản thử và hiện lại1.3.1 trong lúc sửa.
+
+
 - Yêu cầu bổ sung nguyên văn: “Có lựa chọn và để mặc định tối ưu nhất, ghi lưu ý vào để sau này triển khai phát triển tiếp, trên cơ sở thử các dữ liệu đánh giá và lưu lại kết quả, tiết kiệm thời gian sau này.” Đã triển khai lựa chọn Cá nhân hoá, lưu đủ kết quả thắng/thua, công thức và phạm vi; chỉ gọi mặc định khảo sát tốt nhất trong các bộ qua tiêu chí đã xem, không gọi tối ưu tương lai. Thêm chặn hồ sơ trên chart tổng hợp (Heikin Ashi/Renko); chỉ biểu đồ chuẩn như dữ liệu khảo sát. Công cụ báo cáo kiểm tái tạo bằng `--check`, build chạy kiểm này để tránh JSON/CSV/bảng kết quả lệch nhau. Điểm tiếp nối chuẩn là `docs/TIEP-NOI.md`; các ý Exness và yêu cầu chỉ lưu VN bên dưới đã bị thay bằng TV-only/VN sau cùng.
 
 

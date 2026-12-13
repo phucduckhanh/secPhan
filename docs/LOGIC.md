@@ -92,3 +92,9 @@ Nền bảng thông tin trong 90% mặc định, có lựa chọn 0–100%. Tool
 Vùng hỗ trợ/kháng cự mặc định tắt, chỉ hiển thị. Ngắn hạn dùng khung chart; trung hạn dùng tham chiếu lớn hơn; dài hạn thêm bậc ngày/tuần/tháng. Pivot 5/5 chỉ được đưa vào sau xác nhận, giữ tối đa 40 mức và chọn hỗ trợ gần nhất dưới giá/kháng cự gần nhất trên giá. Dải màu xanh dương/vàng cam rất mờ, độ rộng dựa 0,2 ATR và giới hạn theo khoảng cách hai mức. Khung trên chỉ đọc nến trước đã đóng. Vùng bắt đầu ở thời điểm xác nhận, không vẽ lùi về thời điểm pivot để gợi cảm giác đã biết trước. Tắt vùng không yêu cầu thêm dữ liệu khung trên cho vùng.
 
 Pine không ép được nến cuối ở giữa màn hình hoặc cho nhãn/MA vượt table trong cùng script; cần bố cục chart và độ trong bảng. [Tài liệu TradingView](https://www.tradingview.com/pine-script-docs/visuals/tables/) là căn cứ phạm vi hiển thị; [loại biểu đồ](https://www.tradingview.com/pine-script-docs/concepts/chart-information/) là căn cứ giới hạn hồ sơ trên biểu đồ chuẩn.
+
+## 9. Ưu tiên cài đặt và hiệu năng
+
+Thứ tự cài đặt: Tín hiệu và cấu hình → Thoát và mục tiêu → Tham số cơ sở → Hiển thị. Cá nhân hoá đứng đầu, các lựa chọn tác động tín hiệu ở trước; hướng dẫn ở cuối công tắc hiện/ẩn. Các lựa chọn chưa có kết quả so sánh không được coi thứ tự hiển thị là thứ hạng lợi nhuận. Mặc định khảo sát chỉ có nghĩa tốt hơn mốc trong phạm vi tiêu chí/tập đã xem.
+
+Tiêu đề bảng chia hai vùng: secPhan version đậm bên trái, tên mã/khung căn phải; nhãn cột trái đậm và màu chữ chính. Mỗi ngữ cảnh chỉ tính một Supertrend theo hồ sơ đủ điều kiện. Tìm TP theo thứ tự giá có thể dừng ngay khi có cặp hội tụ đầu tiên; cặp cách nhau quá0,5ATR thì bỏ phần sau vì giá đã sắp tăng/giảm. Không đổi tiêu chí hội tụ hoặc TP chỉ dời thuận.

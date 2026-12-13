@@ -11,6 +11,12 @@
 - Có danh mục **31 cổ phiếu / 15 nhóm**, nguồn thực BATS/Cboe One khi TV chuyển feed. Đã đo AVG30 và đặc thù 60 phiên: giá×KL, CV KL, ATR%, gap/ATR. Chưa xếp hạng lợi nhuận. Không áp tham số COST sang cả ngành.
 - Chưa có biên bản native **1.4.0** khớp mã cuối. TV từng báo ngắt phiên vì tài khoản đang dùng Chrome; không bấm Connect để giành phiên. Có thể thử biên dịch trên dữ liệu sẵn. Chỉ phát hành khi kiểm thực và hash cuối khớp; không tạo biên bản đạt thay thế.
 
+## Bổ sung mới nhất khi kiểm native
+
+Cài đặt theo ảnh hưởng: Tín hiệu/Cá nhân hoá → lọc → thoát/mục tiêu → tham số → hiển thị, khuyến nghị làm mặc định và đứng đầu; không biến thứ tự các lựa chọn chưa đo thành thứ hạng hiệu quả. Tên mã ở tiêu đề bảng căn phải, secPhan version đậm, nhãn cột trái đậm rõ. Hình thức khác để sau.
+
+Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng; sau đổi input gặp giới hạn thời gian Basic. Đang giảm từ3 ST xuống1 ST/ngữ cảnh và dừng tìm TP ngay khi có đáp án. Bản1.4 đã ẩn,1.3.1 hiện lại; phải kiểm bản sửa này, không dùng quan sát trước lỗi để đánh dấu đạt.
+
 ## Các yêu cầu phải giữ
 
 - Mục tiêu: đo rồi điều chỉnh từng chỉ số theo loại thị trường → ngành/nhóm → từng mã → nguồn/khung/phiên, cân bằng độ trễ, đảo sai, nhịp bỏ lỡ và phần biến động giữ được. RSI/WT/EMA/TP chưa được tối ưu bởi lưới ST. Tiêu chí bốn hồ sơ là sàng lọc cả ba đoạn đã xem; chưa đủ ngưỡng mạnh 30 lệnh mỗi đoạn gần nhất. Không gọi là ngoài mẫu chưa xem.
