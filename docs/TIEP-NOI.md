@@ -1,6 +1,8 @@
 # Tiếp nối secPhan — 13/12/2026
 
-Đọc phần này trước, tiếp đến đầu [NHAT-KY.md](NHAT-KY.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Người dùng đã cho phép chủ động hoàn thiện, build và ghi đầy đủ để tiếp tục sau gián đoạn. Không hỏi lại các lựa chọn đã chốt.
+**Chỉ dẫn mới nhất sau phát hành: kế hoạch nghiên cứu tiếp theo CHƯA BẮT ĐẦU.** Người dùng yêu cầu ghi vào GitHub để làm lần sau, “hiện chưa làm”. Lần cập nhật tài liệu này không chạy nghiên cứu TV, không thu/đo dữ liệu mới, không đổi tham số hoặc phát hành. Khi người dùng yêu cầu tiếp tục nghiên cứu, triển khai [kế hoạch đã ghi](KE-HOACH-NGHIEN-CUU-TV-TIEP.md). Chỉ dẫn này ưu tiên hơn các đoạn cho phép chủ động nghiên cứu/build trước đây.
+
+Đọc tiếp đầu [NHAT-KY.md](NHAT-KY.md), [hướng dẫn sử dụng](HUONG-DAN.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Giữ các lựa chọn đã chốt, không yêu cầu người dùng nhắc lại.
 
 ## Trạng thái thực tế
 
@@ -33,7 +35,7 @@ Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng
 
 ## Cách phát triển tiếp
 
-Bước 1–3 đã hoàn tất cho 1.4.0, giữ làm quy trình cho bản sau. Công việc nghiên cứu tiếp là bước 4–5; không cần lặp thu toàn bộ số liệu đã lưu.
+Bước 1–3 đã hoàn tất cho 1.4.0, giữ làm quy trình cho bản sau. Bước 4–5 thuộc kế hoạch **chưa triển khai**, chỉ làm khi người dùng yêu cầu tiếp tục; không cần lặp thu toàn bộ số liệu đã lưu.
 
 1. `python3 scripts/build.py --output out` chạy kiểm mã và tính nhất quán số liệu; cần numpy,pandas. Không phải trình biên dịch Pine.
 2. Biên dịch đúng mã cuối trên TV, kiểm bốn hồ sơ bật/tắt/ngoài phạm vi, nguồn1m, bảng/tooltip/4 trang/size và HT/KC ba hạn. Ghi receipt `kiem-thu/chi-bao/native-1.4.0.json` theo điều thực thấy, SHA256 phải khớp Pine.
