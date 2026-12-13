@@ -1,0 +1,30 @@
+{
+  "version": "1.4.0",
+  "status": "passed",
+  "verified_at_vn": "2026-12-13T22:12:07+07:00",
+  "release_url": "https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0",
+  "published_at_vn": "2026-12-13T22:11:03+07:00",
+  "release_commit": "aeac99c02bb97d9d057b2224b734b02c84460663",
+  "production_source_commit": "d07e5cd7442bf81d6dde51c774b00d0abefe39ab",
+  "pine_sha256": "c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735",
+  "release_workflow_run": 49126025420,
+  "build_workflow_run": 49126025428,
+  "both_workflows": "success",
+  "outer_sha256": {
+    "secPhan-1.4.0-TradingView.zip": "1bb7c078ede39d07c0efa6b546a87808d4f26bfe91fa5e98f389b85ad92ba7b5",
+    "secPhan-1.4.0-TradingView.txt": "c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735",
+    "secPhan-1.4.0-manifest.json": "47d47925fc30d7ee99124429a97095469780dd32cdefe9ab6df51723bc2c05ca"
+  },
+  "sha256sums_file_sha256": "1409d474568ece2e6e9716946c102f1fe2c8797fc594568f41732f685bf21c38",
+  "inner_manifest_files_verified": 37,
+  "unlisted_archive_members": 0,
+  "native_pine_hash_matches": true,
+  "release_working_tree_dirty": false,
+  "data_rows": {
+    "st_model_phase": 1377,
+    "early_model": 180,
+    "exploratory_profiles": 4
+  },
+  "delivered_directory": "/Users/phucduckhanh/Library/CloudStorage/OneDrive-Personal/ChatGPT/2026-12-12/ngh/outputs",
+  "research_status": "Exploratory, no untouched OOS optimal-profit certification"
+}
