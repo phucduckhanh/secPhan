@@ -17,3 +17,14 @@ Dòng Giờ sàn và Lịch phiên theo nguồn/sản phẩm, gồm múi giờ v
 Để nến cuối gần giữa vùng vẽ và chừa chỗ cho bảng: Chart Settings→Canvas→Margins→Right. Bố cục đang dùng (1280×720, mở watchlist) đã đặt200bars, lưu layout và kiểm lại sau tải trang. Khoảng này doTradingView quản lý theo số nến, không phải tham sốPine; khi zoom hoặc đổi kích thước vùng chart cần canh lại. Giữ nhãn khuyến nghị cách5 nến; chọn vị trí bảng còn trống.
 
 Build từ repo: cài numpy,pandas rồi chạy `python3 scripts/build.py --output out`. Gói ZIP chứa mã Pine, hướng dẫn, logic và manifest SHA256. Biên dịch Pine gốc chỉ thực hiện trong Pine Editor; build Python không tạo mã nhị phân TradingView/MT5.
+# Bổ sung1.4.0: cấu hình theo khảo sátTV
+
+**Cá nhân hoá (khảo sát TV)** mặc định bật. Hồ sơ hiện có: OANDA:XAUUSD45m ST14/2; OANDA:XAGUSD45m ST7/3; BINANCE:ETHUSDT45m ST14/2; BATS:COST1D ST14/2. Chỉ đúng nhà cung cấp/mã/khung/phiênregular/chiều đã đo, không bật lọc tham chiếu hoặc thoátLTF riêng. Nguồn1m dùng đúng1m, không mang bộ45m sang1m. Tắt Cá nhân hoá dùng Supertrend:ATR/hệ số nhập tay; ngoài phạm vi hồ sơ cũng dùng tham số cơ sở/tay.
+
+Đây là hiệu chỉnh khảo sát từ dữ liệuTV đã xem, chưa chứng nhận tối ưu ngoài mẫu. Lịch sử tính lại với hồ sơ mới là tái mô phỏng; alert cũ giữ cấu hình lúc tạo nên cần tạo lại khi cập nhật/đổi lựa chọn. RSI/WT/EMA/TP vẫn giữ thông số tham khảo, chưa được xác nhận đã tối ưu từ phép thửST. Xem [kết quả, cỡ mẫu và tiêu chí](KET-QUA-TV.md), [hồ sơ máy đọc](../cau-hinh/ho-so-tham-so-tv.json).
+
+Bảng thông tin mặc định nền trong90%; cột trái có ý nghĩa/công thức, cột phải có kết quả và tiêu chí/kịch bản có điều kiện khi rê chuột. Chọn Gọn/Đầy đủ tiêu chí. Hướng dẫn4 trang mặc định tắt; hai bảng chọn rộng/cao dòng/cỡ chữ dùng chung hoặc chỉnh riêng hướng dẫn. Vùng hỗ trợ/kháng cự mặc định tắt, chọn Ngắn/Trung/Dài; vùng pivot đã xác nhận, khung tính hiện trên nhãn, không tự đổi điều kiện vào/thoát.
+
+Chỉ dùng nến/giá/KL trênTV, ghi nguồn thực theo từng mã; volume có thể là tick hoặc thiếu theo nguồn. Bố cục nến cuối căn giữa lưu trongChart Settings/Canvas/Right margin, không doPine điều khiển. Giá trị200bars đã căn giữa ở mức zoom/kích thước được kiểm trước, cần canh lại khi đổi bố cục.
+
+---

@@ -1,9 +1,20 @@
-# Kiểm chứng secPhan1.4.0 — đang hoàn thiện
+# Kiểm chứng secPhan 1.4.0 — đang hoàn thiện
 
-Phạm vi: nền bảng trong, tooltip ý nghĩa/công thức và số liệu/tiêu chí/kịch bản;4 trang hướng dẫn; kích thước/chữ dùng chung hoặc riêng; vùng HT/KC chọn hạn, mặc định tắt. Kịch bản không phải xác suất hoặc cam kết lợi nhuận. Chưa có biên bản native hợp lệ cho mã mới; chỉ phát hành khi kiểm Pine gốc và hash khớp.
+Bản này có thay đổi ST theo hồ sơ khảo sát TV và giao diện. Chưa có biên bản native hợp lệ cho mã sản phẩm cuối; **chưa phát hành chính thức**. Build Python không thay biên dịch Pine.
 
-Điểm phải kiểm: nguồn1m của số liệu mới, bảng đầy đủ và kích thước riêng, tooltip từng cột, vùng pivot xác nhận ở cả3 hạn/tắt không phát sinh yêu cầu thêm, bố cục nến giữa. Lõi vào/thoát/TP giữ chuẩn1.3.1; chưa dùng nghiên cứu mới để tự gán tham số tối ưu.
+## Bằng chứng đã có
 
-Nghiên cứu đang chuyển sangTV trực tiếp. Việt Nam để cuối theo yêu cầu. Không dùng kết quảVN để chọn mặc định cho các nhóm khác. Công cụ [tradingview_research.pine](../nghien-cuu/tradingview_research.pine) chỉ khảo sát số liệu chart, không gửi lệnh.
+- Công cụ lưới ST đã biên dịch/chạy trực tiếp trên TV tại mã `7bcd116`: 51 nguồn/mã/khung × 9 bộ × 3 đoạn, tổng1.377 dòng. Công cụ vào sớm đã chạy 20 ngữ cảnh ×9 ý tưởng sau sửa tên tham số dành riêng `text` thành `cellText`. Bằng chứng gốc ở [thư mục kiểm chứng](kiem-chung-1.4.0/), số liệu và công thức ở [KET-QUA-TV.md](KET-QUA-TV.md).
+- Bốn hồ sơ khảo sát qua sàng ba đoạn đã xem, mặc định bật qua Cá nhân hoá; off/ngoài phạm vi về cơ sở. Chưa hồ sơ nào đạt ngưỡng mạnh 30 lệnh mỗi đoạn gần nhất. Đây là bằng chứng hiệu chỉnh ST, chưa chứng minh tối ưu toàn bộ secPhan. Không áp sang nhà cung cấp/ngành/khung khác.
+- Danh mục 31 cổ phiếu/15 nhóm có nguồn/thời gian và thanh khoản; đo thêm đặc thù 60 phiên theo nguồn BATS. TV hiển thị Indicative data; không chứng nhận dữ liệu toàn thị trường đủ quyền hoặc realtime.
+- Kiểm mã gồm TP chỉ dời thuận và giữ dấu chạm, điều kiện nguồn1m, thứ tự đa khung, hồ sơ đúng nguồn/khung/phiên/chiều/loại biểu đồ, loại dữ liệu hỏng, chọn ứng viên không đọc đoạn sau và tiêu chí thử nghiệm minh bạch. Kết quả chạy cuối phải lấy từ build log; không suy từ số bài kiểm.
 
-Danh mục TV: 31 mã, 15 nhóm, quan sátAVG30 trênTV có ghi nguồnthực Cboe One/thời gian. Kiểm dữ liệu ngăn thiếu/nhầm mã, giá trịkhônghợp lệ hoặc tự biến danh mục khảo sát thành kết luận hiệu quả. Các trườngổn định,profit_rank,tham sốriêng vẫn chờ kiểm. Chưa biên dịch công cụ nghiên cứu hoặc xác nhận tham số tối ưu theo từng mã.
+## Cần kiểm trên mã sản phẩm cuối
+
+Pine compile/runtime, giá trị ST thực tế khi Cá nhân hoá bật/tắt và sai nguồn/khung; nguồn1m không dùng bộ45m. Tooltip cột trái/phải, bảng đầy đủ,4 trang hướng dẫn, size chung/riêng. Nguồn số liệu mới phải cùng nến tín hiệu đã đóng; khoảng TP dùng ATR nguồn. HT/KC tắt/ngắn/trung/dài, nhãn đúng khung, vùng bắt đầu ở thời điểm xác nhận; không đổi tín hiệu. Bố cục/nến giữa, không để lại chỉ báo nghiên cứu; bảo toàn lựa chọn trực tiếp của người dùng.
+
+TV từng báo ngắt phiên do tài khoản đang hoạt động trong Chrome. Không bấm Connect để ngắt phiên đó; thử editor trên dữ liệu có sẵn nếu được. `build.py --require-native` chặn phát hành khi chưa có biên bản đạt và SHA256 đúng mã cuối.
+
+## Giới hạn phải giữ
+
+Không có xác nhận tối đa lợi nhuận. Phép thử ST dùng mở nến sau, thoát ST; khác sản phẩm vào close và TP động/thoát1m tuỳ chọn. Các đoạn đã xem, ngưỡng sàng xây sau khi xem; cần đoạn mới và mẫu lớn hơn. DD chỉ chuỗi lệnh đóng; Noise3 không bao trùm mọi tín hiệu nhiễu. RSI/WT/EMA/TP chưa được hiệu chỉnh riêng từ lưới này. Chưa đầy đủ parity Pine/Python, alert realtime và rollback. VN nghiên cứu sau cùng, không tải intraday mới. Không Publish hoặc ghi đè script cloud.

@@ -131,8 +131,8 @@ if barstate.isfirst
     results.merge_cells(0, 0, 5, 0)
     results.merge_cells(0, 11, 5, 11)
     results.merge_cells(0, 12, 5, 12)
-f_cell(int col, int row, string text, color ink) =>
-    results.cell(col, row, text, text_color = ink, text_size = size.small, text_halign = text.align_left)
+f_cell(int col, int row, string cellText, color ink) =>
+    results.cell(col, row, cellText, text_color = ink, text_size = size.small, text_halign = text.align_left)
 if barstate.islast
     string capture = "SEC_PHAN_TV_RESEARCH\nSRC=" + syminfo.prefix + ":" + syminfo.ticker + ";TF=" + timeframe.period + ";BENCH=" + parentTf + ";BARS=" + str.tostring(last_bar_index - first + 1) + ";TEST_START=" + str.format_time(testStart, "yyyy-MM-dd HH:mm", "Etc/UTC") + ";LAST_CLOSED=" + str.format_time(lastClosed, "yyyy-MM-dd HH:mm", "Etc/UTC") + "\nMODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS\n"
     for j = 0 to 8

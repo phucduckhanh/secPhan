@@ -142,11 +142,32 @@ class Contract(unittest.TestCase):
         self.assertIn('showGuide = input.bool(false',PINE)
         self.assertIn('if showGuide and guidePage',PINE)
         self.assertIn('Nhóm mã và tham số',PINE)
-        self.assertIn('Không tự nhớ riêng theo từng mã',PINE)
-        self.assertIn('Supertrend 10/3: hướng + SL',PINE)
+        self.assertIn('Đổi mã/khung: tự đối chiếu hồ sơ',PINE)
+        self.assertIn('Supertrend: hướng + SL',PINE)
         self.assertIn('guide.clear(0, 0, 0, 11)',PINE)
         self.assertGreater(PINE.index('showGuide ='),PINE.index('showCredit ='))
         self.assertIn('position.middle_right : position.middle_left',PINE)
+
+    def test_profiles_match_provider_timeframe_side_and_choices(self):
+        block=PINE.split('f_profile(string tf) =>')[1].split('f_st() =>')[0]
+        formulas={name:re.search(r'bool '+name+r' = (.+)',block).group(1) for name in ['eligibleSide','contextOK','fastProfile','silverProfile']}
+        output=block.strip().splitlines()[-1].strip()
+        def profile(prefix,ticker,tf,stock=False,**changes):
+            env=dict(syminfo=SimpleNamespace(prefix=prefix,ticker=ticker,session='regular'),tf=tf,
+                     chart=SimpleNamespace(is_standard=True),
+                     isStock=stock,side='Chỉ BUY' if stock else 'Cả hai',personalOn=True,
+                     filterRef=False,ltfIn='Tắt — theo khung xem')
+            env.update(changes)
+            for name,formula in formulas.items():env[name]=expr(formula,**env)
+            return expr(output,**env)
+        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,0)]:
+            self.assertEqual(profile(prefix,ticker,tf,stock),want)
+        for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
+            self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
+        self.assertIn('personalOn = input.bool(true',PINE)
+        self.assertEqual(PINE.count('ta.supertrend(stF, stN)'),1)
+        self.assertEqual(PINE.count('= f_st()'),3)
+        self.assertIn('f_profile(timeframe.period)',PINE)
     def test_minute_mode_is_opt_in(self):
         self.assertIn('useMinute = input.bool(false',PINE)
         self.assertIn('minuteMode = useMinute and chartSec > 60',PINE)

@@ -23,6 +23,7 @@ def main():
         if needle not in (ROOT/file).read_text(): raise SystemExit('Version mismatch: '+file)
     subprocess.run([sys.executable,'-m','unittest','discover','-s','kiem-thu/chi-bao','-v'],cwd=ROOT,check=True)
     subprocess.run([sys.executable,'scripts/stock_catalog.py','--check'],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,'scripts/analyze_tv_profiles.py','--check'],cwd=ROOT,check=True)
     receipt=ROOT/('kiem-thu/chi-bao/native-'+version+'.json')
     native=json.loads(receipt.read_text()) if receipt.exists() else {'status':'pending'}
     native_matches=native.get('status')=='passed' and native.get('pine_sha256')==sha(source)
@@ -30,10 +31,10 @@ def main():
     out=args.output.resolve(); out.mkdir(parents=True,exist_ok=True)
     stem='secPhan-'+version
     files=[(source,stem+'-TradingView.txt'),(source,'tradingview/secPhan.pine'),(ROOT/'README.md','README.md')]
-    for name in dict.fromkeys(['LOGIC.md','HUONG-DAN.md','NGUON-DU-LIEU.md','PHIEN-GIAO-DICH.md','NGHIEN-CUU-TV.md','DANH-MUC-TV.md','CHAT-LUONG-'+version+'.md','CHAT-LUONG-1.3.0.md','NHAT-KY.md','LICH-SU.md','luu-tru/LOGIC-v1.2.1.md']):
+    for name in dict.fromkeys(['LOGIC.md','HUONG-DAN.md','NGUON-DU-LIEU.md','PHIEN-GIAO-DICH.md','NGHIEN-CUU-TV.md','KET-QUA-TV.md','DANH-MUC-TV.md','TIEP-NOI.md','CHAT-LUONG-'+version+'.md','CHAT-LUONG-1.3.0.md','NHAT-KY.md','LICH-SU.md','luu-tru/LOGIC-v1.2.1.md']):
         files.append((ROOT/'docs'/name,'docs/'+name))
     files.append((ROOT/'tradingview/secPhan-watchlist.txt','tradingview/secPhan-watchlist.txt'))
-    for name in ['cau-hinh/danh-muc-co-phieu.json','tradingview/secPhan-co-phieu-TV.txt','scripts/stock_catalog.py']:
+    for name in ['cau-hinh/danh-muc-co-phieu.json','cau-hinh/ho-so-tham-so-tv.json','tradingview/secPhan-co-phieu-TV.txt','scripts/stock_catalog.py','scripts/analyze_tv_profiles.py']:
         files.append((ROOT/name,name))
     files.append((ROOT/'nghien-cuu/tradingview_research.pine','nghien-cuu/tradingview_research.pine'))
     files.append((ROOT/'nghien-cuu/tradingview_profiles.pine','nghien-cuu/tradingview_profiles.pine'))

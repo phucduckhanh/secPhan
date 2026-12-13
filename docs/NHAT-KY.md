@@ -1,6 +1,6 @@
 # secPhan – nhật ký trao đổi, phản biện và thống nhất
 
-File này gom **mọi ghi chú và mọi cuộc trò chuyện** về secPhan vào một chỗ, để cài lại máy hay mất lịch sử trò chuyện vẫn lục lại được. Giờ ghi theo giờ Việt Nam. Cập nhật lần cuối: 12/12/2026 (giờ Việt Nam). Từ nay mỗi lần trao đổi mới đều ghi thêm vào file này.
+File này gom **mọi ghi chú và mọi cuộc trò chuyện** về secPhan vào một chỗ, để cài lại máy hay mất lịch sử trò chuyện vẫn lục lại được. Giờ ghi theo giờ Việt Nam. Cập nhật lần cuối: 13/12/2026 (giờ Việt Nam). Từ nay mỗi lần trao đổi mới đều ghi thêm vào file này.
 
 Cách đọc:
 - **Phần 1:** tóm tắt những gì đã thống nhất, đọc trước khi làm tiếp.
@@ -14,6 +14,10 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- Yêu cầu bổ sung nguyên văn: “Có lựa chọn và để mặc định tối ưu nhất, ghi lưu ý vào để sau này triển khai phát triển tiếp, trên cơ sở thử các dữ liệu đánh giá và lưu lại kết quả, tiết kiệm thời gian sau này.” Đã triển khai lựa chọn Cá nhân hoá, lưu đủ kết quả thắng/thua, công thức và phạm vi; chỉ gọi mặc định khảo sát tốt nhất trong các bộ qua tiêu chí đã xem, không gọi tối ưu tương lai. Thêm chặn hồ sơ trên chart tổng hợp (Heikin Ashi/Renko); chỉ biểu đồ chuẩn như dữ liệu khảo sát. Công cụ báo cáo kiểm tái tạo bằng `--check`, build chạy kiểm này để tránh JSON/CSV/bảng kết quả lệch nhau. Điểm tiếp nối chuẩn là `docs/TIEP-NOI.md`; các ý Exness và yêu cầu chỉ lưu VN bên dưới đã bị thay bằng TV-only/VN sau cùng.
+
+
+- Người dùng bổ sung: có lựa chọn cấu hình, mặc định tốt nhất theo dữ liệu đã đánh giá; lưu kết quả/công thức/giới hạn để phát triển tiếp, tiết kiệm công kiểm lại. Triển khai **Cá nhân hoá (khảo sát TV), mặc định bật**, tắt dùng tham số tay/cơ sở. Phân biệt cấu hình khảo sát với đã kiểm chứng mạnh: ngưỡng30 lệnh mỗi đoạn chưa đạt, không được gọi tối ưu ngoài mẫu. Bộ khảo sát mặc định chỉ áp đúngnguồn/mã/khung đã đo, qua cả ba đoạn và tiêu chí giảm sụt giảm/nhiễu; phạm vi khác dùng cơ sở, ghi rõ. Lịch sử tính lại bằng cấu hình cố định mới là tái mô phỏng, không là bằng chứng ngoài mẫu.
 - **Chốt cuối cùng, thay các ýExness/sàn ở dưới:** chỉ tập trung TradingView, không liên quanExness. Chỉ lấy dữ liệuTV; ghi nhà cung cấp thực theo từng mã, nến/giá/KL cùng nguồn và phiên, tín hiệu xác nhận theo nến đóng. Dừng hướng hồ sơ tài khoản và đối chiếu sàn. Danh mục hiện tại là danh mụcTV, phân ngành/nhóm để nghiên cứu, không phải danh mụcExness.
 - **Tôn chỉ người dùng nhấn mạnh nhiều lần:** phải thống kê và điều chỉnh từng chỉ số/tham số theo tính chất loại thị trường → ngành/nhóm → từng cổ phiếu, nguồn/khung/phiên, để khuyến nghị bám sát, hiệu quả, giảm nhiễu và bỏ lỡ. Đây là công việc chính trước khi gọi tham số riêng tối ưu; kiểm giao diện và40 bài kiểm mã không thay cho bằng chứng chiến lược.
 - Đã yêu cầu hoàn thiện/build bản mới ngay, không cần hỏi thêm; người dùng để máy và bận việc. Ghi đủ yêu cầu/kết quả/việc còn lại trong repo để người sau đọc tiếp được, tránh nhắc lại hoặc bỏ sót. Không chờ người dùng quay lại để làm các bước đã được phép.
@@ -11591,3 +11595,11 @@ Biên bản `kiem-thu/chi-bao/native-1.3.0.json` ghi hash chính xác, thời gi
 - secPhan vẫn là chỉ báo kỹ thuật độc lập, không thêmvốn/margin/đòn bẩy hay lợi nhuận tiền vào bảng. Hồ sơ sàn phục vụ tương thích sản phẩm/phiên; chi phí chỉ là giả định nghiên cứu ngoài giao diện chính, chưa biết phí thực không gọi kết quảsauphí. CFD hai chiều và cổ phiếu cơ sởBUY/THOÁT cần cấu hình rõ, không suy raCFD chỉ từ tênmã.
 - Người dùng sửa: “Không phải vậy, tập trung tv”. Đã nhận đi lệch sang sàn; dừng hướng cấu hình sàn/tài khoản. Danh mục chính chuyển thành nghiên cứuTV theo ngành/nhóm, nghiên cứu hiệu quả chỉ báo trên đúng nguồn/khung TV. Exness chỉ ghi chú tính khả dụng, không đổi lõi hoặc ưu tiên nghiên cứu sangbroker. Tiếp tục kiểm Pine gốc và phép thử theo mã trênTV.
 - Làm rõ tiếp: “mình sẽ dùng để tương đồng với exness sau”; “Nếu dùng sang exness thì tìm mã trong tv mà nguồn sàn tương đồng giá thôi”. Chốt: secPhan luôn chạyTV; chọn feedTV giá phù hợp khi dùng cùngExness, không kết nối hoặc chuyển công cụ sangExness. Việc nghiên cứu hiện tại vẫnTV; đối chiếu feed tương đồng để sau, theo từng mã, không lấy nguồnUSDT/spot thayUSD/CFD rồi gọi giống nhau.
+
+### Thống kê TV và mặc định khảo sát — 13/12/2026
+
+- Đã biên dịch phép thửST9 bộ trênTV và lưu51 nguồn/mã/khung ×9 bộ ×3 đoạn=1377 dòng. Gồm31 cổ phiếu1D,5 mã ưu tiên ×4 khung1m/5m/15m/45m; nguồncổphiếu thựcBATS/Cboe One, chart có nhãnIndicative data. File gốc đã commit1abaac9/30fa784; bộ vào sớm9 ý tưởng ×20 ngữ cảnh đã commit3f40786. Không lấyOHLC ngoàiTV. Các file số liệu/nguồn/cửa sổ giữ trongdocs/kiem-chung-1.4.0 để tái phân tích.
+- Chọn chỉ theo đoạn xácnhận:18/51 bộ thắng âm ởđoạn sau,23/51 kémST10/3 vềtổngATR đoạn sau;0/51 đạt30 lệnh mỗi đoạn và dương ởcả hai. Vì vậy không gọi bộ thắng một đoạn là tối ưu. Bảng53/3 chỉ làkhảo sát quá khứ, không chứng nhận lợi nhuận tài khoản.
+- Theo yêu cầu có lựa chọn mặc định tốt trong phạm viđãđo: thêm mức **khảo sát có kiểm độ bền** (khác mức kiểm chứng mạnh30/đoạn): tối thiểu50 lệnh phát triển,15 lệnh mỗi đoạn gần và tổng≥30 ởhai đoạn; cả3 kỳ vọng dương, PF pháttriển≥1,05/gần≥1,1; tổngATR gần khôngkémcơsở, DD lệnhđóng khôngvượt105%cơsở; tăng tốiđa1 đảo lỗ≤3nến và≤10điểm% mỗi đoạn gần,≤5điểm% ởpháttriển. Sàng bằngcả hai đoạnđãxem nên khôngcònngoàimẫuchưađụng; chọncao nhất ởxácnhận trongcácbộqua sàng. Tấtcảcôngthức/đối chiếu phảiđược lưu máyđọcđược.
+- Qua sàngkhảo sát: OANDA:XAUUSD45m→ST14/2; OANDA:XAGUSD45m→ST7/3; BINANCE:ETHUSDT45m→ST14/2; BATS:COST1D→ST14/2. Cácnguồn/khungkhác chưa tựđổi. Hồ sơ chỉáp khi đúngphiênregular,chiềunhưphépthử,khônglọcthamchiếu/thoátLTF riêng. Cần theo dõi giai đoạnmới và bổsungkiểm cuốnchiếu trước nângtrạngthái.
+- TV đãngắtphiêndữliệu khi tài khoảnđangdùngChrome. KhôngbấmConnect để giànhphiêndữliệu của ngườidùng. Đãdọnindicatornghiêncứu vàhiệnlạisecPhan1.3.1. Tiếp tục buildmã/kiểm phần editor nếuTVcho phép; ghiđúngphầnnativechưađạt,khônglậpreceiptgiả.

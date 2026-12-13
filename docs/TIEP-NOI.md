@@ -1,29 +1,36 @@
-# Tiếp nối secPhan
+# Tiếp nối secPhan — 13/12/2026
 
-Đã kiểm biên dịch gốc và giao diện theo phạm vi biên bản `native-1.3.0.json`; đang đóng gói/phát hành. Phiên bản: **1.3.0**, ngày12/12/2026. Đọc đầu `NHAT-KY.md`, `LOGIC.md`, rồi biên bản `kiem-thu/chi-bao/native-1.3.0.json`. Người dùng đã yêu cầu “hoàn thiện luôn”, “build”, và tiếp tục sau gián đoạn; không quay lại trạng thái chỉ thảo luận.
+Đọc phần này trước, tiếp đến đầu [NHAT-KY.md](NHAT-KY.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Người dùng đã cho phép chủ động hoàn thiện, build và ghi đầy đủ để tiếp tục sau gián đoạn. Không hỏi lại các lựa chọn đã chốt.
 
-Yêu cầu bổ sung: công tắc1m thay toàn bộ vào/thoát/đảo chiều (người dùng đã chọn rõ), các chỉ số cùng nguồn; bảng hướng dẫn hai trang mặc định tắt, giải thích5 nhóm và phần chỉ số dùng chung/chưa tối ưu từng cổ phiếu; dòng Xu hướng bên trái, năm ô bên phải theo thời gian, nền riêng khung đang xem.
+## Trạng thái thực tế
 
-Đã triển khai năm nhóm/năm ô khung, nguồn theo mã, BUY/SELL/SL/TP/ST ở trục giá, ẩn lịch sử mặc định, sửa dấu mốc TP và nến xác nhận LTF, bỏ ký quỹ. Yêu cầu mới nhất: bỏ ảnh logo, chữ **secPhan ver 1.3.0** phía dưới màu **tím trần**, tooltip có bản quyền, Email phucduckhanh@gmail.com và Telegram te.me/phucduckhanh (giữ đúng chuỗi người dùng cung cấp).
+- Bản đã phát hành và tải kiểm hash: **1.3.1**, merge `cfe3ef1`; giữ bất biến. Bản đang hoàn thiện: **1.4.0**, nhánh `codex/secphan-1.4.0`.
+- Chỉ nghiên cứu **TradingView**, giữ đúng provider:ticker/khung/phiên/múi giờ. Các ý Exness, Pepperstone và tài khoản đã bị người dùng rút lại. VN nghiên cứu sau cùng, không lấy mới intraday.
+- **Cá nhân hoá (khảo sát TV) mặc định bật**, tắt về tham số tay/cơ sở. Bốn hồ sơ: OANDA:XAUUSD 45m ST14/2; OANDA:XAGUSD 45m ST7/3; BINANCE:ETHUSDT 45m ST14/2; BATS:COST 1D ST14/2. Chỉ biểu đồ chuẩn, phiên regular và chiều đã đo; lọc tham chiếu/thoát LTF riêng tắt. Mỗi request dùng hồ sơ đúng khung của nó. Ngoài phạm vi dùng cơ sở, ghi rõ trên bảng. Chưa có bằng chứng tối ưu ngoài mẫu.
+- Đã lưu **51 ngữ cảnh × 9 ST × 3 đoạn = 1.377 dòng**, thêm **20 ngữ cảnh × 9 ý tưởng vào sớm = 180 dòng**. Bằng chứng gốc/CSV ở `docs/kiem-chung-1.4.0`; công thức `nghien-cuu/tradingview_profiles.pine` và `tradingview_research.pine`. Báo cáo tái tạo bằng `python3 scripts/analyze_tv_profiles.py`, kiểm bằng `--check`.
+- Có danh mục **31 cổ phiếu / 15 nhóm**, nguồn thực BATS/Cboe One khi TV chuyển feed. Đã đo AVG30 và đặc thù 60 phiên: giá×KL, CV KL, ATR%, gap/ATR. Chưa xếp hạng lợi nhuận. Không áp tham số COST sang cả ngành.
+- Chưa có biên bản native **1.4.0** khớp mã cuối. TV từng báo ngắt phiên vì tài khoản đang dùng Chrome; không bấm Connect để giành phiên. Có thể thử biên dịch trên dữ liệu sẵn. Chỉ phát hành khi kiểm thực và hash cuối khớp; không tạo biên bản đạt thay thế.
 
-Lệnh kiểm tra/build: `python3 scripts/build.py --output out`; cần numpy,pandas. Python kiểm biểu thức/điều kiện nguồn và công thức nghiên cứu; Pine Editor mới là biên dịch gốc. Không ghi đè bitPhan, không Publish trên TradingView, không sửa robot MT5, không xoá hoặc ghi đè release cũ.
+## Các yêu cầu phải giữ
 
-Việc cần bằng chứng bổ sung: dữ liệu chính thống đủ5 nhóm; kiểm tra ngoài mẫu; đo độ trễ, nhiễu, phần nhịp giữ được theo nhóm; đối chiếu Pine/Python từng sự kiện và alert thời gian thực. Không dùng kết quả robot hoặc ma trận cũ để tự nhận tối ưu. T+2 hiện là ước tính ngày có dữ liệu, không xác nhận quyền bán.
+- Mục tiêu: đo rồi điều chỉnh từng chỉ số theo loại thị trường → ngành/nhóm → từng mã → nguồn/khung/phiên, cân bằng độ trễ, đảo sai, nhịp bỏ lỡ và phần biến động giữ được. RSI/WT/EMA/TP chưa được tối ưu bởi lưới ST. Tiêu chí bốn hồ sơ là sàng lọc cả ba đoạn đã xem; chưa đủ ngưỡng mạnh 30 lệnh mỗi đoạn gần nhất. Không gọi là ngoài mẫu chưa xem.
+- Năm nhóm gốc giữ nguyên. Thứ tự nghiên cứu EURUSD, XAUUSD, XAGUSD, ETH, BTC, tiếp đến cổ phiếu Mỹ phân nhóm. Không dùng kết quả VN hoặc robot cũ làm bằng chứng cho mặc định TV.
+- Nguồn 1m là lựa chọn mặc định tắt, tác động cả BUY/SELL/thoát/đảo chiều; các chỉ số cùng nguồn. Thoát LTF riêng là lựa chọn khác, không dùng đồng thời. Chưa đưa MA co/hồi RSI/WT vào làm cửa vào bắt buộc vì kết quả vào sớm khác nhau theo mã/khung và mẫu còn ít.
+- TP chỉ dời thuận; ghi chạm mục tiêu cũ trước khi dời và giữ TP gốc/dấu mốc. Không tự thoát chỉ vì chạm TP. Không bắt chờ nến đẹp gây bỏ nhịp.
+- BUY/SELL/SL/TP; khuyến nghị cách nến cuối 5 nến, trùng thì giãn và nối góc vuông. Lịch sử cũ mặc định ẩn. Giá khuyến nghị trục phải mặc định tắt, ST và EMA mặc định bật có nút ẩn riêng. EMA50/200 nét2 đậm, màu khác nhau.
+- Năm ô hướng 1m/5m/15m/45m/tham chiếu, tên TradingView 1h; mũi tên tăng xanh/giảm đỏ, nền đánh dấu khung đang xem. Trái ghi Xu hướng.
+- Nền bảng thông tin trong 90%, tooltip trái ý nghĩa/công thức, phải số liệu/tiêu chí/kịch bản có điều kiện. Bảng đầy đủ có thêm EMA/động lượng/khoảng còn lại/kịch bản. Hai bảng có rộng/cao dòng/chữ dùng chung hoặc chỉnh riêng hướng dẫn. Hướng dẫn 4 trang mặc định tắt, cuối các công tắc hiện/ẩn.
+- HT/KC mờ mặc định tắt, chọn ngắn/trung/dài, chỉ pivot đã xác nhận, không vẽ lùi về pivot chưa biết. Không đổi tín hiệu.
+- Copyright mặc định trên phải, tím trần, tooltip email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Người dùng trực tiếp đã tắt bản quyền và bật hướng dẫn, bảng dưới phải: bảo toàn khi thay bản trên chart. Mã gốc dùng ETH45m trước nghiên cứu; kiểm live trước khi khôi phục.
+- Bố cục nến giữa bằng chart margin200 bars đã lưu lúc16:00 ngày13/12; Pine không ép được. Nền bảng trong là lựa chọn người dùng sau khi giải thích giới hạn z-order.
+- Không tiền/vốn/margin/đòn bẩy. Lịch phiên theo feed/sản phẩm chỉ lịch chuẩn tuần, không chứng nhận nghỉ lễ/bảo trì/quyền khớp lệnh. Chart nghiên cứu ghi Indicative data.
 
-Giá BUY/SELL/SL/TP trên trục phải mặc định tắt; giáSupertrend bật riêng. TP tím chàm, SL cam, BUY xanh dương/SELL hồng. Hai bảng chung cỡ chữ và độ rộng0=tự động; hướng dẫn cuối nhóm hiện/ẩn và mặc định tắt.
-# Điểm tiếp nối mới nhất — 13/12/2026
+## Cách hoàn tất và phát triển tiếp
 
-Các ghi nhận dưới đây ưu tiên hơn trạng thái cũ ở phần sau.
+1. `python3 scripts/build.py --output out` chạy kiểm mã và tính nhất quán số liệu; cần numpy,pandas. Không phải trình biên dịch Pine.
+2. Biên dịch đúng mã cuối trên TV, kiểm bốn hồ sơ bật/tắt/ngoài phạm vi, nguồn1m, bảng/tooltip/4 trang/size và HT/KC ba hạn. Ghi receipt `kiem-thu/chi-bao/native-1.4.0.json` theo điều thực thấy, SHA256 phải khớp Pine.
+3. `python3 scripts/build.py --output out --require-native`; commit sạch, CI/PR rồi phát hành tag mới `secPhan-1.4.0`. Tải lại kiểm outer SHA và mọi file manifest, không ghi đè release cũ.
+4. Sau phát hành, thu đoạn mới chưa xem trên đúng nguồn/khung; khoá tiêu chí trước khi đo. Thử RSI/WT/EMA/Squeeze/TP riêng từng yếu tố, so với cơ sở rồi mới phối hợp. Giữ cả kết quả thất bại, đếm mẫu và nguyên nhân loại. Kiểm cuốn chiếu nhiều cửa sổ cùng lịch trước khi mở rộng hồ sơ ngành/nhóm.
+5. Ghi ngày/nguồn/script hash/cửa sổ/tiêu chí/tham số/kết quả/quyết định và giới hạn vào journal + JSON/CSV, dùng lại báo cáo đã có để tiết kiệm usage. Chưa có parity từng sự kiện Pine/Python và kiểm alert realtime đầy đủ.
 
-- Người dùng đã cho phép hoàn thiện và build bản mới ngay; không cần hỏi lại. Người dùng để máy và bận việc; tự làm các bước đã được phép. Không Publish Pine, không ghi đè bitPhan/script cloud, không dùng thông tin tài khoản trong repo.
-- **Chỉ dữ liệu TradingView.** Các ý Exness/Pepperstone đã được người dùng rút lại: “không liên quan exness”, “cứ chỉ tập trung TV thôi”. Không triển khai hồ sơ sàn/tài khoản. Ghi đúng nhà cung cấp TV, mã, khung, phiên, múi giờ; nến/giá/KL cùng nguồn. Tín hiệu xác nhận dùng nến đóng. VN để nghiên cứu sau cùng, không lấy mới intraday.
-- **Tôn chỉ chính:** thống kê và điều chỉnh tham số từng chỉ số theo loại thị trường → ngành/nhóm → từng cổ phiếu, nguồn/khung/phiên. Mục tiêu bám sát nhịp, hiệu quả và ít nhiễu; phải đo cả đảo sai, độ trễ, nhịp bỏ lỡ, biên thuận/nghịch và sụt giảm. Không lấy kiểm giao diện hoặc bài kiểm mã thay cho hiệu quả chiến lược.
-- Nếu triển khai thuật toán vào sớm riêng: lựa chọn **Cá nhân hoá mặc định bật**; tắt về chuẩn. Cấu hình riêng chỉ khi có bằng chứng đủ mẫu/bền qua giai đoạn, chưa đủ thì kế thừa nhóm đã kiểm hoặc giữ mốc cơ sở có ghi rõ. Chưa có lựa chọn giả.
-- Giữ năm nhóm thị trường và thứ tự ưu tiên nghiên cứu EURUSD/XAUUSD/XAGUSD/ETH/BTC, tiếp đến đại diện cổ phiếu Mỹ theo ngành/nhóm. Danh mục31 mã/15 nhóm từTV đã có nguồnAVG30/JSON/CSV; chưa xếp hạng hiệu quả.
-- Bản1.3.1 đã phát hành và tải kiểm hash, giữ bất biến. Nhánh làm việc1.4.0 bổ sung nền bảng trong90% theo lựa chọn người dùng, tooltip trái ý nghĩa/công thức và phải số liệu/tiêu chí/kịch bản,4 trang hướng dẫn, kích thước khung/chữ dùng chung hoặc riêng, HT/KC mờ mặc định tắt chọn3 hạn. Lõi chuẩn và các mặc định trước giữ theo nhật ký; nguồn1m cho toàn bộBUY/SELL/thoát là tùy chọntắt.
-- Nến cuối giữa màn hình đã lưu margin200 bars trên layout13/12 lúc16:00; đây là bố cụcTV, không thể ép từPine. Người dùng đangETH45m, bảng dưới phải, bản quyền tự tắt; bảo toàn cấu hình trực tiếp. Bản quyền mặc định khi cài mới vẫn trên phải/tím.
-- Công cụ nghiên cứu riêng: `nghien-cuu/tradingview_profiles.pine` đo lướiST9 bộ và thanh khoản60D; `tradingview_research.pine` thử9 ý tưởng vào sớm bằng cùngSL/TP, không mô phỏng đầy đủ lõi. Đang cần biên dịch Pine gốc/ghi số liệuTV; chưa gọi các chỉ số đã tối ưu. Bản1.4.0 phải có biên bảnnative khớphash cuối trước release.
-- Kết quả thật và giới hạn bổ sung vào `docs/NGHIEN-CUU-TV.md`, `docs/CHAT-LUONG-1.4.0.md`, `docs/NHAT-KY.md`; dùng `scripts/build.py --require-native` để chốt phát hành. Việc nào chưa làm phải ghi rõ, không đánh dấuđạt thay thế.
-
----
-
+Không Publish script lên TV, không Save ghi đè bitPhan hoặc script cloud; dùng Untitled indicator. Không sửa MT5 hoặc xóa tag/release cũ. Browser2 từng dùng viewport1280×720 để mở PineEditor; phải reset viewport trước khi kết thúc.
