@@ -2,6 +2,8 @@
 
 ## 1.4.0 — 13/12/2026
 
+- Xếp cài đặt theo ảnh hưởng tín hiệu/thoát/thông số/hiển thị; tiêu đề version đậm, mã căn phải, nhãn trái đậm rõ. Một ST/ngữ cảnh và tìm TP dừng sớm giữ kết quả;48 kiểm đạt,10.000 ca bất biến, có biên bản native khớp mã cuối.
+
 - Cá nhân hoá khảo sátTV mặc định bật: ST14/2 cho OANDA:XAUUSD45m/BINANCE:ETHUSDT45m/BATS:COST1D; ST7/3 cho OANDA:XAGUSD45m, đúng nguồn/khung/phiên/chiều/điều kiện đã đo. Tắt về tham sốtay; không áp45m sang1m hoặc mọi cổ phiếu. Kèm1377 dòng thống kê/nguồn/cửa sổ vàJSON tiêu chí; chưa gọi đã tối ưu ngoài mẫu mạnh.
 - Nền bảng thông tin mặc định trong90%, có thanh chỉnh. Tooltip trái giải thích ý nghĩa/công thức, tooltip phải đối chiếu số liệu/tiêu chí/kịch bản có điều kiện; chọn Gọn hoặc Đầy đủ tiêu chí.
 - Hướng dẫn4 trang cụ thể hơn; hai bảng có rộng/cao dòng/cỡ chữ, mặc định dùng chung hoặc chỉnh riêng hướng dẫn.

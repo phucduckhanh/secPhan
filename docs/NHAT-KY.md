@@ -14,6 +14,10 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- Chốt kiểm mã cuối `d07e5cd`, Pine SHA256 `c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735`:48 kiểm đạt (10.000 ca bất biến tìm TP), native biên dịch/chạy4 hồ sơ/nguồn1m/fallbackXAG5m/vùng4h/1M, tiêu đề căn phải và cột trái đậm. Đã lưu và reload ETH45m chỉ còn1.4.0,2500 bars, All changes saved; nội dung GitHub khớp mã thử82741 ký tự. Biên bản ghi riêng lỗi Basic ở88e7879, lỗi kiểu ởa00b5f9 và giới hạn chưa kiểm, không xoá thất bại.
+- Người dùng gửi ảnh Open / Indicative data / Get real-time và hỏi mặc định hay của mình. Đã mở trực tiếp popup ETH/Binance: thị trường mở, dữ liệu cập nhật mỗi giây theo giới hạn Basic; đây là nhãn củaTV theo nguồn/quyền tài khoản, không dosecPhan tạo, không tự nghĩa trễ15 phút. Với cổ phiếu Mỹ TV mặc định có thể cấp Cboe. Ghi rõ nguồn thực và không chứng nhận đủ quyền realtime từ biểu tượng này; không mua gói hoặc đổi quyền.
+
+
 - Bổ sung lúc kiểm 1.4.0: xếp công tắc theo mức quan trọng, cấu hình khuyến nghị/mặc định trước, các lựa chọn sau theo mức ưu tiên; hình thức để sau. Phần chức năng ưu tiên tín hiệu/Cá nhân hoá → lọc → thoát → thông số → hiển thị; không tự xếp mọi lựa chọn LTF thành thứ hạng lợi nhuận khi chưa có số liệu. Riêng bảng người dùng yêu cầu ngay: tên mã căn phải, secPhan version bôi đậm, chữ nhãn cột trái nổi hơn.
 - Kiểm native mã88e7879: biên dịch/vẽ được BTC45m và ETH45m, ETH bật14/2/off10/3 đổi ST đúng; tooltip trái/phải, bảng đầy đủ, hướng dẫn Tổng quan/Công thức, HT/KC ngắn/trung có kết quả. Sau đổi nhiều input, TV báo Script takes too long to calculate trên ETH45m/gói Basic. Chưa đánh dấu đạt; đang giảm tính ST thừa và thoát vòng tìm TP khi đã có đáp án, giữ nguyên quy tắc chọn mức. Đã ẩn bản thử và hiện lại1.3.1 trong lúc sửa.
 

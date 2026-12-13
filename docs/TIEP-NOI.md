@@ -9,13 +9,13 @@
 - **Cá nhân hoá (khảo sát TV) mặc định bật**, tắt về tham số tay/cơ sở. Bốn hồ sơ: OANDA:XAUUSD 45m ST14/2; OANDA:XAGUSD 45m ST7/3; BINANCE:ETHUSDT 45m ST14/2; BATS:COST 1D ST14/2. Chỉ biểu đồ chuẩn, phiên regular và chiều đã đo; lọc tham chiếu/thoát LTF riêng tắt. Mỗi request dùng hồ sơ đúng khung của nó. Ngoài phạm vi dùng cơ sở, ghi rõ trên bảng. Chưa có bằng chứng tối ưu ngoài mẫu.
 - Đã lưu **51 ngữ cảnh × 9 ST × 3 đoạn = 1.377 dòng**, thêm **20 ngữ cảnh × 9 ý tưởng vào sớm = 180 dòng**. Bằng chứng gốc/CSV ở `docs/kiem-chung-1.4.0`; công thức `nghien-cuu/tradingview_profiles.pine` và `tradingview_research.pine`. Báo cáo tái tạo bằng `python3 scripts/analyze_tv_profiles.py`, kiểm bằng `--check`.
 - Có danh mục **31 cổ phiếu / 15 nhóm**, nguồn thực BATS/Cboe One khi TV chuyển feed. Đã đo AVG30 và đặc thù 60 phiên: giá×KL, CV KL, ATR%, gap/ATR. Chưa xếp hạng lợi nhuận. Không áp tham số COST sang cả ngành.
-- Chưa có biên bản native **1.4.0** khớp mã cuối. TV từng báo ngắt phiên vì tài khoản đang dùng Chrome; không bấm Connect để giành phiên. Có thể thử biên dịch trên dữ liệu sẵn. Chỉ phát hành khi kiểm thực và hash cuối khớp; không tạo biên bản đạt thay thế.
+- Đã có biên bản native **1.4.0** cho mã cuối `d07e5cd`, SHA256 `c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735`. Đối chiếu nội dung GitHub trùng mã thử, lưu và reload giữ indicator2500 bars trên ETH45m. Đang chốt PR/phát hành; bản1.3.1 giữ bất biến. Chi tiết giới hạn ở `native-1.4.0.json`.
 
 ## Bổ sung mới nhất khi kiểm native
 
 Cài đặt theo ảnh hưởng: Tín hiệu/Cá nhân hoá → lọc → thoát/mục tiêu → tham số → hiển thị, khuyến nghị làm mặc định và đứng đầu; không biến thứ tự các lựa chọn chưa đo thành thứ hạng hiệu quả. Tên mã ở tiêu đề bảng căn phải, secPhan version đậm, nhãn cột trái đậm rõ. Hình thức khác để sau.
 
-Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng; sau đổi input gặp giới hạn thời gian Basic. Đang giảm từ3 ST xuống1 ST/ngữ cảnh và dừng tìm TP ngay khi có đáp án. Bản1.4 đã ẩn,1.3.1 hiện lại; phải kiểm bản sửa này, không dùng quan sát trước lỗi để đánh dấu đạt.
+Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng; sau đổi input gặp giới hạn thời gian Basic. Đang giảm từ3 ST xuống1 ST/ngữ cảnh và dừng tìm TP ngay khi có đáp án. Sau sửa kiểu simple và adapter riêng, bản cuối d07e5cd đã chạy kiểm nguồn1m/bốn hồ sơ/ngoài phạm vi/vùng4h và1M; có48 bài kiểm, gồm10.000 ca bất biến tìm TP. Bản cũ đã gỡ khỏi chart, bản mới lưu/reload được. Không dùng lỗi hoặc kết quả của bản trung gian làm biên bản đạt mã cuối.
 
 ## Các yêu cầu phải giữ
 
@@ -40,3 +40,5 @@ Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng
 5. Ghi ngày/nguồn/script hash/cửa sổ/tiêu chí/tham số/kết quả/quyết định và giới hạn vào journal + JSON/CSV, dùng lại báo cáo đã có để tiết kiệm usage. Chưa có parity từng sự kiện Pine/Python và kiểm alert realtime đầy đủ.
 
 Không Publish script lên TV, không Save ghi đè bitPhan hoặc script cloud; dùng Untitled indicator. Không sửa MT5 hoặc xóa tag/release cũ. Browser2 từng dùng viewport1280×720 để mở PineEditor; phải reset viewport trước khi kết thúc.
+
+Giới hạn cần giữ khi phát triển: hồ sơ COST đo As traded/TRD; Pine chưa tự phát hiện chế độ điều chỉnh cổ tức. Kiểm TRD hoặc tắt Cá nhân hoá nếu thay cơ sở giá; ghi vào hồ sơ thay vì tuyên bố tự chặn mọi ngữ cảnh. Nguồn Indicative/giới hạn Basic giải thích ở NGUON-DU-LIEU.md.

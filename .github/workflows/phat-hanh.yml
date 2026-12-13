@@ -37,13 +37,5 @@ jobs:
             echo "::error::Tag $TAG đã có; không đổi đích tag cũ."
             exit 1
           fi
-          cat > /tmp/secphan-release-notes.md <<'NOTES'
-          Chỉ báo TradingView độc lập: nhãn khuyến nghị cách5 nến, EMA50/200 đậm nét2 có giá trục phải và nút ẩn riêng; bảng hướng1m/5m/15m/45m/tham chiếu. Bản quyền tím trần mặc định trên phải, bảng thông tin dưới trái.
-
-          Có giờ sàn và lịch phiên chuẩn theo nguồn/sản phẩm, múi giờ tự theo giờ hè, khoảng nghỉ và24/7. Kèm danh sách22 mã nguồn chuẩn. Lịch chưa tự tích hợp ngày lễ/đóng sớm/bảo trì; mã ngoài danh mục báo chưa xác minh.
-
-          Tải ZIP hoặc TradingView.txt, tạo indicator riêng trong Pine Editor, dán mã và Add to chart. Biên bản kiểm tra gốc cùng hash mã nằm trong ZIP. Không dùng để ghi đè bitPhan; không Publish script.
-
-          Lõi tín hiệu1.3.0 giữ nguyên, nguồn1m vàLTF thử nghiệm mặc định tắt. Có khảo sát dữ liệu ngày VN theo mã/nhóm và kiểm chất lượng OHLC; chưa triển khai thuật toán Cá nhân hoá hoặc khẳng định tham số tối ưu. VN chưa tải intraday mới. Không thay đổi MT5 hoặc các release cũ.
-          NOTES
+          cp "docs/PHAT-HANH-$VER.md" /tmp/secphan-release-notes.md
           gh release create "$TAG" out/*.zip out/*.txt out/*manifest.json --target "$GITHUB_SHA" --title "secPhan $VER (TradingView)" --notes-file /tmp/secphan-release-notes.md --latest

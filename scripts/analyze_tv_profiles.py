@@ -96,6 +96,7 @@ def registry(records):
             recent_noise3_max_extra_count=1, recent_noise3_max_extra_rate=0.10,
             train_noise3_max_extra_rate=0.05,
             selection='Highest validation SUM_ATR among models passing all VIEWED phase gates'),
+        manual_checks=['Stock calibration used As traded, not dividend-adjusted; Pine does not automatically detect adjustment mode'],
         restrictions=['Exact provider:ticker / timeframe / regular session / tested side / standard chart',
             'Reference filter OFF and separate LTF exit OFF',
             'All three viewed phases used for screening; no untouched OOS claim',

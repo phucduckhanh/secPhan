@@ -2,7 +2,7 @@
 
 Chỉ báo TradingView độc lập **v1.4.0** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo nhóm mã. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
 
-Nhánh1.4.0 đang hoàn thiện, chưa phát hành; bản phát hành hiện có là1.3.1. Chỉ công bố bản mới sau khi kiểm Pine gốc và biên bản khớp mã nguồn.
+Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm vi và giới hạn ở [biên bản1.4.0](kiem-thu/chi-bao/native-1.4.0.json). Hồ sơ khảo sát chưa phải chứng nhận tối ưu ngoài mẫu.
 
 - [Tải bản phát hành](https://github.com/phucduckhanh/secPhan/releases/latest) · [Mã Pine v6](tradingview/secPhan.pine) · [Cách cài và dùng](docs/HUONG-DAN.md).
 - [Logic và giới hạn](docs/LOGIC.md) · [Nguồn dữ liệu](docs/NGUON-DU-LIEU.md) · [Nhật ký thống nhất](docs/NHAT-KY.md) · [Lịch sử phiên bản](docs/LICH-SU.md).
