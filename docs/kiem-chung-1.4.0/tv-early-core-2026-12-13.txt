@@ -1,0 +1,284 @@
+# secPhan early-entry TV study: visible tooltip captures
+# Source: commit7bcd116 with f_cell argument text renamed cellText (Pine reserved name); formulas unchanged.
+# Captured through TV UI: 2026-12-13T11:19:52.923Z
+# UI labelled Indicative data. Exploratory, common bracket; not production exits or a monetary model.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:EURUSD;TF=1;BENCH=45;BARS=5000;TEST_START=2026-12-10 20:55;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;1;1.5000;100.00;1.5000;.0000;0
+ST local;1;1.5000;100.00;1.5000;.0000;0
+ST local + MA co;1;1.5000;100.00;1.5000;.0000;0
+ST co + gap<=2ATR;1;1.5000;100.00;1.5000;.0000;0
+RSI/WT recovery;3;.6667;66.67;2.0000;1.0000;0
+Recovery + break;4;.2500;50.00;1.0000;1.0000;0
+Recovery + MA co;2;-1.0000;.00;-2.0000;2.0000;0
+Local turn + MTF;1;1.5000;100.00;1.5000;.0000;0
+Benchmark OR early;4;.8750;75.00;3.5000;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:EURUSD;TF=5;BENCH=45;BARS=5000;TEST_START=2026-12-04 17:00;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;4;.3717;50.00;1.4868;1.5132;0
+ST local;10;.9205;80.00;9.2048;1.3902;0
+ST local + MA co;8;.1506;50.00;1.2048;2.6516;0
+ST co + gap<=2ATR;8;-.1619;37.50;-1.2952;2.6516;0
+RSI/WT recovery;15;.1731;53.33;2.5968;4.0000;0
+Recovery + break;13;.3646;61.54;4.7393;4.0000;0
+Recovery + MA co;8;-.8327;12.50;-6.6619;6.6619;0
+Local turn + MTF;7;.3569;57.14;2.4983;1.1308;0
+Benchmark OR early;13;.7492;76.92;9.7393;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:EURUSD;TF=15;BENCH=45;BARS=5000;TEST_START=2026-11-20 07:00;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;12;.1602;41.67;1.9221;3.5132;0
+ST local;27;.3847;59.26;10.3879;3.9597;0
+ST local + MA co;22;.4249;59.09;9.3477;3.0000;0
+ST co + gap<=2ATR;16;.3342;56.25;5.3477;2.0000;0
+RSI/WT recovery;32;.1705;56.25;5.4566;3.0000;0
+Recovery + break;21;.2896;61.90;6.0806;2.1026;0
+Recovery + MA co;14;.2535;64.29;3.5485;2.0000;0
+Local turn + MTF;19;.3251;52.63;6.1765;3.0000;0
+Benchmark OR early;27;.1372;48.15;3.7053;4.5799;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:EURUSD;TF=45;BENCH=45;BARS=5000;TEST_START=2026-10-08 00:00;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;38;.4284;60.53;16.2799;3.5132;0
+ST local;38;.4284;60.53;16.2799;3.5132;0
+ST local + MA co;28;.2664;53.57;7.4580;4.5779;0
+ST co + gap<=2ATR;10;.2560;50.00;2.5602;2.5132;0
+RSI/WT recovery;46;.0104;43.48;.4801;10.1737;0
+Recovery + break;25;.1218;52.00;3.0442;4.8292;0
+Recovery + MA co;19;.1643;47.37;3.1222;4.4534;0
+Local turn + MTF;0;NaN;NaN;.0000;.0000;0
+Benchmark OR early;54;.1781;51.85;9.6176;4.5369;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAUUSD;TF=1;BENCH=45;BARS=5000;TEST_START=2026-12-10 19:56;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;1;.2641;100.00;.2641;.0000;0
+ST local;3;.1332;33.33;.3996;1.0000;0
+ST local + MA co;3;.1332;33.33;.3996;1.0000;0
+ST co + gap<=2ATR;3;.1332;33.33;.3996;1.0000;0
+RSI/WT recovery;2;-.5131;.00;-1.0263;1.0263;0
+Recovery + break;2;-.4618;50.00;-.9236;1.0000;0
+Recovery + MA co;1;-1.0000;.00;-1.0000;1.0000;0
+Local turn + MTF;1;1.5000;100.00;1.5000;.0000;0
+Benchmark OR early;2;-.4618;50.00;-.9236;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAUUSD;TF=5;BENCH=45;BARS=5000;TEST_START=2026-12-04 12:00;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;5;.2528;60.00;1.2641;2.0000;0
+ST local;11;.8599;81.82;9.4591;1.0025;0
+ST local + MA co;10;.7959;80.00;7.9591;1.0025;0
+ST co + gap<=2ATR;11;.5676;72.73;6.2435;1.0000;0
+RSI/WT recovery;14;.1225;50.00;1.7150;2.3911;0
+Recovery + break;10;-.1326;30.00;-1.3263;3.2492;0
+Recovery + MA co;7;-.3502;28.57;-2.4511;2.4511;0
+Local turn + MTF;5;1.1599;100.00;5.7995;.0000;0
+Benchmark OR early;11;.2700;54.55;2.9697;3.2492;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAUUSD;TF=15;BENCH=45;BARS=5000;TEST_START=2026-11-19 10:15;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;15;.2751;60.00;4.1269;4.0000;0
+ST local;23;.1365;56.52;3.1395;3.0000;0
+ST local + MA co;22;-.0473;40.91;-1.0402;5.0388;0
+ST co + gap<=2ATR;15;-.2275;33.33;-3.4127;5.0388;0
+RSI/WT recovery;39;.0891;43.59;3.4741;4.8220;0
+Recovery + break;25;.1799;48.00;4.4977;2.5314;0
+Recovery + MA co;16;.0504;37.50;.8057;3.9126;0
+Local turn + MTF;16;-.0144;50.00;-.2308;2.5724;0
+Benchmark OR early;32;.2121;50.00;6.7874;6.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAUUSD;TF=45;BENCH=45;BARS=5000;TEST_START=2026-10-06 07:30;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;35;.0346;54.29;1.2113;6.0238;0
+ST local;35;.0346;54.29;1.2113;6.0238;0
+ST local + MA co;22;.0888;54.55;1.9531;4.7394;0
+ST co + gap<=2ATR;12;.0804;50.00;.9643;5.0000;0
+RSI/WT recovery;45;.1042;53.33;4.6887;7.6163;0
+Recovery + break;24;.0700;50.00;1.6805;5.9775;0
+Recovery + MA co;13;.7446;76.92;9.6802;.6752;0
+Local turn + MTF;0;NaN;NaN;.0000;.0000;0
+Benchmark OR early;50;.0767;52.00;3.8372;9.3600;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAGUSD;TF=1;BENCH=45;BARS=5000;TEST_START=2026-12-10 19:56;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;2;-1.0000;.00;-2.0000;2.0000;0
+ST local;2;1.1661;100.00;2.3322;.0000;0
+ST local + MA co;2;.2500;50.00;.5000;1.0000;0
+ST co + gap<=2ATR;2;.2500;50.00;.5000;1.0000;0
+RSI/WT recovery;3;.6667;66.67;2.0000;1.0000;0
+Recovery + break;3;.6667;66.67;2.0000;1.0000;0
+Recovery + MA co;3;-.1667;33.33;-.5000;2.0000;0
+Local turn + MTF;1;1.5000;100.00;1.5000;.0000;0
+Benchmark OR early;3;.6667;66.67;2.0000;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAGUSD;TF=5;BENCH=45;BARS=5000;TEST_START=2026-12-04 12:00;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;8;-.5694;12.50;-4.5553;6.0553;0
+ST local;15;.5441;66.67;8.1616;2.0000;0
+ST local + MA co;12;.7218;75.00;8.6616;1.0000;0
+ST co + gap<=2ATR;13;.5894;69.23;7.6616;1.0000;0
+RSI/WT recovery;17;.6125;70.59;10.4117;2.0000;0
+Recovery + break;11;-.1330;45.45;-1.4632;4.4237;0
+Recovery + MA co;10;-.6372;20.00;-6.3717;6.3717;0
+Local turn + MTF;7;1.0352;85.71;7.2467;1.0000;0
+Benchmark OR early;14;-.1548;35.71;-2.1678;6.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAGUSD;TF=15;BENCH=45;BARS=5000;TEST_START=2026-11-19 10:15;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;15;.0909;40.00;1.3640;6.0553;0
+ST local;22;.3715;59.09;8.1738;2.6580;0
+ST local + MA co;20;.4117;60.00;8.2342;2.6580;0
+ST co + gap<=2ATR;15;.3595;53.33;5.3920;2.6580;0
+RSI/WT recovery;33;.0880;48.48;2.9031;5.3692;0
+Recovery + break;16;.2081;56.25;3.3290;4.0000;0
+Recovery + MA co;11;.3845;63.64;4.2296;1.0865;0
+Local turn + MTF;15;.4647;66.67;6.9700;1.0000;0
+Benchmark OR early;26;.0676;42.31;1.7577;5.0553;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=OANDA:XAGUSD;TF=45;BENCH=45;BARS=5000;TEST_START=2026-10-06 07:30;LAST_CLOSED=2026-12-11 22:00
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;37;.1368;48.65;5.0634;6.0000;0
+ST local;37;.1368;48.65;5.0634;6.0000;0
+ST local + MA co;25;.2083;56.00;5.2080;4.1850;0
+ST co + gap<=2ATR;11;.0977;54.55;1.0745;2.0000;0
+RSI/WT recovery;53;-.0345;41.51;-1.8309;9.0740;0
+Recovery + break;35;-.0754;45.71;-2.6377;8.8910;0
+Recovery + MA co;14;.2821;57.14;3.9493;2.0000;0
+Local turn + MTF;0;NaN;NaN;.0000;.0000;0
+Benchmark OR early;63;-.0146;44.44;-.9202;11.5650;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:ETHUSDT;TF=1;BENCH=45;BARS=5001;TEST_START=2026-12-12 10:19;LAST_CLOSED=2026-12-13 11:19
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;0;NaN;NaN;.0000;.0000;0
+ST local;1;1.5000;100.00;1.5000;.0000;0
+ST local + MA co;1;1.5000;100.00;1.5000;.0000;0
+ST co + gap<=2ATR;1;1.5000;100.00;1.5000;.0000;0
+RSI/WT recovery;3;.6667;66.67;2.0000;1.0000;0
+Recovery + break;3;-1.0000;.00;-3.0000;3.0000;0
+Recovery + MA co;2;-1.0000;.00;-2.0000;2.0000;0
+Local turn + MTF;2;.2500;50.00;.5000;1.0000;0
+Benchmark OR early;3;-1.0000;.00;-3.0000;3.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:ETHUSDT;TF=5;BENCH=45;BARS=5001;TEST_START=2026-12-08 06:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;2;.7370;50.00;1.4739;.0261;0
+ST local;8;-.3275;25.00;-2.6201;3.2978;0
+ST local + MA co;8;-.4493;25.00;-3.5940;4.2717;0
+ST co + gap<=2ATR;8;-.6724;12.50;-5.3789;5.3789;0
+RSI/WT recovery;13;.0780;53.85;1.0136;3.0000;0
+Recovery + break;8;.2297;62.50;1.8378;1.0000;0
+Recovery + MA co;8;.2084;62.50;1.6672;1.5700;0
+Local turn + MTF;3;.3853;66.67;1.1558;1.0000;0
+Benchmark OR early;8;.5422;75.00;4.3378;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:ETHUSDT;TF=15;BENCH=45;BARS=5001;TEST_START=2026-11-27 20:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;12;-.2359;25.00;-2.8302;4.8637;0
+ST local;26;.2458;57.69;6.3911;4.0193;0
+ST local + MA co;16;-.1170;43.75;-1.8712;4.5193;0
+ST co + gap<=2ATR;13;-.2146;38.46;-2.7896;5.7142;0
+RSI/WT recovery;25;.0533;48.00;1.3334;4.0000;0
+Recovery + break;19;.3666;57.89;6.9661;2.3407;0
+Recovery + MA co;9;.0034;55.56;.0303;2.2591;0
+Local turn + MTF;16;.0375;50.00;.6006;4.2377;0
+Benchmark OR early;24;.1895;45.83;4.5481;3.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:ETHUSDT;TF=45;BENCH=45;BARS=5001;TEST_START=2026-10-27 14:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;32;-.1745;34.38;-5.5829;8.9893;0
+ST local;32;-.1745;34.38;-5.5829;8.9893;0
+ST local + MA co;23;-.0815;39.13;-1.8747;4.9916;0
+ST co + gap<=2ATR;11;-.0951;36.36;-1.0458;2.7418;0
+RSI/WT recovery;37;.1971;54.05;7.2910;5.5302;0
+Recovery + break;22;.4104;63.64;9.0284;1.8367;0
+Recovery + MA co;12;.3265;50.00;3.9175;2.3457;0
+Local turn + MTF;0;NaN;NaN;.0000;.0000;0
+Benchmark OR early;48;.0694;45.83;3.3330;6.2559;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:BTCUSDT;TF=1;BENCH=45;BARS=5001;TEST_START=2026-12-12 10:19;LAST_CLOSED=2026-12-13 11:19
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;0;NaN;NaN;.0000;.0000;0
+ST local;3;.1540;33.33;.4620;1.0380;0
+ST local + MA co;3;.1791;66.67;.5374;1.0000;0
+ST co + gap<=2ATR;3;.1791;66.67;.5374;1.0000;0
+RSI/WT recovery;3;.2099;66.67;.6298;1.0000;0
+Recovery + break;3;.1831;66.67;.5494;1.0000;0
+Recovery + MA co;2;-1.0000;.00;-2.0000;2.0000;0
+Local turn + MTF;1;.0374;100.00;.0374;.0000;0
+Benchmark OR early;3;.1831;66.67;.5494;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:BTCUSDT;TF=5;BENCH=45;BARS=5001;TEST_START=2026-12-08 06:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;3;1.0307;100.00;3.0920;.0000;0
+ST local;10;-.0388;40.00;-.3880;3.1208;0
+ST local + MA co;10;-.1116;40.00;-1.1161;3.2607;0
+ST co + gap<=2ATR;10;-.1116;40.00;-1.1161;3.2607;0
+RSI/WT recovery;14;-.0273;42.86;-.3821;3.6728;0
+Recovery + break;9;.0618;33.33;.5560;2.8114;0
+Recovery + MA co;6;-.1002;33.33;-.6014;2.1326;0
+Local turn + MTF;4;.2500;50.00;1.0000;2.0000;0
+Benchmark OR early;10;.4630;60.00;4.6305;1.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:BTCUSDT;TF=15;BENCH=45;BARS=5001;TEST_START=2026-11-27 20:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;9;.3069;55.56;2.7618;2.3302;0
+ST local;23;-.1519;34.78;-3.4940;5.4324;0
+ST local + MA co;13;-.5790;7.69;-7.5264;7.5264;0
+ST co + gap<=2ATR;9;-.4881;11.11;-4.3933;4.4474;0
+RSI/WT recovery;32;-.1234;40.63;-3.9487;10.3277;0
+Recovery + break;20;.1393;55.00;2.7857;2.7744;0
+Recovery + MA co;11;-.3189;27.27;-3.5077;5.0077;0
+Local turn + MTF;13;-.1926;30.77;-2.5042;3.6563;0
+Benchmark OR early;21;.3096;61.90;6.5008;2.0000;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
+
+SEC_PHAN_TV_RESEARCH
+SRC=BINANCE:BTCUSDT;TF=45;BENCH=45;BARS=5001;TEST_START=2026-10-27 14:15;LAST_CLOSED=2026-12-13 11:15
+MODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS
+ST benchmark;30;.1889;53.33;5.6682;3.0375;0
+ST local;30;.1889;53.33;5.6682;3.0375;0
+ST local + MA co;27;.2285;55.56;6.1682;3.0000;0
+ST co + gap<=2ATR;8;.0271;50.00;.2165;2.0000;0
+RSI/WT recovery;45;.1770;53.33;7.9640;6.2630;0
+Recovery + break;28;-.0623;42.86;-1.7441;5.2269;0
+Recovery + MA co;14;.6312;71.43;8.8372;1.0000;0
+Local turn + MTF;0;NaN;NaN;.0000;.0000;0
+Benchmark OR early;51;.0541;47.06;2.7605;6.1198;0
+Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only.
