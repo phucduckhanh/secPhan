@@ -149,7 +149,7 @@ class Contract(unittest.TestCase):
         self.assertIn('position.middle_right : position.middle_left',PINE)
 
     def test_profiles_match_provider_timeframe_side_and_choices(self):
-        block=PINE.split('f_profile(string tf) =>')[1].split('f_st() =>')[0]
+        block=PINE.split('f_profile(simple string tf) =>')[1].split('f_profileForFrame(string tf) =>')[0]
         formulas={name:re.search(r'bool '+name+r' = (.+)',block).group(1) for name in ['eligibleSide','contextOK','fastProfile','silverProfile']}
         output=block.strip().splitlines()[-1].strip()
         def profile(prefix,ticker,tf,stock=False,**changes):

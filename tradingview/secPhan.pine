@@ -126,12 +126,14 @@ f_tf(string tf) =>
     str.endswith(tf, "S") ? str.tostring(s, "#") + "s" : str.endswith(tf, "D") or str.endswith(tf, "W") or str.endswith(tf, "M") ? (str.length(tf) == 1 ? "1" + tf : tf) : s >= 3600 and s % 3600 == 0 ? str.tostring(s / 3600, "#") + "h" : str.tostring(s / 60, "#") + "m"
 // Hồ sơ cố định từ khảo sát TV13/12/2026, không tự học từ nến tương lai.
 // Mỗi khung request tự chọn đúng hồ sơ của khung đó; không dùng bộ45m cho1m.
-f_profile(string tf) =>
+f_profile(simple string tf) =>
     bool eligibleSide = isStock ? side == "Chỉ BUY" : side == "Cả hai"
     bool contextOK = personalOn and chart.is_standard and not filterRef and ltfIn == "Tắt — theo khung xem" and syminfo.session == "regular" and eligibleSide
     bool fastProfile = (syminfo.prefix == "OANDA" and syminfo.ticker == "XAUUSD" and tf == "45") or (syminfo.prefix == "BINANCE" and syminfo.ticker == "ETHUSDT" and tf == "45") or (syminfo.prefix == "BATS" and syminfo.ticker == "COST" and (tf == "D" or tf == "1D"))
     bool silverProfile = syminfo.prefix == "OANDA" and syminfo.ticker == "XAGUSD" and tf == "45"
     contextOK ? (fastProfile ? 1 : silverProfile ? 2 : 0) : 0
+f_profileForFrame(string tf) =>
+    tf == "45" ? f_profile("45") : tf == "D" or tf == "1D" ? f_profile("1D") : 0
 f_st() =>
     simple int profile = f_profile(timeframe.period)
     // Một ST trong mỗi ngữ cảnh, không tính cả ba bộ rồi bỏ hai bộ.
@@ -909,7 +911,7 @@ f_row(int r, string key, string value, string tip, color c) =>
     panel.cell(0, r, key, width = tblWidth * 0.26, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_left, text_formatting = text.format_bold, bgcolor = bg, tooltip = f_explain(key) + "\n\n" + tip)
     panel.cell(1, r, value, width = tblWidth * 0.74, height = tblRowH, text_color = c, text_size = tSz, text_halign = text.align_left, bgcolor = bg, tooltip = f_eval(key) + "\n\n" + tip)
 f_frameCell(int col, string tf, int d, int stamp, bool reference) =>
-    int frameProfile = f_profile(tf)
+    int frameProfile = f_profileForFrame(tf)
     int frameN = frameProfile == 1 ? 14 : frameProfile == 2 ? 7 : stN
     float frameF = frameProfile == 1 ? 2.0 : frameProfile == 2 ? 3.0 : stF
     bool main = timeframe.in_seconds(tf) == chartSec
