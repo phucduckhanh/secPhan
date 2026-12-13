@@ -1,0 +1,154 @@
+// secPhan research: existing TradingView OHLC only; no orders or monetary returns.
+//@version=6
+indicator("secPhan Research TV", overlay = true, max_bars_back = 500, calc_bars_count = 5000)
+benchmarkIn = input.timeframe("45", "Benchmark timeframe")
+float sec = timeframe.in_seconds()
+string parentTf = sec >= 86400 ? "W" : timeframe.in_seconds(benchmarkIn) >= sec ? benchmarkIn : timeframe.period
+bool cash = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr"
+f_parent() =>
+    [st, direction] = ta.supertrend(3.0, 10)
+    float base = (math.avg(ta.highest(high, 20), ta.lowest(low, 20)) + ta.sma(close, 20)) / 2
+    float m = ta.linreg(close - base, 20, 0)
+    [na(st) ? 0 : direction < 0 ? 1 : -1, ta.atr(14), m, m[1], time_close]
+[pDir, pATR, pMom, pMomBefore, pTime] = request.security(syminfo.tickerid, parentTf, f_parent(), lookahead = barmerge.lookahead_off, calc_bars_count = 1000)
+[localST, localRaw] = ta.supertrend(3.0, 10)
+int localDir = na(localST) ? 0 : localRaw < 0 ? 1 : -1
+bool localFlip = localDir != 0 and localDir[1] != 0 and localDir != localDir[1]
+float fast = ta.ema(close, 50)
+float slow = ta.ema(close, 200)
+float gap = math.abs(fast - slow)
+bool contract = gap < gap[3]
+float rsi = ta.rsi(close, 14)
+float ap = hlc3
+float esa = ta.ema(ap, 10)
+float dev = ta.ema(math.abs(ap - esa), 10)
+float wt = ta.ema(dev > 0 ? (ap - esa) / (0.015 * dev) : 0, 21)
+float wtSlow = ta.sma(wt, 4)
+bool rUp = ta.crossover(rsi, 30)
+bool rDown = ta.crossunder(rsi, 70)
+bool wUp = ta.crossover(wt, wtSlow)
+bool wDown = ta.crossunder(wt, wtSlow)
+bool recoverUp = rUp or (wUp and wt < -53)
+bool recoverDown = rDown or (wDown and wt > 53)
+int recover = recoverUp == recoverDown ? 0 : recoverUp ? 1 : -1
+int recoverBreak = recover == 1 and close > high[1] ? 1 : recover == -1 and close < low[1] ? -1 : 0
+var int parentDir = 0
+var int parentStamp = na
+var float parentATR = na
+var float parentMom = na
+var float parentMomPrev = na
+var int first = bar_index
+int cutoff = first + int((last_bar_index - first + 1) * 0.7)
+int maxHold = sec < 86400 ? math.max(1, int(math.round(43200 / sec))) : 20
+int cooldown = math.max(1, int(math.round(1800 / sec)))
+var int testStart = na
+var int lastClosed = na
+var names = array.from("ST benchmark", "ST local", "ST local + MA co", "ST co + gap<=2ATR", "RSI/WT recovery", "Recovery + break", "Recovery + MA co", "Local turn + MTF", "Benchmark OR early")
+var p = array.new_int(9, 0)
+var pending = array.new_int(9, 0)
+var pendingBar = array.new_int(9, 0)
+var pendingATR = array.new_float(9, na)
+var e = array.new_float(9, na)
+var stop = array.new_float(9, na)
+var target = array.new_float(9, na)
+var risk = array.new_float(9, na)
+var started = array.new_int(9, 0)
+var isTest = array.new_bool(9, false)
+var lastSignal = array.new_int(9, -100000)
+var n = array.new_int(9, 0)
+var wins = array.new_int(9, 0)
+var sumR = array.new_float(9, 0)
+var peakR = array.new_float(9, 0)
+var ddR = array.new_float(9, 0)
+var ambiguous = array.new_int(9, 0)
+if barstate.isconfirmed
+    lastClosed := time_close
+    if bar_index == cutoff
+        testStart := time
+    int parentSignal = 0
+    // A forming parent has a future close time and is never accepted.
+    if not na(pTime) and pTime <= time_close and (na(parentStamp) or pTime != parentStamp)
+        parentSignal := parentDir != 0 and pDir != 0 and pDir != parentDir ? pDir : 0
+        parentDir := pDir
+        parentStamp := pTime
+        parentATR := pATR
+        parentMom := pMom
+        parentMomPrev := pMomBefore
+    int localSignal = localFlip ? localDir : 0
+    int earlyMTF = localSignal != 0 and parentDir == -localSignal and (parentMom - parentMomPrev) * localSignal > 0 ? localSignal : 0
+    signals = array.from(parentSignal, localSignal, contract ? localSignal : 0, contract and gap <= 2 * parentATR ? localSignal : 0, recover, recoverBreak, contract ? recover : 0, earlyMTF, parentSignal != 0 ? parentSignal : recoverBreak)
+    for j = 0 to 8
+        if pending.get(j) != 0 and p.get(j) == 0
+            int s = pending.get(j)
+            float a = pendingATR.get(j)
+            p.set(j, s)
+            e.set(j, open)
+            risk.set(j, 2 * a)
+            stop.set(j, open - s * 2 * a)
+            target.set(j, open + s * 3 * a)
+            started.set(j, bar_index)
+            isTest.set(j, pendingBar.get(j) >= cutoff)
+            pending.set(j, 0)
+        if p.get(j) != 0
+            int s = p.get(j)
+            float sl = stop.get(j)
+            float tp = target.get(j)
+            bool slHit = s == 1 ? low <= sl : high >= sl
+            bool tpHit = s == 1 ? high >= tp : low <= tp
+            float exitPrice = na
+            bool both = false
+            if (open - sl) * s <= 0
+                exitPrice := open
+            else if (open - tp) * s >= 0
+                exitPrice := tp
+            else if slHit
+                exitPrice := sl
+                both := tpHit
+            else if tpHit
+                exitPrice := tp
+            else if bar_index - started.get(j) + 1 >= maxHold
+                exitPrice := close
+            if not na(exitPrice)
+                if isTest.get(j)
+                    float result = (exitPrice - e.get(j)) * s / risk.get(j)
+                    n.set(j, n.get(j) + 1)
+                    wins.set(j, wins.get(j) + (result > 0 ? 1 : 0))
+                    sumR.set(j, sumR.get(j) + result)
+                    peakR.set(j, math.max(peakR.get(j), sumR.get(j)))
+                    ddR.set(j, math.max(ddR.get(j), peakR.get(j) - sumR.get(j)))
+                    ambiguous.set(j, ambiguous.get(j) + (both ? 1 : 0))
+                p.set(j, 0)
+        int signal = signals.get(j)
+        if cash and signal == -1
+            signal := 0
+        if bar_index - first >= 200 and p.get(j) == 0 and signal != 0 and bar_index - lastSignal.get(j) >= cooldown and parentATR > 0
+            pending.set(j, signal)
+            pendingATR.set(j, parentATR)
+            pendingBar.set(j, bar_index)
+            lastSignal.set(j, bar_index)
+var table results = table.new(position.middle_left, 6, 13, bgcolor = color.new(color.white, 4), frame_color = color.gray, frame_width = 1)
+if barstate.isfirst
+    results.merge_cells(0, 0, 5, 0)
+    results.merge_cells(0, 11, 5, 11)
+    results.merge_cells(0, 12, 5, 12)
+f_cell(int col, int row, string cellText, color ink) =>
+    results.cell(col, row, cellText, text_color = ink, text_size = size.small, text_halign = text.align_left)
+if barstate.islast
+    string capture = "SEC_PHAN_TV_RESEARCH\nSRC=" + syminfo.prefix + ":" + syminfo.ticker + ";TF=" + timeframe.period + ";BENCH=" + parentTf + ";BARS=" + str.tostring(last_bar_index - first + 1) + ";TEST_START=" + str.format_time(testStart, "yyyy-MM-dd HH:mm", "Etc/UTC") + ";LAST_CLOSED=" + str.format_time(lastClosed, "yyyy-MM-dd HH:mm", "Etc/UTC") + "\nMODEL;N;AVG_R;WIN_PCT;SUM_R;MAX_DD_R;AMBIGUOUS\n"
+    for j = 0 to 8
+        int count = n.get(j)
+        capture += names.get(j) + ";" + str.tostring(count) + ";" + str.tostring(count > 0 ? sumR.get(j) / count : na, "#.0000") + ";" + str.tostring(count > 0 ? wins.get(j) * 100.0 / count : na, "#.00") + ";" + str.tostring(sumR.get(j), "#.0000") + ";" + str.tostring(ddR.get(j), "#.0000") + ";" + str.tostring(ambiguous.get(j)) + "\n"
+    capture += "Same risk=2ATR14 of closed benchmark; TP3ATR; next-open fills; one position/model; gap SL=worse open; both-hit=SL first. No costs/fills/monetary account model. Last30% viewed chart window, exploratory only."
+    results.cell(0, 0, "secPhan Research TV | " + syminfo.prefix + ":" + syminfo.ticker + " | " + timeframe.period + " / " + parentTf, text_size = size.normal, text_color = color.white, bgcolor = #2962ff, tooltip = capture)
+    for k = 0 to 5
+        f_cell(k, 1, array.from("MODEL", "N", "AVG R", "WIN %", "MAX DD", "BOTH").get(k), color.gray)
+    for j = 0 to 8
+        int count = n.get(j)
+        f_cell(0, j + 2, names.get(j), #131722)
+        f_cell(1, j + 2, str.tostring(count), #131722)
+        f_cell(2, j + 2, str.tostring(count > 0 ? sumR.get(j) / count : na, "#.000"), sumR.get(j) >= 0 ? #00897b : #c62828)
+        f_cell(3, j + 2, str.tostring(count > 0 ? wins.get(j) * 100.0 / count : na, "#.0"), #131722)
+        f_cell(4, j + 2, str.tostring(ddR.get(j), "#.00"), #131722)
+        f_cell(5, j + 2, str.tostring(ambiguous.get(j)), #131722)
+    f_cell(0, 11, "Last30% | common SL2ATR/TP3ATR | horizon " + str.tostring(maxHold) + " bars | hover header for audit", color.gray)
+    f_cell(0, 12, "Exploratory TV window; no costs or execution proof. Cash stocks BUY only. No optimal-profit claim.", color.gray)

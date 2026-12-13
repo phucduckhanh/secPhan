@@ -97,7 +97,7 @@ class Contract(unittest.TestCase):
     def test_no_future_or_pre_entry_children(self):
         self.assertIn('tc > entryTime and tc <= timenow and not exitEvent',PINE)
         self.assertIn('[f_dir()[1], time_close[1]]',PINE)
-        self.assertEqual(PINE.count('lookahead = barmerge.lookahead_on, calc_bars_count = 1000'),2)
+        self.assertEqual(PINE.split('// HT/KC:')[0].count('lookahead = barmerge.lookahead_on, calc_bars_count = 1000'),2)
         self.assertIn('barstate.isconfirmed and flip',PINE)
     def test_ltf_confirm_still_profitable(self):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
@@ -132,17 +132,43 @@ class Contract(unittest.TestCase):
     def test_shared_table_size_and_font(self):
         self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]
-        self.assertIn('width = tblWidth',guide)
-        self.assertIn('text_size = tSz',guide)
+        self.assertIn('width = gWidth',guide)
+        self.assertIn('height = gRowH',guide)
+        self.assertIn('text_size = gSz',guide)
+        self.assertIn('gWidth = guideSizing == "Dùng chung" ? tblWidth : guideWidth',PINE)
+        self.assertIn('gRowH = guideSizing == "Dùng chung" ? tblRowH : guideRowH',PINE)
+        self.assertIn('gSz = guideSizing == "Dùng chung" ? tSz',PINE)
     def test_guide_is_opt_in(self):
         self.assertIn('showGuide = input.bool(false',PINE)
         self.assertIn('if showGuide and guidePage',PINE)
         self.assertIn('Nhóm mã và tham số',PINE)
-        self.assertIn('Không tự nhớ riêng theo từng mã',PINE)
-        self.assertIn('Supertrend 10/3: hướng + SL',PINE)
+        self.assertIn('Đổi mã/khung: tự đối chiếu hồ sơ',PINE)
+        self.assertIn('Supertrend: hướng + SL',PINE)
         self.assertIn('guide.clear(0, 0, 0, 11)',PINE)
         self.assertGreater(PINE.index('showGuide ='),PINE.index('showCredit ='))
         self.assertIn('position.middle_right : position.middle_left',PINE)
+
+    def test_profiles_match_provider_timeframe_side_and_choices(self):
+        block=PINE.split('f_profile(simple string tf) =>')[1].split('f_profileForFrame(string tf) =>')[0]
+        formulas={name:re.search(r'bool '+name+r' = (.+)',block).group(1) for name in ['eligibleSide','contextOK','fastProfile','silverProfile']}
+        output=block.strip().splitlines()[-1].strip()
+        def profile(prefix,ticker,tf,stock=False,**changes):
+            env=dict(syminfo=SimpleNamespace(prefix=prefix,ticker=ticker,session='regular'),tf=tf,
+                     chart=SimpleNamespace(is_standard=True),
+                     isStock=stock,side='Chỉ BUY' if stock else 'Cả hai',personalOn=True,
+                     filterRef=False,ltfIn='Tắt — theo khung xem')
+            env.update(changes)
+            for name,formula in formulas.items():env[name]=expr(formula,**env)
+            return expr(output,**env)
+        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,0)]:
+            self.assertEqual(profile(prefix,ticker,tf,stock),want)
+        for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
+            self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
+        self.assertIn('personalOn = input.bool(true',PINE)
+        self.assertEqual(PINE.count('ta.supertrend('),1)
+        self.assertIn('simple int profile = f_profile(timeframe.period)',PINE)
+        self.assertEqual(PINE.count('= f_st()'),3)
+        self.assertIn('f_profile(timeframe.period)',PINE)
     def test_minute_mode_is_opt_in(self):
         self.assertIn('useMinute = input.bool(false',PINE)
         self.assertIn('minuteMode = useMinute and chartSec > 60',PINE)
@@ -169,7 +195,7 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('width = tblWidth * 0.74 / 5, height = tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect',PINE)
+        self.assertIn('width = tblWidth * 0.74 / 5, height = tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect',PINE)
         self.assertIn('panel.merge_cells(1, row, 5, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
@@ -212,5 +238,38 @@ class Contract(unittest.TestCase):
         self.assertIn('planGap = input.int(5,',PINE)
         self.assertIn('line.new(x - 1, labelY, x - 1, price',PINE)
         self.assertNotIn('int slX =',PINE)
+
+    def test_support_resistance_is_optional_and_closed_source(self):
+        self.assertIn('showSR = input.bool(false',PINE)
+        block=PINE.split('// HT/KC:')[1].split('// 6. BẢNG')[0]
+        self.assertIn('if showSR\n',block)
+        self.assertIn('f_sr(true), lookahead = barmerge.lookahead_on',block)
+        self.assertIn('previous ? support[1] : support',block)
+        self.assertIn('previous ? time_close[1] : time_close',block)
+        self.assertIn('barstate.isconfirmed ? ss : ss[1]',block)
+        self.assertIn('ta.pivothigh(high, 5, 5)',block)
+        self.assertIn('box.new(srStamp,',block)
+        self.assertNotIn('showSR',PINE[PINE.index('bool canObserve'):PINE.index('// HT/KC:')])
+
+    def test_support_resistance_nearest_actual_guards(self):
+        support_guard=re.search(r'if (level <= close[^\n]+)',PINE).group(1)
+        resistance_guard=re.search(r'if (level > close[^\n]+)',PINE).group(1)
+        for price,want_s,want_r in [(100,99,101),(110,107,None),(90,None,95)]:
+            support=resistance=None
+            for level in [105,95,99,101,107]:
+                if expr(support_guard,level=level,close=price,support=support,na=lambda x:x is None): support=level
+                if expr(resistance_guard,level=level,close=price,resistance=resistance,na=lambda x:x is None): resistance=level
+            self.assertEqual((support,resistance),(want_s,want_r))
+
+    def test_formula_tooltips_and_source_consistency(self):
+        self.assertIn('tooltip = f_explain(key)',PINE)
+        self.assertIn('tooltip = f_eval(key)',PINE)
+        self.assertIn('panelFade = input.int(90',PINE)
+        self.assertIn('bgcolor = cInfo',PINE)
+        self.assertIn('srcATR = minuteMode ? minuteATR',PINE)
+        self.assertIn('tpRemain <= nearAtr * srcATR',PINE)
+        self.assertIn('infoDetail == "Đầy đủ tiêu chí"',PINE)
+        self.assertIn('Công thức và tiêu chí',PINE)
+        self.assertIn('Quy tắc sử dụng',PINE)
 
 if __name__=='__main__': unittest.main()

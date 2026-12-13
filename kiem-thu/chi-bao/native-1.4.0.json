@@ -1,0 +1,40 @@
+{
+  "version": "1.4.0",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke checks on exact final Pine source; exploratory ST calibration, not optimal-profit or full realtime execution certification",
+  "pine_sha256": "c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735",
+  "source_commit": "d07e5cd7442bf81d6dde51c774b00d0abefe39ab",
+  "compiled_observed_by_vn": "2026-12-13T21:55:03+07:00",
+  "last_observed_vn": "2026-12-13T22:05:55+07:00",
+  "method": "Read committed GitHub source in browser UI; apply the simple-typed profile adapter, paste/copy comparison, compile in independent Untitled indicator. Commit same text and compare GitHub d07e5cd byte-for-text equality with tested editor string (82741 characters). Save chart layout and reload: final indicator and calculated2500 bars retained. No cloud script Save or Publish.",
+  "final_exact_source": [
+    "Compiled with one ta.supertrend call per request context after f_profile(simple string tf) and separate series-frame display adapter; rendered2500 bars without observed runtime error in the following contexts",
+    "BINANCE:ETHUSDT45m: ST14/2 selected; ST1486.80, SELL1477.73, TP1457.67. Same key values as pre-optimisation88e7879 observation. Full information table, guide groups, medium4h support/resistance rendered",
+    "ETH45m with minute-source ON: source1m BUY1483.43, SL/ST1479.78, TP1484.71 observed. Tooltip Close1m1482.14, ATR14=1.05, ST ATR10/factor3; did not use45m14/2. Source1m BUY/SELL/exit mode visible. Switched OFF afterwards",
+    "OANDA:XAUUSD45m: tooltip Close3732.055, ST3736.944, ATR14=16.968, selectedST14/2, separate per-source3h reference and session schedule",
+    "OANDA:XAGUSD45m: tooltip Close43.83835, ST44.31386, ATR14=.35777, selectedST7/3. Change to5m: ST10/3 fallback with Close43.83835, ST43.66114, ATR14=.06668",
+    "NASDAQ:COST request served BATS:COST/Cboe One1D regular/as-traded: tooltip Close1048.88, ST1098.37, ATR14=18.94, selectedST14/2; BUY-only, no current position. Long-horizon1M support/resistance and Rules guide rendered",
+    "Settings order observed: Signal/config first with Personalisation ON, minute-source OFF and reference filter OFF; exit then base parameters then display. Guide OFF/SR OFF/history OFF/recommendation-scale OFF on fresh install; ST and EMA axis ON; width0/fontVua/fade90/gap5 defaults",
+    "Information title split: secPhan v1.4.0 bold left, symbol/timeframe right; left labels bold/high contrast. Full rows EMA/momentum/remaining/scenario rendered, conditional scenarios not probabilities",
+    "Independent guide sizing selected width30 and fontSmall; information font remainedVua. Restored common sizing; kept user Guide ON and copyright OFF. Four guide pages comprise final Groups/Rules observations and unchanged Overview/Formula observations on ancestor88e7879",
+    "Removed temporary duplicate study and old1.3.1 from chart, restored BINANCE:ETHUSDT45m, saved layout. Reload observed onlysecPhan1.4.0, Calculated bars2500, All changes saved; final text compared exactly to committed source"
+  ],
+  "intermediate_findings": [
+    "88e7879 compiled/rendered BTC45m and ETH45m; ETH Personalisation OFF yieldedST10/3 at1470.97 against same sourceClose1483.25. Short45m and medium4h zones and left/right formula/value tooltips observed",
+    "88e7879 later exceeded Basic calculation time after input changes onETH45m. Replaced triple-ST selection with one simple-typed calculation and bounded TP search, preserving first-match ordering",
+    "a00b5f9 simple variable from series-profile function failed CE10127; fixed by simple string parameter and separate frame display adapter. This failed source is not released",
+    "After optimisation, observed minute-mode and medium/long-zone cases rendered. No numerical speed benchmark or exhaustive all-configuration stress test claimed"
+  ],
+  "limits": [
+    "Profiles selected using all three viewed historical segments. No untouched future OOS and no profile meets initial strong30-trades-each-recent-phase threshold",
+    "ST research uses next-open fills and ST exits; product uses close signals plus optional dynamicTP/LTF interpretation. Research does not validate entire product profitability",
+    "RSI/WaveTrend/EMA/TP parameters have not been individually optimised by ST grid; industry-level defaults remain unapproved",
+    "Charts display Indicative data. ETH market-status popup states Data updates once per second due to Basic plan, not a15-minute-delay statement. Stocks served BATS/Cboe One, not full consolidated exchange entitlement",
+    "No live alert created or delivered; full rollback/dedup and Pine/Python event parity remain open",
+    "No new VN intraday data; VN research deferred. No broker integration, account capital or monetary return computation",
+    "Native Personalisation OFF was observed on ancestor88e7879; final exact-source fallback confirmed viaXAG5m and1m mode. Wrong-provider/session/side/standard-chart guards additionally evaluated in automated expression tests",
+    "Pine cannot move last candle to screen centre or change table z-order within script. Chart margin needs adjustment after zoom/viewport change; fixed percent guide width can clip long text",
+    "No TradingView script published, bitPhan/cloud script overwritten, paid upgrade or Connect session takeover",
+    "Stock calibration used As traded/not dividend-adjusted; profile guard does not automatically detect dividend-adjustment changes. CheckTRD or disablePersonalisation if price basis changes"
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "source": "TradingView only",
+  "as_of": "2026-12-13",
+  "default_enabled": true,
+  "kind": "exploratory calibration, NOT optimal-profit certification",
+  "policy": {
+    "train_min_n": 50,
+    "train_min_pf": 1.05,
+    "recent_min_n_each": 15,
+    "recent_min_pf": 1.1,
+    "all_phase_expectancy_positive": true,
+    "recent_sum_not_below_baseline": true,
+    "recent_dd_max_baseline_ratio": 1.05,
+    "recent_noise3_max_extra_count": 1,
+    "recent_noise3_max_extra_rate": 0.1,
+    "train_noise3_max_extra_rate": 0.05,
+    "selection": "Highest validation SUM_ATR among models passing all VIEWED phase gates"
+  },
+  "manual_checks": [
+    "Stock calibration used As traded, not dividend-adjusted; Pine does not automatically detect adjustment mode"
+  ],
+  "restrictions": [
+    "Exact provider:ticker / timeframe / regular session / tested side / standard chart",
+    "Reference filter OFF and separate LTF exit OFF",
+    "All three viewed phases used for screening; no untouched OOS claim",
+    "Recomputed Pine history with frozen selected parameters is a what-if replay",
+    "Other indicators retain reference defaults; not certified optimised",
+    "Unsupported contexts inherit manual/reference parameters",
+    "Forward monitoring and larger untouched samples required before stronger status"
+  ],
+  "profiles": [
+    {
+      "source": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "session": "regular",
+      "side": "BOTH",
+      "st_atr": 14,
+      "st_factor": 2,
+      "status": "exploratory_default",
+      "untouched_oos_verified": false,
+      "last_closed_used": "2026-12-11 22:00",
+      "source_file": "tv-profiles-core-2026-12-13.txt",
+      "eligible_models": [
+        "ST14/2",
+        "ST7/3"
+      ],
+      "baseline": {
+        "0": {
+          "n": 83.0,
+          "avg_atr": 0.3607,
+          "pf": 1.266,
+          "sum_atr": 29.9413,
+          "dd_closed_atr": 26.7287,
+          "noise3": 0.0,
+          "mfe_atr": 4.6306,
+          "mae_atr": 2.1526,
+          "cross_fold_excluded": 2.0
+        },
+        "1": {
+          "n": 16.0,
+          "avg_atr": 0.6414,
+          "pf": 1.522,
+          "sum_atr": 10.263,
+          "dd_closed_atr": 6.7238,
+          "noise3": 0.0,
+          "mfe_atr": 4.9947,
+          "mae_atr": 2.267,
+          "cross_fold_excluded": 2.0
+        },
+        "2": {
+          "n": 17.0,
+          "avg_atr": 1.1508,
+          "pf": 1.768,
+          "sum_atr": 19.5628,
+          "dd_closed_atr": 15.7801,
+          "noise3": 0.0,
+          "mfe_atr": 5.5041,
+          "mae_atr": 1.986,
+          "cross_fold_excluded": 2.0
+        }
+      },
+      "selected": {
+        "0": {
+          "n": 136.0,
+          "avg_atr": 0.5401,
+          "pf": 1.572,
+          "sum_atr": 73.4532,
+          "dd_closed_atr": 21.7087,
+          "noise3": 6.0,
+          "mfe_atr": 3.6564,
+          "mae_atr": 1.6023,
+          "cross_fold_excluded": 3.0
+        },
+        "1": {
+          "n": 25.0,
+          "avg_atr": 1.3676,
+          "pf": 2.973,
+          "sum_atr": 34.1891,
+          "dd_closed_atr": 6.4566,
+          "noise3": 0.0,
+          "mfe_atr": 4.3847,
+          "mae_atr": 1.5387,
+          "cross_fold_excluded": 3.0
+        },
+        "2": {
+          "n": 26.0,
+          "avg_atr": 1.5391,
+          "pf": 2.713,
+          "sum_atr": 40.0165,
+          "dd_closed_atr": 7.2993,
+          "noise3": 0.0,
+          "mfe_atr": 4.8187,
+          "mae_atr": 1.7069,
+          "cross_fold_excluded": 3.0
+        }
+      }
+    },
+    {
+      "source": "OANDA:XAGUSD",
+      "timeframe": "45",
+      "session": "regular",
+      "side": "BOTH",
+      "st_atr": 7,
+      "st_factor": 3,
+      "status": "exploratory_default",
+      "untouched_oos_verified": false,
+      "last_closed_used": "2026-12-11 22:00",
+      "source_file": "tv-profiles-core-2026-12-13.txt",
+      "eligible_models": [
+        "ST7/3"
+      ],
+      "baseline": {
+        "0": {
+          "n": 85.0,
+          "avg_atr": 0.0068,
+          "pf": 1.004,
+          "sum_atr": 0.5794,
+          "dd_closed_atr": 57.0362,
+          "noise3": 0.0,
+          "mfe_atr": 4.2512,
+          "mae_atr": 2.3566,
+          "cross_fold_excluded": 2.0
+        },
+        "1": {
+          "n": 18.0,
+          "avg_atr": 1.0243,
+          "pf": 1.726,
+          "sum_atr": 18.4367,
+          "dd_closed_atr": 11.341,
+          "noise3": 0.0,
+          "mfe_atr": 5.382,
+          "mae_atr": 2.166,
+          "cross_fold_excluded": 2.0
+        },
+        "2": {
+          "n": 18.0,
+          "avg_atr": 1.5783,
+          "pf": 2.409,
+          "sum_atr": 28.4093,
+          "dd_closed_atr": 12.538,
+          "noise3": 0.0,
+          "mfe_atr": 5.7245,
+          "mae_atr": 1.7265,
+          "cross_fold_excluded": 2.0
+        }
+      },
+      "selected": {
+        "0": {
+          "n": 83.0,
+          "avg_atr": 0.2248,
+          "pf": 1.151,
+          "sum_atr": 18.6574,
+          "dd_closed_atr": 38.136,
+          "noise3": 0.0,
+          "mfe_atr": 4.4236,
+          "mae_atr": 2.2,
+          "cross_fold_excluded": 2.0
+        },
+        "1": {
+          "n": 18.0,
+          "avg_atr": 1.4205,
+          "pf": 2.094,
+          "sum_atr": 25.5682,
+          "dd_closed_atr": 9.7598,
+          "noise3": 0.0,
+          "mfe_atr": 5.6743,
+          "mae_atr": 2.1821,
+          "cross_fold_excluded": 2.0
+        },
+        "2": {
+          "n": 18.0,
+          "avg_atr": 1.5831,
+          "pf": 2.42,
+          "sum_atr": 28.4957,
+          "dd_closed_atr": 12.4517,
+          "noise3": 0.0,
+          "mfe_atr": 5.8044,
+          "mae_atr": 1.6456,
+          "cross_fold_excluded": 2.0
+        }
+      }
+    },
+    {
+      "source": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "session": "regular",
+      "side": "BOTH",
+      "st_atr": 14,
+      "st_factor": 2,
+      "status": "exploratory_default",
+      "untouched_oos_verified": false,
+      "last_closed_used": "2026-12-13 10:30",
+      "source_file": "tv-profiles-core-2026-12-13.txt",
+      "eligible_models": [
+        "ST10/2",
+        "ST14/2"
+      ],
+      "baseline": {
+        "0": {
+          "n": 75.0,
+          "avg_atr": 0.5607,
+          "pf": 1.397,
+          "sum_atr": 42.0557,
+          "dd_closed_atr": 37.4769,
+          "noise3": 1.0,
+          "mfe_atr": 5.4068,
+          "mae_atr": 2.2837,
+          "cross_fold_excluded": 2.0
+        },
+        "1": {
+          "n": 15.0,
+          "avg_atr": 0.959,
+          "pf": 1.557,
+          "sum_atr": 14.3848,
+          "dd_closed_atr": 13.1502,
+          "noise3": 0.0,
+          "mfe_atr": 5.789,
+          "mae_atr": 2.6117,
+          "cross_fold_excluded": 2.0
+        },
+        "2": {
+          "n": 16.0,
+          "avg_atr": -0.2461,
+          "pf": 0.772,
+          "sum_atr": -3.9383,
+          "dd_closed_atr": 13.9008,
+          "noise3": 0.0,
+          "mfe_atr": 4.1964,
+          "mae_atr": 1.9901,
+          "cross_fold_excluded": 2.0
+        }
+      },
+      "selected": {
+        "0": {
+          "n": 128.0,
+          "avg_atr": 0.6809,
+          "pf": 1.651,
+          "sum_atr": 87.1578,
+          "dd_closed_atr": 45.8095,
+          "noise3": 2.0,
+          "mfe_atr": 4.0876,
+          "mae_atr": 1.7005,
+          "cross_fold_excluded": 2.0
+        },
+        "1": {
+          "n": 28.0,
+          "avg_atr": 0.5713,
+          "pf": 1.469,
+          "sum_atr": 15.9972,
+          "dd_closed_atr": 10.7217,
+          "noise3": 1.0,
+          "mfe_atr": 4.5108,
+          "mae_atr": 1.8955,
+          "cross_fold_excluded": 2.0
+        },
+        "2": {
+          "n": 22.0,
+          "avg_atr": 1.2113,
+          "pf": 3.163,
+          "sum_atr": 26.6483,
+          "dd_closed_atr": 7.893,
+          "noise3": 0.0,
+          "mfe_atr": 4.545,
+          "mae_atr": 1.2331,
+          "cross_fold_excluded": 2.0
+        }
+      }
+    },
+    {
+      "source": "BATS:COST",
+      "timeframe": "1D",
+      "session": "regular",
+      "side": "LONG_ONLY",
+      "st_atr": 14,
+      "st_factor": 2,
+      "status": "exploratory_default",
+      "untouched_oos_verified": false,
+      "last_closed_used": "2026-12-11 21:00",
+      "source_file": "tv-profiles-stocks-2026-12-13.txt",
+      "eligible_models": [
+        "ST10/2",
+        "ST14/2",
+        "ST7/2"
+      ],
+      "baseline": {
+        "0": {
+          "n": 47.0,
+          "avg_atr": 1.102,
+          "pf": 1.912,
+          "sum_atr": 51.7934,
+          "dd_closed_atr": 10.821,
+          "noise3": 0.0,
+          "mfe_atr": 5.0288,
+          "mae_atr": 2.054,
+          "cross_fold_excluded": 1.0
+        },
+        "1": {
+          "n": 10.0,
+          "avg_atr": 2.1779,
+          "pf": 3.306,
+          "sum_atr": 21.7794,
+          "dd_closed_atr": 4.0843,
+          "noise3": 0.0,
+          "mfe_atr": 5.9055,
+          "mae_atr": 1.831,
+          "cross_fold_excluded": 1.0
+        },
+        "2": {
+          "n": 8.0,
+          "avg_atr": 0.8292,
+          "pf": 1.713,
+          "sum_atr": 6.6339,
+          "dd_closed_atr": 7.5199,
+          "noise3": 0.0,
+          "mfe_atr": 4.9401,
+          "mae_atr": 1.5947,
+          "cross_fold_excluded": 1.0
+        }
+      },
+      "selected": {
+        "0": {
+          "n": 82.0,
+          "avg_atr": 0.5241,
+          "pf": 1.506,
+          "sum_atr": 42.978,
+          "dd_closed_atr": 17.287,
+          "noise3": 4.0,
+          "mfe_atr": 3.5183,
+          "mae_atr": 1.5556,
+          "cross_fold_excluded": 1.0
+        },
+        "1": {
+          "n": 16.0,
+          "avg_atr": 2.0043,
+          "pf": 6.115,
+          "sum_atr": 32.0695,
+          "dd_closed_atr": 2.229,
+          "noise3": 1.0,
+          "mfe_atr": 4.8418,
+          "mae_atr": 1.2145,
+          "cross_fold_excluded": 1.0
+        },
+        "2": {
+          "n": 19.0,
+          "avg_atr": 1.1953,
+          "pf": 2.553,
+          "sum_atr": 22.7101,
+          "dd_closed_atr": 7.2926,
+          "noise3": 0.0,
+          "mfe_atr": 4.1169,
+          "mae_atr": 1.6072,
+          "cross_fold_excluded": 1.0
+        }
+      }
+    }
+  ]
+}

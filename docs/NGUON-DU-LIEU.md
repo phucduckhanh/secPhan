@@ -1,17 +1,26 @@
 # Nguồn dữ liệu secPhan
 
-Đối chiếu tài liệu chính thức ngày12/12/2026. Script dùng feed của **mã trên chart** và ghi `prefix:ticker`; không tự lấy API ngoài hoặc tự chuyển nhà cung cấp. Một nhãn nguồn không chứng minh feed đủ quyền realtime hoặc giá giống broker đặt lệnh.
+**Chốt mới nhất ngày13/12/2026: chỉ TradingView.** Dùng nến, giá và hoạt động/khối lượng của chính provider:ticker/khung/phiên trên chart. Không triển khai API lấy nến ngoài, đối chiếu Exness/Pepperstone hoặc hồ sơ tài khoản. VN nghiên cứu sau cùng; chưa lấy mới intraday.
 
-| Nhóm | Nguồn ưu tiên và mã đối chiếu | Điều kiện cần giữ |
+| Phạm vi khảo sát hiện tại | Nguồn thực trên TV | Phân biệt bắt buộc |
 |---|---|---|
-| Crypto | Binance, ví dụ BINANCE:BTCUSDT; [API market data chính thức](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md), [kho công khai của Binance](https://github.com/binance/binance-public-data) | Tách spot/perpetual, USD/USDT; không thay tài sản khác để lấp thiếu dữ liệu |
-| Forex, vàng giao ngay | OANDA:EURUSD, OANDA:XAUUSD; [OANDA v20](https://developer.oanda.com/rest-live-v20/introduction/) | Bid/ask/mid, giờ phiên, volume hoạt động phải phân biệt; API cần tài khoản/quyền truy cập |
-| Vàng/bạc futures | COMEX GC/SI qua feed sàn; [CME market data](https://www.cmegroup.com/market-data.html) | Kỳ hạn, rollover và hợp đồng liên tục không giống spot |
-| Cổ phiếu Mỹ/chỉ số | NASDAQ/NYSE và nguồn chỉ số tương ứng; [TradingView market data](https://www.tradingview.com/data-coverage/) | Feed sàn/chậm/realtime theo quyền; không coi CFD là cổ phiếu cơ sở |
-| Cổ phiếu VN | HOSE/HNX/UPCOM trên chart; dữ liệu nghiên cứu ưu tiên [DNSE OpenAPI](https://developers.dnse.com.vn/docs/guide/faq/) | Quyền sử dụng, điều chỉnh giá, nghỉ trưa/ngày lễ và thiếu phiên cần kiểm trước nghiên cứu |
+| EURUSD, XAUUSD, XAGUSD | OANDA | Forex/kim loại spot, khối lượng có thể là tick/hoạt động của feed; khác futures |
+| ETHUSDT, BTCUSDT | BINANCE | Spot, tiền báo giá USDT; khác USD, perpetual và nhà cung cấp khác |
+|31 cổ phiếu Mỹ, khung1D | Yêu cầu NASDAQ/NYSE nhưng tài khoản được cấp BATS/Cboe One | Phiên regular, As traded không điều chỉnh cổ tức; không gọi là toàn bộ khối lượng thị trường hợp nhất |
+| VN | Dữ liệu ngày sẵn có và chart đúng nguồn khi nghiên cứu sau | Dữ liệu VN cũ không chọn mặc định cho Forex/kim loại/crypto/Mỹ |
 
-Đây là lựa chọn nguồn tham chiếu, chưa tích hợp hoặc tải mới tất cả API. Không thu thập khóa, đăng ký trả phí hay đổi quyền tài khoản. DNSE LightSpeed API hiện yêu cầu đăng ký và xác thực theo tài liệu chính thức; các endpoint công khai cũ trong script thu dữ liệu không đồng nghĩa API ổn định/cam kết dịch vụ. Chỉ lưu dữ liệu VN theo nguyên tắc repo; không tự tải ngoại hối/crypto mới vào kho.
+Script ghi nguồn thực trên bảng, không tự đổi feed. Năm nhóm tài sản tham khảo3.5.0 và15 nhóm cổ phiếu có vai trò khác nhau; cùng tên mã không chứng minh cùng sản phẩm, giá, volume hoặc quyền dữ liệu.
 
-Kho VN rà soát hiện có26 tệp m1, mỗi mã131 ngày quan sát, có khoảng trống dài; chưa đủ để chốt mặc định tối ưu cho5 nhóm. Các báo cáo cũ dùng nguồn khác chỉ là tư liệu; kiểm đúng sản phẩm, múi giờ, bước giá, phiên và độ bao phủ trước so sánh.
+## Nhãn dữ liệu của TradingView
 
-Công thức nghiên cứu Supertrend đối chiếu [mô tả của TradingView](https://www.tradingview.com/support/solutions/43000634738-supertrend/), RMA dùng SMA khởi tạo. Đây là đối chiếu công thức, chưa phải chứng nhận Python khớp từng sự kiện với Pine thời gian thực.
+Người dùng hỏi ảnh **Open / Indicative data / Get real-time** lúc22:04 ngày13/12. Đây là phần giao diện TV, không dosecPhan tạo. Open là trạng thái thị trường; Indicative data không tự có nghĩa trễ15 phút. Popup trực tiếp ETH/Binance lúc22:05 ghi Data updates once per second, theo giới hạn Basic. Không suy số này sang mọi feed/gói.
+
+Với cổ phiếu Mỹ, TV xác nhận [mặc định là dữ liệu tham khảo realtime từ Cboe](https://www.tradingview.com/support/solutions/43000473924-is-us-stock-market-data-free-by-default/). [Quyền thị trường và độ trễ](https://www.tradingview.com/data-coverage/) theo sàn/sản phẩm và gói; [tài liệu quyền dữ liệu](https://www.tradingview.com/support/solutions/43000479666-how-can-i-get-real-time-data-from-exchanges-that-i-have-already-purchased-with-my-broker/) cũng phân biệt tốc độ cập nhật gói miễn phí/trả phí. Một nhãn provider hoặc nhãn Indicative không chứng nhận đủ quyền feed sàn hợp nhất, không xác nhận giá khớp thực tế. Không tự đăng ký trả phí hoặc đổi quyền tài khoản.
+
+## Tái sử dụng bằng chứng
+
+[Thư mục nguồn và kết quả](kiem-chung-1.4.0/) lưu thời gian, cửa sổ, cỡ mẫu, source/script hash và dữ liệu tổng hợp đọc từ UI. [Kết quả TV](KET-QUA-TV.md) và [hồ sơ tham số](../cau-hinh/ho-so-tham-so-tv.json) được tái tạo bằng `python3 scripts/analyze_tv_profiles.py`; dùng `--check` để phát hiện báo cáo lệch dữ liệu. Không có OHLC thô xuất từ TV; Basic không cho xuất CSV trong lần kiểm.
+
+Giữ cùng chế độ điều chỉnh giá, phiên và nguồn khi so sánh. Hồ sơ COST đo As traded; **Pine chưa tự phát hiện chế độ điều chỉnh cổ tức**, nên cần kiểm lựa chọn TRD trên chart và tắt Cá nhân hoá nếu đã đổi cơ sở giá. Dữ liệu điều chỉnh/sửa của nhà cung cấp có thể làm lịch sử tính lại khác; giữ bản bằng chứng cũ thay vì ghi đè rồi coi kết quả mới giống lần đo trước.
+
+Công thức Supertrend đối chiếu [mô tả TradingView](https://www.tradingview.com/support/solutions/43000634738-supertrend/), RMA khởi tạo SMA. Đây không thay cho kiểm parity từng sự kiện, rollback và alert realtime. Mặc định khảo sát dùng các đoạn đã xem, chưa chứng minh tối ưu ngoài mẫu.

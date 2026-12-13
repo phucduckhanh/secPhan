@@ -1,0 +1,32 @@
+{
+  "kind": "Native TradingView visible aggregate research provenance",
+  "captured_date_vn": "2026-12-13",
+  "not_raw_OHLC": true,
+  "profiles": {
+    "source_commit": "7bcd116cd0d03370f70e2724c3ff18d8e4a95260",
+    "file": "nghien-cuu/tradingview_profiles.pine",
+    "sha256": "84de4f93a7383997f24ee8b8005795b7c77fb9098dda6caffa7a15a00e99d0d5",
+    "contexts": 51,
+    "model_phase_rows": 1377
+  },
+  "early": {
+    "base_commit": "7bcd116cd0d03370f70e2724c3ff18d8e4a95260",
+    "native_edit": "Rename reserved f_cell parameter text to cellText only; formulas unchanged",
+    "exact_corrected_source_commit": "88e7879",
+    "file": "nghien-cuu/tradingview_research.pine",
+    "sha256": "ddf074f0b9c48137920c856089b24c4202f4cf38b3d0c1b22e38691c2d27248c",
+    "contexts": 20,
+    "model_rows": 180
+  },
+  "limitations": [
+    "Indicative data label on observed charts",
+    "Stock requests served BATS/Cboe One; as traded, no dividend adjustment",
+    "Loaded windows and all three phases viewed; no untouched OOS claim",
+    "Aggregate text read from native study tooltips; no raw candle export or execution/account proof"
+  ],
+  "raw_sha256": {
+    "tv-early-core-2026-12-13.txt": "d3610549cee194333008b0e0b911d38ac0c9cbc0f37fb1325831a6b2388df074",
+    "tv-profiles-core-2026-12-13.txt": "59823ce2403f2a61dd5b6012a616c8f8ca90a682fb790314e5e4f64426108f6a",
+    "tv-profiles-stocks-2026-12-13.txt": "00919268003f74b701f5b1b0908b2dd5964edff9169b0f356b6fc38207b79d9b"
+  }
+}

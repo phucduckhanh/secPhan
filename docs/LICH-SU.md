@@ -1,5 +1,16 @@
 # Lịch sử phiên bản secPhan
 
+## 1.4.0 — 13/12/2026
+
+- Xếp cài đặt theo ảnh hưởng tín hiệu/thoát/thông số/hiển thị; tiêu đề version đậm, mã căn phải, nhãn trái đậm rõ. Một ST/ngữ cảnh và tìm TP dừng sớm giữ kết quả;48 kiểm đạt,10.000 ca bất biến, có biên bản native khớp mã cuối.
+
+- Cá nhân hoá khảo sátTV mặc định bật: ST14/2 cho OANDA:XAUUSD45m/BINANCE:ETHUSDT45m/BATS:COST1D; ST7/3 cho OANDA:XAGUSD45m, đúng nguồn/khung/phiên/chiều/điều kiện đã đo. Tắt về tham sốtay; không áp45m sang1m hoặc mọi cổ phiếu. Kèm1377 dòng thống kê/nguồn/cửa sổ vàJSON tiêu chí; chưa gọi đã tối ưu ngoài mẫu mạnh.
+- Nền bảng thông tin mặc định trong90%, có thanh chỉnh. Tooltip trái giải thích ý nghĩa/công thức, tooltip phải đối chiếu số liệu/tiêu chí/kịch bản có điều kiện; chọn Gọn hoặc Đầy đủ tiêu chí.
+- Hướng dẫn4 trang cụ thể hơn; hai bảng có rộng/cao dòng/cỡ chữ, mặc định dùng chung hoặc chỉnh riêng hướng dẫn.
+- HT/KC mặc định tắt; chọn Ngắn/Trung/Dài, vùng rất nhạt từ pivot đã xác nhận và ghi rõ khung tính. Không đổi điều kiện BUY/SELL/SL/TP.
+- Tiêu chí hiển thị dùng giá/ATR/EMA/động lượng cùng nguồn nến đóng, kể cả1m; sửa tiếp cậnTP dùng ATR nguồn. Nghiên cứu ưu tiên dữ liệuTV sẵn có, theo ngành/nhóm/mã/khung; VN để cuối.
+- Danh mục 31 cổ phiếu TV, chia 15 nhóm nghiên cứu; quan sátAVG30 và đúng nguồnCboe One trên giao diệnTV, kèmCSV/JSON/watchlist tham chiếu. Chưa xếp lợi nhuận hoặc chọn tham số riêng trước kiểm chứng trên TV.
+
 ## 1.3.1 — 13/12/2026 [hiển thị]
 
 - Nhãn khuyến nghị cách5 nến, cùng cột; giãn dọc và nối góc vuông khi cần, đầu mũi tên vẫn đúng giá.

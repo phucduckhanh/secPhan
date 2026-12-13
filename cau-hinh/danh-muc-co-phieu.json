@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-13",
+  "status": "research_candidates",
+  "sources": {
+    "screener": "https://www.tradingview.com/screener/",
+    "feed_explanation": "https://www.tradingview.com/support/solutions/43000473924-is-us-stock-market-data-free-by-default/"
+  },
+  "liquidity_screen": {
+    "min_price_times_avg_volume_usd": 100000000,
+    "kind": "initial_reference_screen_only"
+  },
+  "research_groups": [
+    {
+      "id": "software",
+      "name": "Phần mềm / đám mây",
+      "sector": "Công nghệ",
+      "order": 1
+    },
+    {
+      "id": "devices",
+      "name": "Thiết bị / hạ tầng mạng",
+      "sector": "Công nghệ",
+      "order": 2
+    },
+    {
+      "id": "platforms",
+      "name": "Nền tảng quảng cáo",
+      "sector": "Công nghệ",
+      "order": 3
+    },
+    {
+      "id": "semiconductors",
+      "name": "Bán dẫn",
+      "sector": "Công nghệ",
+      "order": 4
+    },
+    {
+      "id": "ecommerce",
+      "name": "Thương mại điện tử",
+      "sector": "Tiêu dùng",
+      "order": 5
+    },
+    {
+      "id": "retail",
+      "name": "Bán lẻ thiết yếu",
+      "sector": "Tiêu dùng",
+      "order": 6
+    },
+    {
+      "id": "staples",
+      "name": "Hàng tiêu dùng thiết yếu",
+      "sector": "Tiêu dùng",
+      "order": 7
+    },
+    {
+      "id": "banks",
+      "name": "Ngân hàng",
+      "sector": "Tài chính",
+      "order": 8
+    },
+    {
+      "id": "payments",
+      "name": "Thanh toán",
+      "sector": "Tài chính",
+      "order": 9
+    },
+    {
+      "id": "pharma",
+      "name": "Dược phẩm",
+      "sector": "Y tế",
+      "order": 10
+    },
+    {
+      "id": "managed_health",
+      "name": "Dịch vụ / bảo hiểm y tế",
+      "sector": "Y tế",
+      "order": 11
+    },
+    {
+      "id": "energy",
+      "name": "Năng lượng",
+      "sector": "Năng lượng",
+      "order": 12
+    },
+    {
+      "id": "telecom",
+      "name": "Viễn thông",
+      "sector": "Viễn thông",
+      "order": 13
+    },
+    {
+      "id": "industrial",
+      "name": "Hàng không / quốc phòng",
+      "sector": "Công nghiệp",
+      "order": 14
+    },
+    {
+      "id": "media",
+      "name": "Nội dung trực tuyến",
+      "sector": "Truyền thông",
+      "order": 15
+    }
+  ],
+  "stocks": [
+    {
+      "symbol": "MSFT",
+      "reference_symbol": "NASDAQ:MSFT",
+      "market_group": "US_stocks_indices",
+      "research_group": "software"
+    },
+    {
+      "symbol": "ORCL",
+      "reference_symbol": "NYSE:ORCL",
+      "market_group": "US_stocks_indices",
+      "research_group": "software"
+    },
+    {
+      "symbol": "AAPL",
+      "reference_symbol": "NASDAQ:AAPL",
+      "market_group": "US_stocks_indices",
+      "research_group": "devices"
+    },
+    {
+      "symbol": "CSCO",
+      "reference_symbol": "NASDAQ:CSCO",
+      "market_group": "US_stocks_indices",
+      "research_group": "devices"
+    },
+    {
+      "symbol": "GOOGL",
+      "reference_symbol": "NASDAQ:GOOGL",
+      "market_group": "US_stocks_indices",
+      "research_group": "platforms"
+    },
+    {
+      "symbol": "META",
+      "reference_symbol": "NASDAQ:META",
+      "market_group": "US_stocks_indices",
+      "research_group": "platforms"
+    },
+    {
+      "symbol": "NVDA",
+      "reference_symbol": "NASDAQ:NVDA",
+      "market_group": "US_stocks_indices",
+      "research_group": "semiconductors"
+    },
+    {
+      "symbol": "AMD",
+      "reference_symbol": "NASDAQ:AMD",
+      "market_group": "US_stocks_indices",
+      "research_group": "semiconductors"
+    },
+    {
+      "symbol": "AVGO",
+      "reference_symbol": "NASDAQ:AVGO",
+      "market_group": "US_stocks_indices",
+      "research_group": "semiconductors"
+    },
+    {
+      "symbol": "INTC",
+      "reference_symbol": "NASDAQ:INTC",
+      "market_group": "US_stocks_indices",
+      "research_group": "semiconductors"
+    },
+    {
+      "symbol": "AMZN",
+      "reference_symbol": "NASDAQ:AMZN",
+      "market_group": "US_stocks_indices",
+      "research_group": "ecommerce"
+    },
+    {
+      "symbol": "WMT",
+      "reference_symbol": "NASDAQ:WMT",
+      "market_group": "US_stocks_indices",
+      "research_group": "retail"
+    },
+    {
+      "symbol": "COST",
+      "reference_symbol": "NASDAQ:COST",
+      "market_group": "US_stocks_indices",
+      "research_group": "retail"
+    },
+    {
+      "symbol": "PG",
+      "reference_symbol": "NYSE:PG",
+      "market_group": "US_stocks_indices",
+      "research_group": "staples"
+    },
+    {
+      "symbol": "KO",
+      "reference_symbol": "NYSE:KO",
+      "market_group": "US_stocks_indices",
+      "research_group": "staples"
+    },
+    {
+      "symbol": "PEP",
+      "reference_symbol": "NASDAQ:PEP",
+      "market_group": "US_stocks_indices",
+      "research_group": "staples"
+    },
+    {
+      "symbol": "JPM",
+      "reference_symbol": "NYSE:JPM",
+      "market_group": "US_stocks_indices",
+      "research_group": "banks"
+    },
+    {
+      "symbol": "BAC",
+      "reference_symbol": "NYSE:BAC",
+      "market_group": "US_stocks_indices",
+      "research_group": "banks"
+    },
+    {
+      "symbol": "WFC",
+      "reference_symbol": "NYSE:WFC",
+      "market_group": "US_stocks_indices",
+      "research_group": "banks"
+    },
+    {
+      "symbol": "V",
+      "reference_symbol": "NYSE:V",
+      "market_group": "US_stocks_indices",
+      "research_group": "payments"
+    },
+    {
+      "symbol": "MA",
+      "reference_symbol": "NYSE:MA",
+      "market_group": "US_stocks_indices",
+      "research_group": "payments"
+    },
+    {
+      "symbol": "JNJ",
+      "reference_symbol": "NYSE:JNJ",
+      "market_group": "US_stocks_indices",
+      "research_group": "pharma"
+    },
+    {
+      "symbol": "ABBV",
+      "reference_symbol": "NYSE:ABBV",
+      "market_group": "US_stocks_indices",
+      "research_group": "pharma"
+    },
+    {
+      "symbol": "MRK",
+      "reference_symbol": "NYSE:MRK",
+      "market_group": "US_stocks_indices",
+      "research_group": "pharma"
+    },
+    {
+      "symbol": "UNH",
+      "reference_symbol": "NYSE:UNH",
+      "market_group": "US_stocks_indices",
+      "research_group": "managed_health"
+    },
+    {
+      "symbol": "XOM",
+      "reference_symbol": "NYSE:XOM",
+      "market_group": "US_stocks_indices",
+      "research_group": "energy"
+    },
+    {
+      "symbol": "VZ",
+      "reference_symbol": "NYSE:VZ",
+      "market_group": "US_stocks_indices",
+      "research_group": "telecom"
+    },
+    {
+      "symbol": "T",
+      "reference_symbol": "NYSE:T",
+      "market_group": "US_stocks_indices",
+      "research_group": "telecom"
+    },
+    {
+      "symbol": "BA",
+      "reference_symbol": "NYSE:BA",
+      "market_group": "US_stocks_indices",
+      "research_group": "industrial"
+    },
+    {
+      "symbol": "LMT",
+      "reference_symbol": "NYSE:LMT",
+      "market_group": "US_stocks_indices",
+      "research_group": "industrial"
+    },
+    {
+      "symbol": "NFLX",
+      "reference_symbol": "NASDAQ:NFLX",
+      "market_group": "US_stocks_indices",
+      "research_group": "media"
+    }
+  ],
+  "primary_source": "TradingView",
+  "source_policy": "TradingView only; record actual provider, ticker, timeframe, session and closed-bar window. Do not mix provider volumes or prices in one result."
+}

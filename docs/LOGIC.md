@@ -1,6 +1,6 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.3.1 (13/12/2026).
+Phiên bản: v1.4.0 (13/12/2026).
 
 Chỉ báo TradingView Pine v6 độc lập. Thông tin giá tín hiệu và biến động giá, không xác nhận khớp lệnh hoặc tính lợi nhuận tài khoản. Bản 1.2.1 được giữ tại [luu-tru/LOGIC-v1.2.1.md](luu-tru/LOGIC-v1.2.1.md).
 
@@ -14,7 +14,18 @@ Chỉ báo TradingView Pine v6 độc lập. Thông tin giá tín hiệu và bi�
 | Cổ phiếu VN | HOSE:FPT, VNINDEX | 1D | Cổ phiếu cơ sở BUY/THOÁT; chỉ số/phái sinh hai chiều |
 | Ngoại tệ/CFD/khác | OANDA:EURUSD | 3h | Hai chiều |
 
-Bộ chỉ báo/tham số cơ sở hiện dùng chung, chưa tự chọn theo ngành, vốn hoá, thanh khoản hoặc từng cổ phiếu. Input chỉnh tay thuộc bản chỉ báo trên chart và giữ khi đổi mã, không tự lưu theo từng ticker. Khác theo nhóm hiện ở nhận diện/tham chiếu/diễn giải dữ liệu và T+2; chiều tự động theo loại sản phẩm, mọi cổ phiếu/quỹ cơ sở mặc định BUY/THOÁT dù thuộc nhóm khác.
+Bộ chỉ báo cơ sở dùng chung; từ 1.4.0 có **Cá nhân hoá (khảo sát TV), mặc định bật** để chọn Supertrend riêng cho bốn ngữ cảnh đã đo bên dưới. Chưa có tham số ngành được kiểm chứng để áp cho toàn ngành. Input chỉnh tay giữ khi đổi mã, không tự lưu theo từng ticker. Năm nhóm còn quyết định nhận diện/tham chiếu/diễn giải dữ liệu và T+2; chiều tự động theo sản phẩm, cổ phiếu/quỹ cơ sở mặc định BUY/THOÁT.
+
+| Nguồn và mã chính xác | Khung | ST ATR / hệ số khảo sát |
+|---|---|---|
+| OANDA:XAUUSD | 45m | 14 / 2 |
+| OANDA:XAGUSD | 45m | 7 / 3 |
+| BINANCE:ETHUSDT | 45m | 14 / 2 |
+| BATS:COST | 1D | 14 / 2 |
+
+Chỉ chọn hồ sơ trên biểu đồ chuẩn, phiên `regular`, đúng chiều đã đo (cổ phiếu BUY/THOÁT; các mã khác hai chiều), lọc tham chiếu và thoát LTF riêng đều tắt. Ngoài phạm vi hoặc tắt Cá nhân hoá dùng ST chỉnh tay, mặc định 10/3. Mỗi ngữ cảnh request chọn theo khung của chính nó; bộ 45m không áp cho nguồn tín hiệu 1m. Bảng/tooltip ghi tham số đang chạy và trạng thái khảo sát/cơ sở/tay. Đổi tham số phải tạo lại alert.
+
+Bằng chứng: [kết quả TV](KET-QUA-TV.md), [hồ sơ và tiêu chí máy đọc](../cau-hinh/ho-so-tham-so-tv.json). Bốn hồ sơ qua sàng lọc ba đoạn đã xem; tiêu chí được xây sau khảo sát. Chưa đủ 30 lệnh mỗi đoạn gần nhất, chưa có giai đoạn mới chưa xem. Lịch sử tính lại với hồ sơ là mô phỏng lại trên tập đã xem; không phải kết quả ngoài mẫu. Phép thử ST thoát ở mở nến sau và không mô phỏng toàn bộ TP động/thoát 1m của sản phẩm, nên không chứng minh hiệu quả toàn bộ secPhan. RSI, WaveTrend, EMA và TP chưa được tối ưu riêng bởi khảo sát ST này.
 
 Nhận tài sản gốc trước loại sản phẩm: XAUUSD vẫn là vàng dù metadata là forex. Mã cổ phiếu SOL không phải crypto. Cho phép sửa nhóm, chiều và khung tham chiếu bằng tay vì metadata của các nhà cung cấp khác nhau. Khung xem >1h dùng 1D; khung từ 1D dùng 1W. Đây là mặc định tham khảo, chưa phải tham số tối ưu được kiểm chứng. Supertrend chung 10/3 giữ làm mốc đối chiếu; không nhập ma trận tối ưu của robot cũ.
 
@@ -54,7 +65,7 @@ BUY xanh dương, SELL hồng đậm, SL cam, TP tím chàm; nhãn THOÁT xám x
 
 Có **Bảng hướng dẫn** mặc định tắt trong Hiển thị; nằm cuối các lựa chọn hiện/ẩn; **Độ rộng các bảng (%, 0 = tự động)** và **Cỡ chữ các bảng** dùng chung cho bảng thông tin/hướng dẫn, chữ mặc định cùng cỡ; độ rộng0 tự vừa nội dung, tránh cắt chữ, hoặc chọn% khi cần cố định; chọn trang Tổng quan hoặc Nhóm mã và tham số. Bảng hướng dẫn đặt giữa bên đối diện bảng trạng thái để tránh tiêu đề/legend của chart. Nội dung tóm tắt công cụ, vai trò, chế độ1m, những khác biệt theo nhóm, phần dùng chung/chưa có tối ưu từng mã và các giới hạn sử dụng.
 
-Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền là bảng riêng, mặc định trên phải, đổi vị trí/ẩn được: **secPhan ver 1.3.1**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
+Dòng Nguồn dùng chính `prefix:ticker` đang mở, kèm ghi chú feed nếu người dùng đã xác minh. Không tự đổi nguồn chart. Bản quyền là bảng riêng, mặc định trên phải, đổi vị trí/ẩn được: **secPhan ver 1.4.0**, màu tím trần; tooltip có ©2026 @phucduckhanh, Email phucduckhanh@gmail.com, Telegram te.me/phucduckhanh. Không dựng logo PNG bằng pixel.
 
 Nhãn, lịch sử và alert dùng chung sự kiện BUY/SELL/THOÁT/CHẠM TP. `alert()` khử lặp bằng tập ID lệnh + loại sự kiện + thời điểm/mức TP; varip chỉ phục vụ khử lặp, không quyết định giao dịch. Chọn “Any alert() function call” để nhận giá/giờ chính xác; alertcondition thông thường không chứa giá thoát LTF chính xác. Chưa tự tạo alert cho tài khoản người dùng.
 
@@ -72,4 +83,20 @@ Nhãn kế hoạch cùng cột cách nến cuối5 nến mặc định; gần nh
 
 [Lịch phiên và nguồn](PHIEN-GIAO-DICH.md) nhận diện feed/sản phẩm độc lập nhóm chọn tay. Giờ theo `timenow` và múi giờ IANA; lịch chuẩn tuần, không phải xác nhận sàn mở, lịch lễ/đóng sớm hoặc quyền đặt lệnh. Mã chưa xác minh báo rõ. VN tiếp tục dữ liệu ngày, chưa lấy intraday mới.
 
-Lõi tín hiệu1.3.0 giữ nguyên. Nghiên cứu vào sớm, khung nhỏ và Cá nhân hoá cần bằng chứng riêng; chưa thay bằng công tắc không có tác dụng. Nếu đưa vào sản phẩm thì theo yêu cầu: Cá nhân hoá mặc định bật, tắt về cách chuẩn.
+Phần này mô tả bản 1.3.1. Từ 1.4.0, lựa chọn Cá nhân hoá thực sự thay bộ ST khi khớp hồ sơ ở mục 1; chưa đưa thuật toán hồi RSI/WT hoặc MA co vào làm cửa vào bắt buộc.
+
+## 8. Bảng và vùng hỗ trợ/kháng cự 1.4.0
+
+Nền bảng thông tin trong 90% mặc định, có lựa chọn 0–100%. Tooltip cột trái giải thích ý nghĩa/công thức; cột phải đối chiếu giá trị nguồn đã đóng, ngưỡng và kịch bản có điều kiện. Chế độ đầy đủ bổ sung EMA, động lượng, khoảng còn lại và kịch bản. Kịch bản không phải xác suất thắng. Mặc định bảng dưới phải; có vị trí, độ rộng, độ cao dòng và cỡ chữ. Bốn trang hướng dẫn: Tổng quan, Công thức và tiêu chí, Nhóm mã và tham số, Quy tắc sử dụng. Hướng dẫn mặc định tắt, cuối các công tắc hiện/ẩn; kích thước dùng chung hoặc chỉnh riêng.
+
+Vùng hỗ trợ/kháng cự mặc định tắt, chỉ hiển thị. Ngắn hạn dùng khung chart; trung hạn dùng tham chiếu lớn hơn; dài hạn thêm bậc ngày/tuần/tháng. Pivot 5/5 chỉ được đưa vào sau xác nhận, giữ tối đa 40 mức và chọn hỗ trợ gần nhất dưới giá/kháng cự gần nhất trên giá. Dải màu xanh dương/vàng cam rất mờ, độ rộng dựa 0,2 ATR và giới hạn theo khoảng cách hai mức. Khung trên chỉ đọc nến trước đã đóng. Vùng hiện tại bắt đầu từ mốc nến nguồn đã đóng đang được dùng; không vẽ lùi về thời điểm pivot để gợi cảm giác đã biết trước. Tắt vùng không yêu cầu thêm dữ liệu khung trên cho vùng.
+
+Pine không ép được nến cuối ở giữa màn hình hoặc cho nhãn/MA vượt table trong cùng script; cần bố cục chart và độ trong bảng. [Tài liệu TradingView](https://www.tradingview.com/pine-script-docs/visuals/tables/) là căn cứ phạm vi hiển thị; [loại biểu đồ](https://www.tradingview.com/pine-script-docs/concepts/chart-information/) là căn cứ giới hạn hồ sơ trên biểu đồ chuẩn.
+
+## 9. Ưu tiên cài đặt và hiệu năng
+
+Thứ tự cài đặt: Tín hiệu và cấu hình → Thoát và mục tiêu → Tham số cơ sở → Hiển thị. Cá nhân hoá đứng đầu, các lựa chọn tác động tín hiệu ở trước; hướng dẫn ở cuối công tắc hiện/ẩn. Các lựa chọn chưa có kết quả so sánh không được coi thứ tự hiển thị là thứ hạng lợi nhuận. Mặc định khảo sát chỉ có nghĩa tốt hơn mốc trong phạm vi tiêu chí/tập đã xem.
+
+Tiêu đề bảng chia hai vùng: secPhan version đậm bên trái, tên mã/khung căn phải; nhãn cột trái đậm và màu chữ chính. Mỗi ngữ cảnh chỉ tính một Supertrend theo hồ sơ đủ điều kiện. Tìm TP theo thứ tự giá có thể dừng ngay khi có cặp hội tụ đầu tiên; cặp cách nhau quá0,5ATR thì bỏ phần sau vì giá đã sắp tăng/giảm. Không đổi tiêu chí hội tụ hoặc TP chỉ dời thuận.
+
+Hồ sơ cổ phiếu được đo ở As traded, không điều chỉnh cổ tức. Pine hiện chưa tự phát hiện thay đổi cơ sở giá này; cần giữ TRD trên chart hoặc tắt Cá nhân hoá khi dùng cơ sở khác. Đây là điểm cần hoàn thiện tiếp, chưa được coi đã chặn tự động.

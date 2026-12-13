@@ -1,0 +1,147 @@
+//@version=6
+indicator("secPhan TV Profiles", overlay = true, max_bars_back = 500, calc_bars_count = 5000)
+// Independent measurement only. No orders, money, broker feeds or account model.
+mode = input.string("Theo sản phẩm", "Chiều thử", options = ["Theo sản phẩm", "Cả hai", "Chỉ BUY"])
+phase = input.string("Xác nhận", "Giai đoạn trong bảng", options = ["Phát triển", "Xác nhận", "Giữ lại"])
+bool cash = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr"
+bool longOnly = mode == "Chỉ BUY" or (mode == "Theo sản phẩm" and cash)
+int viewed = phase == "Phát triển" ? 0 : phase == "Xác nhận" ? 1 : 2
+var int first = bar_index
+int span = last_bar_index - first + 1
+int fold1 = first + int(span * 0.70)
+int fold2 = first + int(span * 0.85)
+int fold = bar_index < fold1 ? 0 : bar_index < fold2 ? 1 : 2
+var int fromTime = na
+var int valTime = na
+var int holdTime = na
+var int closedTime = na
+[s0, d0] = ta.supertrend(2.0, 7)
+[s1, d1] = ta.supertrend(2.0, 10)
+[s2, d2] = ta.supertrend(2.0, 14)
+[s3, d3] = ta.supertrend(3.0, 7)
+[s4, d4] = ta.supertrend(3.0, 10)
+[s5, d5] = ta.supertrend(3.0, 14)
+[s6, d6] = ta.supertrend(4.0, 7)
+[s7, d7] = ta.supertrend(4.0, 10)
+[s8, d8] = ta.supertrend(4.0, 14)
+dirs = array.from(na(s0) ? 0 : d0 < 0 ? 1 : -1, na(s1) ? 0 : d1 < 0 ? 1 : -1, na(s2) ? 0 : d2 < 0 ? 1 : -1, na(s3) ? 0 : d3 < 0 ? 1 : -1, na(s4) ? 0 : d4 < 0 ? 1 : -1, na(s5) ? 0 : d5 < 0 ? 1 : -1, na(s6) ? 0 : d6 < 0 ? 1 : -1, na(s7) ? 0 : d7 < 0 ? 1 : -1, na(s8) ? 0 : d8 < 0 ? 1 : -1)
+var names = array.from("ST7/2", "ST10/2", "ST14/2", "ST7/3", "ST10/3", "ST14/3", "ST7/4", "ST10/4", "ST14/4")
+float atr = ta.atr(14)
+var lastDir = array.new_int(9, 0)
+var pending = array.new_int(9, 0)
+var pendingATR = array.new_float(9, na)
+var pendingFold = array.new_int(9, 0)
+var pos = array.new_int(9, 0)
+var entry = array.new_float(9, na)
+var entryATR = array.new_float(9, na)
+var entryFold = array.new_int(9, 0)
+var entryBar = array.new_int(9, 0)
+var favorable = array.new_float(9, 0)
+var adverse = array.new_float(9, 0)
+var count = array.new_int(27, 0)
+var wins = array.new_int(27, 0)
+var total = array.new_float(27, 0)
+var positive = array.new_float(27, 0)
+var negative = array.new_float(27, 0)
+var peak = array.new_float(27, 0)
+var drawdown = array.new_float(27, 0)
+var noise = array.new_int(27, 0)
+var sumMFE = array.new_float(27, 0)
+var sumMAE = array.new_float(27, 0)
+var excluded = array.new_int(9, 0)
+if barstate.isconfirmed
+    if na(fromTime)
+        fromTime := time
+    if bar_index == fold1
+        valTime := time
+    if bar_index == fold2
+        holdTime := time
+    closedTime := time_close
+    for j = 0 to 8
+        // Signal was decided at the PREVIOUS close, fill at this open.
+        int signal = pending.get(j)
+        if signal != 0
+            int oldPos = pos.get(j)
+            if oldPos != 0 and signal != oldPos
+                float result = (open - entry.get(j)) * oldPos / entryATR.get(j)
+                float gapMove = result
+                float mfe = math.max(favorable.get(j), gapMove)
+                float mae = math.max(adverse.get(j), -gapMove)
+                int origin = entryFold.get(j)
+                if origin == fold and pendingFold.get(j) == fold
+                    int k = origin * 9 + j
+                    count.set(k, count.get(k) + 1)
+                    wins.set(k, wins.get(k) + (result > 0 ? 1 : 0))
+                    total.set(k, total.get(k) + result)
+                    positive.set(k, positive.get(k) + math.max(result, 0))
+                    negative.set(k, negative.get(k) + math.max(-result, 0))
+                    peak.set(k, math.max(peak.get(k), total.get(k)))
+                    drawdown.set(k, math.max(drawdown.get(k), peak.get(k) - total.get(k)))
+                    noise.set(k, noise.get(k) + (result < 0 and bar_index - entryBar.get(j) <= 3 ? 1 : 0))
+                    sumMFE.set(k, sumMFE.get(k) + mfe)
+                    sumMAE.set(k, sumMAE.get(k) + mae)
+                else
+                    excluded.set(j, excluded.get(j) + 1)
+                pos.set(j, 0)
+            if pos.get(j) == 0 and (signal == 1 or not longOnly)
+                pos.set(j, signal)
+                entry.set(j, open)
+                entryATR.set(j, pendingATR.get(j))
+                entryFold.set(j, pendingFold.get(j) == fold ? fold : -1)
+                entryBar.set(j, bar_index)
+                favorable.set(j, 0)
+                adverse.set(j, 0)
+            pending.set(j, 0)
+        // These extrema belong only to bars held after entry and before exit.
+        if pos.get(j) != 0
+            int direction = pos.get(j)
+            float e = entry.get(j)
+            float a = entryATR.get(j)
+            float hiMove = (high - e) * direction / a
+            float loMove = (low - e) * direction / a
+            favorable.set(j, math.max(favorable.get(j), math.max(hiMove, loMove)))
+            adverse.set(j, math.max(adverse.get(j), -math.min(hiMove, loMove)))
+        int dir = dirs.get(j)
+        bool flip = dir != 0 and lastDir.get(j) != 0 and dir != lastDir.get(j)
+        if bar_index - first >= 200 and flip and atr > 0
+            pending.set(j, dir)
+            pendingATR.set(j, atr)
+            pendingFold.set(j, fold)
+        lastDir.set(j, dir)
+
+f_liquidity() =>
+    float avgVol = ta.sma(volume, 60)
+    float cashValue = close * volume
+    [avgVol, ta.stdev(volume, 60) / avgVol, ta.sma(cashValue, 60), ta.percentile_nearest_rank(cashValue, 60, 10), ta.atr(14) / close * 100, ta.sma(math.abs(open - close[1]) / ta.atr(14)[1], 60)]
+[dv, cv, dollar, p10, atrPct, gap] = f_liquidity()
+string liquidityNote = timeframe.isdaily and timeframe.multiplier == 1 ? "D60;AVG_VOL=" + str.tostring(dv, "#.00") + ";VOL_CV=" + str.tostring(cv, "#.000") + ";AVG_CLOSE_X_VOL=" + str.tostring(dollar, "#.00") + ";P10_CLOSE_X_VOL=" + str.tostring(p10, "#.00") + ";ATR14_PCT=" + str.tostring(atrPct, "#.000") + ";AVG_GAP_ATR=" + str.tostring(gap, "#.000") : "Liquidity requires 1D chart; intraday volume is not daily volume."
+var table report = table.new(position.middle_left, 6, 13, bgcolor = color.new(color.white, 5), frame_width = 1, frame_color = color.gray)
+if barstate.isfirst
+    report.merge_cells(0, 0, 5, 0)
+    report.merge_cells(0, 11, 5, 11)
+    report.merge_cells(0, 12, 5, 12)
+f_cell(int c, int r, string value, color ink) =>
+    report.cell(c, r, value, text_color = ink, text_size = size.small, text_halign = text.align_left)
+if barstate.islast
+    string capture = "SEC_PHAN_TV_PROFILES\nSRC=" + syminfo.prefix + ":" + syminfo.ticker + ";TF=" + timeframe.period + ";SESSION=" + syminfo.session + ";SIDE=" + (longOnly ? "LONG_ONLY" : "BOTH") + ";BARS=" + str.tostring(span) + ";SECTOR=" + syminfo.sector + ";INDUSTRY=" + syminfo.industry + "\nFROM=" + str.format_time(fromTime, "yyyy-MM-dd HH:mm", "Etc/UTC") + ";VALIDATION=" + str.format_time(valTime, "yyyy-MM-dd HH:mm", "Etc/UTC") + ";HOLDOUT=" + str.format_time(holdTime, "yyyy-MM-dd HH:mm", "Etc/UTC") + ";LAST_CLOSED=" + str.format_time(closedTime, "yyyy-MM-dd HH:mm", "Etc/UTC") + "\nPHASE;MODEL;N;AVG_ATR;PF;SUM_ATR;DD_CLOSED_ATR;NOISE3;MFE_ATR;MAE_ATR;CROSS_FOLD_EXCLUDED\n"
+    for f = 0 to 2
+        for j = 0 to 8
+            int k = f * 9 + j
+            int n = count.get(k)
+            float pf = negative.get(k) > 0 ? positive.get(k) / negative.get(k) : na
+            capture += str.tostring(f) + ";" + names.get(j) + ";" + str.tostring(n) + ";" + str.tostring(n > 0 ? total.get(k) / n : na, "#.0000") + ";" + str.tostring(pf, "#.000") + ";" + str.tostring(total.get(k), "#.0000") + ";" + str.tostring(drawdown.get(k), "#.0000") + ";" + str.tostring(noise.get(k)) + ";" + str.tostring(n > 0 ? sumMFE.get(k) / n : na, "#.0000") + ";" + str.tostring(n > 0 ? sumMAE.get(k) / n : na, "#.0000") + ";" + str.tostring(excluded.get(j)) + "\n"
+    capture += liquidityNote + "\n70/15/15 chronological split; warmup200; cross-fold/open trades excluded. Closed ST flip -> next open; opposite ST exit; TP is not automatic exit. ATR14 normalisation, no money/costs/execution model. DD is CLOSED-trade only. Viewed windows are exploratory, not untouched OOS."
+    report.cell(0, 0, "secPhan TV Profiles | " + syminfo.prefix + ":" + syminfo.ticker + " " + timeframe.period, bgcolor = #2962ff, text_color = color.white, text_size = size.normal, tooltip = capture)
+    for c = 0 to 5
+        f_cell(c, 1, array.from("MODEL", "N", "AVG ATR", "PF", "DD closed", "Noise3").get(c), color.gray)
+    for j = 0 to 8
+        int k = viewed * 9 + j
+        int n = count.get(k)
+        f_cell(0, j + 2, names.get(j), #131722)
+        f_cell(1, j + 2, str.tostring(n), #131722)
+        f_cell(2, j + 2, str.tostring(n > 0 ? total.get(k) / n : na, "#.000"), total.get(k) >= 0 ? #00897b : #c62828)
+        f_cell(3, j + 2, str.tostring(negative.get(k) > 0 ? positive.get(k) / negative.get(k) : na, "#.00"), #131722)
+        f_cell(4, j + 2, str.tostring(drawdown.get(k), "#.00"), #131722)
+        f_cell(5, j + 2, str.tostring(noise.get(k)), #131722)
+    f_cell(0, 11, phase + " | " + (longOnly ? "BUY/EXIT" : "BUY/SELL") + " | hover header for all phases + D60", color.gray)
+    f_cell(0, 12, "TV only | next open | no money/costs | exploratory; no optimum asserted", color.gray)
