@@ -4,12 +4,12 @@
 
 ## Trạng thái thực tế
 
-- Bản đã phát hành và tải kiểm hash: **1.3.1**, merge `cfe3ef1`; giữ bất biến. Bản đang hoàn thiện: **1.4.0**, nhánh `codex/secphan-1.4.0`.
+- **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.
 - Chỉ nghiên cứu **TradingView**, giữ đúng provider:ticker/khung/phiên/múi giờ. Các ý Exness, Pepperstone và tài khoản đã bị người dùng rút lại. VN nghiên cứu sau cùng, không lấy mới intraday.
 - **Cá nhân hoá (khảo sát TV) mặc định bật**, tắt về tham số tay/cơ sở. Bốn hồ sơ: OANDA:XAUUSD 45m ST14/2; OANDA:XAGUSD 45m ST7/3; BINANCE:ETHUSDT 45m ST14/2; BATS:COST 1D ST14/2. Chỉ biểu đồ chuẩn, phiên regular và chiều đã đo; lọc tham chiếu/thoát LTF riêng tắt. Mỗi request dùng hồ sơ đúng khung của nó. Ngoài phạm vi dùng cơ sở, ghi rõ trên bảng. Chưa có bằng chứng tối ưu ngoài mẫu.
 - Đã lưu **51 ngữ cảnh × 9 ST × 3 đoạn = 1.377 dòng**, thêm **20 ngữ cảnh × 9 ý tưởng vào sớm = 180 dòng**. Bằng chứng gốc/CSV ở `docs/kiem-chung-1.4.0`; công thức `nghien-cuu/tradingview_profiles.pine` và `tradingview_research.pine`. Báo cáo tái tạo bằng `python3 scripts/analyze_tv_profiles.py`, kiểm bằng `--check`.
 - Có danh mục **31 cổ phiếu / 15 nhóm**, nguồn thực BATS/Cboe One khi TV chuyển feed. Đã đo AVG30 và đặc thù 60 phiên: giá×KL, CV KL, ATR%, gap/ATR. Chưa xếp hạng lợi nhuận. Không áp tham số COST sang cả ngành.
-- Đã có biên bản native **1.4.0** cho mã cuối `d07e5cd`, SHA256 `c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735`. Đối chiếu nội dung GitHub trùng mã thử, lưu và reload giữ indicator2500 bars trên ETH45m. Đang chốt PR/phát hành; bản1.3.1 giữ bất biến. Chi tiết giới hạn ở `native-1.4.0.json`.
+- Đã có biên bản native **1.4.0** cho mã cuối `d07e5cd`, SHA256 `c0aeb63bbe73a5391398a61c0431bb3ea8e40366837a8651c127919db2bc4735`. Đối chiếu nội dung GitHub trùng mã thử, lưu và reload giữ indicator2500 bars trên ETH45m. Đã hợp nhất/phát hành và tải kiểm hash. Chi tiết giới hạn ở `native-1.4.0.json`.
 
 ## Bổ sung mới nhất khi kiểm native
 
@@ -31,7 +31,9 @@ Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng
 - Bố cục nến giữa bằng chart margin200 bars đã lưu lúc16:00 ngày13/12; Pine không ép được. Nền bảng trong là lựa chọn người dùng sau khi giải thích giới hạn z-order.
 - Không tiền/vốn/margin/đòn bẩy. Lịch phiên theo feed/sản phẩm chỉ lịch chuẩn tuần, không chứng nhận nghỉ lễ/bảo trì/quyền khớp lệnh. Chart nghiên cứu ghi Indicative data.
 
-## Cách hoàn tất và phát triển tiếp
+## Cách phát triển tiếp
+
+Bước 1–3 đã hoàn tất cho 1.4.0, giữ làm quy trình cho bản sau. Công việc nghiên cứu tiếp là bước 4–5; không cần lặp thu toàn bộ số liệu đã lưu.
 
 1. `python3 scripts/build.py --output out` chạy kiểm mã và tính nhất quán số liệu; cần numpy,pandas. Không phải trình biên dịch Pine.
 2. Biên dịch đúng mã cuối trên TV, kiểm bốn hồ sơ bật/tắt/ngoài phạm vi, nguồn1m, bảng/tooltip/4 trang/size và HT/KC ba hạn. Ghi receipt `kiem-thu/chi-bao/native-1.4.0.json` theo điều thực thấy, SHA256 phải khớp Pine.
@@ -42,3 +44,5 @@ Mã88e7879 đã compile và render BTC/ETH45m, ETH profile ON14/2/OFF10/3 đúng
 Không Publish script lên TV, không Save ghi đè bitPhan hoặc script cloud; dùng Untitled indicator. Không sửa MT5 hoặc xóa tag/release cũ. Browser2 từng dùng viewport1280×720 để mở PineEditor; phải reset viewport trước khi kết thúc.
 
 Giới hạn cần giữ khi phát triển: hồ sơ COST đo As traded/TRD; Pine chưa tự phát hiện chế độ điều chỉnh cổ tức. Kiểm TRD hoặc tắt Cá nhân hoá nếu thay cơ sở giá; ghi vào hồ sơ thay vì tuyên bố tự chặn mọi ngữ cảnh. Nguồn Indicative/giới hạn Basic giải thích ở NGUON-DU-LIEU.md.
+
+Bố cục cuối đã lưu và reload ETH45m với secPhan1.4.0,2500 bars; gỡ các bản thử/bản1.3.1 trên chart, không Save đè script cloud. Viewport thử đã reset. Người dùng hỏi nhãn dữ liệu trong ảnh; đã giải thích Open/Indicative/Get real-time theo nguồn/quyền TV, ghi popup cập nhật mỗi giây của Basic và không suy thành trễ15 phút. Việc còn cần bằng chứng: theo dõi ngoài mẫu mới, tối ưu từng chỉ số còn lại, parity/alert realtime và nghiên cứu VN sau cùng.
