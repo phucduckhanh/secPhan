@@ -146,3 +146,13 @@ Lưu thiết kế, toàn bộ biến thể/ngưỡng, số liệu TV, mã/hash, 
 Phạm vi đề xuất: công tắc/chế độ riêng, phân biệt rõ với Lọc vào theo khung tham chiếu và bộ thoátLTF cũ chỉ xét khi còn lời. Khi triển khai nghiên cứu, so sánh bật/tắt với cách thoát cơ sở; khoá danh sách khung nhỏ, số khung đồng thuận, số nến xác nhận, điều kiện dữ liệu thiếu, điều kiện huỷ cảnh báo và xử lý vào lại trước khi đo. Chưa chọn ngưỡng hoặc trạng thái mặc định cho lựa chọn mới.
 
 Kiểm riêng trường hợp đang lỗ và đang lời; đo mức đi ngược/lỗ giảm được, thoát nhầm, nhịp hồi bị bỏ lỡ, chất lượng vào lại, nhiễu và độ trễ trên cùng nguồn TV/khung/phiên/cửa sổ. Phân tích theo loại thị trường → nhóm → từng mã, nhiều trạng thái và đoạn mới chưa xem; giữ cả cấu hình không đạt. Với SELL có thể nghiên cứu điều kiện đối xứng khi khung nhỏ cùng tăng nếu sản phẩm cho phép. Lưu đầy đủ thiết kế, tham số, kết quả, giới hạn và quyết định theo mục5. Không tự bỏ yêu cầu còn lời của LTF cũ hoặc thay logic/mặc định hiện tại trong lần ghi chú này.
+
+## 10. Bố cục Xu hướng và Tham chiếu — ghi14/12/2026, CHƯA LÀM
+
+Người dùng chốt chỉ ghi chú, thực hiện sau:
+
+- Chuyển ô khung tham chiếu (ví dụ4hR) khỏi hàng Xu hướng xuống dòng Tham chiếu. Chia riêng ô khung/mũi tên và ô chế độ Chỉ xem/Lọc; thể hiện màu tăng/giảm theo hướng nến đã đóng, thiếu dữ liệu dùng trạng thái trung tính.
+- Cho phép thêm/chọn các khung khác trong hàng Xu hướng, gồm ví dụ1h/2h/3h/4h. Chưa chốt số ô, danh sách mặc định hoặc cách bật/tắt; nghiên cứu bố cục dễ đọc, giới hạn tính toán và việc tránh trùng khung khi thực hiện.
+- Khung tham chiếu có thể thay đổi theo nhóm/khung nguồn hoặc lựa chọn tay; không ghi cứng4h. Phân biệt thêm ô để xem với đổi nguồn quyết định và bật lọc điểm vào. Chỉ thay bố cục không tự đổi logic vào/thoát.
+
+Đã hoàn lại mã bố cục từng sửa thử theo chỉ dẫn “Chưa làm, bổ sung ghi chú làm sau”; mã Pine và bài kiểm trở về bản trước. Chỉ lưu yêu cầu, chưa đưa vào chỉ báo, chưa kiểm native hoặc phát hành bố cục mới. Khi thực hiện sau phải cập nhật hướng dẫn/tooltip cho khớp bố cục và kiểm trên TV.

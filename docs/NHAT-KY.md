@@ -11630,3 +11630,13 @@ Biên bản `kiem-thu/chi-bao/native-1.3.0.json` ghi hash chính xác, thời gi
 - Theo yêu cầu có lựa chọn mặc định tốt trong phạm viđãđo: thêm mức **khảo sát có kiểm độ bền** (khác mức kiểm chứng mạnh30/đoạn): tối thiểu50 lệnh phát triển,15 lệnh mỗi đoạn gần và tổng≥30 ởhai đoạn; cả3 kỳ vọng dương, PF pháttriển≥1,05/gần≥1,1; tổngATR gần khôngkémcơsở, DD lệnhđóng khôngvượt105%cơsở; tăng tốiđa1 đảo lỗ≤3nến và≤10điểm% mỗi đoạn gần,≤5điểm% ởpháttriển. Sàng bằngcả hai đoạnđãxem nên khôngcònngoàimẫuchưađụng; chọncao nhất ởxácnhận trongcácbộqua sàng. Tấtcảcôngthức/đối chiếu phảiđược lưu máyđọcđược.
 - Qua sàngkhảo sát: OANDA:XAUUSD45m→ST14/2; OANDA:XAGUSD45m→ST7/3; BINANCE:ETHUSDT45m→ST14/2; BATS:COST1D→ST14/2. Cácnguồn/khungkhác chưa tựđổi. Hồ sơ chỉáp khi đúngphiênregular,chiềunhưphépthử,khônglọcthamchiếu/thoátLTF riêng. Cần theo dõi giai đoạnmới và bổsungkiểm cuốnchiếu trước nângtrạngthái.
 - TV đãngắtphiêndữliệu khi tài khoảnđangdùngChrome. KhôngbấmConnect để giànhphiêndữliệu của ngườidùng. Đãdọnindicatornghiêncứu vàhiệnlạisecPhan1.3.1. Tiếp tục buildmã/kiểm phần editor nếuTVcho phép; ghiđúngphầnnativechưađạt,khônglậpreceiptgiả.
+
+
+## Bổ sung14/12/2026: chuyển hướng tham chiếu xuống dòng riêng
+
+Người dùng yêu cầu chuyển ô4hR khỏi hàng Xu hướng xuống Tham chiếu, chia ô khung và chế độ Chỉ xem/Lọc, tô màu theo hướng. Triển khai bố cục cho mọi khung tham chiếu, không đổi công thức hoặc điều kiện vào/thoát. Nhánh codex/reference-row-layout; chưa phát hành, cần kiểm Pine native trước khi chốt bản mới. Các nghiên cứu chiến lược đang ghi kế hoạch vẫn chưa làm.
+
+Người dùng hỏi có thể thêm khung khác vào hàng Xu hướng: có thể thiết kế các ô khung tuỳ chọn, gồm1h/2h/3h/4h; cần giữ Tham chiếu riêng, phân biệt thêm ô xem với đổi nguồn tín hiệu hoặc bật lọc. Chưa triển khai thêm khung ở bản nháp hiện tại. Bố cục chuyển Tham chiếu đang ở nhánh làm việc, chưa kiểm Pine native/phát hành.
+
+
+**Chốt mới nhất14/12/2026:** người dùng nói “Chưa làm, bổ sung ghi chú làm sau” cho việc chuyển ô tham chiếu và thêm các khung vào hàng Xu hướng. Đã hoàn lại toàn bộ sửa thử Pine/bài kiểm; chỉ giữ ghi chú ở mục10 kế hoạch và TIEP-NOI. Các mô tả nhánh thử ở trên là lịch sử, không có thay đổi bố cục được giữ hoặc phát hành. Chưa chốt số ô/khung mặc định, chưa triển khai.
