@@ -11640,3 +11640,6 @@ Người dùng hỏi có thể thêm khung khác vào hàng Xu hướng: có th�
 
 
 **Chốt mới nhất14/12/2026:** người dùng nói “Chưa làm, bổ sung ghi chú làm sau” cho việc chuyển ô tham chiếu và thêm các khung vào hàng Xu hướng. Đã hoàn lại toàn bộ sửa thử Pine/bài kiểm; chỉ giữ ghi chú ở mục10 kế hoạch và TIEP-NOI. Các mô tả nhánh thử ở trên là lịch sử, không có thay đổi bố cục được giữ hoặc phát hành. Chưa chốt số ô/khung mặc định, chưa triển khai.
+
+
+**Bổ sung14/12/2026 — chỉ ghi chú, chưa làm:** người dùng yêu cầu chọn và bật/tắt từng khung trong hàng Xu hướng, mặc định1m/5m/15m/45m, khung tham chiếu ở dòng riêng phía dưới. Đã bổ sung mục10 kế hoạch và TIEP-NOI; thay phần trước chưa chốt danh sách mặc định. Không sửa Pine/input/bảng hoặc phát hành mới.

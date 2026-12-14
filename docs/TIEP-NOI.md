@@ -14,6 +14,8 @@
 
 **Chốt14/12/2026: bố cục cũng CHƯA LÀM.** Ghi mục10 kế hoạch: chuyển4hR/khung tham chiếu xuống Tham chiếu, tách ô khung và Chỉ xem/Lọc có màu hướng; cho phép thêm/chọn khung khác ở hàng Xu hướng. Người dùng yêu cầu làm sau; đã hoàn lại mã bố cục thử, giữ nguyên Pine hiện tại.
 
+**Bổ sung chốt14/12/2026, CHƯA LÀM:** hàng Xu hướng cho chọn và bật/tắt từng khung độc lập; mặc định giữ1m/5m/15m/45m. Tham chiếu hiển thị riêng ở dưới. Yêu cầu này xác định danh sách mặc định còn để mở ở mục10; chưa sửa mã hoặc phát hành.
+
 ## Trạng thái thực tế
 
 - **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.

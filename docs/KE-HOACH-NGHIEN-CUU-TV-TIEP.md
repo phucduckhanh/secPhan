@@ -156,3 +156,7 @@ Người dùng chốt chỉ ghi chú, thực hiện sau:
 - Khung tham chiếu có thể thay đổi theo nhóm/khung nguồn hoặc lựa chọn tay; không ghi cứng4h. Phân biệt thêm ô để xem với đổi nguồn quyết định và bật lọc điểm vào. Chỉ thay bố cục không tự đổi logic vào/thoát.
 
 Đã hoàn lại mã bố cục từng sửa thử theo chỉ dẫn “Chưa làm, bổ sung ghi chú làm sau”; mã Pine và bài kiểm trở về bản trước. Chỉ lưu yêu cầu, chưa đưa vào chỉ báo, chưa kiểm native hoặc phát hành bố cục mới. Khi thực hiện sau phải cập nhật hướng dẫn/tooltip cho khớp bố cục và kiểm trên TV.
+
+### Chốt lựa chọn từng khung — bổ sung14/12/2026, CHƯA LÀM
+
+Người dùng xác định thêm: cho phép **chọn khung và bật/tắt riêng từng khung** trong hàng Xu hướng. **Mặc định giữ bốn khung1m,5m,15m,45m**. Khung tham chiếu hiển thị riêng ở dòng bên dưới, không chiếm một ô của hàng Xu hướng. Yêu cầu này thay phần chưa chốt danh sách mặc định ở mục10; số ô tối đa/cách trình bày các khung bổ sung vẫn cần xác định khi triển khai. Chỉ ghi chú cho bản sau, chưa đổi Pine, input, mặc định hiện tại, bảng hoặc bản phát hành.
