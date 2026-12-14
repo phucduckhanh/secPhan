@@ -120,3 +120,21 @@ Mỗi phép thử giữ cùng nguồn TV/phiên/cơ sở giá/cửa sổ và quy
 Tối ưu theo loại thị trường → ngành/nhóm → mã → nguồn/khung/phiên; chỉ kế thừa bộ nhóm khi nhóm đã có bằng chứng, tham số riêng khi mã đủ mẫu. Không chuyển bộ thắng của một mã sang mọi mã. Lựa chọn bộ và chu kỳ/ngưỡng riêng phải có lý do, phạm vi, mức bằng chứng và kiểm ngoài mẫu; thiếu mẫu giữ cơ sở hoặc ghi chưa kết luận.
 
 Lưu toàn bộ cấu hình/tham số đã thử, công thức/phiên bản/hash, dữ liệu/bằng chứng TV, kết quả và quyết định theo mục5; tạo bảng so sánh các bộ theo từng nhóm/mã, ghi giới hạn và việc tiếp theo. Chọn một số ít ứng viên mỗi lượt để tiết kiệm usage và giảm chọn quá khớp. Chỉ đề xuất đưa vào bản mới sau khi có kết quả; lần bổ sung ghi chú này không thu dữ liệu, chạy thử hoặc đổi mã/mặc định.
+
+## 9. Cảnh báo/thoát sớm đa khung và diễn giải “Giữ, còn khoẻ” — 14/12/2026
+
+**CHƯA LÀM — ghi cho bản sau.** Người dùng yêu cầu nghiên cứu cảnh báo và thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, nhằm hạn chế tiếp tục giữ tín hiệu đang lỗ; dòng “Giữ, còn khoẻ” cần rõ hơn để tránh hiểu nhầm. Lần này chỉ ghi chú, không thay Pine, tham số, cảnh báo hoặc bản phát hành.
+
+Bối cảnh ảnh BTCUSDT/Binance ngày14/12 khoảng11:18VN: chart4h ghi ST tăng45.803,14 và BUY50.577,87 trong khi giá khoảng47.281; các khung1m/5m/15m/45m giảm, tham chiếu4h trên chart nhỏ vẫn tăng. Trên chart4h, ô tham chiếu cuối chuyển sang1D giảm. Đây là mô tả ảnh người dùng, chưa phải kết quả mô phỏng hoặc xác nhận giá khớp.
+
+Nội dung cần nghiên cứu khi triển khai:
+
+1. Khoá định nghĩa “khung nhỏ cùng giảm”: những khung nào, số khung tối thiểu, ST/thước đo nào, số nến xác nhận và thời gian giữ đồng thuận. Chỉ dùng nến từng khung đã đóng, ghi thời điểm của từng ô; không cộng các khung chồng nhau thành các bằng chứng độc lập. Các ngưỡng chưa được chọn trong ghi chú này.
+2. Tách ba biến thể để so sánh: chỉ cảnh báo suy yếu/xung đột đa khung; cảnh báo kèm điều kiện thoát sớm; giữ cách thoátST4h làm đối chứng. Phân biệt thoát một trạng thái BUY với mở SELL mới. Kiểm chiều đối xứng cho SELL khi khung nhỏ cùng tăng, nếu sản phẩm cho phép.
+3. Đánh giá riêng tín hiệu đang lỗ, đang lời hoặc vừa mất phần biến động thuận; ghi chính xác giá vào, giá nguồn hiện tại và cách xác định lời/lỗ theo biến động giá. Bộ LTF cũ yêu cầu nến xác nhận vẫn còn lời nên không tự giải quyết trường hợp thoát sớm khi đang lỗ; không gọi thay đổi mới là tính năng đã có.
+4. Thử tác dụng của động lượng, hoạt động/khối lượng, biến độngATR và mức đi ngược; so sánh với trường hợp nhịp hồi nhỏ rồi4h tiếp tục tăng. Đo mức lỗ tránh được, độ trễ thoát, thoát nhầm/chốt non, cơ hội phục hồi bị bỏ lỡ, số lần vào lại và nhiễu. Không tối ưu chỉ theo mục tiêu hết lệnh lỗ; phải đo đánh đổi mất nhịp thuận.
+5. Thử riêng theo loại/nhóm/mã/nguồn/khung/phiên trên TV, nhiều trạng thái và đoạn mới chưa xem. So cùng quy tắc vào/thoát và cơ sở dữ liệu. Không suy từ một ảnh BTC thành bộ mặc định cho mọi mã; không cam kết tránh mọi khoản lỗ.
+6. Rà soát diễn giải bảng: tách **hướng ST khung nguồn**, **động lượng/hoạt động**, **biến động giá từ điểm vào**, **xung đột khung nhỏ** và **trạng thái điều kiện thoát**. “Khoẻ” chỉ mô tả tiêu chí động lượng/hoạt động, không xác nhận đang có lời hoặc nên tiếp tục giữ giao dịch thực. Đề xuất câu chữ có điều kiện, ví dụ “ST4h còn tăng; khung nhỏ giảm; tín hiệu đang âm theo giá” khi đủ dữ liệu; đây là ý tưởng, chưa triển khai hoặc chốt nhãn.
+7. Khi có kết quả mới đề xuất công tắc/chế độ và mặc định phù hợp; nêu rõ nguồn1m, LTF riêng và bộ lọc mới có tương tác gì. Kiểm cảnh báo không lặp/rollback và không dùng nến tương lai. Không tự tạo alert trên tài khoản ở bước ghi chú.
+
+Lưu thiết kế, toàn bộ biến thể/ngưỡng, số liệu TV, mã/hash, kết quả tốt/xấu, cỡ mẫu/loại trừ và quyết định theo mục5. Đầu ra là báo cáo so với cơ sở và đề xuất diễn giải bảng, chỉ đưa vào bản mới sau khi có bằng chứng và yêu cầu triển khai.

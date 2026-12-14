@@ -14,6 +14,9 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- **Bổ sung14/12/2026 — chỉ ghi chú cho bản sau, chưa làm:** người dùng yêu cầu nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, tránh giữ tín hiệu lỗ; làm rõ dòng “Giữ, còn khoẻ”. Đã ghi mục9 kế hoạch: cảnh báo và thoát thử riêng, phân biệt sức động lượng với biến động giá từ điểm vào, đo lỗ tránh được cùng thoát nhầm/bỏ phục hồi, kiểm theo nhóm/mã và ngoài mẫu. Bộ LTF hiện tại chỉ thoát sớm khi còn lời, chưa bao phủ ý tưởng mới. Chưa đổi Pine/mặc định/nhãn hoặc tạo cảnh báo.
+
+
 - **Bổ sung14/12/2026 — kế hoạch, chưa làm:** người dùng đề nghị nghiên cứu thêm nhiều bộ chỉ số chuẩn, thử và so sánh, điều chỉnh từng chỉ số phù hợp từng loại/mã. Đã mở rộng mục8 kế hoạch theo các họ xu hướng/động lượng/biến động/khối lượng/cấu trúc; yêu cầu công thức kiểm được, thử từng thành phần rồi phối hợp, đối chứng cơ sở và ngoài mẫu, lưu cả kết quả không đạt. Chưa thu dữ liệu, chạy nghiên cứu, chọn tham số hoặc thay Pine.
 
 

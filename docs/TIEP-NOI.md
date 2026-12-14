@@ -8,6 +8,8 @@
 
 **Mở rộng14/12/2026, chưa làm:** nghiên cứu nhiều bộ chỉ báo có công thức chuẩn/kiểm được, so sánh từng thành phần và phối hợp, hiệu chỉnh theo loại/nhóm/mã/nguồn/khung/phiên. Không chỉ giới hạn RSI–CCI–Stochastic. Danh sách họ ứng viên, cách kiểm và lưu kết quả ở mục8 kế hoạch; chưa chọn bộ thắng hoặc sửa mặc định.
 
+**Bổ sung14/12/2026, chưa làm:** nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm trước ST4h đảo (và đối xứng cho SELL); đo riêng tín hiệu đang lỗ vì LTF cũ chỉ thoát sớm khi còn lời. Tách nghĩa “Giữ, còn khoẻ” khỏi lời/lỗ và khuyến nghị giữ giao dịch thực. Xem mục9 kế hoạch; chưa sửa logic/nhãn hoặc tạo alert.
+
 ## Trạng thái thực tế
 
 - **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.
