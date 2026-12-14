@@ -14,6 +14,9 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- **Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.
+
+
 - **Bổ sung14/12/2026 — chỉ ghi chú cho bản sau, chưa làm:** người dùng yêu cầu nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, tránh giữ tín hiệu lỗ; làm rõ dòng “Giữ, còn khoẻ”. Đã ghi mục9 kế hoạch: cảnh báo và thoát thử riêng, phân biệt sức động lượng với biến động giá từ điểm vào, đo lỗ tránh được cùng thoát nhầm/bỏ phục hồi, kiểm theo nhóm/mã và ngoài mẫu. Bộ LTF hiện tại chỉ thoát sớm khi còn lời, chưa bao phủ ý tưởng mới. Chưa đổi Pine/mặc định/nhãn hoặc tạo cảnh báo.
 
 

@@ -138,3 +138,11 @@ Nội dung cần nghiên cứu khi triển khai:
 7. Khi có kết quả mới đề xuất công tắc/chế độ và mặc định phù hợp; nêu rõ nguồn1m, LTF riêng và bộ lọc mới có tương tác gì. Kiểm cảnh báo không lặp/rollback và không dùng nến tương lai. Không tự tạo alert trên tài khoản ở bước ghi chú.
 
 Lưu thiết kế, toàn bộ biến thể/ngưỡng, số liệu TV, mã/hash, kết quả tốt/xấu, cỡ mẫu/loại trừ và quyết định theo mục5. Đầu ra là báo cáo so với cơ sở và đề xuất diễn giải bảng, chỉ đưa vào bản mới sau khi có bằng chứng và yêu cầu triển khai.
+
+### Bổ sung yêu cầu lựa chọn thoát khi đang lỗ — 14/12/2026
+
+**CHƯA LÀM, dành cho bản sau.** Người dùng chốt thêm: bổ sung một lựa chọn cho phép thoát sớm cả khi tín hiệu/lệnh đang lỗ nếu các khung nhỏ cùng giảm, không phải chờ ST4h đảo; phải thử nghiệm theo từng nhóm và từng mã để tránh thoát nhầm, bỏ lỡ nhịp hồi.
+
+Phạm vi đề xuất: công tắc/chế độ riêng, phân biệt rõ với Lọc vào theo khung tham chiếu và bộ thoátLTF cũ chỉ xét khi còn lời. Khi triển khai nghiên cứu, so sánh bật/tắt với cách thoát cơ sở; khoá danh sách khung nhỏ, số khung đồng thuận, số nến xác nhận, điều kiện dữ liệu thiếu, điều kiện huỷ cảnh báo và xử lý vào lại trước khi đo. Chưa chọn ngưỡng hoặc trạng thái mặc định cho lựa chọn mới.
+
+Kiểm riêng trường hợp đang lỗ và đang lời; đo mức đi ngược/lỗ giảm được, thoát nhầm, nhịp hồi bị bỏ lỡ, chất lượng vào lại, nhiễu và độ trễ trên cùng nguồn TV/khung/phiên/cửa sổ. Phân tích theo loại thị trường → nhóm → từng mã, nhiều trạng thái và đoạn mới chưa xem; giữ cả cấu hình không đạt. Với SELL có thể nghiên cứu điều kiện đối xứng khi khung nhỏ cùng tăng nếu sản phẩm cho phép. Lưu đầy đủ thiết kế, tham số, kết quả, giới hạn và quyết định theo mục5. Không tự bỏ yêu cầu còn lời của LTF cũ hoặc thay logic/mặc định hiện tại trong lần ghi chú này.
