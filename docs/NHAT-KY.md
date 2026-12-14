@@ -11643,3 +11643,6 @@ Người dùng hỏi có thể thêm khung khác vào hàng Xu hướng: có th�
 
 
 **Bổ sung14/12/2026 — chỉ ghi chú, chưa làm:** người dùng yêu cầu chọn và bật/tắt từng khung trong hàng Xu hướng, mặc định1m/5m/15m/45m, khung tham chiếu ở dòng riêng phía dưới. Đã bổ sung mục10 kế hoạch và TIEP-NOI; thay phần trước chưa chốt danh sách mặc định. Không sửa Pine/input/bảng hoặc phát hành mới.
+
+
+**Bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau xếp các khung đã chọn từ nhỏ đến lớn, khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ, áp dụng cả ô Tham chiếu. Đã ghi mục10 kế hoạch và TIEP-NOI; giữ danh sách mặc định và lựa chọn bật/tắt đã chốt. Chỉ thay tài liệu, không sửa Pine hoặc phát hành.

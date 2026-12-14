@@ -16,6 +16,8 @@
 
 **Bổ sung chốt14/12/2026, CHƯA LÀM:** hàng Xu hướng cho chọn và bật/tắt từng khung độc lập; mặc định giữ1m/5m/15m/45m. Tham chiếu hiển thị riêng ở dưới. Yêu cầu này xác định danh sách mặc định còn để mở ở mục10; chưa sửa mã hoặc phát hành.
 
+**Bổ sung14/12/2026, CHƯA LÀM:** các khung chọn/bật xếp theo thời lượng nhỏ→lớn; khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ áp dụng cả hàng Xu hướng và ô Tham chiếu riêng. Giữ mặc định1m/5m/15m/45m, xem bổ sung mục10 kế hoạch. Chỉ ghi chú, không sửa mã hiện tại.
+
 ## Trạng thái thực tế
 
 - **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.

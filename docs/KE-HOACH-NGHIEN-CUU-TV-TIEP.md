@@ -160,3 +160,14 @@ Người dùng chốt chỉ ghi chú, thực hiện sau:
 ### Chốt lựa chọn từng khung — bổ sung14/12/2026, CHƯA LÀM
 
 Người dùng xác định thêm: cho phép **chọn khung và bật/tắt riêng từng khung** trong hàng Xu hướng. **Mặc định giữ bốn khung1m,5m,15m,45m**. Khung tham chiếu hiển thị riêng ở dòng bên dưới, không chiếm một ô của hàng Xu hướng. Yêu cầu này thay phần chưa chốt danh sách mặc định ở mục10; số ô tối đa/cách trình bày các khung bổ sung vẫn cần xác định khi triển khai. Chỉ ghi chú cho bản sau, chưa đổi Pine, input, mặc định hiện tại, bảng hoặc bản phát hành.
+
+### Thứ tự khung và màu hướng — bổ sung14/12/2026, CHƯA LÀM
+
+Người dùng yêu cầu cho bản sau:
+
+- Các khung được chọn/bật trong hàng Xu hướng phải tự xếp **từ thời lượng nhỏ đến lớn**, không theo thứ tự nhập hoặc so sánh chuỗi tên khung.
+- Khung đang xem có **nền khác** để nhận biết vị trí; nền đánh dấu khung và màu mũi tên là hai thông tin riêng.
+- Mũi tên **tăng xanh, giảm đỏ**, áp dụng cả các ô Xu hướng và **ô Tham chiếu riêng bên dưới**. Nếu Tham chiếu trùng khung đang xem thì cũng cần nhận biết nền khung đang xem; trường hợp bật lọc với khung không hợp lệ vẫn phải báo rõ theo quy tắc lọc.
+- Thiếu dữ liệu dùng ký hiệu/màu trung tính, không giả định tăng/giảm. Khi triển khai cần kiểm nhiều lựa chọn khung, thứ tự phút/giờ/ngày, trạng thái bật/tắt và khả năng đọc khi màu nền đánh dấu kết hợp màu hướng.
+
+Giữ mặc định1m/5m/15m/45m và lựa chọn bật/tắt từng khung đã chốt ở trên. Chỉ cập nhật ghi chú, chưa sửa Pine, màu/bố cục đang dùng hoặc phát hành mới.
