@@ -14,6 +14,9 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- **Bổ sung14/12/2026 — kế hoạch, chưa làm:** người dùng đề nghị nghiên cứu thêm nhiều bộ chỉ số chuẩn, thử và so sánh, điều chỉnh từng chỉ số phù hợp từng loại/mã. Đã mở rộng mục8 kế hoạch theo các họ xu hướng/động lượng/biến động/khối lượng/cấu trúc; yêu cầu công thức kiểm được, thử từng thành phần rồi phối hợp, đối chứng cơ sở và ngoài mẫu, lưu cả kết quả không đạt. Chưa thu dữ liệu, chạy nghiên cứu, chọn tham số hoặc thay Pine.
+
+
 - **Bổ sung 14/12/2026 — chỉ ghi chú, chưa làm:** người dùng đề xuất nghiên cứu vùng chỉ số RSI, CCI, Stochastic định hướng BUY/SELL; thử phối hợp hoặc điều kiện đồng thời, kết hợp khối lượng để đánh giá có cải thiện định hướng không. Thêm phép thử riêng cho bản sau; tối ưu/kiểm theo nhóm và từng mã trên TV, giữ cả kết quả không đạt. Chưa thêm CCI/Stochastic hoặc bộ lọc mới vào Pine, chưa chọn ngưỡng/tham số mới và chưa chạy thử. Chi tiết ở mục7 kế hoạch nghiên cứu tiếp theo.
 
 

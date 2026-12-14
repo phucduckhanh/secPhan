@@ -96,3 +96,27 @@ Thiết kế phép thử khi được triển khai:
 7. Lưu đầy đủ thiết kế, mã/hash, toàn bộ ngưỡng/chu kỳ/biến thể đã thử, nguồn/cửa sổ, kết quả CSV/JSON, bằng chứng TV và quyết định theo mục5. Không chỉ giữ bộ thắng. Nếu sau này có kết quả phù hợp, mới đề xuất lựa chọn trong Cá nhân hoá; việc bật mặc định cần bằng chứng riêng, chưa quyết định ở ghi chú này.
 
 Đầu ra mong đợi: một báo cáo so sánh **RSI–CCI–Stochastic có/không khối lượng** với cơ sở, kết luận rõ giúp ở nhóm/mã/khung nào, đánh đổi gì, phần nào chưa đủ mẫu và có nên đưa vào bản mới hay không.
+
+## 8. Mở rộng so sánh nhiều bộ chỉ báo — bổ sung14/12/2026
+
+**CHƯA TRIỂN KHAI.** Người dùng đề nghị nghiên cứu thêm nhiều bộ chỉ báo chuẩn, thử nghiệm, so sánh và điều chỉnh tham số phù hợp từng loại thị trường/nhóm/từng mã. Không giới hạn nghiên cứu ở bộ RSI–CCI–Stochastic; không thêm tất cả vào sản phẩm trước khi có bằng chứng.
+
+“Chuẩn” ở đây là công thức, nguồn giá/khối lượng, cách khởi tạo và điều kiện tín hiệu xác định rõ, đối chiếu được với tài liệu chính thức hoặc chỉ báo gốc trên TV. Không đồng nghĩa chính xác tuyệt đối hoặc đảm bảo lợi nhuận. Khi bắt đầu phải xác minh định nghĩa/phiên bản, không chọn chỉ vì tên phổ biến.
+
+Các họ ứng viên để lập danh sách ngắn khi triển khai:
+
+| Vai trò | Ví dụ để nghiên cứu, chưa phải cấu hình được chọn |
+|---|---|
+|Xu hướng|EMA/SMA, Supertrend, DMI/ADX, Aroon, Ichimoku|
+|Động lượng/cực trị|RSI, CCI, Stochastic, MACD, WaveTrend|
+|Biến động/co giãn|ATR, Bollinger Bands, Keltner Channels, Squeeze|
+|Khối lượng/giá theo khối lượng|Volume tương đối, OBV, MFI, VWAP khi nguồn/phiên phù hợp|
+|Cấu trúc/phá vỡ|Đỉnh đáy xác nhận, Donchian, hỗ trợ/kháng cự, phá vỡ và kiểm lại theo quy tắc cụ thể|
+
+Quy trình: chọn giả thuyết theo đặc tính loại/nhóm/mã → lập danh sách ứng viên hữu hạn → thử từng thành phần so với cơ sở → ghép các vai trò bổ sung → bỏ thử từng thành phần để đo đóng góp → kiểm tham số lân cận, nhiều giai đoạn và đoạn mới chưa xem. Tách cảnh báo bối cảnh, điều kiện vào, điều kiện thoát và bộ chọn trạng thái thị trường. Không coi nhiều chỉ báo tương tự cùng đồng thuận là nhiều bằng chứng độc lập.
+
+Mỗi phép thử giữ cùng nguồn TV/phiên/cơ sở giá/cửa sổ và quy tắc vào–thoát đối chứng. Ghi đủ độ chính xác hướng theo định nghĩa đã khoá, nhiễu/đảo sai, độ trễ, bỏ nhịp, phần biến động giữ được, MFE/MAE, kỳ vọng ATR, sụt giảm, cỡ mẫu, độ bền và tải tính Basic. Đối chiếu cả kết quả kém, không chỉ xếp bộ thắng theo một tổng điểm hoặc một cửa sổ đẹp.
+
+Tối ưu theo loại thị trường → ngành/nhóm → mã → nguồn/khung/phiên; chỉ kế thừa bộ nhóm khi nhóm đã có bằng chứng, tham số riêng khi mã đủ mẫu. Không chuyển bộ thắng của một mã sang mọi mã. Lựa chọn bộ và chu kỳ/ngưỡng riêng phải có lý do, phạm vi, mức bằng chứng và kiểm ngoài mẫu; thiếu mẫu giữ cơ sở hoặc ghi chưa kết luận.
+
+Lưu toàn bộ cấu hình/tham số đã thử, công thức/phiên bản/hash, dữ liệu/bằng chứng TV, kết quả và quyết định theo mục5; tạo bảng so sánh các bộ theo từng nhóm/mã, ghi giới hạn và việc tiếp theo. Chọn một số ít ứng viên mỗi lượt để tiết kiệm usage và giảm chọn quá khớp. Chỉ đề xuất đưa vào bản mới sau khi có kết quả; lần bổ sung ghi chú này không thu dữ liệu, chạy thử hoặc đổi mã/mặc định.

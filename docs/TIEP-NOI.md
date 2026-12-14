@@ -6,6 +6,8 @@
 
 **Bổ sung14/12/2026, chưa làm:** thêm phép thử RSI + CCI + Stochastic theo vùng/cắt ngưỡng/điều kiện đồng thời, có/không khối lượng, để đo cải thiện định hướng và đánh đổi nhiễu/độ trễ/bỏ nhịp theo nhóm/mã. Xem [mục7 kế hoạch](KE-HOACH-NGHIEN-CUU-TV-TIEP.md#7-ý-tưởng-bổ-sung-14122026-rsi--cci--stochastic--khối-lượng). Chưa thêm chỉ số/bộ lọc, đổi ngưỡng hoặc mặc định trong bản hiện tại.
 
+**Mở rộng14/12/2026, chưa làm:** nghiên cứu nhiều bộ chỉ báo có công thức chuẩn/kiểm được, so sánh từng thành phần và phối hợp, hiệu chỉnh theo loại/nhóm/mã/nguồn/khung/phiên. Không chỉ giới hạn RSI–CCI–Stochastic. Danh sách họ ứng viên, cách kiểm và lưu kết quả ở mục8 kế hoạch; chưa chọn bộ thắng hoặc sửa mặc định.
+
 ## Trạng thái thực tế
 
 - **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.
