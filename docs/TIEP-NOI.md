@@ -4,6 +4,8 @@
 
 Đọc tiếp đầu [NHAT-KY.md](NHAT-KY.md), [hướng dẫn sử dụng](HUONG-DAN.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Giữ các lựa chọn đã chốt, không yêu cầu người dùng nhắc lại.
 
+**Bổ sung14/12/2026, chưa làm:** thêm phép thử RSI + CCI + Stochastic theo vùng/cắt ngưỡng/điều kiện đồng thời, có/không khối lượng, để đo cải thiện định hướng và đánh đổi nhiễu/độ trễ/bỏ nhịp theo nhóm/mã. Xem [mục7 kế hoạch](KE-HOACH-NGHIEN-CUU-TV-TIEP.md#7-ý-tưởng-bổ-sung-14122026-rsi--cci--stochastic--khối-lượng). Chưa thêm chỉ số/bộ lọc, đổi ngưỡng hoặc mặc định trong bản hiện tại.
+
 ## Trạng thái thực tế
 
 - **Đã phát hành 1.4.0 lúc 22:11:03 ngày 13/12/2026**, PR3, merge `aeac99c02bb97d9d057b2224b734b02c84460663`. [Release](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0). Tải lại lúc 22:12:07 kiểm outer SHA và đủ 37 tệp manifest đạt, commit sạch/native hash khớp. [Biên bản tải lại](kiem-chung-1.4.0/release-verification.json). Giữ bất biến 1.3.0/1.3.1 và mọi bản cũ.

@@ -78,3 +78,21 @@ Cập nhật liên kết vào `KET-QUA-TV.md` hoặc báo cáo lượt tương �
 - Cập nhật tham số, xây bản Pine mới và phát hành là bước sau nghiên cứu; phải có biên bản native/hash đúng mã cuối. Giữ release cũ bất biến.
 
 **Việc đầu tiên của lần sau:** đọc bằng chứng cũ và chọn một nhóm phép thử nhỏ theo thứ tự ưu tiên; ghi thiết kế/tiêu chí trước khi mở kết quả mới. Chưa làm bước này trong lần ghi kế hoạch.
+
+## 7. Ý tưởng bổ sung 14/12/2026: RSI + CCI + Stochastic + khối lượng
+
+**Trạng thái: CHƯA LÀM.** Ghi để nghiên cứu và thêm một phép thử khi triển khai bản mới; không thay mã Pine, mặc định hoặc bản1.4.0 hiện tại.
+
+Giả thuyết người dùng: ba chỉ số có các khoảng giá trị gợi ý hướng BUY/SELL; phối hợp hoặc cùng thoả điều kiện, kết hợp khối lượng, có thể đưa ra định hướng chuẩn hơn. Đây là câu hỏi cần kiểm bằng số liệu, chưa phải kết luận hiệu quả.
+
+Thiết kế phép thử khi được triển khai:
+
+1. Định nghĩa rõ vùng chỉ số và sự kiện: nằm trong vùng, cắt ngưỡng, thoát vùng, hoặc đổi độ dốc. Phân biệt vùng quá mua/quá bán với xác nhận đảo chiều; không coi cứ vào cực trị là phải bán/mua. Ghi chính xác RSI period; CCI period/nguồn giá; Stochastic period, làm mượt %K/%D, ngưỡng và quy tắc cắt. Chưa chốt bộ số nào ở bước ghi chú này.
+2. So sánh cùng nguồn/cửa sổ: cơ sở secPhan không có bộ phối hợp; từng chỉ số riêng; từng cặp; cả ba đồng thời; từng biến thể có/không xác nhận khối lượng. Tách thử cảnh báo bối cảnh khỏi thử làm điều kiện vào bắt buộc để đo ảnh hưởng thực.
+3. “Đồng thời” phải ghi cụ thể là cùng một nến nguồn đã đóng. Nếu thử các sự kiện xảy ra trong một khoảng nến gần nhau, coi đó là biến thể riêng, khoá số nến trước khi xem kết quả; không tuỳ ý nới cửa sổ để khớp tín hiệu đẹp.
+4. Khối lượng phải cùng nguồn TV và phiên. Thử thước đo tương đối như volume/đường trung bình hoặc biến đổi hoạt động; ghi ngưỡng/chu kỳ trước khi thử. Tách volume giao dịch với tick/hoạt động ở Forex/CFD. Thiếu volume phải có trạng thái riêng, không tự xem là điều kiện đạt hoặc xu hướng yếu.
+5. Đo theo loại thị trường → nhóm/ngành → từng mã/nguồn/khung/phiên: chất lượng hướng sau các chân trời đã khoá, đảo sai, số tín hiệu, độ trễ, cơ hội bỏ lỡ, chốt non, MFE/MAE, kỳ vọng ATR và sụt giảm. Lưu mẫu số và mức thay đổi so với cơ sở. Ba chỉ số đều dựa trên giá nên đồng thuận không tự là ba bằng chứng độc lập hay xác suất thắng.
+6. Kiểm nhiều trạng thái thị trường và giai đoạn mới chưa xem; kiểm tham số lân cận và giới hạn số biến thể để tránh chọn quá khớp. Bộ lọc chặt có thể bớt nhiễu nhưng trễ hoặc bỏ nhịp; chỉ đề xuất dùng khi có cải thiện đủ bền trong phạm vi rõ ràng. Mẫu thiếu hoặc kết quả xấu phải giữ nguyên và ghi lý do loại.
+7. Lưu đầy đủ thiết kế, mã/hash, toàn bộ ngưỡng/chu kỳ/biến thể đã thử, nguồn/cửa sổ, kết quả CSV/JSON, bằng chứng TV và quyết định theo mục5. Không chỉ giữ bộ thắng. Nếu sau này có kết quả phù hợp, mới đề xuất lựa chọn trong Cá nhân hoá; việc bật mặc định cần bằng chứng riêng, chưa quyết định ở ghi chú này.
+
+Đầu ra mong đợi: một báo cáo so sánh **RSI–CCI–Stochastic có/không khối lượng** với cơ sở, kết luận rõ giúp ở nhóm/mã/khung nào, đánh đổi gì, phần nào chưa đủ mẫu và có nên đưa vào bản mới hay không.

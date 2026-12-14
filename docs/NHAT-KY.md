@@ -14,6 +14,9 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- **Bổ sung 14/12/2026 — chỉ ghi chú, chưa làm:** người dùng đề xuất nghiên cứu vùng chỉ số RSI, CCI, Stochastic định hướng BUY/SELL; thử phối hợp hoặc điều kiện đồng thời, kết hợp khối lượng để đánh giá có cải thiện định hướng không. Thêm phép thử riêng cho bản sau; tối ưu/kiểm theo nhóm và từng mã trên TV, giữ cả kết quả không đạt. Chưa thêm CCI/Stochastic hoặc bộ lọc mới vào Pine, chưa chọn ngưỡng/tham số mới và chưa chạy thử. Chi tiết ở mục7 kế hoạch nghiên cứu tiếp theo.
+
+
 - **Yêu cầu sau phát hành — chỉ ghi để lần sau, hiện chưa nghiên cứu:** “Ghi vào github để triển khai việc nghiên cứu lần tiếp theo, hiện chưa làm. Tiếp tục kiểm chứng trên dữ liệu TV, thống kê và tối ưu tham số riêng từng nhóm, từng mã, lưu đầy đủ kết quả và ghi chú vào repo.” Trạng thái kế hoạch là **chưa bắt đầu**; lần cập nhật này chỉ viết tài liệu, không thu dữ liệu/đo mới, không đổi tham số hoặc build/phát hành mới. Ghi rõ tại đầu TIEP-NOI và kế hoạch riêng để ưu tiên hơn quyền chủ động triển khai ở các đoạn cũ. Khi người dùng yêu cầu tiếp tục nghiên cứu mới thực hiện kế hoạch.
 - Người dùng hỏi số “2,500” cạnh tên chỉ báo: đây là `calc_bars_count = 2500`, giới hạn số nến khung chart tính ban đầu để giảm tải, có mục Calculation → Calculated bars trong cài đặt TV. Ví dụ chart45m là2.500 nến45m; các yêu cầu nến con có giới hạn riêng. Không sửa giá trị này trong lần viết tài liệu.
 - Người dùng yêu cầu viết hướng dẫn sử dụng và cách lựa chọn phù hợp/tối ưu. Hoàn thiện `docs/HUONG-DAN.md` theo đúng1.4.0: cấu hình khởi đầu, vai trò từng lựa chọn, bốn hồ sơ ST khảo sát, đúng nguồn/khung/phiên/cơ sở giá, BUY/SELL/SL/TP, đa khung/nguồn1m/LTF, bảng và giới hạn kiểm chứng. Phân biệt cấu hình đang có bằng chứng khảo sát với cấu hình chưa được tối ưu riêng; không thêm bộ tham số hoặc khẳng định hiệu quả mới.
