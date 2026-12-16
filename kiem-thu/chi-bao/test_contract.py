@@ -214,7 +214,7 @@ class Contract(unittest.TestCase):
         self.assertIn('n >= 2 and against == n',fn)
         # (4) SL/TP tạm: tắt mặc định, chỉ nến chưa đóng
         self.assertIn('showLive = input.bool(false',PINE)
-        self.assertIn('if showLive and pos != 0 and not minuteMode and not barstate.isconfirmed',PINE)
+        self.assertIn('bool liveOn = showLive and pos != 0 and not minuteMode and not barstate.isconfirmed',PINE)
         # (11) nạp tối đa chỉ khi bật lịch sử
         self.assertIn('heavyBars = showHistory ? 5000 : 2000',PINE)
         self.assertNotIn('calc_bars_count = 5000',PINE)
