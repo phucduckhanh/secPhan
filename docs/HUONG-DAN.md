@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng secPhan 1.4.0
 
-Cập nhật ngày **13/12/2026**. Dành cho người dùng TradingView; đối chiếu với mã1.4.0 đã phát hành. Phần nghiên cứu mới hiện **chưa triển khai**, xem [kế hoạch lần tiếp theo](KE-HOACH-NGHIEN-CUU-TV-TIEP.md).
+Cập nhật ngày **13/12/2026**. Dành cho người dùng TradingView; đối chiếu với mã1.4.0 đã phát hành. Phần nghiên cứu mới hiện **chưa triển khai**, xem [kế hoạch lần tiếp theo](NHAT-KY.md#phan-b-ke-hoach).
 
 secPhan giúp theo dõi hướng giá, tín hiệu BUY/SELL/THOÁT, ngưỡng Supertrend/SL, TP động và bối cảnh nhiều khung. Chỉ báo không tự đặt lệnh. Giá trên nhãn là giá tín hiệu kỹ thuật; giá khớp thực tế có thể khác.
 
@@ -178,6 +178,6 @@ Bật Hiện lịch sử để rà soát. Mặc định chỉ lưu tối đa10 l
 
 Hiện có1.377 dòng khảo sát ST và180 dòng thử ý tưởng vào sớm, nhưng ba đoạn ST đã xem đều được dùng để sàng hồ sơ; chưa có đoạn mới chưa xem chứng minh tính tối ưu. RSI/WT/EMA/TP chưa được tối ưu riêng từ lưới ST. Thử nghiệm ST dùng giá mở nến sau/thoátST, khác một số cách vào/TP/thoát của sản phẩm.
 
-Vì vậy cấu hình khởi đầu ở mục1 là lựa chọn dễ kiểm và nhất quán với bản hiện tại; không phải cam kết đem lại lợi nhuận cao nhất. Nghiên cứu tiếp sẽ kiểm đoạn mới và tham số riêng từng nhóm/mã, lưu cả kết quả không đạt, theo [kế hoạch chưa triển khai](KE-HOACH-NGHIEN-CUU-TV-TIEP.md).
+Vì vậy cấu hình khởi đầu ở mục1 là lựa chọn dễ kiểm và nhất quán với bản hiện tại; không phải cam kết đem lại lợi nhuận cao nhất. Nghiên cứu tiếp sẽ kiểm đoạn mới và tham số riêng từng nhóm/mã, lưu cả kết quả không đạt, theo [kế hoạch chưa triển khai](NHAT-KY.md#phan-b-ke-hoach).
 
-Tài liệu đối chiếu: [Logic đầy đủ](LOGIC.md), [kết quả TV](KET-QUA-TV.md), [nhật ký thống nhất](NHAT-KY.md), [ghi chú tiếp nối](TIEP-NOI.md). Hướng dẫn này chỉ cập nhật tài liệu; mã Pine, mặc định và bản phát hành1.4.0 giữ nguyên.
+Tài liệu đối chiếu: [Logic đầy đủ](LOGIC.md), [kết quả TV](KET-QUA-TV.md), [nhật ký thống nhất](NHAT-KY.md), [ghi chú tiếp nối](NHAT-KY.md#phan-a-trang-thai). Hướng dẫn này chỉ cập nhật tài liệu; mã Pine, mặc định và bản phát hành1.4.0 giữ nguyên.

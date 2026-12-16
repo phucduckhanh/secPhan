@@ -1,6 +1,6 @@
 # Nghiên cứu secPhan trên dữ liệu TradingView
 
-**Trạng thái sau phát hành 1.4.0: lần nghiên cứu tiếp theo chưa bắt đầu.** Theo yêu cầu mới nhất, hiện chỉ ghi kế hoạch và hướng dẫn. [Kế hoạch lần tiếp theo](KE-HOACH-NGHIEN-CUU-TV-TIEP.md) quy định thứ tự, cách kiểm ngoài mẫu và hồ sơ phải lưu. Nội dung bên dưới mô tả các phép thử đã có, không phải kết quả nghiên cứu mới.
+**Trạng thái sau phát hành 1.4.0: lần nghiên cứu tiếp theo chưa bắt đầu.** Theo yêu cầu mới nhất, hiện chỉ ghi kế hoạch và hướng dẫn. [Kế hoạch lần tiếp theo](NHAT-KY.md#phan-b-ke-hoach) quy định thứ tự, cách kiểm ngoài mẫu và hồ sơ phải lưu. Nội dung bên dưới mô tả các phép thử đã có, không phải kết quả nghiên cứu mới.
 
 Ưu tiên dữ liệuTV sẵn có theo các nhóm đã thống nhất; VN ghi chú để nghiên cứu sau cùng. Các mã theo dõi EURUSD/XAUUSD/XAGUSD/ETH/BTC là điểm kiểm ban đầu; bổ sung đại diện cổ phiếu Mỹ và phân ngành để tách ngành→nhóm→mã→khung.
 
