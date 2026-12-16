@@ -1,0 +1,22 @@
+{
+  "version": "1.5.1",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke check on exact final Pine source for display fix: zone ends at current bar, SL/TP arrows end one bar after the last bar",
+  "pine_sha256": "58f0838b08813418334ae529dededd7bb29ddf7e575d957bbac91dbc2712155a",
+  "source_commit": "33ebc2939834d8f44d67c804c91d37fd2810c975",
+  "compiled_observed_by_vn": "2026-12-16T22:03:52+07:00",
+  "last_observed_vn": "2026-12-16T22:05:40+07:00",
+  "method": "Read committed raw source in browser (88633 characters, check hash 464933527), paste into Untitled indicator, copy back and compare (CRLF->LF): identical. Added on OANDA:EURUSD 45m without cloud Save or Publish; removed afterwards and restored the user's v1.4.0 instance.",
+  "final_exact_source": [
+    "Rendered without runtime error; SELL 1.07428 ★★★★☆, SL 1.07310 (+0.11%), TP 1.06701 (+0.68%) ✓ unchanged from 1.5.0",
+    "Stepped SL/TP zone ends at the right edge of the current candle (previously extended 2 bars further)",
+    "SL and TP arrow heads end one bar after the last candle as requested 16/12 22:04 (previously 2 bars)"
+  ],
+  "intermediate_findings": [
+    "Intermediate source b45beb6 (arrows ending at the current bar) compiled; superseded after user asked for one-bar gap"
+  ],
+  "limits": [
+    "Only EURUSD 45m observed natively",
+    "No TradingView script published, saved script overwritten, or paid upgrade"
+  ]
+}
