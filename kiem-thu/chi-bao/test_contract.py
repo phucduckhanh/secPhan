@@ -109,7 +109,9 @@ class Contract(unittest.TestCase):
         self.assertIn('filterRef = input.bool(false',PINE)
         self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
         self.assertEqual(PINE.count('display = display.price_scale'),4)
-        for tf in ['1','5','15','45']: self.assertIn('f_frame("'+tf+'")',PINE)
+        for i,tf in enumerate(['1','5','15','45']): self.assertIn('fTf%d = input.timeframe("%s"'%(i+1,tf),PINE)
+        for i in range(1,5): self.assertIn('fOn%d = input.bool(true'%i,PINE)
+        self.assertIn('fOn5 = input.bool(false',PINE)
         self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
     def test_history_does_not_gate_events_or_settlement(self):
         self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('// Cùng một luồng sự kiện')])
@@ -203,6 +205,24 @@ class Contract(unittest.TestCase):
         self.assertIn('table.new(posName, 6, 21,',PINE)
         # (b) ★ ghi rõ là số xác nhận
         self.assertIn('★ là SỐ XÁC NHẬN, không phải xác suất',PINE)
+    def test_170_options(self):
+        # mục 9: khung nhỏ cùng đảo, mặc định tắt; thoát sớm chỉ ở nến đã đóng
+        self.assertIn('earlyIn = input.string("Tắt", "Khung nhỏ cùng đảo ngược lệnh", options = ["Tắt", "Chỉ cảnh báo", "Thoát sớm (cả khi lỗ)"]',PINE)
+        self.assertIn('if not exitEvent and barstate.isconfirmed and earlyIn == "Thoát sớm (cả khi lỗ)" and earlyHit',PINE)
+        fn=PINE.split('f_smallAgainst(int p) =>')[1].split('\n\n')[0]
+        self.assertIn('timeframe.in_seconds(frameNames.get(j)) < signalSec and frameDirs.get(j) != 0',fn)
+        self.assertIn('n >= 2 and against == n',fn)
+        # (4) SL/TP tạm: tắt mặc định, chỉ nến chưa đóng
+        self.assertIn('showLive = input.bool(false',PINE)
+        self.assertIn('bool liveOn = showLive and pos != 0 and not minuteMode and not barstate.isconfirmed',PINE)
+        # (11) nạp tối đa chỉ khi bật lịch sử
+        self.assertIn('heavyBars = showHistory ? 5000 : 2000',PINE)
+        self.assertNotIn('calc_bars_count = 5000',PINE)
+        # mục 10: xếp nhỏ→lớn, tham chiếu dòng riêng
+        self.assertIn('frameOrder = array.sort_indices(frameSeconds, order.ascending)',PINE)
+        self.assertIn('f_frameCell(1, 10, refTf, dRef, tRef, true, 5)',PINE)
+        # vùng hiện tại không vượt nến cuối
+        self.assertIn('f_zones(entry, pos, time, false)',PINE)
     def test_minute_mode_is_opt_in(self):
         for name in ['m1Buy','m1Sell','m1Exit']:
             self.assertIn(name+' = input.bool(false',PINE)
@@ -222,7 +242,7 @@ class Contract(unittest.TestCase):
         self.assertIn('ta.bb(close, 20, 2)',engine)
         self.assertIn('f_target(p, sw, b, close, a, up, dn, hh, ll, highs, lows)',engine)
     def test_ltf_panel_keeps_last_closed_direction(self):
-        frame=PINE.split('f_frame(string tf) =>')[1].split('[d1, t1]')[0]
+        frame=PINE.split('f_frame(string tf, bool on) =>')[1].split('[dA, tA]')[0]
         self.assertIn('var int direction = 0',frame)
         self.assertIn('var int stamp = na',frame)
         self.assertIn('minuteLastClose := tc',PINE)
@@ -232,7 +252,7 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('width = tblWidth * 0.74 / 5, height = tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect',PINE)
+        self.assertIn('width = tblWidth * 0.74 / n, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / n * paneAspect',PINE)
         self.assertIn('panel.merge_cells(1, row, 5, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
