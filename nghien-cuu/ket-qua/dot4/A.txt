@@ -1,0 +1,57 @@
+DOT4|A|OANDA:EURUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 65 lệnh · dương 43% · TB 0.026% · giữ 37.6 nến · TP 4.2/5
+30 ngày: 19 lệnh · dương 32% · TB 0.000% · giữ 34.5 nến · TP 4.0/5
+14 ngày: 7 lệnh · dương 29% · TB 0.009% · giữ 34.7 nến · TP 4.6/5
+7 ngày: 4 lệnh · dương 50% · TB 0.137% · giữ 30.5 nến · TP 5.0/5
+Thoát ST: 65 · TB 0.026% · thoát đúng 51%/65
+DOT4|A|OANDA:GBPUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 61 lệnh · dương 38% · TB 0.010% · giữ 38.6 nến · TP 3.9/5
+30 ngày: 19 lệnh · dương 47% · TB (bị che) · giữ 34.6 nến
+14 ngày: 7 lệnh · dương 43% · TB -0.026%
+7 ngày: 4 lệnh · dương 50% · TB 0.040% · TP 2.8/5
+Thoát ST: 61 · TB 0.010% · thoát đúng 54%/61
+DOT4|A|OANDA:USDJPY|45|nến 2500|từ 2026-08-29
+Tất cả: 56 lệnh · dương 34% · TB -0.002% · giữ 43.4 nến · TP 4.3/5
+30 ngày: 14 lệnh · dương 36% · TB -0.071% · giữ 46.4 nến · TP 4.4/5
+14 ngày: 8 lệnh · dương 25% · TB -0.169% · giữ 34.4 nến · TP 4.3/5
+7 ngày: 5 lệnh · dương 20% · TB -0.244% · giữ 27.0 nến · TP 3.8/5
+Thoát ST: 56 · TB -0.002% · thoát đúng 50%/56
+DOT4|A|OANDA:XAUUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 102 lệnh · dương 37% · TB 0.196% · giữ 24.2 nến · TP 3.7/5
+30 ngày: 26 lệnh · dương 46% · TB 0.414% · giữ 25.6 nến · TP 3.8/5
+14 ngày: 13 lệnh · dương 38% · TB -0.158% · giữ 21.0 nến · TP 3.5/5
+7 ngày: 7 lệnh · dương 43% · TB -0.070% · giữ 21.4 nến · TP 3.7/5
+Thoát ST: 102 · TB 0.196% · thoát đúng 50%/101
+DOT4|A|OANDA:XAGUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 68 lệnh · dương 32% · TB 0.145% · giữ 36.3 nến · TP 4.2/5
+30 ngày: 18 lệnh · dương 28% · TB -0.219% · giữ 30.2 nến · TP 4.3/5
+14 ngày: 11 lệnh · dương 18% · TB -1.033% · giữ 24.9 nến · TP 4.2/5
+7 ngày: 5 lệnh · dương 20% · TB -0.835% · giữ 30.4 nến · TP 4.4/5
+Thoát ST: 68 · TB 0.145% · thoát đúng 45%/67
+DOT4|A|BINANCE:BTCUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 55 lệnh · dương 47% · TB 0.684% · giữ 44.5 nến · TP 4.4/5
+30 ngày: 19 lệnh · dương 53% · TB 1.238% · giữ 44.9 nến · TP 4.1/5
+14 ngày: 7 lệnh · dương 57% · TB 0.081% · giữ 43.3 nến · TP 4.3/5
+7 ngày: 4 lệnh · dương 75% · TB 0.889% · giữ 47.3 nến · TP 4.0/5
+Thoát ST: 55 · TB 0.684% · thoát đúng 53%/55
+DOT4|A|BINANCE:ETHUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 91 lệnh · dương 51% · TB 0.689% · giữ 27.1 nến · TP 4.0/5
+30 ngày: 35 lệnh · dương 54% · TB 1.065% · giữ 26.9 nến · TP 4.1/5
+14 ngày: 14 lệnh · dương 71% · TB 1.703% · giữ 30.2 nến · TP 4.1/5
+7 ngày: 8 lệnh · dương 50% · TB 0.322% · giữ 19.0 nến · TP 3.9/5
+Thoát ST: 91 · TB 0.689% · thoát đúng 53%/90
+DOT4|A|BINANCE:SOLUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 55 lệnh · dương 33% · TB 0.214% · giữ 43.7 nến · TP 3.9/5
+30 ngày: 20 lệnh · dương 40% · TB 0.681% · giữ 41.7 nến · TP 4.3/5
+14 ngày: 9 lệnh · dương 33% · TB 0.078% · giữ 39.3 nến · TP 3.6/5
+7 ngày: 4 lệnh · dương 25% · TB -0.658% · giữ 35.0 nến · TP 2.0/5
+Thoát ST: 55 · TB 0.214% · thoát đúng 49%/55
+DOT4|A|BATS:SPY|45|nến 2500|từ 2025-11-06
+Tất cả: 45 lệnh · dương 40% · TB -0.050% · giữ 29.7 nến · TP 3.7/5
+Thoát ST: 45 · TB -0.050% · thoát đúng 60%/45
+DOT4|A|BATS:NVDA|45|nến 2500|từ 2025-11-06
+Tất cả: 40 lệnh · dương 33% · TB -0.945% · giữ 28.9 nến · TP 3.8/5
+Thoát ST: 40 · TB -0.945% · thoát đúng 55%/40
+DOT4|A|BATS:AAPL|45|nến 2500|từ 2025-11-06
+Tất cả: 39 lệnh · dương 33% · TB 0.155% · giữ 33.6 nến · TP 3.6/5
+Thoát ST: 39 · TB 0.155% · thoát đúng 46%/39

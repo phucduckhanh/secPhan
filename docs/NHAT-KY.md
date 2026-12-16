@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 06:47 — «bảng thông tin từ 1.4.0 đã không che nến và các chỉ báo, với các bảng khác nên sửa theo vậy tránh che»
+
+- Bảng thông tin dùng nền trong theo «Độ trong nền bảng thông tin» (mặc định 90%). Bảng hướng dẫn còn nền gần đặc (`cPanel`, độ trong 6–8%) nên che nến; dòng bản quyền đã không có nền. Đề xuất: bảng hướng dẫn dùng chung độ trong 90% như bảng thông tin (khung viền giữ). Ghi vào đợt build kế tiếp (1.7.1 [hiển thị] hoặc gộp 1.8.0), chờ người dùng «làm».
+
 ### 17/12/2026 06:25–06:40 — secPhan 1.7.0 (mục 10, 11, 4, mục 9; tắt mặc định)
 
 - Hàng Xu hướng: 5 ô chọn khung + bật/tắt (mặc định 1m, 5m, 15m, 45m bật; 1h tắt), chỉ hiện khung bật, xếp nhỏ → lớn; khung tham chiếu (vd 3h/4h) xuống dòng «Tham chiếu» riêng kèm chế độ Chỉ xem/Lọc.
