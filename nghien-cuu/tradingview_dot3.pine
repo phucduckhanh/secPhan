@@ -137,7 +137,7 @@ if barstate.isconfirmed and not na(atr) and atr > 0 and bar_index > firstBar + 2
             for j = 0 to recentBar.size() - 1
                 if recentDir.get(j) == s
                     int bit = int(math.pow(2, recentTool.get(j)))
-                    if (mask / bit) % 2 == 0
+                    if int(math.floor(mask / bit)) % 2 == 0   // v6: int/int ra số thực, phải làm tròn xuống
                         mask += bit
                         cnt += 1
             qBar.push(bar_index), qKey.push(20 + math.min(cnt, 6)), qDir.push(s), qPx.push(close), qAtr.push(atr)
