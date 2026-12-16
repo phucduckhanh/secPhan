@@ -1,9 +1,10 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
+// 1.5.1 — 16/12/2026: vùng SL/TP và mũi tên SL/TP dừng ở nến hiện tại.
 // 1.5.0 — 16/12/2026: ô tích 1m riêng BUY/SELL/thoát, thoát «nhỏ hơn 1 bậc», ★ 1–5, giảm nạp nến thừa (lỗi quá thời gian).
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v1.5.0", shorttitle = "secPhan v1.5.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v1.5.1", shorttitle = "secPhan v1.5.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -573,7 +574,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 1.5.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 1.5.1 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -812,7 +813,7 @@ if barstate.islast
         zoneObjects.pop().delete()
     if pos != 0
         if showZone
-            f_zones(entry, pos, time_close + int(chartSec * 2000), false)
+            f_zones(entry, pos, time_close, false)   // 1.5.1: vùng dừng đúng mép phải nến hiện tại, không vẽ dài hơn nến (người dùng 16/12 22:01)
         if showPlan
             int x = bar_index + planGap
             float labelSpace = math.max(math.max(0.35 * atr, nz(planSpan) * 0.06), syminfo.mintick * 3)
@@ -830,8 +831,8 @@ if barstate.islast
             for j = 0 to 2
                 labelYs.set(j, labelYs.get(j) - totalShift / 3)
             f_plan(x, entry, labelYs.get(0), entryBar, (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry), pos == 1 ? cBuy : cSell, "Tín hiệu xác nhận " + f_time(entryTime) + " · " + sourceText)
-            f_plan(x, confirmedST, labelYs.get(1), bar_index + 2, "SL " + f_stfmt(confirmedST) + "  (" + f_pct((confirmedST - entry) / entry * 100 * pos) + ")", cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
-            f_plan(x, target, labelYs.get(2), bar_index + 2, "TP " + f_fmt(target) + "  (" + f_pct((target - entry) / entry * 100 * pos) + ")" + (reached ? " ✓" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
+            f_plan(x, confirmedST, labelYs.get(1), bar_index, "SL " + f_stfmt(confirmedST) + "  (" + f_pct((confirmedST - entry) / entry * 100 * pos) + ")", cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
+            f_plan(x, target, labelYs.get(2), bar_index, "TP " + f_fmt(target) + "  (" + f_pct((target - entry) / entry * 100 * pos) + ")" + (reached ? " ✓" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
 
 // HT/KC: chỉ hiển thị pivot đã xác nhận. Tắt mặc định thì không yêu cầu thêm khung.
 string srMidTf = chartSec >= 604800 ? "M" : chartSec >= 86400 ? "W" : chartSec > 3600 ? "D" : cls == 1 ? "240" : cls == 2 or cls == 3 ? "D" : "180"
@@ -974,7 +975,7 @@ f_frameCell(int col, string tf, int d, int stamp, bool reference) =>
     string caption = f_tf(tf) + (reference ? " R" : "") + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     panel.cell(col, 1, caption, width = tblWidth * 0.74 / 5, height = tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "ST(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính ST trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
 if barstate.islast
-    panel.cell(0, 0, "secPhan v1.5.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+    panel.cell(0, 0, "secPhan v1.5.1", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(3, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "5 khung theo thứ tự thời gian, mỗi ô tính Supertrend riêng trên nến đã đóng. ↑ xanh tăng/↓ đỏ giảm, nền xanh dương là khung đang xem. R là tham chiếu. Các ô chỉ để xem trừ khi bật lọc tham chiếu. Không cộng số ô cùng màu thành xác suất thắng.")
     frameNames = array.from("1", "5", "15", "45", refTf)
@@ -1026,7 +1027,7 @@ f_guide(int row, string caption, string tip) =>
     guide.cell(0, row, caption, width = gWidth, height = gRowH, text_color = row == 0 ? color.white : cText, text_size = gSz, text_halign = text.align_left, bgcolor = row == 0 ? cBuy : row % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel, tooltip = tip)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_guide(0, "secPhan 1.5.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
+        f_guide(0, "secPhan 1.5.1 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
         f_guide(1, "BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_guide(2, "Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_guide(3, "Nguồn tín hiệu: khung xem / 1m\nCông tắc 1m đổi cả vào và thoát", "Bật 1m: BUY/SELL/thoát/đảo chiều, ATR/TP/EMA/động lượng cùng nguồn 1m đóng. Tắt: khung đang xem; có lựa chọn LTF thoát sớm riêng.")
@@ -1085,6 +1086,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "secPhan ver 1.5.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.5.0 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "secPhan ver 1.5.1", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.5.1 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)

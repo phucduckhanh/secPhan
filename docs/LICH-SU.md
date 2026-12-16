@@ -1,5 +1,9 @@
 # Lịch sử phiên bản secPhan
 
+## 1.5.1 — 16/12/2026
+
+- [hiển thị] Vùng SL/TP theo từng nến và mũi tên SL/TP của cột khuyến nghị dừng ở nến hiện tại (trước vẽ dài thêm 2 nến). Không đổi tín hiệu.
+
 ## 1.5.0 — 16/12/2026
 
 - Ô tích 1m riêng: «1m cho BUY», «1m cho SELL», «1m cho thoát». Tích cả 3 = chế độ 1m cũ. Tích BUY/SELL: vào khi ST 1m đảo cùng chiều ST khung xem đã đóng (dùng số liệu nến trước, không nhìn trước); SL/TP theo khung xem. Tích thoát: thoát theo 1m (2 nến đảo, còn lời), không đủ thì theo ST khung xem.
