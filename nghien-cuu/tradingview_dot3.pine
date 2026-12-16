@@ -1,0 +1,181 @@
+//@version=6
+// secPhan nghiên cứu đợt 3 (16/12/2026) — CHỈ ĐO, chạy tạm trên TV (indicator Untitled, không Save/Publish).
+// (1)(8) so sánh từng công cụ đảo chiều/xu hướng + hội tụ nhiều công cụ; (9) tỉ lệ đúng theo số ★ của secPhan 1.5.x; (7) biên độ theo giờ.
+// Thước đo: hướng đúng sau H nến (close[t+H] − close[t]) × chiều > 0; biến động TB theo ATR(14) lúc tín hiệu. Không tiền/vốn/phí.
+// Mỗi chỉ số chia 2 nửa theo số nến (nửa đầu / nửa sau) để xem có giữ được không.
+indicator("secPhan nghiên cứu đợt 3", overlay = true, calc_bars_count = 5000, max_bars_back = 500)
+H = input.int(10, "Số nến đo sau tín hiệu", minval = 1)
+W = input.int(3, "Cửa sổ hội tụ (nến)", minval = 1)
+
+// ---- công cụ: mỗi công cụ cho +1 / −1 / 0 ở nến đã đóng ----
+atr = ta.atr(14)
+[st, sd] = ta.supertrend(3.0, 10)
+int stDir = na(st) ? 0 : sd < 0 ? 1 : -1
+int tST = stDir != 0 and stDir[1] != 0 and stDir != stDir[1] ? stDir : 0
+rsi = ta.rsi(close, 14)
+int tRSI = ta.crossover(rsi, 30) ? 1 : ta.crossunder(rsi, 70) ? -1 : 0
+k = ta.sma(ta.stoch(close, high, low, 14), 3)
+d = ta.sma(k, 3)
+int tSTO = ta.crossover(k, d) and k < 20 ? 1 : ta.crossunder(k, d) and k > 80 ? -1 : 0
+cci = ta.cci(hlc3, 20)
+int tCCI = ta.crossover(cci, -100) ? 1 : ta.crossunder(cci, 100) ? -1 : 0
+[macd, sig, hist] = ta.macd(close, 12, 26, 9)
+int tMACD = ta.crossover(macd, sig) ? 1 : ta.crossunder(macd, sig) ? -1 : 0
+esa = ta.ema(hlc3, 10)
+dev = ta.ema(math.abs(hlc3 - esa), 10)
+wt1 = ta.ema(dev > 0 ? (hlc3 - esa) / (0.015 * dev) : 0, 21)
+wt2 = ta.sma(wt1, 4)
+int tWT = ta.crossover(wt1, wt2) and wt1 < -53 ? 1 : ta.crossunder(wt1, wt2) and wt1 > 53 ? -1 : 0
+// phân kỳ: đỉnh/đáy xoay 5/5, báo ở nến XÁC NHẬN (trễ 5 nến), không nhìn trước
+pl = ta.pivotlow(low, 5, 5)
+ph = ta.pivothigh(high, 5, 5)
+var float pLow = na
+var float pLowR = na
+var float pLowH = na
+var float pHigh = na
+var float pHighR = na
+var float pHighH = na
+int tDivR = 0
+int tDivM = 0
+if not na(pl)
+    if not na(pLow) and pl < pLow
+        tDivR := rsi[5] > pLowR ? 1 : 0
+        tDivM := hist[5] > pLowH ? 1 : 0
+    pLow := pl, pLowR := rsi[5], pLowH := hist[5]
+if not na(ph)
+    if not na(pHigh) and ph > pHigh
+        tDivR := rsi[5] < pHighR ? -1 : tDivR
+        tDivM := hist[5] < pHighH ? -1 : tDivM
+    pHigh := ph, pHighR := rsi[5], pHighH := hist[5]
+ema50 = ta.ema(close, 50)
+ema200 = ta.ema(close, 200)
+int tEMA = ta.crossover(ema50, ema200) ? 1 : ta.crossunder(ema50, ema200) ? -1 : 0
+volMA = ta.sma(volume, 20)
+bool volOK = not na(volume) and not na(volMA) and volMA > 0
+int tVOL = volOK and volume >= 2 * volMA ? (close > open ? 1 : close < open ? -1 : 0) : 0
+[dip, dim, adx] = ta.dmi(14, 14)
+int tDMI = ta.crossover(dip, dim) and adx > 20 ? 1 : ta.crossunder(dip, dim) and adx > 20 ? -1 : 0
+names = array.from("ST10/3", "RSI30/70", "Stoch20/80", "CCI±100", "MACD", "WT±53", "PhânkỳRSI", "PhânkỳMACD", "EMA50/200", "KL≥2×MA20", "DMI+ADX20")
+T = 11
+fired = array.from(tST, tRSI, tSTO, tCCI, tMACD, tWT, tDivR, tDivM, tEMA, tVOL, tDMI)
+
+// ---- ★ như secPhan 1.5.x (ST10/3 cơ sở, khung tham chiếu theo nhóm) ----
+bool isStock = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr" or syminfo.type == "index"
+bool isCoin = syminfo.type == "crypto"
+chartSec = timeframe.in_seconds()
+refTf = chartSec >= 86400 ? "W" : chartSec > 3600 ? "D" : isCoin ? "240" : isStock ? "D" : "180"
+refDir = request.security(syminfo.tickerid, refTf, (na(st) ? 0 : sd < 0 ? 1 : -1)[1], lookahead = barmerge.lookahead_on)
+sqBase = (math.avg(ta.highest(high, 20), ta.lowest(low, 20)) + ta.sma(close, 20)) / 2
+mom = ta.linreg(close - sqBase, 20, 0)
+f_stars(int s) =>
+    1 + (mom * s > 0 ? 1 : 0) + (volOK and volume >= volMA ? 1 : 0) + ((close - ema50) * s > 0 and (close - ema200) * s > 0 ? 1 : 0) + (refDir == s ? 1 : 0)
+
+// ---- thống kê: khoá = nhóm*? ; 0..10 công cụ, 20..26 hội tụ 1..7, 30..35 ★1..5 (sau H nến), 40..45 ★ theo lệnh ST đến lần đảo ----
+var array<int> sN = array.new_int(100, 0)
+var array<int> sHit = array.new_int(100, 0)
+var array<float> sSum = array.new_float(100, 0.0)
+var int firstBar = bar_index
+var int firstTime = time
+int mid = firstBar + (last_bar_index - firstBar) / 2
+f_add(int key, int barAt, float r) =>
+    int i = key * 2 + (barAt < mid ? 0 : 1)
+    sN.set(i, sN.get(i) + 1)
+    sHit.set(i, sHit.get(i) + (r > 0 ? 1 : 0))
+    sSum.set(i, sSum.get(i) + r)
+var array<int> qBar = array.new_int()
+var array<int> qKey = array.new_int()
+var array<int> qDir = array.new_int()
+var array<float> qPx = array.new_float()
+var array<float> qAtr = array.new_float()
+var array<int> recentBar = array.new_int()
+var array<int> recentTool = array.new_int()
+var array<int> recentDir = array.new_int()
+var int tradeDir = 0
+var float tradePx = na
+var float tradeAtr = na
+var int tradeStars = 0
+var int tradeBar = na
+// biên độ theo giờ (giờ mở nến, múi giờ sàn)
+var array<float> hSum = array.new_float(24, 0.0)
+var array<int> hN = array.new_int(24, 0)
+
+if barstate.isconfirmed and not na(atr) and atr > 0 and bar_index > firstBar + 200
+    // đo các tín hiệu đủ H nến
+    while qBar.size() > 0 and bar_index - qBar.first() >= H
+        int b = qBar.shift()
+        int key = qKey.shift()
+        int dr = qDir.shift()
+        float px = qPx.shift()
+        float a = qAtr.shift()
+        f_add(key, b, (close - px) / a * dr)
+    // lệnh ST đến lần đảo kế tiếp, theo ★ lúc vào
+    if tST != 0
+        if tradeDir != 0
+            f_add(40 + tradeStars, tradeBar, (close - tradePx) / tradeAtr * tradeDir)
+        tradeDir := tST
+        tradePx := close
+        tradeAtr := atr
+        tradeStars := f_stars(tST)
+        tradeBar := bar_index
+        qBar.push(bar_index), qKey.push(30 + tradeStars), qDir.push(tST), qPx.push(close), qAtr.push(atr)
+    // từng công cụ
+    for t = 0 to T - 1
+        int f = fired.get(t)
+        if f != 0
+            qBar.push(bar_index), qKey.push(t), qDir.push(f), qPx.push(close), qAtr.push(atr)
+            recentBar.push(bar_index), recentTool.push(t), recentDir.push(f)
+    while recentBar.size() > 0 and bar_index - recentBar.first() >= W
+        recentBar.shift(), recentTool.shift(), recentDir.shift()
+    // hội tụ: số công cụ KHÁC NHAU cùng chiều trong W nến, chỉ tính ở nến có công cụ báo chiều đó
+    for s = -1 to 1 by 2
+        bool now = false
+        for t = 0 to T - 1
+            now := now or fired.get(t) == s
+        if now
+            int mask = 0
+            int cnt = 0
+            for j = 0 to recentBar.size() - 1
+                if recentDir.get(j) == s
+                    int bit = int(math.pow(2, recentTool.get(j)))
+                    if (mask / bit) % 2 == 0
+                        mask += bit
+                        cnt += 1
+            qBar.push(bar_index), qKey.push(20 + math.min(cnt, 6)), qDir.push(s), qPx.push(close), qAtr.push(atr)
+    int hr = hour(time, syminfo.timezone)
+    hSum.set(hr, hSum.get(hr) + (high - low) / atr)
+    hN.set(hr, hN.get(hr) + 1)
+
+f_cell(int key) =>
+    int a = sN.get(key * 2)
+    int b = sN.get(key * 2 + 1)
+    string ha = a > 0 ? str.tostring(100.0 * sHit.get(key * 2) / a, "#") : "-"
+    string hb = b > 0 ? str.tostring(100.0 * sHit.get(key * 2 + 1) / b, "#") : "-"
+    string ra = a > 0 ? str.tostring(sSum.get(key * 2) / a, "#.##") : "-"
+    string rb = b > 0 ? str.tostring(sSum.get(key * 2 + 1) / b, "#.##") : "-"
+    str.tostring(a) + "/" + str.tostring(b) + " đúng " + ha + "/" + hb + "% TB " + ra + "/" + rb + "ATR"
+if barstate.islast
+    string head = "DOT3|" + syminfo.prefix + ":" + syminfo.ticker + "|" + timeframe.period + "|H=" + str.tostring(H) + "|nến " + str.tostring(last_bar_index - firstBar + 1) + "|từ " + str.format_time(firstTime, "yyyy-MM-dd", "Asia/Ho_Chi_Minh")
+    string tools = ""
+    for t = 0 to T - 1
+        tools += names.get(t) + ": " + f_cell(t) + "\n"
+    string conf = ""
+    for c = 1 to 6
+        conf += "hộitụ" + str.tostring(c) + (c == 6 ? "+" : "") + ": " + f_cell(20 + c) + "\n"
+    string stars = ""
+    for s = 1 to 5
+        stars += "★" + str.tostring(s) + " sau H: " + f_cell(30 + s) + " | đến đảo: " + f_cell(40 + s) + "\n"
+    // giờ: hệ số biên độ TB so với trung bình các giờ
+    float tot = 0.0
+    int cntH = 0
+    for i = 0 to 23
+        if hN.get(i) > 0
+            tot += hSum.get(i) / hN.get(i)
+            cntH += 1
+    float avgH = cntH > 0 ? tot / cntH : na
+    string hrs = "giờ(" + syminfo.timezone + ") biên/ATR so TB: "
+    for i = 0 to 23
+        if hN.get(i) > 0
+            hrs += str.tostring(i) + "h " + str.tostring(hSum.get(i) / hN.get(i) / avgH, "#.##") + " "
+    log.info(head + "\n" + tools + conf + stars + hrs)
+    var table tb = table.new(position.top_left, 1, 1, bgcolor = color.new(color.white, 0))
+    tb.cell(0, 0, head + "\n" + tools + conf + stars + hrs, text_size = size.tiny, text_halign = text.align_left)
