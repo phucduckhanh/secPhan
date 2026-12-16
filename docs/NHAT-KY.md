@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 22:12–22:36 — đợt 3: đo trên TV theo nhóm mã (đã đo xong, chưa sửa Pine)
+
+Người dùng 22:12: «Tiếp tục thực hiện theo ghi chú». Chạy tạm `nghien-cuu/tradingview_dot3.pine` trên TV (không Save/Publish) cho 16 mã theo 5 nhóm, khung 45m (VN: TV Basic chỉ có 1D). Kết quả và bảng: [KET-QUA-TV.md › Đợt 3](KET-QUA-TV.md#đợt-3-16122026-công-cụ-kỹ-thuật-hội-tụ-số--giờ-biến-động--theo-nhóm-mã). Tóm tắt:
+- (1)(8) Công cụ đơn (RSI, Stoch, CCI, MACD, WT, phân kỳ RSI/MACD, EMA50/200, KL lớn, DMI) đều ~50% sau 10 nến ở mọi nhóm, không ổn định giữa hai nửa mẫu. VN 1D: tín hiệu đảo chiều quá mua/bán chỉ 41–45%. Hội tụ ≥3 công cụ trong 3 nến hầu như không có.
+- (9) Số ★ không tăng đều theo tỉ lệ đúng ở nhóm nào → ★ là số xác nhận, không phải xác suất.
+- (7) Giờ biến động rõ theo nhóm (giờ VN mùa đông): Ngoại tệ 20–22h và 14–16h; Vàng/bạc 20–22h và 8–9h; Crypto 20–22h; Mỹ nến đầu 21:30 (~1.9×).
+- Đề xuất chờ người dùng chốt: (a) không thêm bộ lọc công cụ/hội tụ mặc định cho nhóm nào; (b) tooltip ★ ghi «số xác nhận, chưa chứng minh tăng tỉ lệ đúng»; (c) thêm dòng «Giờ biến động» vào bảng theo nhóm mã (góp ý 7); (d) VN không dùng tín hiệu đảo chiều quá mua/bán. Chưa đo: thoát sớm khi khung nhỏ đảo (mục 9 Phần B), hội tụ cửa sổ 5–10 nến.
+
 ### 16/12/2026 22:11 — thứ tự nghiên cứu đợt 3 theo NHÓM mã
 
 Người dùng: «Thứ tự theo từng nhóm mà». Đợt 3 đo và ghi kết quả theo 5 nhóm như ô «Nhóm mã»: Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Mỗi nhóm đo nhiều mã đại diện, kết luận và mặc định theo nhóm, không theo từng mã lẻ. Chưa bắt đầu, chờ người dùng nhắn «tiếp».
