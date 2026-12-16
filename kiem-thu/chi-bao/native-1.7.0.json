@@ -1,0 +1,22 @@
+{
+  "version": "1.7.0",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke check on exact final Pine source: selectable trend frames, reference row, small-frame early warning/exit, intrabar SL/TP, history-based bar loading",
+  "pine_sha256": "2c767534a87285136b7d92598631ea5f58df7b438c8be2bb6e8ac90479088a61",
+  "source_commit": "a70342476ad2d30cf876d0ad832337a5184acf7e",
+  "compiled_observed_by_vn": "2026-12-17T06:30:00+07:00",
+  "last_observed_vn": "2026-12-17T06:34:50+07:00",
+  "method": "Read committed raw source in browser (98932 characters, check hash 504929738), paste into Untitled indicator, copy back and compare (CRLF->LF): identical. Added on OANDA:EURUSD 45m without cloud Save or Publish; removed afterwards and restored the user's v1.4.0 instance.",
+  "final_exact_source": [
+    "Rendered without runtime error; trend row shows 1m, 5m, 15m, 45m by default (sorted small to large); enabling the 5th frame adds 1h in order",
+    "Reference row on its own line: 3h with direction and mode 'Chỉ xem'",
+    "Option 'Thoát sớm (cả khi lỗ)' (earlier commit 3bb069f) produced history exits labelled THOÁT",
+    "Intrabar SL/TP on: dashed teal lines; table SL '1.06934 · +0.46% · tạm 1.06932', TP '... · tạm 1.0631'",
+    "Volatile-hours row present: '20h–23h, 14h–17h · giờ này 0.6×'"
+  ],
+  "limits": [
+    "Only EURUSD 45m observed natively",
+    "Hit rates of the new options not yet measured per group (next research batch)",
+    "No TradingView script published, saved script overwritten, or paid upgrade"
+  ]
+}

@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 06:25–06:40 — secPhan 1.7.0 (mục 10, 11, 4, mục 9; tắt mặc định)
+
+- Hàng Xu hướng: 5 ô chọn khung + bật/tắt (mặc định 1m, 5m, 15m, 45m bật; 1h tắt), chỉ hiện khung bật, xếp nhỏ → lớn; khung tham chiếu (vd 3h/4h) xuống dòng «Tham chiếu» riêng kèm chế độ Chỉ xem/Lọc.
+- «Khung nhỏ cùng đảo ngược lệnh»: Tắt / Chỉ cảnh báo / Thoát sớm (cả khi lỗ); cần ≥2 khung nhỏ hơn khung xem đang bật và cùng ngược lệnh. Mặc định Tắt.
+- «SL / TP tạm theo giá trong nến (nét đứt)»: mặc định tắt; giá tạm ghi thêm trong ô SL/TP của bảng.
+- Chỉ nạp 5000 nến khi bật lịch sử (hoặc thoát sớm), không thì 2000/600 → giảm vượt giới hạn thời gian.
+- Kiểm TV EURUSD 45m (`native-1.7.0.json`), đã gỡ bản thử, hiện lại v1.4.0. Tiếp: đo theo nhóm (1m vào lệnh, thoát khung nhỏ, thoát sớm) → đề xuất mặc định; rồi 1.8.0 mô hình giá.
+
 ### 17/12/2026 06:22 — «Vẫn chưa làm đủ các việc đã ghi chú»; «Vùng khuyến nghị vẫn đang vẽ quá nến hiện tại»
 
 - 1.6.1 [hiển thị]: vùng SL/TP hiện tại vẽ tới `time` của nến cuối (1.5.1 dùng `time_close` = giờ mở nến tương lai nên vẫn dài thêm 1 nến). Kiểm TV EURUSD 45m: mép vùng trùng nến cuối (`native-1.6.1.json`). Lưu ý: script đã lưu trên TV của người dùng vẫn là v1.4.0 (vùng dài thêm 2 nến) cho tới khi dán bản mới.
