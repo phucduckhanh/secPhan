@@ -1252,6 +1252,6 @@ if barstate.islast and rPct.size() > 0
     t += "\n14 ngày: " + f_sum(time - 14 * day)
     t += "\n7 ngày: " + f_sum(time - 7 * day)
     t += "\nThoát ST: " + f_kind(0) + "\nThoát nhỏ: " + f_kind(1) + "\nThoát sớm: " + f_kind(2)
-    var table rt = table.new(position.top_left, 1, 1, bgcolor = color.white)
-    rt.cell(0, 0, t, text_size = size.small, text_halign = text.align_left)
+    var table rt = table.new(position.middle_left, 1, 1, bgcolor = color.white, frame_color = color.black, frame_width = 1)
+    rt.cell(0, 0, t, text_size = size.normal, text_halign = text.align_left)
     log.info(t)
