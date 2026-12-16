@@ -203,7 +203,10 @@ class Contract(unittest.TestCase):
         self.assertIn('text_color = #d500f9',PINE)
         self.assertIn('secPhan ver '+VERSION,PINE)
         self.assertIn('Email: phucduckhanh@gmail.com',PINE)
-        self.assertIn('Telegram: te.me/phucduckhanh',PINE)
+        self.assertIn('Telegram: t.me/phucduckhanh',PINE)
+        self.assertIn('Copyright © 2026 phucduckhanh All rights reserved',PINE)
+        self.assertIn('zoneTime.push(time)',PINE)
+        self.assertNotIn('zoneTime.push(time_close)',PINE)
         self.assertIn('credit.cell(0, 0, "secPhan ver '+VERSION+'"',PINE)
         self.assertIn('creditPos = input.string("Trên phải"',PINE)
 

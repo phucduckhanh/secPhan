@@ -1,5 +1,11 @@
 # Lịch sử phiên bản secPhan
 
+## 1.4.1 — 16/12/2026
+
+- [hiển thị] Vùng SL/TP theo từng nến bắt đầu đúng nến tín hiệu, cùng nến với đường Supertrend (trước dùng giờ đóng nến nên lệch sang nến sau; chế độ 1m đặt theo giờ mở nến 1m). Không đổi điều kiện BUY/SELL/SL/TP.
+- [hiển thị] Nhãn khuyến nghị và bảng ghi % của SL, TP so với giá vào.
+- [hiển thị] Tooltip bản quyền: «Copyright © 2026 phucduckhanh All rights reserved», email, Telegram (sửa t.me).
+
 ## 1.4.0 — 13/12/2026
 
 - Xếp cài đặt theo ảnh hưởng tín hiệu/thoát/thông số/hiển thị; tiêu đề version đậm, mã căn phải, nhãn trái đậm rõ. Một ST/ngữ cảnh và tìm TP dừng sớm giữ kết quả;48 kiểm đạt,10.000 ca bất biến, có biên bản native khớp mã cuối.
