@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.7.0 — 17/12/2026
+
+- Làm các việc còn trong ghi chú (người dùng 17/12 06:22 «Vẫn chưa làm đủ các việc đã ghi chú»). Mặc định giữ hành vi cũ, trừ bố cục bảng:
+  - Mục 10 kế hoạch: hàng Xu hướng có 5 ô chọn khung + bật/tắt (mặc định 1m/5m/15m/45m, ô thứ 5 = 1h tắt), tự xếp nhỏ→lớn, bỏ khung trùng; khung tham chiếu chuyển xuống dòng Tham chiếu (ô khung + mũi tên xanh/đỏ, ô Chỉ xem/Lọc).
+  - Mục 9 kế hoạch: «Khung nhỏ cùng đảo ngược lệnh»: Tắt (mặc định) / Chỉ cảnh báo / Thoát sớm (cả khi lỗ).
+  - Góp ý 4: «SL / TP tạm theo giá trong nến» nét đứt xanh ngọc, tắt mặc định.
+  - Góp ý 11: nến con cho LTF/1m nạp 5000 chỉ khi bật «Hiện lịch sử» (tắt: 2000).
+
 ## 1.6.1 — 17/12/2026
 
 - [hiển thị] Vùng SL/TP hiện tại không còn vẽ quá nến cuối (người dùng 17/12 06:22). Nguyên nhân: điểm `xloc.bar_time` đặt ở nến có giờ mở bằng mốc; 1.5.1 dùng `time_close` (= giờ mở nến kế tiếp) nên vẫn dài thêm 1 nến. Nay dùng `time` của nến hiện tại. Không đổi tín hiệu.

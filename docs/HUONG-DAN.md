@@ -12,7 +12,7 @@ secPhan giúp theo dõi hướng giá, tín hiệu BUY/SELL/THOÁT, ngưỡng Su
 2. Giữ **Nhóm mã = Tự động**, **Chiều tín hiệu = Theo sản phẩm**, **Khung tham chiếu = Theo mã**. Chỉ sửa tay khi nhận diện hoặc mục đích phân tích thực sự khác.
 3. Giữ **Cá nhân hoá (khảo sát TV) bật**. Giữ **nguồn1m tắt**, **Lọc vào theo khung tham chiếu tắt**, **Thoát theo khung nhỏ = Tắt — theo khung xem** để bắt đầu với cấu hình đang được đối chiếu.
 4. Đọc lần lượt: **Nguồn → Nhóm/tham số → Tín hiệu → ST nguồn → Lệnh/SL/TP → Trạng thái**. Rê chuột cột trái để xem ý nghĩa/công thức, cột phải để xem giá trị và tiêu chí.
-5. Xem năm ô hướng để hiểu các khung xung quanh. BUY/SELL chính do khung nguồn tín hiệu quyết định; các ô khác mặc định là bối cảnh.
+5. Xem hàng **Xu hướng** (mặc định 1m/5m/15m/45m; mục cài đặt «5. Hàng Xu hướng» cho tích bật/tắt và chọn từng khung, tự xếp nhỏ→lớn) và dòng **Tham chiếu** riêng bên dưới. BUY/SELL chính do khung nguồn tín hiệu quyết định; các ô khác mặc định là bối cảnh.
 6. Bật **Đầy đủ tiêu chí** khi muốn xem EMA, động lượng, biên còn và kịch bản. Bật **Bảng hướng dẫn** khi cần tra cứu, có thể tắt sau khi đọc.
 
 Để cài mới: tải mã từ [release1.4.0](https://github.com/phucduckhanh/secPhan/releases/tag/secPhan-1.4.0), tạo indicator riêng trong Pine Editor, dán toàn bộ mã và **Add to chart**. Không ghi đè script khác; không Publish. Khi cập nhật, kiểm lại các input vì bản indicator/template cũ có thể giữ lựa chọn của người dùng.
@@ -94,6 +94,14 @@ Ví dụ minh hoạ: BUY100, TP gốc106, sau đó TP động108. Dấu **✓** 
 |Theo dõi cổ phiếu cơ sở|Chiều Theo sản phẩm; kiểm nguồn và cơ sở giá|Không lấy bộ COST gán cho mọi cổ phiếu; T+2 VN chỉ dự kiến|
 
 Không có kết quả chứng minh1m,5m,15m hoặc45m luôn hiệu quả nhất. Để hiểu tác dụng, giữ một cấu hình cơ sở và thay từng lựa chọn; so cùng nguồn/cửa sổ thay vì đổi nhiều nút cùng lúc. Việc thống kê mới theo nhóm/mã nằm trong kế hoạch lần sau, hiện chưa chạy.
+
+### Khung nhỏ cùng đảo ngược lệnh (1.7.0, thử nghiệm)
+
+Mục «Thoát và mục tiêu» → **Khung nhỏ cùng đảo ngược lệnh**: Tắt (mặc định) / Chỉ cảnh báo / Thoát sớm (cả khi lỗ). Xét các ô đang bật ở hàng Xu hướng mà nhỏ hơn khung tín hiệu và có dữ liệu; cần ít nhất 2 ô và tất cả ngược chiều lệnh. Cảnh báo: dòng Trạng thái hiện «⚠ Khung nhỏ cùng đảo (…)» và gửi alert. Thoát sớm: thoát ở đóng nến khung xem, không cần còn lời, không chờ ST khung xem đảo; không tự vào lại cho tới tín hiệu ST mới. Khác «Thoát theo khung nhỏ» (một khung, 2 nến, phải còn lời).
+
+### SL / TP tạm trong nến (1.7.0)
+
+Mục Hiển thị → **SL / TP tạm theo giá trong nến (nét đứt)**, tắt mặc định. Chỉ vẽ ở nến đang chạy: SL = Supertrend đang hình thành, TP tính lại theo giá hiện tại; nhảy theo từng nhịp giá. Chỉ nến đã đóng mới quyết định SL/TP chính thức.
 
 ### Hai lựa chọn khung nhỏ có tác dụng khác nhau
 
