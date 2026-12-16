@@ -168,3 +168,143 @@ VPL ngày 398 nến 2025-05-13→2026-12-11 (entrade)
 VNINDEX ngày 4191 nến 2010-01-04→2026-12-11 (entrade)
 VN30 ngày 1615 nến 2020-05-11→2026-12-11 (entrade)
 VN30F1M ngày 2059 nến 2018-08-13→2026-12-11 (entrade)
+== 2026-12-16 2026-12-16T12:14:19.062367
+ACB tick 3389
+BVH tick 792
+CTG tick 2375
+DPM tick 2351
+DXG tick 1171
+EIB tick 2970
+FPT tick 8218
+GMD tick 1620
+HAG tick 512
+HCM tick 839
+HPG tick 7274
+KBC tick 1468
+KDH tick 1873
+MBB tick 3305
+MSN tick 2088
+PVD tick 1109
+REE tick 999
+SBT tick 838
+SHB tick 3184
+SSI tick 5959
+STB tick 1250
+VCB tick 5038
+VIX tick 11244
+VND tick 2206
+VNM tick 3453
+VPL tick 1423
+nn 26 mã
+ACB m1 +639 (tổng 29941, 134 ngày)
+BVH m1 +527 (tổng 24816, 134 ngày)
+CTG m1 +660 (tổng 30045, 134 ngày)
+DPM m1 +567 (tổng 27878, 134 ngày)
+DXG m1 +613 (tổng 29280, 134 ngày)
+EIB m1 +571 (tổng 26844, 134 ngày)
+FPT m1 +677 (tổng 30271, 134 ngày)
+GMD m1 +675 (tổng 27769, 134 ngày)
+HAG m1 +335 (tổng 21816, 134 ngày)
+HCM m1 +450 (tổng 27541, 134 ngày)
+HPG m1 +678 (tổng 30272, 134 ngày)
+KBC m1 +591 (tổng 24372, 134 ngày)
+KDH m1 +638 (tổng 29040, 134 ngày)
+MBB m1 +675 (tổng 30258, 134 ngày)
+MSN m1 +644 (tổng 29884, 134 ngày)
+PVD m1 +626 (tổng 28647, 134 ngày)
+REE m1 +613 (tổng 21609, 134 ngày)
+SBT m1 +387 (tổng 17814, 134 ngày)
+SHB m1 +663 (tổng 30224, 134 ngày)
+SSI m1 +675 (tổng 30269, 134 ngày)
+STB m1 +627 (tổng 29047, 134 ngày)
+VCB m1 +676 (tổng 30163, 134 ngày)
+VIX m1 +678 (tổng 30272, 134 ngày)
+VND m1 +627 (tổng 29986, 134 ngày)
+VNM m1 +647 (tổng 29730, 134 ngày)
+VPL m1 +535 (tổng 23834, 134 ngày)
+VN30F1M m1 không có dữ liệu mới
+== 2026-12-16 2026-12-16T12:15:55.266508
+ACB tick 3389
+BVH tick 792
+CTG tick 2375
+DPM tick 2351
+DXG tick 1171
+EIB tick 2970
+FPT tick 8218
+GMD tick 1620
+HAG tick 512
+HCM tick 839
+HPG tick 7274
+KBC tick 1468
+KDH tick 1873
+MBB tick 3305
+MSN tick 2088
+PVD tick 1109
+REE tick 999
+SBT tick 838
+SHB tick 3184
+SSI tick 5959
+STB tick 1250
+VCB tick 5038
+VIX tick 11244
+VND tick 2206
+VNM tick 3453
+VPL tick 1423
+nn 26 mã
+ACB m1 +0 (tổng 29941, 134 ngày)
+BVH m1 +0 (tổng 24816, 134 ngày)
+CTG m1 +0 (tổng 30045, 134 ngày)
+DPM m1 +0 (tổng 27878, 134 ngày)
+DXG m1 +0 (tổng 29280, 134 ngày)
+EIB m1 +0 (tổng 26844, 134 ngày)
+FPT m1 +0 (tổng 30271, 134 ngày)
+GMD m1 +0 (tổng 27769, 134 ngày)
+HAG m1 +0 (tổng 21816, 134 ngày)
+HCM m1 +0 (tổng 27541, 134 ngày)
+HPG m1 +0 (tổng 30272, 134 ngày)
+KBC m1 +0 (tổng 24372, 134 ngày)
+KDH m1 +0 (tổng 29040, 134 ngày)
+MBB m1 +0 (tổng 30258, 134 ngày)
+MSN m1 +0 (tổng 29884, 134 ngày)
+PVD m1 +0 (tổng 28647, 134 ngày)
+REE m1 +0 (tổng 21609, 134 ngày)
+SBT m1 +0 (tổng 17814, 134 ngày)
+SHB m1 +0 (tổng 30224, 134 ngày)
+SSI m1 +0 (tổng 30269, 134 ngày)
+STB m1 +0 (tổng 29047, 134 ngày)
+VCB m1 +0 (tổng 30163, 134 ngày)
+VIX m1 +0 (tổng 30272, 134 ngày)
+VND m1 +0 (tổng 29986, 134 ngày)
+VNM m1 +0 (tổng 29730, 134 ngày)
+VPL m1 +0 (tổng 23834, 134 ngày)
+VN30F1M m1 không có dữ liệu mới
+== tai_ngay 2026-12-16T12:17:33.744055
+ACB ngày 3676 nến 2012-03-20→2026-12-16 (entrade)
+BVH ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+CTG ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+DPM ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+DXG ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+EIB ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+FPT ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+GMD ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+HAG ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+HCM ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+HPG ngày 3675 nến 2012-03-26→2026-12-16 (entrade)
+KBC ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+KDH ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+MBB ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+MSN ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+PVD ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+REE ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+SBT ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+SHB ngày 3678 nến 2012-03-20→2026-12-16 (entrade)
+SSI ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+STB ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+VCB ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+VIX ngày 3674 nến 2012-03-20→2026-12-16 (entrade)
+VND ngày 3669 nến 2012-03-20→2026-12-16 (entrade)
+VNM ngày 3679 nến 2012-03-20→2026-12-16 (entrade)
+VPL ngày 401 nến 2025-05-13→2026-12-16 (entrade)
+VNINDEX ngày 4194 nến 2010-01-04→2026-12-16 (entrade)
+VN30 ngày 1618 nến 2020-05-11→2026-12-16 (entrade)
+VN30F1M ngày 2062 nến 2018-08-13→2026-12-16 (entrade)
