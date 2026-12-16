@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.6.0 — 16/12/2026
+
+- Áp dụng nghiên cứu TV đợt 3 (người dùng 22:43 «làm»), không đổi điều kiện BUY/SELL/SL/TP:
+  - Dòng «Giờ biến động» trong bảng (bật/tắt trong Hiển thị): giờ VN biến động mạnh của nhóm mã và mức của giờ hiện tại so trung bình ngày; cam khi ≥ 1.3×. Ngoại tệ, Vàng/bạc, Crypto, Mỹ đã đo; Cổ phiếu VN, CFD/khác ghi «chưa đo».
+  - Tooltip ★: ★ là số xác nhận, không phải xác suất (đo không thấy tỉ lệ đúng tăng theo số ★).
+  - «Điểm RSI / WaveTrend tham khảo» thành Tự động/Bật/Tắt; Tự động tắt cho Cổ phiếu VN (tín hiệu đảo chiều quá mua/bán ở VN chỉ đúng 41–45%).
+  - Không thêm bộ lọc công cụ/hội tụ mặc định (không công cụ nào vượt 50% ổn định).
+
 ## 1.5.1 — 16/12/2026
 
 - [hiển thị] Vùng SL/TP theo từng nến dừng ở nến hiện tại; mũi tên SL/TP của cột khuyến nghị dừng cách nến cuối 1 nến (trước cả hai vẽ dài thêm 2 nến). Không đổi tín hiệu.

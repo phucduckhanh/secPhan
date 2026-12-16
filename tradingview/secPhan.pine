@@ -1,10 +1,11 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
+// 1.6.0 — 16/12/2026: áp dụng nghiên cứu TV đợt 3: dòng «Giờ biến động» theo nhóm mã, tooltip ★ là số xác nhận, điểm RSI/WaveTrend tự tắt cho cổ phiếu VN.
 // 1.5.1 — 16/12/2026: vùng SL/TP dừng ở nến hiện tại; mũi tên SL/TP dừng cách nến cuối 1 nến.
 // 1.5.0 — 16/12/2026: ô tích 1m riêng BUY/SELL/thoát, thoát «nhỏ hơn 1 bậc», ★ 1–5, giảm nạp nến thừa (lỗi quá thời gian).
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v1.5.1", shorttitle = "secPhan v1.5.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v1.6.0", shorttitle = "secPhan v1.6.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -37,7 +38,8 @@ showEmaScale = input.bool(true, "Giá EMA 50 / 200 ở trục phải", group = g
 showZone = input.bool(true, "Vùng SL / TP theo từng nến", group = grpD, display = display.none)
 showScale = input.bool(false, "Giá BUY / SELL / SL / TP ở trục phải", group = grpD, display = display.none)
 showHistory = input.bool(false, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
-showGood = input.bool(true, "Điểm RSI / WaveTrend tham khảo", group = grpD, display = display.none)
+goodIn = input.string("Tự động", "Điểm RSI / WaveTrend tham khảo", options = ["Tự động", "Bật", "Tắt"], group = grpD, tooltip = "Tự động: tắt cho Cổ phiếu VN, bật cho nhóm khác. Đo TV 16/12/2026: ở cổ phiếu VN (1D) tín hiệu đảo chiều quá mua/quá bán (RSI, Stoch, CCI, WaveTrend, phân kỳ) chỉ đúng 41–45% sau 10 nến, giá hay đi tiếp theo đà. Chỉ hiện khi bật Hiện lịch sử.", display = display.none)
+showVolHour = input.bool(true, "Giờ biến động (theo nhóm mã)", group = grpD, tooltip = "Dòng trong bảng: các giờ biến động mạnh của nhóm mã (giờ VN) và mức biến động của giờ hiện tại so với trung bình ngày. Số đo trên TV 16/12/2026, khung 45m.", display = display.none)
 showSR = input.bool(false, "Vùng hỗ trợ / kháng cự", group = grpD, tooltip = "Mặc định tắt. Vùng pivot đã xác nhận, chỉ để tham khảo; không thay BUY/SELL/SL/TP.", display = display.none)
 showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, tooltip = "Ước tính theo ngày có dữ liệu của mã, không xác nhận quyền bán tại CTCK.", display = display.none)
 showCredit = input.bool(true, "Dòng bản quyền", group = grpD, display = display.none)
@@ -75,6 +77,7 @@ clsAuto = isMetal ? 0 : isCoin ? 1 : isVN ? 3 : ((isStock and syminfo.currency =
 cls = groupIn == "Tự động" ? clsAuto : groupIn == "Vàng/bạc" ? 0 : groupIn == "Crypto" ? 1 : groupIn == "Cổ phiếu Mỹ + Chỉ số" ? 2 : groupIn == "Cổ phiếu VN" ? 3 : 4
 assetName = cls == 0 ? "Vàng/bạc" : cls == 1 ? "Crypto" : cls == 2 ? "Mỹ + Chỉ số" : cls == 3 ? "Cổ phiếu VN" : syminfo.type == "forex" ? "Ngoại tệ" : "CFD/khác"
 isVNCash = cls == 3 and isStock
+showGood = goodIn == "Bật" or (goodIn == "Tự động" and cls != 3)
 cashOnly = isStock
 side = sideIn == "Theo sản phẩm" ? (cashOnly ? "Chỉ BUY" : "Cả hai") : sideIn
 chartSec = timeframe.in_seconds()
@@ -107,6 +110,21 @@ bool sessionInHours = sessionProfile == 1 ? true : sessionProfile == 2 ? f_weekS
 string sessionHours = sessionProfile == 1 ? "24/7 · spot" : sessionProfile == 2 ? "CN–T6 · 17:05–16:59\nNghỉ 16:59–17:05" : sessionProfile == 3 ? "CN–T6 · 18:05–16:59\nNghỉ 16:59–18:05" : sessionProfile == 4 ? "T2–T6 · chính 09:30–16:00" : sessionProfile == 5 ? "CN–T6 · 21:00–20:00\nNghỉ 20:00–21:00" : sessionProfile >= 6 ? "T2–T6 · 09:00–11:30\n13:00–" + (sessionProfile == 6 ? "14:45" : "15:00") : "Chưa xác minh lịch feed"
 string sessionSource = sessionProfile == 1 ? "Binance Spot" : sessionProfile == 2 or sessionProfile == 3 ? "OANDA BVI · hours-of-operation" : sessionProfile == 4 or sessionProfile == 5 ? "Nasdaq / NYSE / Cboe Hours · theo nguồn trên chart" : sessionProfile >= 6 ? "Quy định HOSE/HNX/UPCoM · gồm phiên đấu giá" : "Tra thông tin mã trên TradingView và lịch nhà cung cấp. Không suy lịch từ nhóm mã."
 string sessionTip = sourceText + "\n" + sessionSource + "\nMúi giờ " + sessionZone + " (tự theo giờ hè nếu có).\nPhiên chart: " + syminfo.session + ". Giờ địa phương tại lần script cập nhật: " + str.format_time(timenow, "dd/MM/yyyy HH:mm:ss", sessionZone) + ".\nLịch chuẩn tuần, chưa gồm ngày lễ, đóng sớm, bảo trì hoặc tạm ngừng riêng. Trong giờ chuẩn không xác nhận sàn đang mở hay mã đang có thanh khoản. Pine chỉ cập nhật khi có lần chạy mới; không phải đồng hồ chạy độc lập."
+
+// 1.6.0 Giờ biến động theo nhóm (đo TV 16/12/2026, 45m): biên nến/ATR so trung bình ngày, theo giờ sàn.
+// Ngoại tệ, Vàng/bạc: giờ New York; Crypto: UTC; Mỹ: giờ chính New York (9 = nến 9:30). VN/CFD: chưa đo.
+string volZone = cls == 1 ? "Etc/UTC" : cls == 3 ? "Asia/Ho_Chi_Minh" : "America/New_York"
+bool volFX = cls == 4 and syminfo.type == "forex"
+bool volKnown = cls == 0 or cls == 1 or cls == 2 or volFX
+f_volFactor(int h) =>
+    array<float> a = cls == 0 ? array.from(0.90, 1.19, 1.01, 1.01, 0.91, 0.82, 0.90, 1.00, 1.56, 1.67, 1.35, 1.00, 0.83, 0.82, 0.87, 0.75, 0.55, 0.60, 0.75, 0.87, 1.46, 1.30, 1.07, 0.82) : cls == 1 ? array.from(0.98, 1.10, 0.99, 0.88, 0.89, 0.86, 0.87, 0.94, 1.04, 0.93, 0.84, 0.84, 1.13, 1.59, 1.56, 1.26, 1.03, 0.98, 0.90, 0.82, 0.79, 0.99, 0.97, 0.85) : cls == 2 ? array.from(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.86, 1.12, 0.86, 0.77, 0.74, 0.75, 0.90, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0) : array.from(0.84, 0.96, 1.33, 1.35, 1.21, 1.03, 1.02, 1.11, 1.47, 1.56, 1.40, 1.08, 0.85, 0.78, 0.80, 0.67, 0.54, 0.72, 0.63, 0.78, 1.13, 1.08, 0.88, 0.80)
+    a.get(h)
+int volVNShift = (hour(timenow, "Asia/Ho_Chi_Minh") - hour(timenow, volZone) + 24) % 24
+f_vnh(int h) => str.tostring((h + volVNShift) % 24) + "h"
+string volPeaks = cls == 0 ? f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(20) + "–" + f_vnh(22) : cls == 1 ? f_vnh(13) + "–" + f_vnh(16) : cls == 2 ? "nến đầu " + f_vnh(9) + "30" : f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(2) + "–" + f_vnh(5)
+float volNow = volKnown ? f_volFactor(hour(timenow, volZone)) : na
+string volText = not volKnown ? "chưa đo cho nhóm này" : volPeaks + " · giờ này " + (volNow > 0 ? str.tostring(volNow, "0.0") + "×" : "nghỉ")
+string volTip = "Giờ VN (tự đổi theo giờ hè Mỹ). Số đo TV 16/12/2026, khung 45m, ~5000 nến: biên độ nến (cao − thấp) chia ATR, so trung bình cả ngày = 1.0.\nNgoại tệ: OANDA EURUSD, GBPUSD, USDJPY, AUDUSD. Vàng/bạc: OANDA XAUUSD, XAGUSD. Crypto: Binance BTCUSDT, ETHUSDT, SOLUSDT. Mỹ: BATS AAPL, NVDA, MSFT, SPY (giờ chính).\nCổ phiếu VN: TV Basic chỉ có 1D nên chưa đo trong ngày. Biến động cao không phải tín hiệu mua/bán."
 
 cBuy = #2962ff
 cSell = #c2185b
@@ -574,7 +592,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 1.5.1 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 1.6.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -914,7 +932,7 @@ bool nearTarget = pos != 0 and not reached and tpRemain > 0 and tpRemain <= near
 bool touchingST = pos != 0 and (pos == 1 ? low <= confirmedST : high >= confirmedST)
 string status = minuteMode and not minuteCoverage ? "Thiếu nến 1m · không tạo tín hiệu" : pos == 0 ? "Chờ tín hiệu" : pending ? "Khung nhỏ đảo · chờ xác nhận" : touchingST and not minuteMode and not barstate.isconfirmed ? "Chạm ST · chờ đóng nến" : reached ? (not activeVolume ? "Đã chạm TP gốc · thiếu volume" : activeStrong ? "Đã chạm TP gốc · còn khoẻ" : "Đã chạm TP gốc · cân nhắc chốt") : nearTarget ? "Tiếp cận TP" : activeStrong ? "Giữ · động lượng + hoạt động khoẻ" : "Giữ"
 string posName = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
-var table panel = table.new(posName, 6, 20, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
+var table panel = table.new(posName, 6, 21, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
 if barstate.isfirst
     panel.merge_cells(0, 0, 2, 0)
     panel.merge_cells(3, 0, 5, 0)
@@ -960,6 +978,7 @@ f_eval(string key) =>
         "Lịch sử" => "Số lệnh đang lưu=" + str.tostring(histPct.size()) + "; TB thay đổi giá=" + f_num(histPct.size() > 0 ? histPct.avg() : na) + "%. Mẫu bị giới hạn bởi số lệnh lưu và dữ liệu, không phải kiểm thử hiệu suất đầy đủ."
         "T+2" => "Số BUY còn trong hàng chờ=" + str.tostring(settlementDays.size()) + ". " + settlementText + ". Không phải xác nhận quyền bán."
         "Giờ sàn" => "Giờ cập nhật=" + str.format_time(timenow, "dd/MM HH:mm:ss", sessionZone) + " " + sessionZone + ". Tính từ giờ lần script chạy, độc lập khung tín hiệu."
+        "Giờ biến động" => "Giờ VN có biến động mạnh của nhóm mã và mức của giờ hiện tại so với trung bình ngày (1.0). Màu cam khi giờ này ≥ 1.3×."
         "Lịch phiên" => sessionSource + "\n" + sessionHours + ". Ngoại lệ lễ/bảo trì/đóng sớm cần kiểm tại nguồn."
         => "Kết quả hiện tại theo " + srcTfName + ". Đọc chi tiết dưới đây."
 f_row(int r, string key, string value, string tip, color c) =>
@@ -975,7 +994,7 @@ f_frameCell(int col, string tf, int d, int stamp, bool reference) =>
     string caption = f_tf(tf) + (reference ? " R" : "") + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     panel.cell(col, 1, caption, width = tblWidth * 0.74 / 5, height = tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / 5 * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "ST(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính ST trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
 if barstate.islast
-    panel.cell(0, 0, "secPhan v1.5.1", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+    panel.cell(0, 0, "secPhan v1.6.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(3, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "5 khung theo thứ tự thời gian, mỗi ô tính Supertrend riêng trên nến đã đóng. ↑ xanh tăng/↓ đỏ giảm, nền xanh dương là khung đang xem. R là tham chiếu. Các ô chỉ để xem trừ khi bật lọc tham chiếu. Không cộng số ô cùng màu thành xác suất thắng.")
     frameNames = array.from("1", "5", "15", "45", refTf)
@@ -989,7 +1008,7 @@ if barstate.islast
     f_row(2, "Nguồn", sourceText, "Mã/feed đang mở, không bảo đảm mọi feed cùng giá/volume.\n" + volumeKind + ".\n" + (activeVolume ? "Hoạt động/MA20: " + str.tostring(srcVolRatio, "#.##") : "Không có volume đủ dùng."), cText)
     f_row(3, "Nhóm", assetName + (groupIn != "Tự động" ? " · chọn tay" : "") + (activeProfile != 0 ? " · riêng TV" : ""), "Phân nhóm tham khảo3.5.0. Chiều: " + side + ".\n" + paramTip, cText)
     f_row(4, "ST nguồn", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · ST " + f_stfmt(confirmedST), "Nến đã đóng. Giá ST đang hình thành chỉ là tham khảo trên đường chart.\n" + paramTip, confirmedTrend == 1 ? bullColor : bearColor)
-    f_row(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " " + f_starText(entryStars), "Vào tại đóng nến " + f_time(entryTime) + ". Giá tín hiệu, không phải xác nhận khớp thực tế.\n★ 1–5: 1 nền (ST đổi chiều) + động lượng cùng chiều + khối lượng ≥ MA20 + giá cùng phía EMA50/200 + khung tham chiếu cùng chiều. Chưa kiểm chứng tỉ lệ đúng theo số ★.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
+    f_row(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " " + f_starText(entryStars), "Vào tại đóng nến " + f_time(entryTime) + ". Giá tín hiệu, không phải xác nhận khớp thực tế.\n★ 1–5: 1 nền (ST đổi chiều) + động lượng cùng chiều + khối lượng ≥ MA20 + giá cùng phía EMA50/200 + khung tham chiếu cùng chiều. ★ là SỐ XÁC NHẬN, không phải xác suất: đo TV 16/12/2026 (16 mã, 5 nhóm) nhiều ★ hơn không làm tỉ lệ đúng tăng đều.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
     f_row(6, "SL", pos == 0 ? "—" : f_stfmt(confirmedST) + " · " + f_pct((confirmedST - entry) / entry * 100 * pos), "Thoát khi đóng nến qua ST hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
     f_row(7, "TP", pos == 0 ? "—" : f_fmt(target) + " · " + f_pct((target - entry) / entry * 100 * pos) + " · đạt " + str.tostring(maxPart) + "/5 gốc", "TP gốc " + f_fmt(firstTarget) + "\n" + targetWhy + "\n" + (reached ? "Đã chạm " + f_time(reachedTime) : "Chưa chạm TP gốc"), cTP)
     f_row(8, "Trạng thái", status, "Tiếp cận khác đã chạm. Chạm không tự động thoát. Dấu mốc TP gốc được giữ sau khi TP mới dời.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
@@ -1010,15 +1029,19 @@ if barstate.islast
         panel.clear(0, 12, 5, 12)
     f_row(13, "Giờ sàn", str.format_time(timenow, "HH:mm", sessionZone) + " " + sessionShortZone + " · " + (sessionProfile == 0 ? "kiểm lịch" : sessionProfile == 1 ? "24/7" : sessionInHours ? "trong giờ chuẩn" : "nghỉ"), sessionTip, sessionProfile == 0 ? cSL : cText)
     f_row(14, "Lịch phiên", sessionHours, sessionTip, cMuted)
+    if showVolHour
+        f_row(15, "Giờ biến động", volText, volTip, volKnown and volNow >= 1.3 ? cSL : volKnown ? cText : cMuted)
+    else
+        panel.clear(0, 15, 5, 15)
     // Chừa chỗ cho watermark/logo nền tảng ở đáy chart.
     if infoDetail == "Đầy đủ tiêu chí"
-        f_row(15, "EMA50/200", (srcFast > srcSlow ? "50>200" : "50≤200") + " · " + (emaContract ? "co " : "giãn ") + f_num(gapATR) + "ATR", "Khoảng cách và độ dốc theo cùng nguồn đã đóng. MA co không tự tạo lệnh.", cText)
-        f_row(16, "Động lượng", (srcMom > 0 ? "↑ " : srcMom < 0 ? "↓ " : "→ ") + (srcMom * (srcMom - srcMomPrev) > 0 ? "tăng lực" : "giảm lực") + " · V" + f_num(srcVolRatio) + "×", "M là Squeeze; V là hoạt động/MA20. Thiếu V không tự kết luận yếu.", cText)
-        f_row(17, "Biên còn", "TP " + f_num(srcATR > 0 ? tpRemain / srcATR : na) + " / SL " + f_num(srcATR > 0 ? slRemain / srcATR : na) + " ATR", "Biên giá còn từ Close nguồn, không phải lợi nhuận tài khoản.", cText)
-        f_row(18, "Kịch bản", (confirmedTrend == 1 ? "Giữ > " : "Giữ < ") + f_stfmt(confirmedST), "Đóng qua ngưỡng ngược hướng làm kịch bản hiện tại vô hiệu; không bảo đảm đi tới TP.", confirmedTrend == 1 ? bullColor : bearColor)
+        f_row(16, "EMA50/200", (srcFast > srcSlow ? "50>200" : "50≤200") + " · " + (emaContract ? "co " : "giãn ") + f_num(gapATR) + "ATR", "Khoảng cách và độ dốc theo cùng nguồn đã đóng. MA co không tự tạo lệnh.", cText)
+        f_row(17, "Động lượng", (srcMom > 0 ? "↑ " : srcMom < 0 ? "↓ " : "→ ") + (srcMom * (srcMom - srcMomPrev) > 0 ? "tăng lực" : "giảm lực") + " · V" + f_num(srcVolRatio) + "×", "M là Squeeze; V là hoạt động/MA20. Thiếu V không tự kết luận yếu.", cText)
+        f_row(18, "Biên còn", "TP " + f_num(srcATR > 0 ? tpRemain / srcATR : na) + " / SL " + f_num(srcATR > 0 ? slRemain / srcATR : na) + " ATR", "Biên giá còn từ Close nguồn, không phải lợi nhuận tài khoản.", cText)
+        f_row(19, "Kịch bản", (confirmedTrend == 1 ? "Giữ > " : "Giữ < ") + f_stfmt(confirmedST), "Đóng qua ngưỡng ngược hướng làm kịch bản hiện tại vô hiệu; không bảo đảm đi tới TP.", confirmedTrend == 1 ? bullColor : bearColor)
     else
-        panel.clear(0, 15, 5, 18)
-    panel.cell(0, 19, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
+        panel.clear(0, 16, 5, 19)
+    panel.cell(0, 20, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
 
 // Bảng hướng dẫn độc lập, mặc định tắt; đặt phía đối diện bảng trạng thái.
 string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.middle_right : position.middle_left
@@ -1027,7 +1050,7 @@ f_guide(int row, string caption, string tip) =>
     guide.cell(0, row, caption, width = gWidth, height = gRowH, text_color = row == 0 ? color.white : cText, text_size = gSz, text_halign = text.align_left, bgcolor = row == 0 ? cBuy : row % 2 == 0 ? color.new(cBuy, light ? 94 : 90) : cPanel, tooltip = tip)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_guide(0, "secPhan 1.5.1 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
+        f_guide(0, "secPhan 1.6.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
         f_guide(1, "BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_guide(2, "Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_guide(3, "Nguồn tín hiệu: khung xem / 1m\nCông tắc 1m đổi cả vào và thoát", "Bật 1m: BUY/SELL/thoát/đảo chiều, ATR/TP/EMA/động lượng cùng nguồn 1m đóng. Tắt: khung đang xem; có lựa chọn LTF thoát sớm riêng.")
@@ -1086,6 +1109,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "secPhan ver 1.5.1", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.5.1 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "secPhan ver 1.6.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.6.0 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)

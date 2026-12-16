@@ -11,7 +11,7 @@
 - **[Phụ lục](#phu-luc-cho-chot-cu):** danh sách chờ chốt cũ 09–12/12 (trước là `DANH-SACH-CHO-CHOT.md`), chỉ để tra lại.
 - Nguyên văn trò chuyện 08–11/12: [docs/luu-tru/NHAT-KY-nguyen-van-08-11-12-2026.md](luu-tru/NHAT-KY-nguyen-van-08-11-12-2026.md).
 
-Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md](HUONG-DAN.md), [KET-QUA-TV.md](KET-QUA-TV.md), [LICH-SU.md](LICH-SU.md).
+Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md](HUONG-DAN.md), [KET-QUA-TV.md](KET-QUA-TV.md), [KET-QUA-TV-DOT3.md](KET-QUA-TV-DOT3.md), [LICH-SU.md](LICH-SU.md).
 
 <a id="phan-0"></a>
 
@@ -19,9 +19,18 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 22:43 – 17/12 00:12 — «làm»: secPhan 1.6.0 (áp dụng đợt 3)
+
+Người dùng 22:43: «làm» cho 4 đề xuất (a–d) của đợt 3. Đã làm (không đổi điều kiện BUY/SELL/SL/TP):
+- (a) Không thêm bộ lọc công cụ/hội tụ mặc định.
+- (b) Tooltip ★: «★ là SỐ XÁC NHẬN, không phải xác suất».
+- (c) Dòng «Giờ biến động» trong bảng (bật/tắt ở Hiển thị), dưới «Lịch phiên»: giờ VN đỉnh của nhóm + mức giờ hiện tại so trung bình ngày, cam khi ≥ 1.3×; tự đổi theo giờ hè Mỹ. VN, CFD/khác: «chưa đo cho nhóm này».
+- (d) «Điểm RSI / WaveTrend tham khảo» thành Tự động/Bật/Tắt; Tự động tắt cho Cổ phiếu VN.
+- Kiểm TV (biên nhận `kiem-thu/chi-bao/native-1.6.0.json`): EURUSD 45m «20h–23h, 14h–17h · giờ này 0.9×», XAUUSD «20h–23h, 8h–10h», BTCUSDT «20h–23h», FPT 1D «chưa đo». Đã gỡ bản thử, hiện lại v1.4.0 của người dùng (v1.4.0 vẫn báo vượt giới hạn thời gian ở EURUSD 45m; 1.5.x/1.6.0 không lỗi).
+
 ### 16/12/2026 22:12–22:36 — đợt 3: đo trên TV theo nhóm mã (đã đo xong, chưa sửa Pine)
 
-Người dùng 22:12: «Tiếp tục thực hiện theo ghi chú». Chạy tạm `nghien-cuu/tradingview_dot3.pine` trên TV (không Save/Publish) cho 16 mã theo 5 nhóm, khung 45m (VN: TV Basic chỉ có 1D). Kết quả và bảng: [KET-QUA-TV.md › Đợt 3](KET-QUA-TV.md#đợt-3-16122026-công-cụ-kỹ-thuật-hội-tụ-số--giờ-biến-động--theo-nhóm-mã). Tóm tắt:
+Người dùng 22:12: «Tiếp tục thực hiện theo ghi chú». Chạy tạm `nghien-cuu/tradingview_dot3.pine` trên TV (không Save/Publish) cho 16 mã theo 5 nhóm, khung 45m (VN: TV Basic chỉ có 1D). Kết quả và bảng: [KET-QUA-TV-DOT3.md](KET-QUA-TV-DOT3.md). Tóm tắt:
 - (1)(8) Công cụ đơn (RSI, Stoch, CCI, MACD, WT, phân kỳ RSI/MACD, EMA50/200, KL lớn, DMI) đều ~50% sau 10 nến ở mọi nhóm, không ổn định giữa hai nửa mẫu. VN 1D: tín hiệu đảo chiều quá mua/bán chỉ 41–45%. Hội tụ ≥3 công cụ trong 3 nến hầu như không có.
 - (9) Số ★ không tăng đều theo tỉ lệ đúng ở nhóm nào → ★ là số xác nhận, không phải xác suất.
 - (7) Giờ biến động rõ theo nhóm (giờ VN mùa đông): Ngoại tệ 20–22h và 14–16h; Vàng/bạc 20–22h và 8–9h; Crypto 20–22h; Mỹ nến đầu 21:30 (~1.9×).

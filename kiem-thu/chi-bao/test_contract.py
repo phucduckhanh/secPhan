@@ -187,6 +187,22 @@ class Contract(unittest.TestCase):
             self.assertNotIn('f_target(pos, swing, best, entry, '+leak,block)
         self.assertIn('f_target(pos, swing, best, entry, atr[1], bbUp[1], bbLow[1], hh52[1], ll52[1], pivH, pivL)',block)
         self.assertIn('and chartSideOn and',PINE)
+    def test_160_research_defaults(self):
+        # (d) điểm RSI/WT tự tắt cho cổ phiếu VN (cls 3)
+        g=re.search(r'showGood = (.+)',PINE).group(1)
+        self.assertFalse(expr(g,goodIn='Tự động',cls=3))
+        self.assertTrue(expr(g,goodIn='Tự động',cls=0))
+        self.assertTrue(expr(g,goodIn='Bật',cls=3))
+        self.assertFalse(expr(g,goodIn='Tắt',cls=1))
+        # (c) bảng hệ số giờ: 24 giá trị mỗi nhóm, giờ đỉnh đúng như đo
+        arrs=re.findall(r'array\.from\(([0-9., ]+)\)',PINE.split('f_volFactor(int h) =>')[1].split('int volVNShift')[0])
+        self.assertEqual(len(arrs),4)
+        for a in arrs:
+            self.assertEqual(len(a.split(',')),24)
+        self.assertIn('f_row(15, "Giờ biến động"',PINE)
+        self.assertIn('table.new(posName, 6, 21,',PINE)
+        # (b) ★ ghi rõ là số xác nhận
+        self.assertIn('★ là SỐ XÁC NHẬN, không phải xác suất',PINE)
     def test_minute_mode_is_opt_in(self):
         for name in ['m1Buy','m1Sell','m1Exit']:
             self.assertIn(name+' = input.bool(false',PINE)
