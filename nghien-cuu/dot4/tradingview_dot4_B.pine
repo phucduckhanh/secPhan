@@ -7,7 +7,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan đợt 4 B", shorttitle = "dot4 B", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 5000)
+indicator("secPhan đợt 4 B", shorttitle = "dot4 B", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -53,7 +53,7 @@ showEmaScale = input.bool(true, "Giá EMA 50 / 200 ở trục phải", group = g
 showZone = input.bool(true, "Vùng SL / TP theo từng nến", group = grpD, display = display.none)
 showLive = input.bool(false, "SL / TP tạm theo giá trong nến (nét đứt)", group = grpD, tooltip = "1.7.0. Chỉ ở nến đang chạy (thời gian thực): SL = Supertrend đang hình thành, TP = mục tiêu tính lại theo giá hiện tại; nét đứt màu xanh ngọc, nhảy theo từng nhịp giá. Không phải tín hiệu: chỉ nến đã đóng mới quyết định SL/TP và thoát. Nến quá khứ không có giá trong nến nên không vẽ lại.", display = display.none)
 showScale = input.bool(false, "Giá BUY / SELL / SL / TP ở trục phải", group = grpD, display = display.none)
-showHistory = input.bool(true, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
+showHistory = input.bool(false, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
 goodIn = input.string("Tự động", "Điểm RSI / WaveTrend tham khảo", options = ["Tự động", "Bật", "Tắt"], group = grpD, tooltip = "Tự động: tắt cho Cổ phiếu VN, bật cho nhóm khác. Đo TV 16/12/2026: ở cổ phiếu VN (1D) tín hiệu đảo chiều quá mua/quá bán (RSI, Stoch, CCI, WaveTrend, phân kỳ) chỉ đúng 41–45% sau 10 nến, giá hay đi tiếp theo đà. Chỉ hiện khi bật Hiện lịch sử.", display = display.none)
 showVolHour = input.bool(true, "Giờ biến động (theo nhóm mã)", group = grpD, tooltip = "Dòng trong bảng: các giờ biến động mạnh của nhóm mã (giờ VN) và mức biến động của giờ hiện tại so với trung bình ngày. Số đo trên TV 16/12/2026, khung 45m.", display = display.none)
 showSR = input.bool(false, "Vùng hỗ trợ / kháng cự", group = grpD, tooltip = "Mặc định tắt. Vùng pivot đã xác nhận, chỉ để tham khảo; không thay BUY/SELL/SL/TP.", display = display.none)
@@ -99,8 +99,8 @@ side = sideIn == "Theo sản phẩm" ? (cashOnly ? "Chỉ BUY" : "Cả hai") : s
 chartSec = timeframe.in_seconds()
 signalSec = useMinute ? 60 : chartSec
 earlyOn = earlyIn != "Tắt"
-frameBars = earlyOn ? 20000 : 600
-heavyBars = 20000   // 1.7.0 (góp ý 11): nạp tối đa nến con chỉ khi bật «Hiện lịch sử»
+frameBars = earlyOn ? 10000 : 600
+heavyBars = 10000   // 1.7.0 (góp ý 11): nạp tối đa nến con chỉ khi bật «Hiện lịch sử»
 refAuto = signalSec >= 86400 ? "W" : signalSec > 3600 ? "D" : cls == 1 ? "240" : cls == 2 or cls == 3 ? "D" : "180"
 refTf = refMode == "Chọn tay" ? refManual : refAuto
 volumeKind = syminfo.type == "forex" or syminfo.type == "cfd" ? "hoạt động/tick; kiểm feed" : "KL theo feed"

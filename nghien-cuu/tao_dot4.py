@@ -20,10 +20,8 @@ def build(key):
     name, subs = CFG[key]
     s = src
     s = rep(s, 'indicator("secPhan v1.7.0", shorttitle = "secPhan v1.7.0"', 'indicator("secPhan đợt 4 ' + key + '", shorttitle = "dot4 ' + key + '"')
-    s = rep(s, 'calc_bars_count = 2500)', 'calc_bars_count = 5000)')
-    s = rep(s, 'showHistory = input.bool(false', 'showHistory = input.bool(true')
-    s = rep(s, 'heavyBars = showHistory ? 5000 : 2000', 'heavyBars = 20000')
-    s = rep(s, 'frameBars = earlyOn ? (showHistory ? 5000 : 2000) : 600', 'frameBars = earlyOn ? 20000 : 600')
+    s = rep(s, 'heavyBars = showHistory ? 5000 : 2000', 'heavyBars = 10000')
+    s = rep(s, 'frameBars = earlyOn ? (showHistory ? 5000 : 2000) : 600', 'frameBars = earlyOn ? 10000 : 600')
     for a, b in subs.items():
         s = rep(s, a, b)
     # ghi thống kê ở mỗi lần thoát (trước f_clearTrade)
