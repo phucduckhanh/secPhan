@@ -123,7 +123,7 @@ int volVNShift = (hour(timenow, "Asia/Ho_Chi_Minh") - hour(timenow, volZone) + 2
 f_vnh(int h) => str.tostring((h + volVNShift) % 24) + "h"
 string volPeaks = cls == 0 ? f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(20) + "–" + f_vnh(22) : cls == 1 ? f_vnh(13) + "–" + f_vnh(16) : cls == 2 ? "nến đầu " + f_vnh(9) + "30" : f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(2) + "–" + f_vnh(5)
 float volNow = volKnown ? f_volFactor(hour(timenow, volZone)) : na
-string volText = not volKnown ? "chưa đo cho nhóm này" : volPeaks + " · giờ này " + (volNow > 0 ? str.tostring(volNow, "#.0") + "×" : "nghỉ")
+string volText = not volKnown ? "chưa đo cho nhóm này" : volPeaks + " · giờ này " + (volNow > 0 ? str.tostring(volNow, "0.0") + "×" : "nghỉ")
 string volTip = "Giờ VN (tự đổi theo giờ hè Mỹ). Số đo TV 16/12/2026, khung 45m, ~5000 nến: biên độ nến (cao − thấp) chia ATR, so trung bình cả ngày = 1.0.\nNgoại tệ: OANDA EURUSD, GBPUSD, USDJPY, AUDUSD. Vàng/bạc: OANDA XAUUSD, XAGUSD. Crypto: Binance BTCUSDT, ETHUSDT, SOLUSDT. Mỹ: BATS AAPL, NVDA, MSFT, SPY (giờ chính).\nCổ phiếu VN: TV Basic chỉ có 1D nên chưa đo trong ngày. Biến động cao không phải tín hiệu mua/bán."
 
 cBuy = #2962ff
