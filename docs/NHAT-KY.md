@@ -14,6 +14,8 @@ Thay cho `docs/BANG-GHI-CHU.md` và `docs/luu-tru/trao-doi-thread-secPhan-08-11-
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
+- **16/12/2026 10:25:** người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã lưu». Đã đồng bộ thread thiết kế hiển thị (đang dừng ở 1.2.1) với main 1.4.0 (926d83e) và đọc lại các ghi chú; không đổi Pine, tham số hay phát hành. Các mục 13–14/12 ghi «chưa làm» vẫn chờ người dùng bảo làm. Câu 12/12 08:14 («Chưa làm gì, lưu vào ghi chú để thực hiện một lượt» — dùng đúng 5 nhóm mã của 3.5.0) đã được làm trong 1.3.0 (ô «Nhóm mã»).
+
 - **Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.
 
 
