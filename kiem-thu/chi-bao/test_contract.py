@@ -91,7 +91,7 @@ class Contract(unittest.TestCase):
     def test_touch_before_retarget_and_fixed_origin(self):
         self.assertLess(PINE.index('if canObserve'), PINE.index('if pos != 0 and barstate.isconfirmed'))
         self.assertIn('bar_index > entryBar',PINE)
-        self.assertEqual(PINE.count('firstTarget := nt'),1)
+        self.assertEqual(PINE.count('firstTarget := nt'),2)   # khung xem + vào theo 1m (1.5.0)
         self.assertEqual(PINE.count('maxPart := math.max'),2)
         self.assertIn('f_part(pos, entry, best, firstTarget)',PINE)
     def test_no_future_or_pre_entry_children(self):
@@ -156,21 +156,42 @@ class Contract(unittest.TestCase):
             env=dict(syminfo=SimpleNamespace(prefix=prefix,ticker=ticker,session='regular'),tf=tf,
                      chart=SimpleNamespace(is_standard=True),
                      isStock=stock,side='Chỉ BUY' if stock else 'Cả hai',personalOn=True,
-                     filterRef=False,ltfIn='Tắt — theo khung xem')
+                     filterRef=False,ltfIn='Tắt — theo khung xem',m1Buy=False,m1Sell=False,m1Exit=False)
             env.update(changes)
             for name,formula in formulas.items():env[name]=expr(formula,**env)
             return expr(output,**env)
         for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,0)]:
             self.assertEqual(profile(prefix,ticker,tf,stock),want)
-        for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
+        for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(m1Buy=True),dict(m1Exit=True),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
             self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
         self.assertIn('personalOn = input.bool(true',PINE)
         self.assertEqual(PINE.count('ta.supertrend('),1)
         self.assertIn('simple int profile = f_profile(timeframe.period)',PINE)
         self.assertEqual(PINE.count('= f_st()'),3)
         self.assertIn('f_profile(timeframe.period)',PINE)
+    def test_150_options(self):
+        # (3) khung thoát tự động nhỏ hơn 1 bậc
+        f=re.search(r'ltfAuto = (.+)',PINE).group(1)
+        for sec,want in [(300,'1'),(900,'5'),(2700,'15'),(3600,'45'),(14400,'60'),(86400,'240'),(604800,'D'),(1800,'15'),(7200,'60')]:
+            self.assertEqual(expr(f,chartSec=sec),want)
+        # (9) ★ 1–5
+        g=PINE.split('f_stars(int s, float m, bool volOK, float px, float fast, float slow, bool refSame) =>')[1].splitlines()[1].strip()
+        self.assertEqual(expr(g,s=1,m=1,volOK=True,px=10,fast=9,slow=8,refSame=True),5)
+        self.assertEqual(expr(g,s=-1,m=1,volOK=False,px=10,fast=9,slow=8,refSame=False),1)
+        self.assertEqual(expr(g,s=-1,m=-2,volOK=True,px=7,fast=9,slow=8,refSame=False),4)
+        # (6) vào theo 1m chỉ cùng chiều ST khung xem đã đóng, không nhìn trước nến hiện tại
+        block=PINE.split('if m1Entry and lowerTime.size() > 0')[1].split('bool chartSideOn')[0]
+        self.assertIn('int ctx = trend[1]',block)
+        self.assertIn('tc <= timenow',block)
+        for leak in ['atr,','bbUp,','close,','lo20 ','hi20 ','mom,']:
+            self.assertNotIn('f_target(pos, swing, best, entry, '+leak,block)
+        self.assertIn('f_target(pos, swing, best, entry, atr[1], bbUp[1], bbLow[1], hh52[1], ll52[1], pivH, pivL)',block)
+        self.assertIn('and chartSideOn and',PINE)
     def test_minute_mode_is_opt_in(self):
-        self.assertIn('useMinute = input.bool(false',PINE)
+        for name in ['m1Buy','m1Sell','m1Exit']:
+            self.assertIn(name+' = input.bool(false',PINE)
+        self.assertIn('useMinute = m1Buy and m1Sell and m1Exit',PINE)
+        self.assertIn('m1Entry = (m1Buy or m1Sell) and not useMinute and chartSec > 60',PINE)
         self.assertIn('minuteMode = useMinute and chartSec > 60',PINE)
         self.assertIn('useLtf = not useMinute and',PINE)
     def test_minute_engine_is_requested_on_one_minute(self):

@@ -1,5 +1,12 @@
 # Lịch sử phiên bản secPhan
 
+## 1.5.0 — 16/12/2026
+
+- Ô tích 1m riêng: «1m cho BUY», «1m cho SELL», «1m cho thoát». Tích cả 3 = chế độ 1m cũ. Tích BUY/SELL: vào khi ST 1m đảo cùng chiều ST khung xem đã đóng (dùng số liệu nến trước, không nhìn trước); SL/TP theo khung xem. Tích thoát: thoát theo 1m (2 nến đảo, còn lời), không đủ thì theo ST khung xem.
+- «Thoát theo khung nhỏ» thêm «Tự động: nhỏ hơn 1 bậc» theo dãy 1m → 5m → 15m → 45m → 1h → 4h → 1D, và chọn tay 45m/1h/4h.
+- ★ 1–5 trên nhãn vào lệnh và dòng Lệnh: 1 nền + động lượng cùng chiều + khối lượng ≥ MA20 + giá cùng phía EMA50/200 + khung tham chiếu cùng chiều. Chưa kiểm chứng tỉ lệ đúng tăng theo số ★ (đợt nghiên cứu sau).
+- Giảm lỗi quá thời gian: ô Xu hướng khung nhỏ nạp 600 nến thay 5000; khi không dùng LTF/1m thì request khung nhỏ chỉ nạp 50 nến.
+
 ## 1.4.1 — 16/12/2026
 
 - [hiển thị] Vùng SL/TP theo từng nến bắt đầu đúng nến tín hiệu, cùng nến với đường Supertrend (trước dùng giờ đóng nến nên lệch sang nến sau; chế độ 1m đặt theo giờ mở nến 1m). Không đổi điều kiện BUY/SELL/SL/TP.
