@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 22:11 — thứ tự nghiên cứu đợt 3 theo NHÓM mã
+
+Người dùng: «Thứ tự theo từng nhóm mà». Đợt 3 đo và ghi kết quả theo 5 nhóm như ô «Nhóm mã»: Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Mỗi nhóm đo nhiều mã đại diện, kết luận và mặc định theo nhóm, không theo từng mã lẻ. Chưa bắt đầu, chờ người dùng nhắn «tiếp».
+
 ### 16/12/2026 22:01–22:06 — secPhan 1.5.1 [hiển thị]
 
 - 22:01 người dùng: «khung màu và khuyến nghị đang vẽ dài hơn nến hiện tại». Nguyên nhân: vùng hiện tại kết thúc `time_close + 2 nến`, mũi tên SL/TP tới `bar_index + 2`. Sửa: vùng dừng ở mép phải nến hiện tại.
