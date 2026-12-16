@@ -1,5 +1,9 @@
 # Lịch sử phiên bản secPhan
 
+## 1.6.1 — 17/12/2026
+
+- [hiển thị] Vùng SL/TP hiện tại không còn vẽ quá nến cuối (người dùng 17/12 06:22). Nguyên nhân: điểm `xloc.bar_time` đặt ở nến có giờ mở bằng mốc; 1.5.1 dùng `time_close` (= giờ mở nến kế tiếp) nên vẫn dài thêm 1 nến. Nay dùng `time` của nến hiện tại. Không đổi tín hiệu.
+
 ## 1.6.0 — 16/12/2026
 
 - Áp dụng nghiên cứu TV đợt 3 (người dùng 22:43 «làm»), không đổi điều kiện BUY/SELL/SL/TP:
