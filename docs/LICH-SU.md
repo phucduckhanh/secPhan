@@ -2,7 +2,7 @@
 
 ## 1.5.1 — 16/12/2026
 
-- [hiển thị] Vùng SL/TP theo từng nến và mũi tên SL/TP của cột khuyến nghị dừng ở nến hiện tại (trước vẽ dài thêm 2 nến). Không đổi tín hiệu.
+- [hiển thị] Vùng SL/TP theo từng nến dừng ở nến hiện tại; mũi tên SL/TP của cột khuyến nghị dừng cách nến cuối 1 nến (trước cả hai vẽ dài thêm 2 nến). Không đổi tín hiệu.
 
 ## 1.5.0 — 16/12/2026
 

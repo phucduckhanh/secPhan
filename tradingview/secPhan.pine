@@ -1,5 +1,5 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
-// 1.5.1 — 16/12/2026: vùng SL/TP và mũi tên SL/TP dừng ở nến hiện tại.
+// 1.5.1 — 16/12/2026: vùng SL/TP dừng ở nến hiện tại; mũi tên SL/TP dừng cách nến cuối 1 nến.
 // 1.5.0 — 16/12/2026: ô tích 1m riêng BUY/SELL/thoát, thoát «nhỏ hơn 1 bậc», ★ 1–5, giảm nạp nến thừa (lỗi quá thời gian).
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
@@ -831,8 +831,8 @@ if barstate.islast
             for j = 0 to 2
                 labelYs.set(j, labelYs.get(j) - totalShift / 3)
             f_plan(x, entry, labelYs.get(0), entryBar, (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry), pos == 1 ? cBuy : cSell, "Tín hiệu xác nhận " + f_time(entryTime) + " · " + sourceText)
-            f_plan(x, confirmedST, labelYs.get(1), bar_index, "SL " + f_stfmt(confirmedST) + "  (" + f_pct((confirmedST - entry) / entry * 100 * pos) + ")", cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
-            f_plan(x, target, labelYs.get(2), bar_index, "TP " + f_fmt(target) + "  (" + f_pct((target - entry) / entry * 100 * pos) + ")" + (reached ? " ✓" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
+            f_plan(x, confirmedST, labelYs.get(1), bar_index + 1, "SL " + f_stfmt(confirmedST) + "  (" + f_pct((confirmedST - entry) / entry * 100 * pos) + ")", cSL, "Ngưỡng thoát khi đóng nến qua Supertrend; không phải lệnh stop tại broker.\nSL ban đầu " + f_stfmt(initialSL))
+            f_plan(x, target, labelYs.get(2), bar_index + 1, "TP " + f_fmt(target) + "  (" + f_pct((target - entry) / entry * 100 * pos) + ")" + (reached ? " ✓" : ""), cTP, targetWhy + "\nTP gốc " + f_fmt(firstTarget) + " · cao nhất " + str.tostring(maxPart) + "/5\n" + (reached ? "Chạm " + f_time(reachedTime) : "Chưa chạm") + "\nMục tiêu kỹ thuật, không tự đặt lệnh chốt.")
 
 // HT/KC: chỉ hiển thị pivot đã xác nhận. Tắt mặc định thì không yêu cầu thêm khung.
 string srMidTf = chartSec >= 604800 ? "M" : chartSec >= 86400 ? "W" : chartSec > 3600 ? "D" : cls == 1 ? "240" : cls == 2 or cls == 3 ? "D" : "180"
