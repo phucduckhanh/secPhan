@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 21:55–22:05 — đợt 2 = secPhan 1.5.0
+
+- 22:00 người dùng chọn (thẻ quyết định): ô tích 1' cho MUA/BÁN = vào lệnh khi ST 1' đảo CÙNG chiều ST khung xem đã đóng; tích thoát 1' = thoát theo 1' (2 nến, còn lời); ô không tích theo khung xem; tích cả 3 = chế độ 1' cũ.
+- (3) «Thoát theo khung nhỏ» thêm «Tự động: nhỏ hơn 1 bậc» (1m→5m→15m→45m→1h→4h→1D) và chọn tay 45m/1h/4h.
+- (9) ★ 1–5: 1 nền + động lượng cùng chiều + KL ≥ MA20 + giá cùng phía EMA50/200 + khung tham chiếu cùng chiều. Chưa đo tỉ lệ đúng theo số ★ (đợt 3).
+- (11) Giảm nạp nến: ô Xu hướng khung nhỏ 600 nến (trước 5000); request LTF khi không dùng 50 nến.
+- Kiểm TV EURUSD 45m (biên nhận `kiem-thu/chi-bao/native-1.5.0.json`): mặc định giữ lệnh như 1.4.1, hiện ★★★★☆; tích 1' BUY+SELL → «SELL 1.07426 · 1m · 16/12 11:01»; thoát tự động → 15m. Không lỗi quá thời gian.
+
 ### 16/12/2026 21:40–21:55 — «làm luôn đi»: đợt 1 = secPhan 1.4.1 [hiển thị]
 
 Người dùng: «làm luôn đi». Làm theo 3 đợt như tổng hợp 21:32. Đợt 1 (bản 1.4.1, chỉ hiển thị, nhánh `claude/secphan-1.4.1`):
