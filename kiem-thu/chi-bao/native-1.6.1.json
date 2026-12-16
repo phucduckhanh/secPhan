@@ -1,0 +1,18 @@
+{
+  "version": "1.6.1",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke check on exact final Pine source for display fix: current SL/TP zone ends at the last candle",
+  "pine_sha256": "d3fa835abf35e879768005a962675e6c8d32cb35c80a121390c434e8e3b60493",
+  "source_commit": "004a3539b09110d1c1921198d33e0fd5972522be",
+  "compiled_observed_by_vn": "2026-12-17T06:24:30+07:00",
+  "last_observed_vn": "2026-12-17T06:25:10+07:00",
+  "method": "Read committed raw source in browser (92092 characters, check hash 626609649), paste into Untitled indicator, copy back and compare (CRLF->LF): identical. Added on OANDA:EURUSD 45m without cloud Save or Publish; removed afterwards and restored the user's v1.4.0 instance.",
+  "final_exact_source": [
+    "Rendered without runtime error; SELL 1.07428 ★★★★☆, SL 1.06940 (+0.45%), TP 1.06312 (+1.04%) ✓",
+    "Current zone right edge ends at the centre of the last candle, aligned with the end of the EMA line (1.6.0 extended one bar further)"
+  ],
+  "limits": [
+    "Only EURUSD 45m observed natively",
+    "No TradingView script published, saved script overwritten, or paid upgrade"
+  ]
+}

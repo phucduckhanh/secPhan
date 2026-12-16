@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 06:22 — «Vẫn chưa làm đủ các việc đã ghi chú»; «Vùng khuyến nghị vẫn đang vẽ quá nến hiện tại»
+
+- 1.6.1 [hiển thị]: vùng SL/TP hiện tại vẽ tới `time` của nến cuối (1.5.1 dùng `time_close` = giờ mở nến tương lai nên vẫn dài thêm 1 nến). Kiểm TV EURUSD 45m: mép vùng trùng nến cuối (`native-1.6.1.json`). Lưu ý: script đã lưu trên TV của người dùng vẫn là v1.4.0 (vùng dài thêm 2 nến) cho tới khi dán bản mới.
+- Rà ghi chú, còn thiếu 6 việc, người dùng muốn làm hết: (4) SL/TP theo giá trong nến; (12) mô hình giá; (11) chỉ nạp nhiều nến khi bật «Hiện lịch sử»; (13) thống kê mọi lựa chọn → mặc định (thiếu: vào 1m, khung thoát nhỏ, thoát sớm); mục 9 Phần B cảnh báo/thoát sớm khi khung nhỏ cùng đảo (cả khi lỗ); mục 10 Phần B bố cục bảng (tham chiếu dòng riêng, chọn/bật từng khung, xếp nhỏ→lớn). Kế hoạch: 1.7.0 (mục 10, 11, 4, mục 9 – tắt mặc định) → đo TV theo nhóm → 1.8.0 mô hình giá.
+
 ### 16/12/2026 22:43 – 17/12 00:12 — «làm»: secPhan 1.6.0 (áp dụng đợt 3)
 
 Người dùng 22:43: «làm» cho 4 đề xuất (a–d) của đợt 3. Đã làm (không đổi điều kiện BUY/SELL/SL/TP):
