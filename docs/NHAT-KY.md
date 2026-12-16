@@ -19,6 +19,31 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 21:32 — Tổng hợp và nghiên cứu (đọc mã 1.4.0, CHƯA sửa Pine/build)
+
+Người dùng: «Tổng hợp và nghiên cứu». Gộp 13 góp ý 21:27 với kế hoạch mục 7–10 ([Phần B](#phan-b-ke-hoach)); đọc `tradingview/secPhan.pine` 1.4.0 để tìm nguyên nhân. Thước đo cho mọi lựa chọn (góp ý 13): số lệnh, % lệnh đúng hướng, biến động giá trung bình theo % và theo ATR, phần trả lại so với đỉnh lời, lỗ lớn nhất, đo riêng từng nhóm mã/mã/khung và ngoài mẫu; secPhan không tính tiền/vốn/phí.
+
+**Nhóm 1 — lỗi/đúng đắn, đã rõ nguyên nhân, sửa được ngay khi chốt:**
+- **(2) Vùng SL/TP lệch sang nến sau.** Nguyên nhân trong mã: vùng vẽ bằng `polyline` với `xloc.bar_time`, mỗi nến đẩy `zoneTime.push(time_close)` (dòng ~506; chế độ 1m đẩy `tc` là giờ đóng nến 1m, dòng ~715). `xloc.bar_time` đặt theo giờ MỞ nến, mà giờ đóng nến i = giờ mở nến i+1, nên vùng bắt đầu từ nến sau. Không phải do nến 1m. Sửa: dùng `time` (giờ mở nến tín hiệu) cho điểm đầu vùng; chế độ 1m quy về giờ mở nến khung xem chứa nến 1m đó. Nhãn BUY/SELL dùng `bar_index` nên đã đúng nến. Ý người dùng về 1m: chỉ để xác nhận trong khung 1m, tránh mua/bán dồn làm nhiễu tích tắc, không dời điểm vẽ.
+- **(11) Lỗi quá thời gian tập lệnh.** Mỗi nến gọi tới ~9 request: 5 ô Xu hướng (1m/5m/15m/45m + tham chiếu, khung nhỏ hơn chart dùng `security_lower_tf` 5000 nến), thoát khung nhỏ, khung tham chiếu, bộ máy 1m, hỗ trợ/kháng cự. Hướng: (a) khi tắt «Hiện lịch sử» chỉ tính đầy đủ trên N nến gần nhất (vd 300–500), bật mới tính hết; (b) giảm `calc_bars_count` của các request nến con; (c) không gọi request cho ô Xu hướng/hỗ trợ-kháng cự đang tắt. Phải đo bằng Profiler trên TV (mã/khung từng lỗi) trước khi chọn; đánh đổi: trạng thái lệnh cần lịch sử nên cửa sổ ngắn có thể khác lệnh hiện tại.
+- **(10) Bản quyền khi rê chuột.** Tooltip hiện «© 2026 @phucduckhanh · secPhan ver 1.4.0 / Bảo lưu mọi quyền…». Đổi thành «Copyright © 2026 phucduckhanh All rights reserved» + email + telegram; cần người dùng xác nhận email muốn công khai trong script.
+- **(5) % sau SL, TP.** Nhãn/bảng đang ghi giá; thêm khoảng cách % so với giá vào (vd «SL 1471.01 (−0,11%)», «TP 1404.08 (+4,65%)»). Chỉ hiển thị.
+
+**Nhóm 2 — lựa chọn mới, cần thiết kế + đo đối chứng bật/tắt:**
+- **(6) Nến 1m chọn riêng từng việc.** Hiện một công tắc `useMinute` áp cho cả BUY, SELL, thoát. Đề xuất 3 ô tích: «1m cho BUY», «1m cho SELL», «1m cho thoát»; mặc định theo kết quả đo từng nhóm.
+- **(3) Khung cho tín hiệu thoát.** Hiện «Thoát theo khung nhỏ» chọn 1/2/3/5/15 hoặc tắt. Thêm «Tự động: nhỏ hơn 1 bậc» theo dãy 1m→5m→15m→45m→1h→4h→1D (vd 45m thoát theo 15m, 1D theo 4h), giữ lựa chọn 1m và chọn tay. Đo: lệnh đúng/sai, phần lời giữ được, thoát nhầm.
+- **(4) Bộ SL/TP «nhảy theo nhịp giá trong nến».** Vùng hiện tại theo nến đã đóng (đúng, giữ). Thêm lựa chọn (mặc định tắt) vẽ SL/TP tạm tính theo giá đang chạy của nến hiện tại, màu khác (vd viền nét đứt). Giới hạn: TV chỉ có giá trong nến ở thời gian thực; nến quá khứ chỉ tái hiện được nếu lấy nến con (tốn thêm request).
+- **(9) Đánh số ★ 1–5 theo số xác nhận.** Hiện chỉ có 1 ★ (động lượng cùng chiều). Đề xuất đếm: ST đổi chiều (nền), động lượng cùng chiều và đang tăng, khối lượng ≥ MA20, giá cùng phía EMA50/200, khung tham chiếu cùng chiều, (RSI/WT/phân kỳ nếu đạt kiểm). Chỉ dùng nếu đo thấy tỉ lệ đúng tăng dần theo số ★ ở từng nhóm; ghi rõ là mức xác nhận kỹ thuật, không phải lời khuyên vốn («mua thử/tất tay» chỉ là cách người dùng đọc).
+
+**Nhóm 3 — nghiên cứu lớn trên dữ liệu TV (theo [Phần B](#phan-b-ke-hoach), thứ tự EURUSD, XAUUSD, XAGUSD, ETH, BTC, cổ phiếu Mỹ theo nhóm, VN sau cùng):**
+- **(1)+(8) + mục 7–8 kế hoạch:** đo từng công cụ (RSI, CCI, Stochastic, MACD, WaveTrend, ADX/DMI, Bollinger/Keltner, OBV/MFI/khối lượng, cấu trúc đỉnh-đáy, phân kỳ RSI/MACD) rồi phối hợp «nhiều công cụ cùng báo đảo chiều»; so với ST đơn lẻ: tỉ lệ đúng hướng, độ trễ, nhịp bỏ lỡ, tín hiệu nhiễu.
+- **(7) Khung giờ biến động mạnh:** tính trên TV biên độ trung bình (ATR%/range) theo từng giờ của phiên, theo nhóm mã, 60–120 ngày; bảng thông tin ghi «giờ biến động mạnh» theo mã đang xem. Làm được bằng Pine trên chính chart, không cần dữ liệu ngoài.
+- **Mục 9 kế hoạch:** thoát sớm khi các khung nhỏ cùng đảo trước ST4h, cả khi đang lỗ (bật/tắt).
+- **(12) Mô hình giá (lá cờ, bướm, cua…):** mặc định tắt; mô hình harmonic (bướm/cua) cần zigzag + tỉ lệ Fibonacci, nặng và dễ quá thời gian; đề xuất làm sau cùng, bắt đầu với lá cờ/cờ đuôi nheo, đo xác suất khớp trước khi hiện.
+- **(13)** Mọi lựa chọn đều có bảng thống kê đối chứng và khuyến nghị mặc định theo nhóm/mã; lưu cả kết quả không đạt.
+
+**Đề xuất thứ tự khi người dùng chốt «làm»:** đợt 1 = (2), (5), (10), đo Profiler cho (11) (sửa nhỏ, ít rủi ro); đợt 2 = (6), (3), (9) cùng phép đo bật/tắt; đợt 3 = nghiên cứu TV (1)(8)(7) + mục 9; cuối cùng (4), (12). Nghiên cứu TV cần dán tạm script nghiên cứu vào ô script duy nhất của gói Basic rồi dán lại secPhan.
+
 ### 16/12/2026 21:27 — danh sách góp ý cho bản sau (nguyên văn, chưa làm)
 
 1. Nghiên cứu các công cụ kỹ thuật: khi nhiều công cụ cùng cho tín hiệu đảo chiều thì khả năng chắc chắn cao hơn; đánh giá, so sánh.
