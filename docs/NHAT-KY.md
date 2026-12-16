@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 16/12/2026 22:01–22:06 — secPhan 1.5.1 [hiển thị]
+
+- 22:01 người dùng: «khung màu và khuyến nghị đang vẽ dài hơn nến hiện tại». Nguyên nhân: vùng hiện tại kết thúc `time_close + 2 nến`, mũi tên SL/TP tới `bar_index + 2`. Sửa: vùng dừng ở mép phải nến hiện tại.
+- 22:04 người dùng: «mũi tên chỉ khuyến nghị cách nến cuối cùng 1 nến thôi» → mũi tên SL/TP tới `bar_index + 1`. Đã kiểm TV EURUSD 45m (`native-1.5.1.json`).
+
 ### 16/12/2026 21:55–22:05 — đợt 2 = secPhan 1.5.0
 
 - 22:00 người dùng chọn (thẻ quyết định): ô tích 1' cho MUA/BÁN = vào lệnh khi ST 1' đảo CÙNG chiều ST khung xem đã đóng; tích thoát 1' = thoát theo 1' (2 nến, còn lời); ô không tích theo khung xem; tích cả 3 = chế độ 1' cũ.
