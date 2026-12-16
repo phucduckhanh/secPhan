@@ -1,5 +1,9 @@
 # Lịch sử phiên bản secPhan
 
+## 1.7.1 — 17/12/2026
+
+- [hiển thị] Bảng hướng dẫn dùng nền trong theo «Độ trong nền bảng thông tin» (mặc định 90%) như bảng thông tin, không che nến và chỉ báo (người dùng 17/12 06:47). Không đổi tín hiệu.
+
 ## 1.7.0 — 17/12/2026
 
 - Làm các việc còn trong ghi chú (người dùng 17/12 06:22 «Vẫn chưa làm đủ các việc đã ghi chú»). Mặc định giữ hành vi cũ, trừ bố cục bảng:

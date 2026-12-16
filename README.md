@@ -1,6 +1,6 @@
 # secPhan
 
-Chỉ báo TradingView độc lập **v1.7.0** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo nhóm mã. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
+Chỉ báo TradingView độc lập **v1.7.1** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo nhóm mã. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
 
 Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm vi và giới hạn ở [biên bản1.4.0](kiem-thu/chi-bao/native-1.4.0.json). Hồ sơ khảo sát chưa phải chứng nhận tối ưu ngoài mẫu.
 
@@ -12,7 +12,7 @@ Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm
 - [Danh mục31 cổ phiếu TV](docs/DANH-MUC-TV.md), chia15 nhóm; [1377 dòng thống kê](docs/KET-QUA-TV.md) trên51 nguồn/mã/khung. **Cá nhân hoá (khảo sát TV) mặc định bật**, có4 hồ sơ ST riêng, tắt về tham số tay; ngoài phạm vi hồ sơ dùng cơ sở. Đây là hiệu chỉnh khảo sát, chưa chứng nhận tối ưu ngoài mẫu. [Công thức, phạm vi và việc nghiên cứu tiếp](docs/NGHIEN-CUU-TV.md); chỉ dữ liệuTV, VN để sau cùng.
 - EMA50 xanh ngọc đậm, EMA200 nâu, nét2; mặc định có giá trục phải, có nút ẩn riêng. Nhãn khuyến nghị mặc định cách5 nến, trùng thì nối góc vuông về đúng giá.
 - Giờ sàn và lịch phiên theo nguồn/sản phẩm; múi giờ tự theo giờ hè. [Phạm vi lịch chuẩn](docs/PHIEN-GIAO-DICH.md) · [Danh sách22 mã nguồn chuẩn](tradingview/secPhan-watchlist.txt).
-- Dòng bản quyền mặc định trên phải: **secPhan ver 1.7.0**, tím trần; rê chuột xem email, Telegram. Có lựa chọn vị trí, không dùng logo ảnh trên chart.
+- Dòng bản quyền mặc định trên phải: **secPhan ver 1.7.1**, tím trần; rê chuột xem email, Telegram. Có lựa chọn vị trí, không dùng logo ảnh trên chart.
 - Kiểm tra và đóng gói: `python3 scripts/build.py --output out` (cần numpy, pandas). Đây là gói mã nguồn Pine, không phải tệp MT5. Biên dịch Pine phải thực hiện trong TradingView.
 
 Giữ nguyên mọi bản cũ ở Releases, nhánh `luu-tru-v3`, `tradingview/luu-tru/`, `docs/luu-tru/`, `backups/`. Robot MT5 ở kho robPhan; `mt5/` trong kho này là tư liệu cũ.
