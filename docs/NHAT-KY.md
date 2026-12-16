@@ -15,9 +15,19 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 <a id="phan-0"></a>
 
-## Phần 0. Ghi chú mới (từ 16/12/2026) — CHƯA LÀM, chờ người dùng chốt
+## Phần 0. Ghi chú mới (từ 16/12/2026) — đang làm theo đợt (16/12 21:40 «làm luôn đi»)
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
+
+### 16/12/2026 21:40–21:55 — «làm luôn đi»: đợt 1 = secPhan 1.4.1 [hiển thị]
+
+Người dùng: «làm luôn đi». Làm theo 3 đợt như tổng hợp 21:32. Đợt 1 (bản 1.4.1, chỉ hiển thị, nhánh `claude/secphan-1.4.1`):
+- (2) Vùng SL/TP bắt đầu đúng nến tín hiệu: `zoneTime.push(time)` (giờ mở nến); chế độ 1m dùng giờ mở nến 1m (`tc - 60000`). Kiểm trên TV (OANDA:EURUSD 45m, SELL 1.07428 16/12 11:00): vùng bắt đầu đúng nến mũi tên vào chỉ tới, 1.4.0 lệch sang nến sau. Lưu ý: đường chấm của nhãn BUY/SELL đặt lùi 2 nến (kiểu 3.5.0), mũi tên ngang mới chỉ đúng nến tín hiệu.
+- (5) % sau SL/TP: nhãn «SL 1.07310 (+0.11%)», «TP 1.06701 (+0.68%) ✓»; bảng «1.07310 · +0.11%». % tính theo giá vào, dấu theo chiều lệnh.
+- (10) Rê chuột vào «secPhan ver 1.4.1»: «Copyright © 2026 phucduckhanh All rights reserved», email, Telegram t.me/phucduckhanh (sửa lỗi gõ te.me cũ).
+- (11) Đo: bật Profiler của TV thì chính script này trên EURUSD 45m vượt giới hạn thời gian gói Basic (hiện bảng mời nâng cấp) → không đo từng dòng bằng Profiler được trên Basic. Đợt 2 sẽ đo bằng cách bật/tắt từng phần (ô Xu hướng, hỗ trợ/kháng cự, lịch sử, 1m) rồi mới chọn cách giảm.
+- Biên nhận: `kiem-thu/chi-bao/native-1.4.1.json`. Không Save/Publish script trên TV; đã gỡ bản tạm, giữ nguyên v1.4.0 của người dùng trên chart.
+- Tiếp: đợt 2 (6) tách 1m cho MUA/BÁN/thoát, (3) khung thoát nhỏ hơn 1 bậc, (9) ★ 1–5, kèm đo thời gian; đợt 3 nghiên cứu TV (1, 7, 8, mục 9 Phần B); cuối (4), (12).
 
 ### 16/12/2026 21:32 — Tổng hợp và nghiên cứu (đọc mã 1.4.0, CHƯA sửa Pine/build)
 

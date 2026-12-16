@@ -1,0 +1,24 @@
+{
+  "version": "1.4.1",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke checks on exact final Pine source for display fixes (zone start bar, % after SL/TP, copyright tooltip); not a logic or profitability certification",
+  "pine_sha256": "c4d7427bdba849947d5c6c76e9fa75ad9a025ad8faed3c8bad5f8bfa2ae82ab6",
+  "source_commit": "c89af6d350603438df1f7d4f0b3bcca76853d87b",
+  "compiled_observed_by_vn": "2026-12-16T21:44:40+07:00",
+  "last_observed_vn": "2026-12-16T21:50:10+07:00",
+  "method": "Read committed GitHub raw source of branch claude/secphan-1.4.1 in browser (83334 characters, check hash 402596642), paste into a new Untitled indicator, copy back from editor and compare (CRLF->LF): identical. Add to chart on OANDA:EURUSD 45m without cloud Save or Publish. Removed temporary instance afterwards and restored the user's v1.4.0 instance.",
+  "final_exact_source": [
+    "Compiled and rendered 2500 bars on OANDA:EURUSD 45m without runtime error (profiler off)",
+    "Current SELL 1.07428 (16/12 11:00 VN): stepped SL/TP zone starts at the signal bar (the bar the entry arrow points to), not the following bar as in v1.4.0",
+    "Plan labels show 'SL 1.07310 (+0.11%)' and 'TP 1.06701 (+0.68%) ✓'; table rows SL '1.07310 · +0.11%' and TP '1.06701 · +0.68% · đạt 5/5 gốc'",
+    "Hovering 'secPhan ver 1.4.1' shows: Copyright © 2026 phucduckhanh All rights reserved / Email / Telegram: t.me/phucduckhanh / version line"
+  ],
+  "intermediate_findings": [
+    "With Pine Profiler mode ON the same script on EURUSD 45m exceeded the Basic plan calculation time limit (TradingView upgrade popup). Profiler overhead makes per-line measurement impossible on Basic; time-cost work (item 11) must be measured by switching parts on/off instead"
+  ],
+  "limits": [
+    "Only EURUSD 45m observed natively for this display release; other asset groups unchanged in logic since 1.4.0",
+    "Minute-mode zone timing (tc - 60000) verified by code review and contract test only, not natively observed",
+    "No TradingView script published, saved script overwritten, or paid upgrade"
+  ]
+}
