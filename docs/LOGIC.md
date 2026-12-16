@@ -1,6 +1,6 @@
 # Đặc tả logic secPhan
 
-Phiên bản: v1.4.0 (13/12/2026).
+Phiên bản: v1.4.1 (16/12/2026). 1.4.1: vùng SL/TP vẽ từ đúng nến tín hiệu (giờ mở nến), SL/TP kèm % so với giá vào, tooltip bản quyền; không đổi điều kiện BUY/SELL/SL/TP.
 
 Chỉ báo TradingView Pine v6 độc lập. Thông tin giá tín hiệu và biến động giá, không xác nhận khớp lệnh hoặc tính lợi nhuận tài khoản. Bản 1.2.1 được giữ tại [luu-tru/LOGIC-v1.2.1.md](luu-tru/LOGIC-v1.2.1.md).
 
