@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 17:16–17:45 — project mới; «triển khai tiếp»: rút gọn chữ lấy chỗ trống token (nhánh claude/nen-token-chu, CHƯA phát hành)
+
+- Người dùng mở project mới, hỏi «token là của cái nào» → giới hạn token biên dịch Pine của TradingView (100.256), không phải token Claude.
+- «triển khai tiếp cho secPhan» → làm mục 1 đề xuất: lấy chỗ trống token. Đo thật bằng trình biên dịch TV (Untitled script riêng, chèn thêm khối đệm biết trước số token để TV báo tổng, không đụng script đã lưu, gỡ bản thử khỏi chart): **2.0.0 = ~100.145/100.256** (chừa ~110). Mô-đun mô hình giá + nến ≈ 10.200 token; chữ tooltip/hướng dẫn tốn nhiều hơn tưởng (chuỗi của f_explain dùng ở nhiều chỗ).
+- Người dùng chọn «Rút gọn chữ tooltip/hướng dẫn» (không bỏ mô hình nến). ĐÃ LÀM [hiển thị]: rút gọn tooltip menu, chú thích bảng (f_explain, Lệnh, Trạng thái, Tín hiệu), bảng hướng dẫn 4 trang; chi tiết bỏ ra đã có ở HUONG-DAN.md (thêm danh sách mô hình «Theo loại»). So mã: bỏ hết chuỗi thì giống hệt main → không đổi tín hiệu/SL/TP/vẽ.
+- Kết quả đo TV: **~94.765/100.256 (chừa ~5.490 token)**; biên dịch và chạy được trên XAUUSD 15m (bản thử, đã gỡ). 51/51 test đạt.
+- Chưa đổi số bản/chưa phát hành: khi phát hành cần chọn số (2.0.1 theo quy ước sửa nhỏ, hoặc giữ 2.0.0), sinh lại PDF, kiểm «Đã ưng» trên chart, dán đè script «secPhan 2.0.0».
+
 ### 17/12/2026 17:08 — người dùng xoá project Claude này
 
 - Trước khi xoá: mọi thứ đã ở GitHub (main, nhánh forPhan/robPhan, tag lưu trữ, Release). Chép thêm tick VN ngày 17/12 (DỞ DANG, lịch thu đã tắt 16:27) vào du-lieu-vn/tick/2026-12-17. Bộ nhớ project đã tóm trong Phần 0 và Phần A của nhật ký này. Mở project mới: thêm kho phucduckhanh/secPhan, đọc CLAUDE.md và docs/NHAT-KY.md.
