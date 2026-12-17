@@ -1,6 +1,6 @@
 # Kiểm chứng secPhan 1.10.0
 
-Trên nền 1.9.0 ([CHAT-LUONG-1.9.0.md](CHAT-LUONG-1.9.0.md)); mô hình mặc định tắt nên tín hiệu và hiển thị mặc định không đổi.
+Trên nền 1.9.0 ([CHAT-LUONG-1.9.0.md](luu-tru/1.x/CHAT-LUONG-1.9.0.md)); mô hình mặc định tắt nên tín hiệu và hiển thị mặc định không đổi.
 
 - Căn cứ chọn bộ mô hình: [KET-QUA-TV-DOT5.md](KET-QUA-TV-DOT5.md) (27 mô hình × 52 mã×khung, 2 cách chấm, so nền).
 - Biên dịch trên TradingView: lần đầu vượt «too many tokens» (117.045 > 100.256) và «main body too long» → gom phần mô hình vào một hàm, hàng đợi mảng, vòng lặp chung cho bảng/hướng dẫn → biên dịch được.
