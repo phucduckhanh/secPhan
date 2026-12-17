@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 17:46–17:48 — «bạn làm»: dán bản rút gọn chữ vào script TV, giữ tên «secPhan 2.0.0»
+
+- PR45 đã gộp (main 25d1e01, workflow xanh, Release v2.0.0 giữ nguyên, không ghi đè).
+- TV: mở script đã lưu «secPhan 2.0.0» (bản 228) qua nút Source code của chart, dán mã main (SHA256 7c413fd6… khớp sau khi đổi CRLF→LF), Save → **bản 229**; chart OANDA:XAUUSD 15m tự chạy bản 229, tính xong không lỗi; cài đặt chart giữ nguyên; đã lưu bố cục. Không Publish. Bản trước khi rút gọn chữ còn ở bản 228 trong lịch sử script TV.
+
 ### 17/12/2026 17:16–17:45 — project mới; «triển khai tiếp»: rút gọn chữ lấy chỗ trống token (nhánh claude/nen-token-chu, CHƯA phát hành)
 
 - Người dùng mở project mới, hỏi «token là của cái nào» → giới hạn token biên dịch Pine của TradingView (100.256), không phải token Claude.
