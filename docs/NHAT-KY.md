@@ -1138,6 +1138,53 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 | 25 | CP VN lướt trong phiên theo giả thuyết người dùng (10/12 08:12): có hàng sẵn thì BÁN trước MUA lại, hoặc 2 tài khoản, tức là đánh hai chiều trong phiên. Kiểm thử s30 (nến 1 phút VNDirect 31/12/2025–09/12/2026, 26 mã, phí khứ hồi 0,3%, R cộng dồn/mã): 1 giờ QC 3h Supertrend(10,3) SL 2 +1,7R/mã (58% mã lời); 45' QC 3h +1,1R (58%); 30' QC 3h +0,6R; 15' −2 đến −7R; nến ngày −1,0R. 2026 là năm giảm (FPT −50%, SSI −39%) nên chỉ MUA lỗ ở mọi khung, lời đến từ chiều BÁN (+2,4–2,7R/mã). Phí 0,15% thì 30'/45' cải thiện. Phái sinh VN30F1M (s31): chưa kết luận được (chỉ 1 mã, kết quả phân tán). Đề xuất: chế độ "Lướt trong phiên (có hàng sẵn / 2 tài khoản)" cho CP VN, MẶC ĐỊNH BẬT (người dùng chốt 10/12 08:40), khung 45' QC 3h, Supertrend(10,3), SL 2 ATR, hai chiều, KHÔNG ghi chú kiểm thử trong bảng (người dùng 08:40: "không cần kiểm thử gì cả"). Gói Basic khoá khung phút CP VN trên TradingView | Đã chốt, chờ lệnh "làm" |
 | 26 | Đánh số: các mục 18–25 đổi bản chất (từ theo xu hướng ngày/1 giờ sang lướt trong phiên 45' quy chiếu 3h, hai chiều mọi dòng mã) nên ra **v3.0.0** thay cho v2.5.0 (quy tắc: đổi nền lớn tăng A). Bản v2.4.0 giữ nguyên trên GitHub Release để quay lại khi cần | Đề xuất 10/12 08:41, chờ chốt |
 
+## Bàn giao forPhan v1.0.0 — 17/12/2026
+
+### Phạm vi và nguyên tắc
+
+- `forPhan` là nhánh phát triển độc lập với `secPhan`; secPhan chỉ là đường cơ sở để so sánh. Các ý tưởng tốt từ các bản trước được học hỏi, nhưng forPhan không phụ thuộc runtime vào secPhan.
+- Mục tiêu: tín hiệu nhanh và nhạy hơn, hạn chế bỏ sót nhịp mạnh, đồng thời giữ độ chuẩn; không gọi bất kỳ công thức nào là tối ưu lợi nhuận khi chưa có kiểm thử ngoài mẫu.
+- TP và SL được thiết kế độc lập: SL theo cấu trúc + ATR; TP theo dư địa kỹ thuật; TP ladder không suy ra từ khoảng SL. Các phần mới chỉ ở chế độ nghiên cứu/thử nghiệm cho đến khi có walk-forward.
+
+### Đã triển khai
+
+1. Đổi nhận diện Pine thành `forPhan v1.0.0`, thêm cảnh báo sớm, tiếp diễn/breakout và vào lại sau pullback; các cảnh báo này advisory, không tự thay BUY/SELL xác nhận.
+2. Hoàn thiện 7 khung xu hướng: 1m, 5m, 15m, 45m, 4h, 1D, 1W; tự loại khung trùng và xếp theo thời lượng.
+3. Thêm Event Engine với các sự kiện vào sớm, breakout, tiếp diễn, vào lại, xác nhận, TP1/TP2/TP3, trailing và thoát.
+4. Thêm risk profiles theo 5 nhóm tài sản, TP max/ladder/trailing mô phỏng và chính sách ưu tiên mã → loại → khung.
+5. Nhập whitelist hồ sơ khảo sát: OANDA:XAUUSD 45m ST14/2; OANDA:XAGUSD 45m ST7/3; BINANCE:ETHUSDT 45m ST14/2; BATS:COST 1D ST14/2. Hồ sơ chỉ áp dụng khi khớp đúng provider, mã và khung.
+6. Thêm dataset/evaluator/backtest protocol để so sánh công bằng secPhan và forPhan; mã chưa có hồ sơ dùng tham số cơ sở.
+7. Đã sửa lỗi Pine tuple: `f_riskProfile` dùng `switch`, không dùng ternary trả về tuple. Đã thêm output ẩn `plot(close, "forPhan output", display = display.none)` để indicator luôn có output hợp lệ.
+8. Đã chạy 74 test tự động đạt; kiểm tra định dạng Git không lỗi.
+
+### Trạng thái GitHub
+
+- Nhánh local và remote: `forPhan`.
+- Đã commit bản nền tại `7133d18` và merge với cập nhật remote tại `a1bb812`.
+- Đã push thành công lên `https://github.com/phucduckhanh/secPhan/tree/forPhan`.
+- Khi tiếp tục, phải fetch remote trước; không force-push và không ghi đè cập nhật secPhan 2.0.0 trên nhánh remote.
+
+### Lỗi TradingView đã gặp và cách xử lý
+
+- `Ternary operations cannot return tuples (CE10163)`: do bản cũ còn `group == 0 ? [..]`; thay toàn bộ `f_riskProfile` bằng khối `switch` ở trên.
+- `An indicator must contain ... (CE10246)`: bản đã thêm `plot(close, "forPhan output", display = display.none)` ngay sau `indicator()`.
+- Nếu TradingView vẫn báo lỗi cũ, kiểm tra nội dung đang là bản cũ/unsaved; dòng đầu phải là `forPhan`, hàm rủi ro phải bắt đầu bằng `switch group`, không còn chuỗi `group == 0 ? [`.
+
+### Việc còn lại theo thứ tự
+
+1. Dán đúng file full mới nhất vào Pine Editor, Save/Add to chart và ghi nhận kết quả native compile; không coi test Python là thay thế compile TradingView.
+2. Kiểm tra hiển thị trên ít nhất ETHUSDT 45m, XAUUSD 45m và COST 1D; giữ cảnh báo sớm/tiếp diễn/vào lại tắt ở lần kiểm tra đầu.
+3. So sánh secPhan và forPhan trên cùng mã, provider, khung, lịch sử và quy tắc vào/thoát; lưu signal latency, recall nhịp mạnh, expectancy, PF, DD, MFE/MAE và số nhịp bỏ sót.
+4. Chạy walk-forward với giai đoạn giữ lại chưa dùng để chọn công thức; chỉ sau khi đạt tiêu chí mới xem xét bật chính sách forPhan mặc định.
+5. Sau khi native compile và so sánh đạt, mới tag/release `forPhan v1.0.0`; không xoá secPhan trước khi có bản quay lui và kết quả đối chiếu.
+
+### Quy tắc tiếp tục để không gián đoạn
+
+- Mỗi lần bắt đầu: `git fetch origin forPhan`, đọc mục bàn giao này, kiểm tra `git status`, rồi chạy test trước khi sửa.
+- Không sửa TP/SL hoặc bật mặc định chỉ vì một vài biểu đồ nhìn tốt; mọi thay đổi phải có dataset và test đi kèm.
+- Không dùng dữ liệu của một provider/mã/khung cho mã khác; hồ sơ thiếu dữ liệu phải fallback rõ ràng.
+- Khi TradingView báo nhiều lỗi, xử lý lỗi đầu tiên rồi biên dịch lại; không sửa đồng loạt theo các lỗi dây chuyền.
+
 ### 11/12/2026 — chờ "làm" một lượt (chi tiết: bảng ghi chú mục 68–74, docs/NGHIEN-CUU.md)
 - 69: đổi tên danh sách theo dõi TV thành "secPhan" (bỏ số phiên bản), chia 2 phần mã đang có / secPhan chọn.
 - 71, 73: TV độc lập: bỏ nhóm Khối lượng (vốn, rủi ro %, lô, đòn bẩy) và dòng Cỡ lệnh; SL = đường Supertrend lúc vào; mức thoát theo đường mỗi nến. Chốt: dòng Tổng R / thắng % giữ hay bỏ.
