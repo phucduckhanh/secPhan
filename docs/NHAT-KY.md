@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:25 — TẠM DỪNG thu dữ liệu VN cuối phiên
+
+- Người dùng hỏi mục đích lịch «Thu dữ liệu VN cuối phiên». Trả lời: lịch chạy 15:10 thứ Hai–thứ Sáu, thu nến 1' và nến ngày (26 mã + VNINDEX, VN30, VN30F1M) cho các script `nghien-cuu/` chấm khung. Lịch cũng lưu khớp lệnh từng giao dịch, nước ngoài mua/bán, room và sổ lệnh cuối phiên, là những thứ TV không cho tải và nguồn miễn phí chỉ giữ vài ngày. Dữ liệu đẩy lên `du-lieu-vn/` để máy nào cũng dùng được.
+- Người dùng: «tạm thời ghi chú lại nhật ký», «chưa thu dữ liệu giai đoạn này», «Dữ liệu Việt Nam khó chứ dữ liệu khác trên TV có mà».
+- Đã làm: dừng lượt thu 17/12 giữa chừng, không đẩy gì lên kho (`du-lieu-vn/` trên main vẫn tới phiên 16/12). Thư mục dự án còn `tick/2026-12-17/` dở dang (6 mã), để nguyên. Lịch chạy hằng ngày đã tạm tắt, chưa xoá. Script `thu_vn.py` và `tai_ngay.py` giữ nguyên ở thư mục dự án.
+- Giai đoạn này kiểm nghiệm bằng dữ liệu có sẵn trên TV. Muốn thu lại thì bật lịch là chạy tiếp.
+
 ### 17/12/2026 14:11 — góp ý bảng thông tin (CHƯA LÀM, chờ «làm»; 16:24 «tiếp tục» = phát hành nốt 2.0.0)
 
 - Nguyên văn: «Bảng thông báo sửa Supertrend, không có nguồn để ngắn gọn. Trình bày lại thông tin ngắn gọn, Tín hiệu có thể chia thành 2 dòng nếu dài quá, Xu hướng đang để khoảng cách chưa đều giữa các khung, có thể thêm các khung giờ dài hơn để nhìn tổng quan, Giờ sàn nên chuyển qua giờ VN, lịch phiên ghi dễ hiểu hơn, giờ biến động có chỗ "giờ này 1.0x" khó hiểu.»
