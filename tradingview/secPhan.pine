@@ -1094,6 +1094,18 @@ f_patStat(int k) =>
 f_patShort(int k) =>
     int c = patC1.get(k)
     c == 0 ? "chưa có mẫu" : "đúng " + str.tostring(100.0 * patW1.get(k) / c, "#") + "% (" + str.tostring(c) + ")" + (patN2.get(k) > 0 ? " · " + str.tostring(patR2.get(k) / patN2.get(k), "+0.00;-0.00") + "R" : "")
+// Hàng mẫu mới trong nến (gom lại rồi xử lý một chỗ để mã biên dịch gọn).
+var array<int> fK = array.new<int>()
+var array<int> fDir = array.new<int>()
+var array<float> fTg = array.new<float>()
+var array<float> fSp = array.new<float>()
+var array<string> fNote = array.new<string>()
+f_q(int k, int d, float tgt, float stp, string note) =>
+    fK.push(k)
+    fDir.push(d)
+    fTg.push(tgt)
+    fSp.push(stp)
+    fNote.push(note)
 // Ghi nhận một mẫu: đưa vào hàng chờ chấm, vẽ nhãn nếu loại này đang hiện.
 f_patFire(int k, int d, float tgt, float stp, string note) =>
     bool ok2 = not na(tgt) and not na(stp) and (tgt - close) * d > 0 and (close - stp) * d > 0
@@ -1126,7 +1138,7 @@ f_patFire(int k, int d, float tgt, float stp, string note) =>
 // Nến: điểm sai ở đáy/đỉnh mô hình (tối thiểu 0.3 ATR), mục tiêu 1R.
 f_candle(int k, int d, float ext) =>
     float rk = math.max(math.abs(close - ext), 0.3 * atr)
-    f_patFire(k, d, close + d * rk, close - d * rk, "")
+    f_q(k, d, close + d * rk, close - d * rk, "")
 f_arm(int k, float up, float dn, float ht, float stU, float stD, int life) =>
     aUp.set(k, up)
     aDn.set(k, dn)
@@ -1177,11 +1189,11 @@ f_patRun() =>
                     aUp.set(k, na)
                     aDn.set(k, na)
                 else if not na(aUp.get(k)) and close > aUp.get(k)
-                    f_patFire(k, 1, aUp.get(k) + aHt.get(k), aSU.get(k), "Phá lên " + f_fmt(aUp.get(k)) + "; mục tiêu = mức phá + chiều cao mô hình.")
+                    f_q(k, 1, aUp.get(k) + aHt.get(k), aSU.get(k), "Phá lên " + f_fmt(aUp.get(k)) + "; mục tiêu = mức phá + chiều cao mô hình.")
                     aUp.set(k, na)
                     aDn.set(k, na)
                 else if not na(aDn.get(k)) and close < aDn.get(k)
-                    f_patFire(k, -1, aDn.get(k) - aHt.get(k), aSD.get(k), "Phá xuống " + f_fmt(aDn.get(k)) + "; mục tiêu = mức phá − chiều cao mô hình.")
+                    f_q(k, -1, aDn.get(k) - aHt.get(k), aSD.get(k), "Phá xuống " + f_fmt(aDn.get(k)) + "; mục tiêu = mức phá − chiều cao mô hình.")
                     aUp.set(k, na)
                     aDn.set(k, na)
         // ---- 0 Cờ ----
@@ -1193,7 +1205,7 @@ f_patRun() =>
                     patBoxes.push(box.new(bar_index - 8, flagHi, bar_index - 1, flagLo, border_color = color.new(fd == 1 ? cBuy : cSell, 40), bgcolor = color.new(fd == 1 ? cBuy : cSell, 92)))
                     if patBoxes.size() > 5
                         patBoxes.shift().delete()
-                f_patFire(0, fd, close + flagPole, fd == 1 ? flagLo : flagHi, "Cán " + str.tostring(math.abs(flagPole) / flagAtr, "0.0") + " ATR / 10 nến; thân cờ " + str.tostring((flagHi - flagLo) / math.abs(flagPole) * 100, "#") + "% cán.")
+                f_q(0, fd, close + flagPole, fd == 1 ? flagLo : flagHi, "Cán " + str.tostring(math.abs(flagPole) / flagAtr, "0.0") + " ATR / 10 nến; thân cờ " + str.tostring((flagHi - flagLo) / math.abs(flagPole) * 100, "#") + "% cán.")
         // ---- ZigZag: mô hình biểu đồ + harmonic ----
         bool zzNew = false
         if not na(patPH)
@@ -1241,7 +1253,7 @@ f_patRun() =>
             float bcL = math.abs(p1 - p2)
             if abL > 0 and bcL > 0 and f_fib(bcL / abL, 0.618, 0.786) and f_fib(math.abs(p0 - p1) / bcL, 1.272, 1.618)
                 float adL = math.abs(p0 - p3)
-                f_patFire(11, -d0, p0 - d0 * 0.382 * adL, p0 + d0 * 0.5 * atr, "A-B-C-D: BC/AB " + str.tostring(bcL / abL, "0.000") + " · CD/BC " + str.tostring(math.abs(p0 - p1) / bcL, "0.000") + "; điểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
+                f_q(11, -d0, p0 - d0 * 0.382 * adL, p0 + d0 * 0.5 * atr, "A-B-C-D: BC/AB " + str.tostring(bcL / abL, "0.000") + " · CD/BC " + str.tostring(math.abs(p0 - p1) / bcL, "0.000") + "; điểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
         if zzNew and zn >= 5
             int d0 = zzD.last()
             float pD = f_zp(0)
@@ -1272,7 +1284,7 @@ f_patRun() =>
                         while patLines.size() > 20
                             patLines.shift().delete()
                     float adH = math.abs(pD - pA)
-                    f_patFire(hk, hd, pD + hd * 0.382 * adH, pD - hd * 0.5 * atr, "X-A-B-C-D: AB/XA " + str.tostring(rAB, "0.000") + " · BC/AB " + str.tostring(rBC, "0.000") + " · CD/BC " + str.tostring(rCD, "0.00") + " · AD/XA " + str.tostring(rAD, "0.000") + "\nĐiểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
+                    f_q(hk, hd, pD + hd * 0.382 * adH, pD - hd * 0.5 * atr, "X-A-B-C-D: AB/XA " + str.tostring(rAB, "0.000") + " · BC/AB " + str.tostring(rBC, "0.000") + " · CD/BC " + str.tostring(rCD, "0.00") + " · AD/XA " + str.tostring(rAD, "0.000") + "\nĐiểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
         // ---- mô hình nến (nến đã đóng; mô hình đảo chiều cần bối cảnh: 5 nến trước giảm/tăng) ----
         float o0 = open
         float c0 = close
@@ -1337,7 +1349,16 @@ f_patRun() =>
                 f_candle(25, -1, hi3)
             if bodyC >= 0.9 * rngC and rngC >= 1.2 * atr
                 int md = c0 > o0 ? 1 : -1
-                f_patFire(26, md, c0 + md * rngC, md == 1 ? low : high, "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn theo chiều thân; mục tiêu 1 biên nến.")
+                f_q(26, md, c0 + md * rngC, md == 1 ? low : high, "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn theo chiều thân; mục tiêu 1 biên nến.")
+        int j = 0
+        while j < fK.size()
+            f_patFire(fK.get(j), fDir.get(j), fTg.get(j), fSp.get(j), fNote.get(j))
+            j += 1
+        fK.clear()
+        fDir.clear()
+        fTg.clear()
+        fSp.clear()
+        fNote.clear()
     true
 f_patRun()
 f_patList() =>
