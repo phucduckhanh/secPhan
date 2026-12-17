@@ -101,7 +101,9 @@ class Contract(unittest.TestCase):
         self.assertIn('barstate.isconfirmed and flip',PINE)
     def test_ltf_confirm_still_profitable(self):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
-        self.assertIn('ltfIn = input.string("Tắt — theo khung xem"',PINE)
+        # 1.8.0: mặc định Theo nhóm (đợt 4): Crypto + Ngoại tệ/CFD thoát nhỏ hơn 1 bậc, nhóm khác và hồ sơ riêng theo khung xem.
+        self.assertIn('ltfIn = input.string("Theo nhóm (khuyến nghị)"',PINE)
+        self.assertIn('ltfGroupOn = ltfByGroup and (cls == 1 or cls == 4) and activeProfile == 0',PINE)
     def test_display_defaults_and_source(self):
         self.assertIn('showHistory = input.bool(false',PINE)
         self.assertIn('showScale = input.bool(false',PINE)
