@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 17:00–17:03 — gọn danh mục nhánh (CHƯA XONG, người dùng làm lại sau)
+
+- Người dùng: chỉ để 3 nhánh main (secPhan), forPhan, robPhan; các bản lưu trữ gộp lại. Cách: đổi nhánh `luu-tru-v1/v2/v3` thành tag cùng tên (tag giữ đủ lịch sử, như `luu-tru-tv-v2`, `luu-tru-wip-350` trước đây). Claude không đẩy tag được (403, auto mode chặn) → người dùng chạy Terminal.
+- Lần 1 chạy nhầm trong thư mục robPhan → xoá 3 nhánh luu-tru ở kho robPhan CŨ (kho secPhan không đổi). Kho robPhan cũ chỉ còn main 06cb91d = nhánh `robPhan` của secPhan, không tag/Release → người dùng 17:03 «robPhan xoá hết cũng được» (xoá kho cũ ở GitHub Settings, người dùng tự làm).
+- Lệnh chạy lại (đúng kho, chạy ở đâu cũng được): `cd /tmp && rm -rf luu-tru-tam && git init -q luu-tru-tam && cd luu-tru-tam && git fetch https://github.com/phucduckhanh/secPhan.git refs/heads/luu-tru-v1:refs/tags/luu-tru-v1 refs/heads/luu-tru-v2:refs/tags/luu-tru-v2 refs/heads/luu-tru-v3:refs/tags/luu-tru-v3 && git push https://github.com/phucduckhanh/secPhan.git refs/tags/luu-tru-v1 refs/tags/luu-tru-v2 refs/tags/luu-tru-v3 && git push https://github.com/phucduckhanh/secPhan.git --delete refs/heads/luu-tru-v1 refs/heads/luu-tru-v2 refs/heads/luu-tru-v3`. Xong thì sửa CLAUDE.md (bản lưu là tag, không phải nhánh).
+
 ### 17/12/2026 16:49–17:05 — «Làm» góp ý bảng 14:11, GIỮ SỐ 2.0.0
 
 - Người dùng 16:49 «vẫn chưa sửa mấy note à» (= làm góp ý 14:11 ngay); 16:49 «vẫn lưu 2.0.0 nhé»; 16:51 «sửa xong lưu ver 2.0.0» → **không đổi số thành 2.0.1**: cập nhật đè 2.0.0 trên main và script TV «secPhan 2.0.0». Bản 2.0.0 sáng (trước khi sửa bảng) còn nguyên ở nhánh `luu-tru-v2`, tag/Release `v2.0.0` và bản 225 trong lịch sử script TV.
