@@ -1185,6 +1185,13 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Không dùng dữ liệu của một provider/mã/khung cho mã khác; hồ sơ thiếu dữ liệu phải fallback rõ ràng.
 - Khi TradingView báo nhiều lỗi, xử lý lỗi đầu tiên rồi biên dịch lại; không sửa đồng loạt theo các lỗi dây chuyền.
 
+### Bổ sung 18/12/2026 — chốt việc phải làm hết
+
+- Người dùng yêu cầu chốt toàn bộ nội dung đã thống nhất và triển khai, không bỏ qua bước khó. Đã thêm cổng dữ liệu thí nghiệm (`forphan_experiment.py`) và cổng phát hành (`forphan_release_gate.py`).
+- Release gate bắt buộc đủ 4 biên nhận: native compile TradingView, OHLC thô đúng feed/mã/khung, so sánh secPhan–forPhan cùng dữ liệu, và walk-forward. Thiếu bất kỳ mục nào thì chưa được gọi là `forPhan v1.0.0` đã kiểm chứng.
+- Đã chạy 26 test forPhan và 56 test hợp đồng/hồ sơ: đều đạt. Dữ liệu hiện có trong kho vẫn chủ yếu là bảng tổng hợp; chưa được dùng để giả lập kết quả cho 3 chế độ mới.
+- Việc còn phụ thuộc bên ngoài: người dùng cần giữ TradingView/Pine Editor để xác nhận native compile và cung cấp/cho phép lấy OHLC thô từ đúng feed. Sau khi có, chạy lần lượt `Bắt nhịp mạnh`, `Cân bằng`, `Bảo toàn`, so sánh với secPhan, rồi walk-forward; không nâng mặc định trước khi release gate mở.
+
 ### 11/12/2026 — chờ "làm" một lượt (chi tiết: bảng ghi chú mục 68–74, docs/NGHIEN-CUU.md)
 - 69: đổi tên danh sách theo dõi TV thành "secPhan" (bỏ số phiên bản), chia 2 phần mã đang có / secPhan chọn.
 - 71, 73: TV độc lập: bỏ nhóm Khối lượng (vốn, rủi ro %, lô, đòn bẩy) và dòng Cỡ lệnh; SL = đường Supertrend lúc vào; mức thoát theo đường mỗi nến. Chốt: dòng Tổng R / thắng % giữ hay bỏ.
