@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 17:08 — người dùng xoá project Claude này
+
+- Trước khi xoá: mọi thứ đã ở GitHub (main, nhánh forPhan/robPhan, tag lưu trữ, Release). Chép thêm tick VN ngày 17/12 (DỞ DANG, lịch thu đã tắt 16:27) vào du-lieu-vn/tick/2026-12-17. Bộ nhớ project đã tóm trong Phần 0 và Phần A của nhật ký này. Mở project mới: thêm kho phucduckhanh/secPhan, đọc CLAUDE.md và docs/NHAT-KY.md.
+
 ### 17/12/2026 17:00–17:03 — gọn danh mục nhánh: ĐÃ XONG (người dùng chạy Terminal 17:03)
 
 - Kiểm GitHub: kho còn đúng 3 nhánh main, forPhan, robPhan; tag `luu-tru-v1` a344ff8, `luu-tru-v2` d943788, `luu-tru-v3` 53a2c94 đúng đầu các nhánh cũ. CLAUDE.md sửa: bản lưu là tag.
