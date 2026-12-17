@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:08 — đề xuất đợt 6 cũng hiện trên bảng thông tin, mặc định theo từng loại (CHƯA LÀM, chờ «làm»)
+
+- Người dùng (trả lời về Crypto 1D thoát khung xem, 15m thoát nhỏ hơn 1 bậc): «Những cái này cũng thêm vào bảng thông tin, đo mặc định theo từng loại.»
+- Ghi cho 2.0.0: (1) «Theo nhóm» thêm 2 quy tắc: Crypto ở 1D thoát theo khung xem; khung 15m thoát nhỏ hơn 1 bậc cho mọi nhóm; (2) dòng Tín hiệu trên bảng ghi rõ quy tắc đang áp dụng theo loại mã + khung và lý do, vd «15m · thoát 5m · theo nhóm (15m: mọi nhóm)», «1D · theo khung xem · theo nhóm (Crypto 1D)»; tooltip nêu số đo đợt 6 của loại đó; (3) mỗi mặc định theo loại đều dựa trên số đo TV theo nhóm (đợt 4, đợt 6), bảng mặc định theo nhóm × khung ghi trong hướng dẫn 2.0.0.
+
 ### 17/12/2026 13:05–13:06 — đánh số theo chuẩn GitHub; «kiểm tra lại kỹ, làm đâu ghi chú đó»
 
 - 12:55 «Nguyên tắc đánh ver theo đúng github quy định» → thẻ chọn; 13:05 người dùng chọn **«2.0.0, tag v2.0.0»**: từ 2.0.0 đánh số SemVer MAJOR.MINOR.PATCH, Release/tag dạng `vX.Y.Z` (chuẩn GitHub). Tag cũ `secPhan-1.x` và `v1.0.0`–`v3.5.0` giữ nguyên. Đã sửa dòng quy tắc trong CLAUDE.md; đổi `TAG` trong .github/workflows/phat-hanh.yml làm cùng lượt 2.0.0 (chờ «làm»).
@@ -242,7 +247,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
 - **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
 - **Mặc định hiện tại đã kiểm ở đợt 6 là tốt nhất trong các lựa chọn có sẵn.**
-- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–12:55): Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
+- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–13:08): đề xuất đợt 6 vào «Theo nhóm» và hiện quy tắc theo loại trên dòng Tín hiệu (13:08); Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
 - **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
