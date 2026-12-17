@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 07:20 — rà các điều đã chốt so với 1.7.1 (người dùng 06:53 «rất nhiều thứ chốt rồi nhưng bạn đang cố quên»)
+
+- **1.7.1 [hiển thị] đã phát hành** (PR12): bảng hướng dẫn nền trong; chữ hướng dẫn sửa dòng 1m (ô tích riêng) và dòng Xu hướng (chọn/bật khung, Tham chiếu dòng riêng) — trước vẫn ghi «Công tắc 1m đổi cả vào và thoát», «5 ô 1m·5m·15m·45m·R».
+- **Lệch 1 — quy trình cập nhật TV bị bỏ từ 1.4.1:** quy tắc cũ «sửa Pine → lưu TV, đổi tên script, lưu bố cục». Script đã lưu vẫn «secPhan 1.3.0», chart chạy v1.4.0 nên người dùng chưa thấy 1.4.1–1.7.1. 07:18 lưu đè bị auto mode chặn → hỏi người dùng (thẻ quyết định).
+- **Lệch 2 — mục 9.6 kế hoạch chưa làm:** dòng Trạng thái vẫn «Giữ · động lượng + hoạt động khoẻ» kể cả khi lệnh đang âm; chưa tách hướng ST / động lượng / thay đổi giá từ điểm vào / xung đột khung nhỏ (khi «Khung nhỏ cùng đảo» Tắt thì không báo). Đề xuất: thêm «· đang âm x%» / «· khung nhỏ ngược (1m,5m)» vào Trạng thái; chờ «làm».
+- **Lệch 3 — khung thoát mặc định theo từng nhóm mã** (chốt 11/12 22:47: sau ma trận đặt khung thấp mặc định theo loại mã và hiện trên bảng): có số đợt 4, đang chờ người dùng chọn ở thẻ.
+- Đã đúng: Xu hướng chọn/bật, xếp nhỏ→lớn, nền khung đang xem, ↑ xanh/↓ đỏ cả ô Tham chiếu; lịch sử ẩn mặc định; giá trục phải tắt mặc định, ST/EMA bật; bảng thông tin trong 90%; bản quyền tím trên phải; vùng SL/TP dừng ở nến cuối; không vốn/phí.
+
 ### 17/12/2026 06:50–07:15 — đợt 4: đo trên TV các lựa chọn (góp ý 13), «Đã làm chưa?» 06:57
 
 - Đo xong A gốc, B 1m vào, C thoát nhỏ hơn 1 bậc, D thoát sớm khung nhỏ trên 12 mã 45m. Kết quả và khuyến nghị: [KET-QUA-TV-DOT4.md](KET-QUA-TV-DOT4.md). Tóm tắt: C tăng % lệnh dương ở mọi mã (+8 đến +20 điểm), TB tốt hơn ở Ngoại tệ, ngang ở Crypto, kém ở Vàng/bạc và Mỹ; D và B không cải thiện rõ → để Tắt. Đề xuất: C mặc định «Tự động» cho Ngoại tệ và Crypto; chờ người dùng chốt.
