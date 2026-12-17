@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:24–00:40 — ĐÃ ĐO đợt 9 (tham số Supertrend)
+
+- 17 lượt, 0 lỗi; chi tiết docs/KET-QUA-TV-DOT9.md, số liệu nghien-cuu/ket-qua/dot9/tong_hop.txt.
+- Theo luật khoá trước, đạt rõ: Mỹ + Chỉ số 4h → 20/5, Crypto 45m → 10/2,5; sát ngưỡng: Vàng/bạc 45m 7/3, Mỹ 45m 7/5 (vẫn lỗ). 13 ô còn lại giữ 10/3; bộ tốt nhất quá khứ thường tụt ở nửa sau.
+- Đề xuất chờ chốt: chỉ đổi 2 ô đạt rõ, giữ 10/3 còn lại, đo lại cuốn chiếu trước khi phát hành. Chưa sửa Pine. Chart trả về XAUUSD 15m, đã gỡ script đo.
+
 ### 18/12/2026 00:22 — «Nghiên cứu tối ưu nhất» → đợt 9: lưới tham số Supertrend theo loại × khung, chọn NGOÀI MẪU
 
 - Lý do chọn: đợt 3–8 đã đo phần thoát, mô hình, bộ lọc vào; tham số Supertrend (lõi tín hiệu) mới chỉ có 4 hồ sơ cá nhân hoá theo mã, mặc định vẫn 10/3 cho mọi loại. Đợt 8 cho thấy 10/4, 14/2 lệch rõ theo loại (Mỹ 4h, VN 1D, Crypto 45m).
