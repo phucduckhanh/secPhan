@@ -1,0 +1,48 @@
+DOT4|C|OANDA:USDJPY|45|nến 2500|từ 2026-08-29
+Tất cả: 56 lệnh · dương 54% · TB -0.013% · giữ 30.1 nến · TP 4.3/5
+Thoát ST: 27 · TB -0.277% · thoát đúng 48%/27
+Thoát nhỏ: 29 · TB 0.233% · thoát đúng 62%/29
+DOT4|C|OANDA:EURUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 65 lệnh · dương 52% · TB 0.047% · giữ 27.0 nến · TP 4.2/5
+Thoát ST: 33 · TB -0.190% · thoát đúng 58%/33
+Thoát nhỏ: 32 · TB 0.290% · thoát đúng 53%/32
+DOT4|C|OANDA:GBPUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 62 lệnh · dương 52% · TB 0.035% · giữ 26.9 nến · TP 3.9/5
+Thoát ST: 30 · TB -0.230% · thoát đúng 57%/30
+Thoát nhỏ: 32 · TB 0.282% · thoát đúng 50%/32
+DOT4|C|OANDA:XAUUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 62 lệnh · dương 52% · TB 0.076% · giữ 27.5 nến · TP 4.0/5
+Thoát ST: 31 · TB -0.974% · thoát đúng 42%/31
+Thoát nhỏ: 31 · TB 1.126% · thoát đúng 50%/30
+DOT4|C|OANDA:XAGUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 68 lệnh · dương 49% · TB 0.099% · giữ 25.5 nến · TP 4.1/5
+Thoát ST: 35 · TB -1.675% · thoát đúng 41%/34
+Thoát nhỏ: 33 · TB 1.981% · thoát đúng 58%/33
+DOT4|C|BINANCE:BTCUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 55 lệnh · dương 60% · TB 0.583% · giữ 27.0 nến · TP 4.3/5
+Thoát ST: 22 · TB -1.344% · thoát đúng 59%/22
+Thoát nhỏ: 33 · TB 1.868% · thoát đúng 45%/33
+DOT4|C|BINANCE:ETHUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 54 lệnh · dương 57% · TB 0.535% · giữ 31.9 nến · TP 4.2/5
+Thoát ST: 23 · TB -2.092% · thoát đúng 39%/23
+Thoát nhỏ: 31 · TB 2.484% · thoát đúng 60%/30
+DOT4|C|BINANCE:SOLUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 56 lệnh · dương 52% · TB 0.485% · giữ 30.0 nến · TP 3.9/5
+Thoát ST: 27 · TB -2.017% · thoát đúng 52%/27
+Thoát nhỏ: 29 · TB 2.813% · thoát đúng 62%/29
+DOT4|C|BATS:SPY|45|nến 2500|từ 2025-11-06
+Tất cả: 45 lệnh · dương 56% · TB -0.042% · giữ 20.0 nến · TP 3.7/5
+Thoát ST: 22 · TB -1.059% · thoát đúng 59%/22
+Thoát nhỏ: 23 · TB 0.931% · thoát đúng 78%/23
+DOT4|C|BATS:NVDA|45|nến 2500|từ 2025-11-06
+Tất cả: 40 lệnh · dương 38% · TB -0.862% · giữ 22.7 nến · TP 3.8/5
+Thoát ST: 25 · TB -3.565% · thoát đúng 56%/25
+Thoát nhỏ: 15 · TB 3.644% · thoát đúng 47%/15
+DOT4|C|BATS:AAPL|45|nến 2500|từ 2025-11-06
+Tất cả: 39 lệnh · dương 51% · TB -0.039% · giữ 22.8 nến · TP 3.6/5
+Thoát ST: 21 · TB -1.497% · thoát đúng 52%/21
+Thoát nhỏ: 18 · TB 1.661% · thoát đúng 56%/18
+DOT4|C|BATS:MSFT|45|nến 2500|từ 2025-11-06
+Tất cả: 36 lệnh · dương 53% · TB 0.134% · giữ 21.6 nến · TP 4.1/5
+Thoát ST: 18 · TB -1.703% · thoát đúng 56%/18
+Thoát nhỏ: 18 · TB 1.972% · thoát đúng 61%/18

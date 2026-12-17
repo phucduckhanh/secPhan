@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 06:50–07:15 — đợt 4: đo trên TV các lựa chọn (góp ý 13), «Đã làm chưa?» 06:57
+
+- Đo xong A gốc, B 1m vào, C thoát nhỏ hơn 1 bậc, D thoát sớm khung nhỏ trên 12 mã 45m. Kết quả và khuyến nghị: [KET-QUA-TV-DOT4.md](KET-QUA-TV-DOT4.md). Tóm tắt: C tăng % lệnh dương ở mọi mã (+8 đến +20 điểm), TB tốt hơn ở Ngoại tệ, ngang ở Crypto, kém ở Vàng/bạc và Mỹ; D và B không cải thiện rõ → để Tắt. Đề xuất: C mặc định «Tự động» cho Ngoại tệ và Crypto; chờ người dùng chốt.
+- 06:53 «làm luôn đi» (bảng hướng dẫn nền trong) → 1.7.1 [hiển thị]. 06:53 «Mình thấy rất nhiều thứ chốt rồi nhưng bạn đang cố quên» → rà lại các điều đã chốt (Phần A «Các yêu cầu phải giữ», mục 9–10 Phần B, Phần 1, memory hiển thị).
+
 ### 17/12/2026 06:47 — «bảng thông tin từ 1.4.0 đã không che nến và các chỉ báo, với các bảng khác nên sửa theo vậy tránh che»
 
 - Bảng thông tin dùng nền trong theo «Độ trong nền bảng thông tin» (mặc định 90%). Bảng hướng dẫn còn nền gần đặc (`cPanel`, độ trong 6–8%) nên che nến; dòng bản quyền đã không có nền. Đề xuất: bảng hướng dẫn dùng chung độ trong 90% như bảng thông tin (khung viền giữ). Ghi vào đợt build kế tiếp (1.7.1 [hiển thị] hoặc gộp 1.8.0), chờ người dùng «làm».
