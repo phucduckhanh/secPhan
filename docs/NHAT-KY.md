@@ -1210,6 +1210,13 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 Mỗi lần tiếp tục phải làm phần đầu tiên còn thiếu trong bảng, cập nhật trạng thái và commit vào nhật ký. Không chuyển sang bước sau chỉ vì bước trước khó hoặc chưa có dữ liệu.
 
+### Kiểm tra triển khai toàn bộ — 18/12/2026
+
+- Đã chạy lại 28 test `test_forphan*.py` và 56 test hợp đồng/hồ sơ: **84/84 đạt**.
+- Release gate hiện trả về `ready = false`, bị chặn đúng 4 biên nhận: `native_compile`, `raw_ohlc`, `comparison`, `walk_forward`.
+- Nhánh local khớp `origin/forPhan`, không có thay đổi chưa commit.
+- Không đánh dấu hoàn tất bốn mục trên khi chưa có bằng chứng TradingView/OHLC; đây là blocker dữ liệu/thực thi, không phải bỏ qua việc.
+
 ### 11/12/2026 — chờ "làm" một lượt (chi tiết: bảng ghi chú mục 68–74, docs/NGHIEN-CUU.md)
 - 69: đổi tên danh sách theo dõi TV thành "secPhan" (bỏ số phiên bản), chia 2 phần mã đang có / secPhan chọn.
 - 71, 73: TV độc lập: bỏ nhóm Khối lượng (vốn, rủi ro %, lô, đòn bẩy) và dòng Cỡ lệnh; SL = đường Supertrend lúc vào; mức thoát theo đường mỗi nến. Chốt: dòng Tổng R / thắng % giữ hay bỏ.
