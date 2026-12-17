@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:22–13:23 — người dùng đã xoá nhánh bằng Terminal
+
+- Đã xoá 34 nhánh; tạo tag `luu-tru-tv-v2`, `luu-tru-wip-350` trước khi xoá `tv-v2`, `wip-350`. Kiểm lại trên GitHub: còn đúng `main`, `luu-tru-v1`, `luu-tru-v3`, `claude/project-thread-6fqrt8`.
+- Để nhánh PR không tích lại: đề nghị người dùng bật «Automatically delete head branches» (Settings → General → Pull Requests). Chưa bật thì nhánh ghi chú này (claude/nhat-ky-1323) còn lại sau khi gộp.
+
 ### 17/12/2026 13:11 — mặc định thoát theo từng mã, nhóm, loại (CHƯA LÀM, chờ «làm»)
 
 - Người dùng (về 2 tinh chỉnh «Theo nhóm» đợt 6): «Để mặc định theo từng mã, nhóm, loại cổ phiếu».
