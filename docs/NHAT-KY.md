@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:10–00:19 — người dùng chọn «Đo ngay, ngắt phiên Chrome» → ĐÃ ĐO đợt 8
+
+- Đo trên TV (built-in browser, Untitled script, không Save/Publish): 19 lượt, 140 mã×khung, 0 lỗi. Chi tiết: docs/KET-QUA-TV-DOT8.md, số liệu nghien-cuu/ket-qua/dot8/tong_hop.txt.
+- Kết quả: chỉ 10/190 phép thử đạt luật khoá trước (≈ mức may rủi), rải rác không thành quy luật. RSI/CCI/Stoch/Choppiness gần như trùng cơ sở; ADX/EMA200 bỏ ~½ lệnh và mất nhịp dài.
+- Đề xuất: giữ phần VÀO như 2.0.0. Chưa sửa secPhan.pine.
+- Sau đo: gỡ script đo, chart trả về OANDA:XAUUSD 15m chỉ còn «secPhan v2.0.0»; script đã lưu «secPhan 2.0.0» không bị ghi đè.
+
 ### 18/12/2026 00:07 — «Nghiên cứu nguyên tắc và phân tích để tìm ra phương án tối ưu hơn» → đợt 8 (bộ lọc VÀO lệnh), CHƯA ĐO
 
 - Rà đợt 3–7: đợt 4–7 tối ưu phần THOÁT; phần VÀO vẫn là Supertrend đảo (lệnh dương 30–45%, lời dựa vào vài nhịp dài). Đợt 3: RSI/CCI/Stoch… dùng để bắt ĐẢO CHIỀU ≈ 50% (không có lợi thế), hội tụ ≥ 3 công cụ hiếm.
