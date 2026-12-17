@@ -1,5 +1,10 @@
 name: Kiểm tra và đóng gói secPhan
-on: [push, pull_request]
+# Chỉ cho secPhan (main + nhánh làm việc claude/**). forPhan, robPhan, luu-tru-* là dự án/bản lưu riêng, có kiểm tra riêng nếu cần.
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:

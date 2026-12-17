@@ -9,3 +9,4 @@
 - Thay đổi chỉ hiển thị: ghi "[hiển thị]" trong tên commit.
 - Không xuất bản script lên TradingView. Gói TradingView Basic chỉ lưu được 1 script (đang dùng cho bitPhan): không ghi đè script khác của người dùng.
 - Không đưa thông tin tài khoản, mật khẩu, số dư thật vào kho. Chỉ lấy và lưu dữ liệu Việt Nam.
+- Một kho, nhiều dự án theo nhánh (17/12/2026): `main` = secPhan (tag `vX.Y.Z`); `forPhan` = dự án forPhan tách từ 2.0.0 (tag `forPhan-vX.Y.Z`); `robPhan` = robot MT5 (tag `robPhan-vX.Y.Z`); bản lưu: `luu-tru-v1` (1.10.0), `luu-tru-v2` (2.0.0), `luu-tru-v3` (3.5.0 cũ). Các nhánh chạy độc lập, không tự gộp; workflow của secPhan chỉ chạy trên main và claude/**. Làm forPhan/robPhan thì đọc ghi chú của chính nhánh đó.
