@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:21 — «Chốt lại»: chốt kết quả đợt 8
+
+- Người dùng chốt: giữ phần VÀO của secPhan như 2.0.0, không thêm bộ lọc ADX/EMA200/RSI/CCI/Stoch/điểm E/khối lượng/Choppiness, không đổi tham số Supertrend. Không đổi Pine, không đổi số phiên bản. Ghi vào Phần 1.
+
 ### 18/12/2026 00:10–00:19 — người dùng chọn «Đo ngay, ngắt phiên Chrome» → ĐÃ ĐO đợt 8
 
 - Đo trên TV (built-in browser, Untitled script, không Save/Publish): 19 lượt, 140 mã×khung, 0 lỗi. Chi tiết: docs/KET-QUA-TV-DOT8.md, số liệu nghien-cuu/ket-qua/dot8/tong_hop.txt.
@@ -674,6 +678,9 @@ Giữ mặc định1m/5m/15m/45m và lựa chọn bật/tắt từng khung đã 
 ## Phần 1. Đã thống nhất (cập nhật tới 13/12/2026)
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
+
+
+- **[CHỐT 18/12/2026 — đợt 8] Phần VÀO giữ như 2.0.0:** đo 10 bộ lọc vào lệnh (ADX>20, EMA200, RSI>50, CCI>0, Stoch>50, điểm E, KL ≥ MA20, Choppiness<61,8, Supertrend 10/4, 14/2) trên 40 mã × 4 khung: chỉ 10/190 phép thử đạt luật khoá trước, không thành quy luật → không thêm bộ lọc vào lệnh mặc định. Chi tiết docs/KET-QUA-TV-DOT8.md. Các mục «điểm E» bên dưới coi như đã đo xong ở dạng bộ lọc vào.
 
 
 - **[ĐÃ LÀM 1.7.0–1.8.0] Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.

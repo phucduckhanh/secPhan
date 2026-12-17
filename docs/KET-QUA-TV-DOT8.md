@@ -32,4 +32,4 @@ Số liệu đủ: `nghien-cuu/ket-qua/dot8/tong_hop.txt`. Chỉ 10/190 phép th
 - Không bộ lọc VÀO nào tốt hơn cơ sở một cách ổn định theo loại hoặc theo khung. Các ô «đạt» rải rác, không nối thành quy luật (ví dụ EMA200 đạt Crypto 4h nhưng thua Crypto 15m, Mỹ 1D/4h).
 - RSI/CCI/Stoch/Choppiness tại lúc Supertrend đảo gần như luôn đã cùng chiều nên lọc thêm chỉ bỏ vài lệnh; không đáng thêm vào chỉ báo.
 - ADX và EMA200 bỏ khoảng một nửa lệnh; lời của Supertrend dựa vào vài nhịp dài nên bỏ lệnh thường bỏ luôn nhịp lớn.
-- Đề xuất: **giữ phần VÀO của secPhan như 2.0.0** (không thêm bộ lọc). Hướng còn lại đáng đo nếu muốn tiếp: dùng EMA200/ADX chỉ để HIỂN THỊ bối cảnh (không chặn tín hiệu), hoặc quay lại phần thoát/TP theo từng loại.
+- **Người dùng chốt 18/12 00:21:** giữ phần VÀO của secPhan như 2.0.0 (không thêm bộ lọc). Hướng còn lại đáng đo nếu muốn tiếp: dùng EMA200/ADX chỉ để HIỂN THỊ bối cảnh (không chặn tín hiệu), hoặc quay lại phần thoát/TP theo từng loại.
