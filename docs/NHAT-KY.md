@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:05 — «so các ver đã làm, bản nào hiệu quả nhất, chuẩn báo hơn cả»
+
+- Trả lời: dùng 1.10.0. Tín hiệu MUA/BÁN/SL/TP của 1.8.0 = 1.9.0 = 1.10.0 (1.9.0/1.10.0 chỉ thêm mô hình tham khảo). Cải thiện đã đo duy nhất: 1.8.0 thoát «Theo nhóm» (đợt 4: Ngoại tệ dương 38%→53%, TB +0,011%→+0,023%; Crypto 44%→56%, TB ngang; Vàng/Mỹ giữ thoát theo khung xem vì TB tốt hơn). 1.4.1–1.7.1 chủ yếu hiển thị/lựa chọn, lõi Supertrend không đổi.
+- Chưa có so đối đầu mọi bản (cả 3.5.0) trên cùng dữ liệu TV → đề xuất đợt 6 nếu người dùng bảo làm.
+
 ### 17/12/2026 09:42–11:45 — «Triển khai luôn» → đợt 5 (27 mô hình) và secPhan 1.10.0
 
 - 09:42 «đo kết quả 10 nến là sao?»: cách 1 = sau 10 nến giá đi đúng chiều mô hình không (so nền cùng mã×khung). Thêm cách 2 cho công bằng: tới mục tiêu sách giáo khoa trước điểm huỷ trong 30 nến, tính R. 09:45 «Triển khai luôn»; 09:46 «phải kiểm tra và so sánh để lựa chọn phương án tối ưu»; 09:57 «đúng».
