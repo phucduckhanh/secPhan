@@ -204,7 +204,8 @@ class Contract(unittest.TestCase):
         for a in arrs:
             self.assertEqual(len(a.split(',')),24)
         self.assertIn('f_row(15, "Giờ biến động"',PINE)
-        self.assertIn('table.new(posName, 6, 21,',PINE)
+        self.assertIn('table.new(posName, 6, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
+        self.assertIn('patOn = input.bool(false',PINE)
         # (b) ★ ghi rõ là số xác nhận
         self.assertIn('★ là SỐ XÁC NHẬN, không phải xác suất',PINE)
     def test_170_options(self):

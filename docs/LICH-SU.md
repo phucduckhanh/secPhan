@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.9.0 — 17/12/2026
+
+- Góp ý 12 (16/12): mô hình giá, mặc định tắt (mục «6. Mô hình giá (tham khảo)»):
+  - **Cờ / cờ đuôi nheo:** cán ≥ 3 ATR trong 10 nến, thân 8 nến dao động ≤ 50% cán, không hồi quá nửa cán, phá ra theo chiều cán. Vẽ khung thân cờ.
+  - **Bướm, Cua (harmonic):** 5 đỉnh/đáy X-A-B-C-D (số nến mỗi bên chỉnh được, mặc định 5), tỉ lệ Fibonacci có sai số (mặc định 8%). Bướm: AB 0.786 XA, BC 0.382–0.886 AB, CD 1.618–2.618 BC, AD 1.27–1.618 XA. Cua: AB 0.382–0.618 XA, BC 0.382–0.886 AB, CD 2.24–3.618 BC, AD 1.618 XA. Vẽ đường X-A-B-C-D; báo trễ do chờ xác nhận đỉnh/đáy.
+  - **Khả năng đúng:** mỗi mô hình được chấm sau N nến (mặc định 10): đúng khi giá đi đúng chiều. Tỉ lệ đúng theo từng loại hiện ở nhãn và dòng «Mô hình» của bảng, đo ngay trên chart đang xem.
+  - Chỉ tham khảo: không đổi BUY/SELL/SL/TP.
+
 ## 1.8.0 — 17/12/2026
 
 - Người dùng 17/12 07:28 «Hoàn thiện và làm đi» (theo khuyến nghị đợt 4 và mục 9.6):

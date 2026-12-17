@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 07:40–07:50 — secPhan 1.9.0: mô hình giá (góp ý 12, việc cuối của 13 góp ý)
+
+- Cờ/cờ đuôi nheo, harmonic Bướm và Cua; mặc định tắt (Cài đặt «6. Mô hình giá (tham khảo)»). Tỉ lệ đúng từng loại đo trên chart đang xem (giá sau 10 nến đi đúng chiều), hiện ở nhãn và dòng «Mô hình».
+- Kiểm TV EURUSD 45m: không lỗi, Cờ 5/5, Bướm 1/1, Cua chưa có mẫu (mẫu nhỏ). Script đã lưu cập nhật «secPhan 1.9.0» (bản 223), chart giữ cài đặt người dùng, bố cục đã lưu.
+- 13 góp ý 16/12 đã làm hết. Còn mở: đo tỉ lệ đúng mô hình giá trên nhiều mã theo nhóm (nếu người dùng muốn).
+
 ### 17/12/2026 07:28–07:40 — «Hoàn thiện và làm đi» → secPhan 1.8.0, cập nhật script TV
 
 - Người dùng 07:28 «Hoàn thiện và làm đi»: làm theo các khuyến nghị đang chờ (2 thẻ: khung thoát theo nhóm, lưu đè script TV) và mục 9.6.
