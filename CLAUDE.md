@@ -4,7 +4,8 @@
 - secPhan (từ 1.0.0, 11/12/2026) là chỉ báo TradingView độc lập, phân tích kỹ thuật thuần: KHÔNG vốn, phí sàn, lợi nhuận tiền. Robot MT5 ở kho robPhan; mã MT5 cũ chỉ còn ở nhánh luu-tru-v3 / luu-tru-v1.
 - Thảo luận và ghi vào docs/NHAT-KY.md trước; chỉ làm khi người dùng nói rõ "làm"/"triển khai". Mỗi trao đổi ghi thêm vào Phần 0 của NHAT-KY.md (mới nhất ở trên).
 - Giữ mọi bản cũ để đối chiếu (nhánh luu-tru-v3, luu-tru-v1 = bản 1.10.0 trước khi dọn cho 2.0.0, Releases/tag v1.0.0–v3.5.0, tradingview/luu-tru/, docs/luu-tru/, backups/). Không xoá Release/tag cũ.
-- Số phiên bản A.B.C (sửa nhỏ C, thêm chức năng B, đổi nền A): đổi ở indicator("secPhan vX.Y.Z"), chữ "secPhan X.Y.Z" trong bảng, dòng Phiên bản trong docs/LOGIC.md; thêm dòng vào docs/LICH-SU.md. Release tự tạo với tag `secPhan-X.Y.Z` (không dùng tag vX.Y.Z để không trùng bản cũ).
+- Số phiên bản A.B.C (sửa nhỏ C, thêm chức năng B, đổi nền A): đổi ở indicator("secPhan vX.Y.Z"), chữ "secPhan X.Y.Z" trong bảng, dòng Phiên bản trong docs/LOGIC.md; thêm dòng vào docs/LICH-SU.md. Từ 2.0.0 (người dùng chọn 17/12/2026) theo chuẩn GitHub/SemVer: Release tự tạo với tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`. Tag cũ v2.4.0, v3.2.0–v3.5.0 đã có: tới số trùng thì hỏi người dùng, không xoá tag cũ.
+- Trước mỗi bản: so mã với bản trước và kiểm danh sách «Đã ưng — kiểm trước mỗi bản» (docs/NHAT-KY.md Phần A) trên chart TV; ghi kết quả kiểm vào Phần 0.
 - Thay đổi chỉ hiển thị: ghi "[hiển thị]" trong tên commit.
 - Không xuất bản script lên TradingView. Gói TradingView Basic chỉ lưu được 1 script (đang dùng cho bitPhan): không ghi đè script khác của người dùng.
 - Không đưa thông tin tài khoản, mật khẩu, số dư thật vào kho. Chỉ lấy và lưu dữ liệu Việt Nam.
