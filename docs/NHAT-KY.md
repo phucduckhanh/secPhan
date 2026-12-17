@@ -29,6 +29,7 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
   - Chỉ đưa vào secPhan mô hình tốt hơn nền rõ ở nhóm đó; mặc định theo nhóm; vẫn tắt mặc định tổng nếu không mô hình nào vượt rõ; bảng ghi % đúng theo nhóm.
   - Câu hỏi: khung đo (45m hay thêm 1h/4h/1D), số nến đo kết quả (10), có giữ mô hình nến không.
   - 09:41 người dùng chốt khung: «Đo theo khung hiện tại, khung nào cũng đo» → trong chỉ báo, tỉ lệ đúng tính theo khung đang xem (mọi khung); nghiên cứu đo nhiều khung (5m, 15m, 45m, 1h, 4h, 1D) cho từng nhóm để chọn mặc định. Còn chờ: số nến đo kết quả, có giữ mô hình nến; rồi «làm».
+  - 09:42 người dùng: «Mô hình nến là quan trọng mà, giữ cả» → giữ toàn bộ; mở rộng nhóm nến phổ biến: nhấn chìm, búa/người treo cổ, sao băng/búa ngược, doji (chuồn chuồn, bia mộ), harami, đường xuyên/mây đen, nhíp đỉnh/đáy, sao mai/sao hôm, ba chàng lính/ba con quạ, marubozu, nến trong (inside bar). Còn chờ: số nến đo kết quả (đề xuất 10, xem thêm 5 và 20); rồi «làm».
 
 ### 17/12/2026 07:40–07:50 — secPhan 1.9.0: mô hình giá (góp ý 12, việc cuối của 13 góp ý)
 
