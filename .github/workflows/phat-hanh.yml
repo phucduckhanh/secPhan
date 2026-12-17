@@ -2,7 +2,7 @@ name: Phát hành secPhan (TradingView)
 on:
   push:
     branches: [main]
-    paths: ['tradingview/secPhan.pine', 'docs/LOGIC.md', 'kiem-thu/chi-bao/native-*.json']
+    paths: ['tradingview/secPhan.pine', 'docs/LOGIC.md', 'kiem-thu/chi-bao/native-*.json', 'docs/secPhan-huong-dan-*.pdf']
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,7 +28,8 @@ jobs:
         shell: bash
         run: |
           VER=$(python -c 'import json; from pathlib import Path; print(json.loads(next(Path("out").glob("*-manifest.json")).read_text())["version"])')
-          TAG="secPhan-$VER"
+          # Từ 2.0.0 tag chuẩn GitHub vX.Y.Z (người dùng chọn 17/12/2026); bản 1.x giữ secPhan-1.x.
+          case "$VER" in 1.*) TAG="secPhan-$VER" ;; *) TAG="v$VER" ;; esac
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "::error::Release $TAG đã có; tăng phiên bản, không ghi đè."
             exit 1
@@ -38,4 +39,6 @@ jobs:
             exit 1
           fi
           cp "docs/PHAT-HANH-$VER.md" /tmp/secphan-release-notes.md
-          gh release create "$TAG" out/*.zip out/*.txt out/*manifest.json --target "$GITHUB_SHA" --title "secPhan $VER (TradingView)" --notes-file /tmp/secphan-release-notes.md --latest
+          PDF=""
+          if [ -f "docs/secPhan-huong-dan-$VER.pdf" ]; then PDF="docs/secPhan-huong-dan-$VER.pdf"; fi
+          gh release create "$TAG" out/*.zip out/*.txt out/*manifest.json $PDF --target "$GITHUB_SHA" --title "secPhan $VER" --notes-file /tmp/secphan-release-notes.md --latest
