@@ -1,4 +1,6 @@
-# secPhan
+# forPhan
+
+forPhan là nhánh phát triển độc lập, kế thừa các phần đã kiểm chứng của secPhan và các ý tưởng tối ưu từ nghiên cứu trước đó. secPhan vẫn được giữ làm đường cơ sở để so sánh; forPhan không phụ thuộc thời gian chạy vào secPhan.
 
 Chỉ báo TradingView độc lập **v1.10.0** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo nhóm mã. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
 

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 PINE = (ROOT/'tradingview/secPhan.pine').read_text()
-VERSION = re.search(r'indicator\("secPhan v([0-9.]+)"', PINE).group(1)
+VERSION = re.search(r'indicator\("forPhan v([0-9.]+)"', PINE).group(1)
 
 def split_top(s, char):
     depth=0; quote=False; out=[]; start=0
@@ -103,7 +103,7 @@ class Contract(unittest.TestCase):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
         # 1.8.0: mặc định Theo nhóm (đợt 4): Crypto + Ngoại tệ/CFD thoát nhỏ hơn 1 bậc, nhóm khác và hồ sơ riêng theo khung xem.
         self.assertIn('ltfIn = input.string("Theo nhóm (khuyến nghị)"',PINE)
-        self.assertIn('ltfGroupOn = ltfByGroup and (cls == 1 or cls == 4) and activeProfile == 0',PINE)
+        self.assertIn('ltfGroupOn = ltfByGroup and (forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))',PINE)
     def test_display_defaults_and_source(self):
         self.assertIn('showHistory = input.bool(false',PINE)
         self.assertIn('showScale = input.bool(false',PINE)
@@ -112,8 +112,8 @@ class Contract(unittest.TestCase):
         self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
         self.assertEqual(PINE.count('display = display.price_scale'),4)
         for i,tf in enumerate(['1','5','15','45']): self.assertIn('fTf%d = input.timeframe("%s"'%(i+1,tf),PINE)
-        for i in range(1,5): self.assertIn('fOn%d = input.bool(true'%i,PINE)
-        self.assertIn('fOn5 = input.bool(false',PINE)
+        for i in range(1,7): self.assertIn('fOn%d = input.bool(true'%i,PINE)
+        self.assertIn('fOn7 = input.bool(false',PINE)
         self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
     def test_history_does_not_gate_events_or_settlement(self):
         self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('// Cùng một luồng sự kiện')])
@@ -123,7 +123,120 @@ class Contract(unittest.TestCase):
             self.assertIn('alertcondition('+event+',',PINE)
         self.assertIn('varip array<string> sentAlerts',PINE)
         self.assertIn('not sentAlerts.includes(key)',PINE)
-        self.assertIn('string prefix = "secPhan '+VERSION+' · "',PINE)
+        self.assertIn('string prefix = "forPhan '+VERSION+' · "',PINE)
+
+    def test_forphan_event_contract_is_explicit_and_complete(self):
+        self.assertIn('f_eventId(string kind, int primaryTime, string detail) =>', PINE)
+        for kind in ['CONFIRMED_ENTRY', 'CONFIRMED_EXIT', 'DATA_WARNING', 'TP_TOUCH']:
+            self.assertIn('f_eventId("%s"' % kind, PINE)
+        self.assertIn('"forPhan:" + kind + ":"', PINE)
+        # The event identity must be the key passed to the de-duplication layer.
+        self.assertGreaterEqual(PINE.count('f_notify(f_eventId('), 4)
+
+    def test_early_signal_is_advisory_and_opt_in(self):
+        self.assertIn('earlySignalOn = input.bool(false', PINE)
+        early = PINE.split('earlyBuyEvent :=', 1)[1].split('if not minuteMode and barstate.isconfirmed and flip', 1)[0]
+        self.assertIn('barstate.isconfirmed', early)
+        self.assertIn('ta.crossover(close, hi20)', early)
+        self.assertIn('ta.crossunder(close, lo20)', early)
+        self.assertIn('strongLong', early)
+        self.assertIn('strongShort', early)
+        self.assertNotIn('pos :=', early)
+        self.assertIn('f_eventId("EARLY_ENTRY"', PINE)
+
+    def test_continuation_signal_is_advisory_and_opt_in(self):
+        self.assertIn('continuationSignalOn = input.bool(false', PINE)
+        block = PINE.split('continuationBuyEvent :=', 1)[1].split('if not minuteMode and barstate.isconfirmed and flip', 1)[0]
+        self.assertIn('pos == 1', block)
+        self.assertIn('pos == -1', block)
+        self.assertIn('barstate.isconfirmed', block)
+        self.assertIn('ta.crossover(close, hi20)', block)
+        self.assertIn('ta.crossunder(close, lo20)', block)
+        self.assertIn('strongLong', block)
+        self.assertIn('strongShort', block)
+        self.assertNotIn('pos :=', block)
+        self.assertIn('f_eventId("CONTINUATION"', PINE)
+
+    def test_reentry_signal_requires_pullback_and_recovery(self):
+        self.assertIn('reEntrySignalOn = input.bool(false', PINE)
+        block = PINE.split('reEntryBuyEvent :=', 1)[1].split('if not minuteMode and barstate.isconfirmed and flip', 1)[0]
+        self.assertIn('reEntryBuyReady', block)
+        self.assertIn('reEntrySellReady', block)
+        self.assertIn('ta.crossover(close, ema50)', block)
+        self.assertIn('ta.crossunder(close, ema50)', block)
+        self.assertIn('strongLong', block)
+        self.assertIn('strongShort', block)
+        self.assertNotIn('pos :=', block)
+        self.assertIn('f_eventId("RE_ENTRY"', PINE)
+
+    def test_forphan_risk_profiles_cover_all_secphan_groups(self):
+        self.assertIn('f_riskProfile(int group) =>', PINE)
+        profile = PINE.split('f_riskProfile(int group) =>', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        for group in range(5):
+            self.assertIn('%d =>' % group, profile)
+        self.assertIn('SL ATR multiplier', PINE)
+        self.assertIn('trailing ATR multiplier', PINE)
+        self.assertIn('minimum risk in ATR', PINE)
+
+    def test_forphan_simulated_sl_uses_structure_and_atr(self):
+        self.assertIn('f_forphanSL(int group, int s, float px, float st, float swingPx, float rangeAtr) =>', PINE)
+        block = PINE.split('f_forphanSL(int group', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        self.assertIn('math.min(st, swingPx)', block)
+        self.assertIn('math.max(st, swingPx)', block)
+        self.assertIn('slMult * rangeAtr', block)
+        self.assertIn('minRisk * rangeAtr', block)
+        self.assertIn('math.round_to_mintick(candidate)', block)
+        self.assertIn('không thay thế initialSL/confirmedST', PINE)
+
+    def test_forphan_simulated_tp_is_independent_from_sl(self):
+        self.assertIn('f_forphanTPMax(int group, int s, float px, float rangeAtr, float bbU, float bbL, float hh, float ll) =>', PINE)
+        block = PINE.split('f_forphanTPMax(int group', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        self.assertIn('math.max(bbU, hh)', block)
+        self.assertIn('math.min(bbL, ll)', block)
+        self.assertIn('3.0 * rangeAtr', block)
+        self.assertIn('syminfo.mintick', block)
+        self.assertNotIn('f_forphanSL', block)
+        self.assertIn('độc lập với SL', PINE)
+
+    def test_forphan_tp_ladder_is_derived_from_tp_max(self):
+        self.assertIn('f_forphanTPLadder(int group, int s, float px, float tpMax) =>', PINE)
+        block = PINE.split('f_forphanTPLadder(int group', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        self.assertIn('(tpMax - px) * s', block)
+        self.assertIn('group == 1 ? 0.25', block)
+        self.assertIn('group == 2 ? 0.35', block)
+        self.assertIn('r1', block)
+        self.assertIn('r2', block)
+        self.assertIn('math.round_to_mintick(tpMax)', block)
+        self.assertNotIn('f_forphanSL', block)
+
+    def test_forphan_trailing_activates_after_tp1_and_respects_direction(self):
+        self.assertIn('f_forphanTrail(int group, int s, float entryPx, float bestPx, float atrPx, float tp1Px, bool momentumStrong) =>', PINE)
+        block = PINE.split('f_forphanTrail(int group', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        self.assertIn('(bestPx - tp1Px) * s >= 0', block)
+        self.assertIn('momentumStrong ? trailMult', block)
+        self.assertIn('math.max(entryPx, raw)', block)
+        self.assertIn('math.min(entryPx, raw)', block)
+        self.assertIn('không hạ mức bảo vệ', PINE)
+
+    def test_forphan_keeps_exit_policy_separate_from_baseline(self):
+        self.assertIn('forPhan risk profiles', PINE)
+        self.assertIn('secPhan SL/exit path is intentionally not replaced', PINE)
+
+    def test_forphan_exit_policy_shell_has_symbol_type_chart_priority(self):
+        self.assertIn('f_forphanExitRule(int symbolRule, int typeRule, int chartRule) =>', PINE)
+        block = PINE.split('f_forphanExitRule(int symbolRule', 1)[1].split('// 4. TRẠNG THÁI', 1)[0]
+        self.assertIn('symbolRule != -1', block)
+        self.assertIn('typeRule != -1', block)
+        self.assertIn('chartRule', block)
+        self.assertIn('not silently alter', PINE)
+
+    def test_forphan_known_symbol_profiles_are_explicit_and_safe(self):
+        self.assertIn('f_forphanSymbolRule(string prefix, string ticker) =>', PINE)
+        self.assertIn('OANDA:XAUUSD', PINE)
+        self.assertIn('OANDA:XAGUSD', PINE)
+        self.assertIn('BINANCE:ETHUSDT', PINE)
+        self.assertIn('BATS:COST', PINE)
+        self.assertIn('? 0 : -1', PINE)
     def test_distinct_price_colors_and_separate_scale_toggles(self):
         colors=[assignment(k) for k in ['cBuy','cSell','cSL','cTP','cExit']]
         self.assertEqual(len(set(colors)),5)
@@ -261,13 +374,13 @@ class Contract(unittest.TestCase):
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
         self.assertNotIn('f_hex(',PINE)
         self.assertIn('text_color = #d500f9',PINE)
-        self.assertIn('secPhan ver '+VERSION,PINE)
+        self.assertIn('forPhan ver '+VERSION,PINE)
         self.assertIn('Email: phucduckhanh@gmail.com',PINE)
         self.assertIn('Telegram: t.me/phucduckhanh',PINE)
         self.assertIn('Copyright © 2026 phucduckhanh All rights reserved',PINE)
         self.assertIn('zoneTime.push(time)',PINE)
         self.assertNotIn('zoneTime.push(time_close)',PINE)
-        self.assertIn('credit.cell(0, 0, "secPhan ver '+VERSION+'"',PINE)
+        self.assertIn('credit.cell(0, 0, "forPhan ver '+VERSION+'"',PINE)
         self.assertIn('creditPos = input.string("Trên phải"',PINE)
 
     def test_week_sessions_actual_expression(self):
