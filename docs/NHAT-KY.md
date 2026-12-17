@@ -19,6 +19,17 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:26 — «Rà lại 1 lượt cuối xem có cần trao đổi thống nhất gì trước khi làm» (chờ trả lời)
+
+Phạm vi 2.0.0 đã ghi: (1) Supertrend ghi đủ tên; (2) sửa ô Tham chiếu trống; (3) «Theo nhóm» thêm Crypto 1D theo khung xem + 15m nhỏ hơn 1 bậc; (4) dòng Tín hiệu ghi quy tắc đang áp dụng + số đo; (5) mặc định thoát theo bậc mã → nhóm → loại; (6) hướng dẫn đầy đủ; (7) tag v2.0.0.
+Điểm cần người dùng chốt (đề xuất của Claude kèm theo):
+- A. Mặc định riêng mã cần **đợt 7 đo thêm**: đề xuất mỗi loại 6–8 mã phổ biến × 15m/45m/4h/1D, mã chỉ có mặc định riêng khi ≥30 lệnh và kết quả cùng chiều ở cả 2 nửa thời gian; còn lại theo nhóm/loại. CP VN sau cùng.
+- B. Pine sát trần 100.256 token: nếu thiếu chỗ thì rút gọn chữ tooltip (chi tiết chuyển sang docs/HUONG-DAN.md), không bỏ chức năng.
+- C. Hướng dẫn: bản đầy đủ ở docs/HUONG-DAN.md; bảng hướng dẫn trên chart giữ 4 trang tóm tắt, khớp nội dung.
+- D. Hai ý đợt 6 mẫu nhỏ (1m thoát cho Vàng/Mỹ, thoát sớm cho CP VN): đo lại trong đợt 7, chỉ đổi mặc định nếu vượt.
+- E. Nghiên cứu phối hợp nhiều chỉ báo (RSI+CCI+Stochastic+khối lượng, ghi 14/12): đợt 3 đo từng công cụ ~50%, hội tụ ≥3 hiếm → để sau 2.0.0.
+- F. Các ghi chú 14/12 «CHƯA LÀM» về bố cục Xu hướng/Tham chiếu, thoát sớm khi khung nhỏ cùng đảo đã làm ở 1.7.0–1.8.0 → sửa nhãn thành «ĐÃ LÀM» để khỏi nhầm.
+
 ### 17/12/2026 13:22–13:23 — người dùng đã xoá nhánh bằng Terminal
 
 - Đã xoá 34 nhánh; tạo tag `luu-tru-tv-v2`, `luu-tru-wip-350` trước khi xoá `tv-v2`, `wip-350`. Kiểm lại trên GitHub: còn đúng `main`, `luu-tru-v1`, `luu-tru-v3`, `claude/project-thread-6fqrt8`.
