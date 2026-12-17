@@ -112,9 +112,11 @@ class Contract(unittest.TestCase):
         self.assertIn('filterRef = input.bool(false',PINE)
         self.assertIn('syminfo.prefix + ":" + syminfo.ticker',PINE)
         self.assertEqual(PINE.count('display = display.price_scale'),4)
-        for i,tf in enumerate(['1','5','15','45']): self.assertIn('fTf%d = input.timeframe("%s"'%(i+1,tf),PINE)
-        for i in range(1,5): self.assertIn('fOn%d = input.bool(true'%i,PINE)
-        self.assertIn('fOn5 = input.bool(false',PINE)
+        for i,tf in enumerate(['1','5','15','45','240','1D','1W']): self.assertIn('fTf%d = input.timeframe("%s"'%(i+1,tf),PINE)
+        for i in range(1,7): self.assertIn('fOn%d = input.bool(true'%i,PINE)
+        self.assertIn('fOn7 = input.bool(false',PINE)
+        self.assertNotIn('f_rq(2, "Nguồn"',PINE)   # 2.0.0 chiều: bỏ dòng Nguồn
+        self.assertIn('" VN · "',PINE)   # giờ VN
         self.assertNotRegex(PINE,r'(?i)input\.[^\n]*(margin|ký quỹ|đòn bẩy)')
     def test_history_does_not_gate_events_or_settlement(self):
         self.assertNotIn('showHistory',PINE[PINE.index('bool canObserve'):PINE.index('// Cùng một luồng sự kiện')])
@@ -133,7 +135,7 @@ class Contract(unittest.TestCase):
     def test_supertrend_precision_not_cash_tick_rounding(self):
         self.assertIn('f_stfmt(float x)',PINE)
         self.assertIn('syminfo.pricescale <= 1 ? "#"',PINE)
-        self.assertIn('" · Supertrend " + f_stfmt(confirmedST)',PINE)
+        self.assertIn('f_rq(4, "Supertrend", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · " + f_stfmt(confirmedST)',PINE)
     def test_shared_table_size_and_font(self):
         self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]
@@ -205,7 +207,7 @@ class Contract(unittest.TestCase):
         for a in arrs:
             self.assertEqual(len(a.split(',')),24)
         self.assertIn('f_rq(15, "Giờ biến động"',PINE)
-        self.assertIn('table.new(posName, 6, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
+        self.assertIn('table.new(posName, 8, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
         self.assertIn('patOn = input.bool(false',PINE)
         # (b) ★ ghi rõ là số xác nhận
         self.assertIn('★ là SỐ XÁC NHẬN, không phải xác suất',PINE)
@@ -256,8 +258,9 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('width = tblWidth * 0.74 / n, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / n * paneAspect',PINE)
-        self.assertIn('panel.merge_cells(1, row, 5, row)',PINE)
+        self.assertIn('float w = tblWidth > 0 ? tblWidth * 0.74 / 7 : 3.2',PINE)
+        self.assertIn('width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : w * paneAspect',PINE)
+        self.assertIn('panel.merge_cells(1, row, 7, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
         self.assertNotIn('f_hex(',PINE)
