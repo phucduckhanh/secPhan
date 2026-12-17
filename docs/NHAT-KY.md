@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:22 — «Nghiên cứu tối ưu nhất» → đợt 9: lưới tham số Supertrend theo loại × khung, chọn NGOÀI MẪU
+
+- Lý do chọn: đợt 3–8 đã đo phần thoát, mô hình, bộ lọc vào; tham số Supertrend (lõi tín hiệu) mới chỉ có 4 hồ sơ cá nhân hoá theo mã, mặc định vẫn 10/3 cho mọi loại. Đợt 8 cho thấy 10/4, 14/2 lệch rõ theo loại (Mỹ 4h, VN 1D, Crypto 45m).
+- Lưới: chu kỳ ATR 7/10/14/20 × hệ số 1,5/2/2,5/3/3,5/4/5 = 28 bộ; cơ sở 10/3. Cùng 40 mã × 15m/45m/4h/1D, 5.000 nến, vào/ra theo Supertrend đảo (như đợt 8). Script nghien-cuu/dot9/tradingview_dot9.pine (sinh bởi tao_dot9.py).
+- Luật khoá trước khi đo: mỗi loại × khung, chọn bộ có hệ số lời/lỗ gộp cao nhất ở NỬA 1 (mỗi bộ cần ≥ 15 lệnh/mã trung bình ở nửa 1); nhận bộ đó chỉ khi ở NỬA 2 (ngoài mẫu) nó hơn 10/3 cả hệ số lời/lỗ gộp lẫn tổng % gộp VÀ tổng % tốt hơn ở ≥ 2/3 số mã. Không đạt → giữ 10/3. Chưa sửa Pine.
+
 ### 18/12/2026 00:21 — «Chốt lại»: chốt kết quả đợt 8
 
 - Người dùng chốt: giữ phần VÀO của secPhan như 2.0.0, không thêm bộ lọc ADX/EMA200/RSI/CCI/Stoch/điểm E/khối lượng/Choppiness, không đổi tham số Supertrend. Không đổi Pine, không đổi số phiên bản. Ghi vào Phần 1.
