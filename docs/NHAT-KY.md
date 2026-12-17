@@ -19,9 +19,17 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:53–12:54 — ghi chú cho bản 2.0.0 (CHƯA LÀM, chờ «làm»)
+
+- 12:53 «Bản mới lưu ý trước khi nói làm» → chỉ ghi, chưa sửa Pine.
+- 12:54 «Khung thông tin, ST ghi rõ tên, không viết tắt. Phần tham chiếu hiện tham chiếu chuẩn, bản này khác bản trước đã có»:
+  - Bảng thông tin: thay «ST» bằng «Supertrend» (dòng «ST nguồn» → «Supertrend nguồn», «ST 1.06934» → «Supertrend 1.06934», tooltip, hướng dẫn).
+  - Dòng «Tham chiếu»: 1.7.0–1.9.0 hiện ô khung tham chiếu chuẩn theo mã + mũi tên (vd «4h ↑»); 1.10.0 ô này TRỐNG. Nguyên nhân (lỗi của 1.10.0): dòng bảng chuyển sang hàng đợi vẽ cuối (giảm token), nên f_row vẽ sau ghi đè ô khung do f_frameCell vẽ trước. Sửa: vẽ ô khung sau vòng lặp dòng.
+- Dọn kho: GitHub chặn xoá nhánh từ môi trường Claude (403) → danh sách nhánh cũ ở docs/luu-tru/nhanh-cu-17-12-2026.md, người dùng tự xoá nếu muốn; giữ claude/project-thread-6fqrt8 (dữ liệu VN chưa có trong main).
+
 ### 17/12/2026 12:52 — chọn «Dọn gọn, giữ đủ bản lưu trữ» → đã dọn kho cho 2.0.0
 
-- Nhánh `luu-tru-v1` = toàn bộ kho bản 1.10.0 (a344ff8). Tài liệu CHAT-LUONG/PHAT-HANH 1.3.0–1.9.0 và kiem-chung-1.3.x → docs/luu-tru/1.x/; NGHIEN-CUU.md (VN 11/12) → docs/luu-tru/; 10 script nghiên cứu cũ → nghien-cuu/luu-tru/; kiem-thu/2026-12 → kiem-thu/luu-tru/; bỏ mt5/ và __pycache__ khỏi main. Giữ ở chỗ cũ: native-*.json (workflow phát hành theo dõi), kiem-chung-1.4.0 (script đang dùng), du-lieu-vn/, backups/. build.py không đóng gói CHAT-LUONG-1.3.0 nữa. Xoá 26 nhánh làm việc claude/codex đã gộp. Tag/Release giữ nguyên.
+- Nhánh `luu-tru-v1` = toàn bộ kho bản 1.10.0 (a344ff8). Tài liệu CHAT-LUONG/PHAT-HANH 1.3.0–1.9.0 và kiem-chung-1.3.x → docs/luu-tru/1.x/; NGHIEN-CUU.md (VN 11/12) → docs/luu-tru/; 10 script nghiên cứu cũ → nghien-cuu/luu-tru/; kiem-thu/2026-12 → kiem-thu/luu-tru/; bỏ mt5/ và __pycache__ khỏi main. Giữ ở chỗ cũ: native-*.json (workflow phát hành theo dõi), kiem-chung-1.4.0 (script đang dùng), du-lieu-vn/, backups/. build.py không đóng gói CHAT-LUONG-1.3.0 nữa. Nhánh làm việc cũ: chưa xoá được (xem mục 12:54). Tag/Release giữ nguyên.
 
 ### 17/12/2026 12:50 — «Trước khi làm, dọn lại toàn bộ trên github để bắt đầu bản mới này là ver 2.0.0»
 
