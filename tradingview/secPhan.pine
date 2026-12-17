@@ -1,4 +1,5 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
+// 1.10.0 — 17/12/2026: 27 mô hình giá + nến phổ biến (đợt 5 đo TV 52 mã×khung, 2 cách chấm), «Mô hình hiện» Theo nhóm/Tất cả/Chỉ giá/Chỉ nến; % đúng và kết quả TB theo R đo trên chart.
 // 1.9.0 — 17/12/2026: mô hình giá (góp ý 12) cờ/cờ đuôi nheo, harmonic Bướm và Cua, mặc định tắt; tỉ lệ đúng đo trên chart đang xem, dòng «Mô hình» trong bảng.
 // 1.8.0 — 17/12/2026: «Thoát theo khung nhỏ» mặc định Theo nhóm (Ngoại tệ/CFD, Crypto: nhỏ hơn 1 bậc; nhóm khác: khung xem) theo đo TV đợt 4; Trạng thái thêm «đang âm x%» và «khung nhỏ ngược (…)» (mục 9.6).
 // 1.7.1 — 17/12/2026: bảng hướng dẫn nền trong theo «Độ trong nền bảng thông tin» như bảng thông tin, không che nến/chỉ báo.
@@ -10,7 +11,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v1.9.0", shorttitle = "secPhan v1.9.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v1.10.0", shorttitle = "secPhan v1.10.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -84,8 +85,9 @@ planGap = input.int(5, "Khoảng cách nhãn (nến)", minval = 5, maxval = 40, 
 keepN = input.int(10, "Số lệnh lịch sử lưu", minval = 1, maxval = 12, group = grpD, display = display.none)
 zoneBars = input.int(150, "Số nến vùng chi tiết tối đa", minval = 20, maxval = 500, group = grpD, display = display.none)
 
-grpP = "6. Mô hình giá (tham khảo)"
-patOn = input.bool(false, "Mô hình giá: cờ, bướm, cua", group = grpP, tooltip = "1.9.0 (góp ý 12). Mặc định tắt. Cờ/cờ đuôi nheo: cán ≥ 3 ATR trong 10 nến, thân cờ 8 nến dao động ≤ 50% cán, phá ra theo chiều cán. Bướm, Cua: mô hình harmonic từ 5 điểm đỉnh/đáy X-A-B-C-D theo tỉ lệ Fibonacci (Bướm: AB 0.786 XA, AD 1.27–1.618 XA; Cua: AB 0.382–0.618 XA, AD 1.618 XA). Đỉnh/đáy chỉ xác nhận sau số nến mỗi bên nên mô hình harmonic báo trễ. Tỉ lệ đúng đo NGAY TRÊN CHART đang xem: giá sau số nến đo đi đúng chiều mô hình. Chỉ tham khảo, không đổi BUY/SELL/SL/TP.", display = display.none)
+grpP = "6. Mô hình giá + nến (tham khảo)"
+patOn = input.bool(false, "Mô hình giá và mô hình nến", group = grpP, tooltip = "1.10.0. Mặc định tắt. 27 mô hình phổ biến: biểu đồ (cờ, đỉnh/đáy đôi, vai-đầu-vai thuận/ngược, tam giác tăng/giảm/cân, nêm tăng/giảm, chữ nhật — báo khi giá đóng phá ra), harmonic (AB=CD, Gartley, Dơi, Bướm, Cua — điểm D xác nhận trễ), nến (nhấn chìm, harami, nến trong phá mẹ, búa/người treo cổ, búa ngược/sao băng, doji chuồn chuồn/bia mộ, đường xuyên/mây đen, nhíp, sao mai/sao hôm, ba chàng lính/ba con quạ, marubozu). Tỉ lệ đúng đo NGAY TRÊN CHART đang xem theo 2 cách: (1) giá sau «số nến đo kết quả» đi đúng chiều; (2) chạm mục tiêu trước điểm sai, kết quả TB theo R. Đợt 5 đo TV 17/12/2026 trên 52 mã×khung: mô hình nến ngang nền ở mọi nhóm; chỉ vài mô hình giá vượt nền và khác nhau theo nhóm. Chỉ tham khảo, không đổi BUY/SELL/SL/TP.", display = display.none)
+patSel = input.string("Theo nhóm (khuyến nghị)", "Mô hình hiện", options = ["Theo nhóm (khuyến nghị)", "Tất cả", "Chỉ mô hình giá", "Chỉ mô hình nến"], group = grpP, tooltip = "Theo nhóm: chỉ hiện mô hình vượt nền ở nhóm mã này trong đợt 5 (cả % đúng lẫn kết quả TB theo R). Vàng/bạc: tam giác tăng, ba lính/ba quạ. Crypto: đỉnh đôi, tam giác cân, nêm tăng, Gartley. Mỹ + Chỉ số: cờ, đáy đôi, VĐV ngược, tam giác cân, nêm giảm, chữ nhật, marubozu. CP VN: cờ, tam giác giảm, tam giác cân, harami, marubozu. Ngoại tệ/CFD: Bướm. Chọn Tất cả / Chỉ mô hình nến để xem mọi mô hình (tỉ lệ đúng vẫn đo trên chart).", display = display.none)
 patLen = input.int(5, "Mô hình: số nến mỗi bên đỉnh/đáy", minval = 2, maxval = 20, group = grpP, display = display.none)
 patTol = input.float(8, "Mô hình: sai số tỉ lệ Fibonacci (%)", minval = 2, maxval = 20, step = 1, group = grpP, display = display.none)
 patHold = input.int(10, "Mô hình: số nến đo kết quả", minval = 3, maxval = 50, group = grpP, display = display.none)
@@ -649,7 +651,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 1.9.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 1.10.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -1016,7 +1018,21 @@ string statusExtra = pos == 0 or (minuteMode and not minuteCoverage) ? "" : (liv
 string status0 = minuteMode and not minuteCoverage ? "Thiếu nến 1m · không tạo tín hiệu" : pos == 0 ? "Chờ tín hiệu" : earlyOn and not minuteMode and statusWarn ? "⚠ Khung nhỏ cùng đảo (" + statusWarnNames + ")" : pending ? "Khung nhỏ đảo · chờ xác nhận" : touchingST and not minuteMode and not barstate.isconfirmed ? "Chạm ST · chờ đóng nến" : reached ? (not activeVolume ? "Đã chạm TP gốc · thiếu volume" : activeStrong ? "Đã chạm TP gốc · còn khoẻ" : "Đã chạm TP gốc · cân nhắc chốt") : nearTarget ? "Tiếp cận TP" : activeStrong ? "Giữ · động lượng + hoạt động khoẻ" : "Giữ"
 string status = status0 + statusExtra
 string posName = tblPos == "Trên phải" ? position.top_right : tblPos == "Trên trái" ? position.top_left : tblPos == "Dưới trái" ? position.bottom_left : position.bottom_right
-// 8. MÔ HÌNH GIÁ (1.9.0, góp ý 12): cờ, bướm, cua. Mặc định tắt; chỉ vẽ và thống kê, không đổi BUY/SELL/SL/TP.
+// 8. MÔ HÌNH GIÁ + MÔ HÌNH NẾN (1.10.0, đợt 5 đo TV 17/12/2026): 27 mô hình phổ biến. Mặc định tắt; chỉ vẽ và thống kê, không đổi BUY/SELL/SL/TP.
+// k: 0 Cờ, 1 Đỉnh đôi, 2 Đáy đôi, 3 VĐV, 4 VĐV ngược, 5 Tam giác tăng, 6 Tam giác giảm, 7 Tam giác cân, 8 Nêm tăng, 9 Nêm giảm, 10 Chữ nhật,
+// 11 AB=CD, 12 Gartley, 13 Dơi, 14 Bướm, 15 Cua, 16 Nhấn chìm, 17 Harami, 18 Nến trong (phá), 19 Búa/Người treo cổ, 20 Búa ngược/Sao băng,
+// 21 Doji chuồn chuồn/bia mộ, 22 Đường xuyên/Mây đen, 23 Nhíp, 24 Sao mai/hôm, 25 Ba lính/Ba quạ, 26 Marubozu.
+PAT_N = 27
+patNames = array.from("Cờ", "Đỉnh đôi", "Đáy đôi", "Vai-đầu-vai", "VĐV ngược", "Tam giác tăng", "Tam giác giảm", "Tam giác cân", "Nêm tăng", "Nêm giảm", "Chữ nhật", "AB=CD", "Gartley", "Dơi", "Bướm", "Cua", "Nhấn chìm", "Harami", "Nến trong", "Búa", "Búa ngược", "Doji", "Đường xuyên", "Nhíp", "Sao mai", "Ba lính", "Marubozu")
+patNamesDn = array.from("Cờ", "Đỉnh đôi", "Đáy đôi", "Vai-đầu-vai", "VĐV ngược", "Tam giác tăng", "Tam giác giảm", "Tam giác cân", "Nêm tăng", "Nêm giảm", "Chữ nhật", "AB=CD", "Gartley", "Dơi", "Bướm", "Cua", "Nhấn chìm", "Harami", "Nến trong", "Người treo cổ", "Sao băng", "Doji bia mộ", "Mây đen", "Nhíp", "Sao hôm", "Ba quạ", "Marubozu")
+// Kết quả đợt 5 (52 mã×khung TV, 2 cách chấm; docs/KET-QUA-TV-DOT5.md): T tốt, K khá, N ngang nền, E kém, I ít mẫu. Thứ tự nhóm theo cls.
+patRate = cls == 0 ? "NNNNNTNNNNNNNININNNNNENNNKN" : cls == 1 ? "NKNNNNNKKNNNKININNENNNNNNNN" : cls == 2 ? "KNKKKNNTNKKNNNNIEEENNENENNK" : cls == 3 ? "KNNNINKKNNINIIIINKNNNENNNNK" : "NNNNNNNNNNNNNITINNENNNNNNNN"
+// «Theo nhóm»: chỉ hiện mô hình vượt nền (T/K) và kết quả TB theo R dương ở nhóm đó.
+patGroupMask = cls == 0 ? "000001000000000000000000010" : cls == 1 ? "010000011000100000000000000" : cls == 2 ? "101010010110000000000000001" : cls == 3 ? "100000110000000001000000001" : "000000000000001000000000000"
+f_patShow(int k) => patSel == "Tất cả" or (patSel == "Chỉ mô hình giá" and k <= 15) or (patSel == "Chỉ mô hình nến" and k >= 16) or (patSel == "Theo nhóm (khuyến nghị)" and str.substring(patGroupMask, k, k + 1) == "1")
+f_patRateText(int k) =>
+    string c = str.substring(patRate, k, k + 1)
+    c == "T" ? "tốt" : c == "K" ? "khá" : c == "E" ? "kém hơn nền" : c == "I" ? "ít mẫu" : "ngang nền"
 float patPH = ta.pivothigh(high, patLen, patLen)
 float patPL = ta.pivotlow(low, patLen, patLen)
 float flagHi = ta.highest(high, 8)[1]
@@ -1026,21 +1042,32 @@ float flagAtr = atr[8]
 var array<float> zzP = array.new<float>()
 var array<int> zzI = array.new<int>()
 var array<int> zzD = array.new<int>()
-var array<int> pendI = array.new<int>()
-var array<float> pendP = array.new<float>()
-var array<int> pendD = array.new<int>()
-var array<int> pendK = array.new<int>()
-var array<int> patCnt = array.from(0, 0, 0)
-var array<int> patWin = array.from(0, 0, 0)
+// thống kê trên chart: cách 1 (đúng chiều sau patHold nến), cách 2 (mục tiêu trước điểm sai trong 3×patHold nến, kết quả theo R)
+var array<int> patC1 = array.new<int>(PAT_N, 0)
+var array<int> patW1 = array.new<int>(PAT_N, 0)
+var array<int> patN2 = array.new<int>(PAT_N, 0)
+var array<int> patW2 = array.new<int>(PAT_N, 0)
+var array<float> patR2 = array.new<float>(PAT_N, 0.0)
+var array<int> qI = array.new<int>()
+var array<int> qK = array.new<int>()
+var array<int> qD = array.new<int>()
+var array<float> qP = array.new<float>()
+var array<float> qT = array.new<float>()
+var array<float> qX = array.new<float>()
+var array<int> qDone = array.new<int>()
+// mô hình chờ phá vỡ
+var array<float> aUp = array.new<float>(19, na)
+var array<float> aDn = array.new<float>(19, na)
+var array<float> aHt = array.new<float>(19, na)
+var array<float> aSU = array.new<float>(19, na)
+var array<float> aSD = array.new<float>(19, na)
+var array<int> aEx = array.new<int>(19, 0)
 var array<line> patLines = array.new<line>()
 var array<label> patLabels = array.new<label>()
+var array<label> candleLabels = array.new<label>()
 var array<box> patBoxes = array.new<box>()
-var int patLastD = na
-var int flagLast = na
-var string patLastName = ""
-var int patLastDir = 0
-var int patLastBar = na
-patNames = array.from("Cờ", "Bướm", "Cua")
+var int flagLast = -100
+var array<int> patLast = array.from(-1, 0, 0)   // loại, chiều, bar_index của mẫu hiện gần nhất
 f_zzAdd(float p, int i, int d) =>
     bool changed = false
     if zzD.size() > 0 and zzD.last() == d
@@ -1058,40 +1085,174 @@ f_zzAdd(float p, int i, int d) =>
             zzI.shift()
             zzD.shift()
     changed
+f_zp(int j) => zzP.get(zzP.size() - 1 - j)
 f_fib(float r, float lo, float hi) => r >= lo * (1 - patTol / 100) and r <= hi * (1 + patTol / 100)
 f_patStat(int k) =>
-    int c = patCnt.get(k)
-    c == 0 ? "chưa có mẫu" : str.tostring(patWin.get(k)) + "/" + str.tostring(c) + " (" + str.tostring(100.0 * patWin.get(k) / c, "#") + "%)"
-f_patMark(int k, int d, string ratios) =>
-    color pc = d == 1 ? cBuy : cSell
-    string tip = patNames.get(k) + (d == 1 ? " tăng" : " giảm") + " · " + f_time(time) + (ratios != "" ? "\n" + ratios : "") + "\nTỉ lệ đúng trên chart này trước mẫu này: " + f_patStat(k) + " sau " + str.tostring(patHold) + " nến.\nChỉ tham khảo, không phải tín hiệu vào lệnh."
-    label lb = label.new(bar_index, d == 1 ? low - atr * 0.6 : high + atr * 0.6, patNames.get(k) + (d == 1 ? " ↑" : " ↓"), style = d == 1 ? label.style_label_up : label.style_label_down, color = color.new(pc, 70), textcolor = light ? #131722 : color.white, size = size.small, tooltip = tip)
-    patLabels.push(lb)
-    if patLabels.size() > 10
-        patLabels.shift().delete()
-    pendI.push(bar_index)
-    pendP.push(close)
-    pendD.push(d)
-    pendK.push(k)
-if patOn and barstate.isconfirmed
-    while pendI.size() > 0 and bar_index - pendI.first() >= patHold
-        int k0 = pendK.shift()
-        patCnt.set(k0, patCnt.get(k0) + 1)
-        if (close - pendP.shift()) * pendD.shift() > 0
-            patWin.set(k0, patWin.get(k0) + 1)
-        pendI.shift()
+    int c = patC1.get(k)
+    int n = patN2.get(k)
+    c == 0 and n == 0 ? "chưa có mẫu" : (c > 0 ? str.tostring(patW1.get(k)) + "/" + str.tostring(c) + " (" + str.tostring(100.0 * patW1.get(k) / c, "#") + "%)" : "—") + (n > 0 ? " · tới mục tiêu " + str.tostring(100.0 * patW2.get(k) / n, "#") + "%, TB " + str.tostring(patR2.get(k) / n, "+0.00;-0.00") + "R" : "")
+f_patShort(int k) =>
+    int c = patC1.get(k)
+    c == 0 ? "chưa có mẫu" : "đúng " + str.tostring(100.0 * patW1.get(k) / c, "#") + "% (" + str.tostring(c) + ")" + (patN2.get(k) > 0 ? " · " + str.tostring(patR2.get(k) / patN2.get(k), "+0.00;-0.00") + "R" : "")
+// Ghi nhận một mẫu: đưa vào hàng chờ chấm, vẽ nhãn nếu loại này đang hiện.
+f_patFire(int k, int d, float tgt, float stp, string note) =>
+    bool ok2 = not na(tgt) and not na(stp) and (tgt - close) * d > 0 and (close - stp) * d > 0
+    qI.push(bar_index)
+    qK.push(k)
+    qD.push(d)
+    qP.push(close)
+    qT.push(ok2 ? tgt : na)
+    qX.push(ok2 ? stp : na)
+    qDone.push(ok2 ? 0 : 1)
+    if ok2
+        patN2.set(k, patN2.get(k) + 1)
+    if f_patShow(k)
+        bool isCandle = k >= 16
+        string nm = d == 1 ? patNames.get(k) : patNamesDn.get(k)
+        color pc = d == 1 ? cBuy : cSell
+        string tip = nm + (d == 1 ? " ↑ tăng" : " ↓ giảm") + " · " + f_time(time) + (note != "" ? "\n" + note : "") + (ok2 ? "\nMục tiêu " + f_fmt(tgt) + " · điểm sai " + f_fmt(stp) : "") + "\nTrên chart này trước mẫu này: " + f_patStat(k) + " (cách 1: giá sau " + str.tostring(patHold) + " nến đi đúng chiều; cách 2: chạm mục tiêu trước điểm sai, kết quả TB theo R).\nĐo TV đợt 5 nhóm " + assetName + ": " + f_patRateText(k) + ".\nChỉ tham khảo, không phải tín hiệu vào lệnh."
+        label lb = label.new(bar_index, d == 1 ? low - atr * (isCandle ? 0.35 : 0.6) : high + atr * (isCandle ? 0.35 : 0.6), nm + (d == 1 ? " ↑" : " ↓"), style = d == 1 ? label.style_label_up : label.style_label_down, color = color.new(pc, isCandle ? 82 : 70), textcolor = light ? #131722 : color.white, size = isCandle ? size.tiny : size.small, tooltip = tip)
+        if isCandle
+            candleLabels.push(lb)
+            if candleLabels.size() > 8
+                candleLabels.shift().delete()
+        else
+            patLabels.push(lb)
+            if patLabels.size() > 10
+                patLabels.shift().delete()
+        patLast.set(0, k)
+        patLast.set(1, d)
+        patLast.set(2, bar_index)
+// Nến: điểm sai ở đáy/đỉnh mô hình (tối thiểu 0.3 ATR), mục tiêu 1R.
+f_candle(int k, int d, float ext) =>
+    float rk = math.max(math.abs(close - ext), 0.3 * atr)
+    f_patFire(k, d, close + d * rk, close - d * rk, "")
+f_arm(int k, float up, float dn, float ht, float stU, float stD, int life) =>
+    aUp.set(k, up)
+    aDn.set(k, dn)
+    aHt.set(k, ht)
+    aSU.set(k, stU)
+    aSD.set(k, stD)
+    aEx.set(k, bar_index + life)
+if patOn and barstate.isconfirmed and atr > 0
+    // ---- chấm các mẫu đang chờ ----
+    int qi = 0
+    while qi < qI.size()
+        int age = bar_index - qI.get(qi)
+        int k0 = qK.get(qi)
+        int d0 = qD.get(qi)
+        if qDone.get(qi) == 0
+            float tg = qT.get(qi)
+            float sp = qX.get(qi)
+            float rk = math.abs(qP.get(qi) - sp)
+            if (d0 == 1 and low <= sp) or (d0 == -1 and high >= sp)
+                patR2.set(k0, patR2.get(k0) - 1)
+                qDone.set(qi, 1)
+            else if (d0 == 1 and high >= tg) or (d0 == -1 and low <= tg)
+                patW2.set(k0, patW2.get(k0) + 1)
+                patR2.set(k0, patR2.get(k0) + math.abs(tg - qP.get(qi)) / rk)
+                qDone.set(qi, 1)
+            else if age >= 3 * patHold
+                patR2.set(k0, patR2.get(k0) + (close - qP.get(qi)) * d0 / rk)
+                qDone.set(qi, 1)
+        if age == patHold
+            patC1.set(k0, patC1.get(k0) + 1)
+            patW1.set(k0, patW1.get(k0) + ((close - qP.get(qi)) * d0 > 0 ? 1 : 0))
+        if age >= patHold and qDone.get(qi) == 1
+            qI.remove(qi)
+            qK.remove(qi)
+            qD.remove(qi)
+            qP.remove(qi)
+            qT.remove(qi)
+            qX.remove(qi)
+            qDone.remove(qi)
+        else
+            qi += 1
+    // ---- phá vỡ (mô hình biểu đồ, nến trong) ----
+    for k = 1 to 18
+        if not na(aUp.get(k)) or not na(aDn.get(k))
+            if bar_index > aEx.get(k)
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aUp.get(k)) and close > aUp.get(k)
+                f_patFire(k, 1, aUp.get(k) + aHt.get(k), aSU.get(k), "Phá lên " + f_fmt(aUp.get(k)) + "; mục tiêu = mức phá + chiều cao mô hình.")
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aDn.get(k)) and close < aDn.get(k)
+                f_patFire(k, -1, aDn.get(k) - aHt.get(k), aSD.get(k), "Phá xuống " + f_fmt(aDn.get(k)) + "; mục tiêu = mức phá − chiều cao mô hình.")
+                aUp.set(k, na)
+                aDn.set(k, na)
+    // ---- 0 Cờ ----
+    if bar_index - flagLast > 18 and flagHi - flagLo <= 0.5 * math.abs(flagPole) and flagAtr > 0
+        int fd = flagPole >= 3 * flagAtr and close > flagHi and flagLo > close[8] - 0.5 * flagPole ? 1 : flagPole <= -3 * flagAtr and close < flagLo and flagHi < close[8] - 0.5 * flagPole ? -1 : 0
+        if fd != 0
+            flagLast := bar_index
+            if f_patShow(0)
+                patBoxes.push(box.new(bar_index - 8, flagHi, bar_index - 1, flagLo, border_color = color.new(fd == 1 ? cBuy : cSell, 40), bgcolor = color.new(fd == 1 ? cBuy : cSell, 92)))
+                if patBoxes.size() > 5
+                    patBoxes.shift().delete()
+            f_patFire(0, fd, close + flagPole, fd == 1 ? flagLo : flagHi, "Cán " + str.tostring(math.abs(flagPole) / flagAtr, "0.0") + " ATR / 10 nến; thân cờ " + str.tostring((flagHi - flagLo) / math.abs(flagPole) * 100, "#") + "% cán.")
+    // ---- ZigZag: mô hình biểu đồ + harmonic ----
     bool zzNew = false
     if not na(patPH)
         zzNew := f_zzAdd(patPH, bar_index - patLen, 1) or zzNew
     if not na(patPL)
         zzNew := f_zzAdd(patPL, bar_index - patLen, -1) or zzNew
     int zn = zzP.size()
-    if zzNew and zn >= 5 and (na(patLastD) or zzI.get(zn - 1) != patLastD)
-        float pX = zzP.get(zn - 5)
-        float pA = zzP.get(zn - 4)
-        float pB = zzP.get(zn - 3)
-        float pC = zzP.get(zn - 2)
-        float pD = zzP.get(zn - 1)
+    float tol = 0.3 * atr
+    int life = 3 * patLen + 10
+    if zzNew and zn >= 4
+        int d0 = zzD.last()
+        float p0 = f_zp(0)
+        float p1 = f_zp(1)
+        float p2 = f_zp(2)
+        float p3 = f_zp(3)
+        if d0 == 1 and math.abs(p0 - p2) <= 0.5 * atr and math.min(p0, p2) - p1 >= 2 * atr and p2 > p3
+            f_arm(1, na, p1, math.max(p0, p2) - p1, na, math.max(p0, p2), life)
+        if d0 == -1 and math.abs(p0 - p2) <= 0.5 * atr and p1 - math.max(p0, p2) >= 2 * atr and p2 < p3
+            f_arm(2, p1, na, p1 - math.min(p0, p2), math.min(p0, p2), na, life)
+        float h2 = d0 == 1 ? p0 : p1
+        float l2 = d0 == 1 ? p1 : p0
+        float h1 = d0 == 1 ? p2 : p3
+        float l1 = d0 == 1 ? p3 : p2
+        bool hiFlat = math.abs(h2 - h1) <= tol
+        bool loFlat = math.abs(l2 - l1) <= tol
+        bool hiUp = h2 > h1 + tol
+        bool hiDn = h2 < h1 - tol
+        bool loUp = l2 > l1 + tol
+        bool loDn = l2 < l1 - tol
+        float ht = math.max(h1, h2) - math.min(l1, l2)
+        if math.min(h1, h2) - math.max(l1, l2) >= 1.5 * atr
+            if hiFlat and loFlat
+                f_arm(10, math.max(h1, h2), math.min(l1, l2), ht, math.min(l1, l2), math.max(h1, h2), life)
+            else if hiFlat and loUp
+                f_arm(5, math.max(h1, h2), l2, ht, l2, math.max(h1, h2), life)
+            else if loFlat and hiDn
+                f_arm(6, h2, math.min(l1, l2), ht, math.min(l1, l2), h2, life)
+            else if hiDn and loUp
+                f_arm(7, h2, l2, ht, l2, h2, life)
+            else if hiUp and loUp and l2 - l1 > h2 - h1
+                f_arm(8, na, l2, ht, na, h2, life)
+            else if hiDn and loDn and h1 - h2 > l1 - l2
+                f_arm(9, h2, na, ht, l2, na, life)
+        float abL = math.abs(p2 - p3)
+        float bcL = math.abs(p1 - p2)
+        if abL > 0 and bcL > 0 and f_fib(bcL / abL, 0.618, 0.786) and f_fib(math.abs(p0 - p1) / bcL, 1.272, 1.618)
+            float adL = math.abs(p0 - p3)
+            f_patFire(11, -d0, p0 - d0 * 0.382 * adL, p0 + d0 * 0.5 * atr, "A-B-C-D: BC/AB " + str.tostring(bcL / abL, "0.000") + " · CD/BC " + str.tostring(math.abs(p0 - p1) / bcL, "0.000") + "; điểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
+    if zzNew and zn >= 5
+        int d0 = zzD.last()
+        float pD = f_zp(0)
+        float pC = f_zp(1)
+        float pB = f_zp(2)
+        float pA = f_zp(3)
+        float pX = f_zp(4)
+        if d0 == 1 and pB > pD + 0.5 * atr and pB > pX + 0.5 * atr and math.abs(pD - pX) <= atr
+            float neck = (pC + pA) / 2
+            f_arm(3, na, neck, pB - neck, na, pD, life)
+        if d0 == -1 and pB < pD - 0.5 * atr and pB < pX - 0.5 * atr and math.abs(pD - pX) <= atr
+            float neck = (pC + pA) / 2
+            f_arm(4, neck, na, neck - pB, pD, na, life)
         float xa = math.abs(pA - pX)
         float ab = math.abs(pB - pA)
         float bc = math.abs(pC - pB)
@@ -1100,34 +1261,91 @@ if patOn and barstate.isconfirmed
             float rBC = bc / ab
             float rCD = math.abs(pD - pC) / bc
             float rAD = math.abs(pD - pA) / xa
-            bool isBfly = f_fib(rAB, 0.786, 0.786) and f_fib(rBC, 0.382, 0.886) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 1.27, 1.618)
-            bool isCrab = not isBfly and f_fib(rAB, 0.382, 0.618) and f_fib(rBC, 0.382, 0.886) and f_fib(rCD, 2.24, 3.618) and f_fib(rAD, 1.618, 1.618)
-            if isBfly or isCrab
-                int hk = isBfly ? 1 : 2
-                int hd = -zzD.get(zn - 1)
-                patLastD := zzI.get(zn - 1)
-                for q = 0 to 3
-                    patLines.push(line.new(zzI.get(zn - 5 + q), zzP.get(zn - 5 + q), zzI.get(zn - 4 + q), zzP.get(zn - 4 + q), color = color.new(hd == 1 ? cBuy : cSell, 35), width = 1))
-                while patLines.size() > 20
-                    patLines.shift().delete()
-                f_patMark(hk, hd, "X-A-B-C-D: AB/XA " + str.tostring(rAB, "0.000") + " · BC/AB " + str.tostring(rBC, "0.000") + " · CD/BC " + str.tostring(rCD, "0.00") + " · AD/XA " + str.tostring(rAD, "0.000") + "\nĐiểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
-                patLastName := patNames.get(hk)
-                patLastDir := hd
-                patLastBar := bar_index
-    bool flagRoom = na(flagLast) or bar_index - flagLast > 18
-    bool flagTight = flagHi - flagLo <= 0.5 * math.abs(flagPole)
-    int fd = flagPole >= 3 * flagAtr and close > flagHi and flagLo > close[8] - 0.5 * flagPole ? 1 : flagPole <= -3 * flagAtr and close < flagLo and flagHi < close[8] - 0.5 * flagPole ? -1 : 0
-    if flagRoom and flagTight and fd != 0 and flagAtr > 0
-        flagLast := bar_index
-        patBoxes.push(box.new(bar_index - 8, flagHi, bar_index - 1, flagLo, border_color = color.new(fd == 1 ? cBuy : cSell, 40), bgcolor = color.new(fd == 1 ? cBuy : cSell, 92)))
-        if patBoxes.size() > 5
-            patBoxes.shift().delete()
-        f_patMark(0, fd, "Cán " + str.tostring(math.abs(flagPole) / flagAtr, "0.0") + " ATR / 10 nến; thân cờ " + str.tostring((flagHi - flagLo) / math.abs(flagPole) * 100, "#") + "% cán; phá ra " + (fd == 1 ? "trên" : "dưới") + ".")
-        patLastName := "Cờ"
-        patLastDir := fd
-        patLastBar := bar_index
-string patRowText = (patLastName == "" ? "chưa thấy" : patLastName + (patLastDir == 1 ? " ↑ " : " ↓ ") + str.tostring(bar_index - patLastBar) + " nến trước") + (patLastName == "" ? "" : " · đúng " + f_patStat(patLastName == "Cờ" ? 0 : patLastName == "Bướm" ? 1 : 2))
-string patRowTip = "Tỉ lệ đúng đo trên chart này (giá sau " + str.tostring(patHold) + " nến đi đúng chiều mô hình):\nCờ: " + f_patStat(0) + "\nBướm: " + f_patStat(1) + "\nCua: " + f_patStat(2) + "\nChỉ tham khảo, không đổi BUY/SELL/SL/TP. Harmonic báo trễ " + str.tostring(patLen) + " nến (chờ xác nhận đỉnh/đáy)."
+            int hk = not f_fib(rBC, 0.382, 0.886) ? -1 : f_fib(rAB, 0.618, 0.618) and f_fib(rCD, 1.272, 1.618) and f_fib(rAD, 0.786, 0.786) ? 12 : f_fib(rAB, 0.382, 0.5) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 0.886, 0.886) ? 13 : f_fib(rAB, 0.786, 0.786) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 1.27, 1.618) ? 14 : f_fib(rAB, 0.382, 0.618) and f_fib(rCD, 2.24, 3.618) and f_fib(rAD, 1.618, 1.618) ? 15 : -1
+            if hk >= 0
+                int hd = -d0
+                if f_patShow(hk)
+                    for q = 0 to 3
+                        patLines.push(line.new(zzI.get(zn - 5 + q), zzP.get(zn - 5 + q), zzI.get(zn - 4 + q), zzP.get(zn - 4 + q), color = color.new(hd == 1 ? cBuy : cSell, 35), width = 1))
+                    while patLines.size() > 20
+                        patLines.shift().delete()
+                float adH = math.abs(pD - pA)
+                f_patFire(hk, hd, pD + hd * 0.382 * adH, pD - hd * 0.5 * atr, "X-A-B-C-D: AB/XA " + str.tostring(rAB, "0.000") + " · BC/AB " + str.tostring(rBC, "0.000") + " · CD/BC " + str.tostring(rCD, "0.00") + " · AD/XA " + str.tostring(rAD, "0.000") + "\nĐiểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
+    // ---- mô hình nến (nến đã đóng; mô hình đảo chiều cần bối cảnh: 5 nến trước giảm/tăng) ----
+    float o0 = open
+    float c0 = close
+    float bodyC = math.abs(c0 - o0)
+    float rngC = high - low
+    float body1 = math.abs(close[1] - open[1])
+    float rng1 = high[1] - low[1]
+    bool dnB = close[1] < close[6]
+    bool upB = close[1] > close[6]
+    if rngC > 0 and rng1 > 0
+        float lowW = math.min(o0, c0) - low
+        float upW = high - math.max(o0, c0)
+        float lo2 = math.min(low, low[1])
+        float hi2 = math.max(high, high[1])
+        if dnB and c0 > o0 and close[1] < open[1] and c0 >= open[1] and o0 <= close[1] and bodyC > body1
+            f_candle(16, 1, lo2)
+        else if upB and c0 < o0 and close[1] > open[1] and c0 <= open[1] and o0 >= close[1] and bodyC > body1
+            f_candle(16, -1, hi2)
+        if dnB and close[1] < open[1] and body1 >= 0.6 * rng1 and c0 > o0 and math.max(o0, c0) <= open[1] and math.min(o0, c0) >= close[1] and bodyC <= 0.5 * body1
+            f_candle(17, 1, lo2)
+        else if upB and close[1] > open[1] and body1 >= 0.6 * rng1 and c0 < o0 and math.max(o0, c0) <= close[1] and math.min(o0, c0) >= open[1] and bodyC <= 0.5 * body1
+            f_candle(17, -1, hi2)
+        if high < high[1] and low > low[1]
+            f_arm(18, high[1], low[1], rng1, low[1], high[1], 5)
+        if lowW >= 2 * bodyC and upW <= 0.3 * rngC and rngC >= 0.8 * atr
+            if dnB
+                f_candle(19, 1, low)
+            else if upB
+                f_candle(19, -1, high)
+        if upW >= 2 * bodyC and lowW <= 0.3 * rngC and rngC >= 0.8 * atr
+            if dnB
+                f_candle(20, 1, low)
+            else if upB
+                f_candle(20, -1, high)
+        if bodyC <= 0.1 * rngC and rngC >= 0.6 * atr
+            if dnB and lowW >= 0.6 * rngC
+                f_candle(21, 1, low)
+            else if upB and upW >= 0.6 * rngC
+                f_candle(21, -1, high)
+        float mid1 = (open[1] + close[1]) / 2
+        if dnB and close[1] < open[1] and body1 >= 0.6 * rng1 and c0 > o0 and o0 <= close[1] and c0 > mid1 and c0 < open[1]
+            f_candle(22, 1, lo2)
+        else if upB and close[1] > open[1] and body1 >= 0.6 * rng1 and c0 < o0 and o0 >= close[1] and c0 < mid1 and c0 > open[1]
+            f_candle(22, -1, hi2)
+        if dnB and math.abs(low - low[1]) <= 0.05 * atr and close[1] < open[1] and c0 > o0
+            f_candle(23, 1, lo2)
+        else if upB and math.abs(high - high[1]) <= 0.05 * atr and close[1] > open[1] and c0 < o0
+            f_candle(23, -1, hi2)
+        bool big2 = math.abs(close[2] - open[2]) >= 0.6 * (high[2] - low[2])
+        bool small1 = body1 <= 0.3 * rng1
+        float lo3 = math.min(low, math.min(low[1], low[2]))
+        float hi3 = math.max(high, math.max(high[1], high[2]))
+        if big2 and small1 and close[2] < open[2] and c0 > o0 and c0 > (open[2] + close[2]) / 2 and close[3] < close[8]
+            f_candle(24, 1, lo3)
+        else if big2 and small1 and close[2] > open[2] and c0 < o0 and c0 < (open[2] + close[2]) / 2 and close[3] > close[8]
+            f_candle(24, -1, hi3)
+        bool s3 = c0 > o0 and close[1] > open[1] and close[2] > open[2] and c0 > close[1] and close[1] > close[2] and bodyC >= 0.5 * rngC and body1 >= 0.5 * rng1 and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        bool k3 = c0 < o0 and close[1] < open[1] and close[2] < open[2] and c0 < close[1] and close[1] < close[2] and bodyC >= 0.5 * rngC and body1 >= 0.5 * rng1 and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        if s3 and not (close[3] > open[3]) and dnB
+            f_candle(25, 1, lo3)
+        else if k3 and not (close[3] < open[3]) and upB
+            f_candle(25, -1, hi3)
+        if bodyC >= 0.9 * rngC and rngC >= 1.2 * atr
+            int md = c0 > o0 ? 1 : -1
+            f_patFire(26, md, c0 + md * rngC, md == 1 ? low : high, "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn theo chiều thân; mục tiêu 1 biên nến.")
+f_patList() =>
+    string s = ""
+    for k = 0 to PAT_N - 1
+        if f_patShow(k)
+            s += "\n" + patNames.get(k) + (k <= 15 or k == 18 or k == 23 or k == 26 ? "" : "/" + patNamesDn.get(k)) + ": " + f_patStat(k) + " · TV nhóm: " + f_patRateText(k)
+    s
+int patLastK = patLast.get(0)
+int patLastDir = patLast.get(1)
+string patRowText = patLastK < 0 ? "chưa thấy" : (patLastDir == 1 ? patNames.get(patLastK) + " ↑ " : patNamesDn.get(patLastK) + " ↓ ") + str.tostring(bar_index - patLast.get(2)) + " nến trước · " + f_patShort(patLastK)
+string patRowTip = patOn ? "Đang hiện: " + patSel + " (nhóm " + assetName + "). Đo trên chart này: cách 1 = giá sau " + str.tostring(patHold) + " nến đi đúng chiều; cách 2 = chạm mục tiêu trước điểm sai trong " + str.tostring(3 * patHold) + " nến, kết quả TB theo R." + f_patList() + "\nĐợt 5 (52 mã×khung TV, 17/12/2026): mô hình nến ngang nền ở mọi nhóm; chỉ vài mô hình giá vượt nền theo nhóm. Chỉ tham khảo, không đổi BUY/SELL/SL/TP." : ""
 
 var table panel = table.new(posName, 6, 22, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
 if barstate.isfirst
@@ -1202,7 +1420,7 @@ f_frameCell(int col, int row, string tf, int d, int stamp, bool reference, int n
     string caption = reference ? f_tf(tf) + " " + (d == 1 ? "↑" : d == -1 ? "↓" : "—") : f_tf(tf) + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     panel.cell(col, row, caption, width = tblWidth * 0.74 / n, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / n * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "ST(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính ST trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
 if barstate.islast
-    panel.cell(0, 0, "secPhan v1.9.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+    panel.cell(0, 0, "secPhan v1.10.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(3, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Các khung đang bật (chọn ở mục 3), xếp từ nhỏ đến lớn, mỗi ô tính Supertrend riêng trên nến đã đóng. ↑ xanh tăng/↓ đỏ giảm, nền xanh dương là khung đang xem. Khung tham chiếu ở dòng Tham chiếu. Các ô chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo». Không cộng số ô cùng màu thành xác suất thắng.")
     // 1.7.0: chỉ các ô đang bật, xếp theo thời lượng nhỏ → lớn (không theo thứ tự nhập); tham chiếu ở dòng riêng.
@@ -1270,7 +1488,7 @@ f_guide(int row, string caption, string tip) =>
     guide.cell(0, row, caption, width = gWidth, height = gRowH, text_color = row == 0 and panelFade < 60 ? color.white : cText, text_size = gSz, text_halign = text.align_left, bgcolor = row == 0 ? color.new(cBuy, panelFade) : row % 2 == 0 ? color.new(cBuy, math.max(panelFade, light ? 94 : 90)) : cInfo, text_formatting = row == 0 ? text.format_bold : text.format_none, tooltip = tip)   // 1.7.1: nền trong như bảng thông tin (người dùng 17/12 06:47)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_guide(0, "secPhan 1.9.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
+        f_guide(0, "secPhan 1.10.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
         f_guide(1, "BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_guide(2, "Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_guide(3, "Nguồn tín hiệu: khung xem / 1m\nÔ tích 1m riêng: BUY · SELL · thoát", "Tích cả ba: toàn bộ BUY/SELL/thoát theo ST 1m đã đóng (ATR/TP/EMA/động lượng cùng nguồn 1m). Tích riêng BUY/SELL: vào khi ST 1m đảo cùng chiều ST khung xem. Không tích: khung đang xem; có lựa chọn thoát theo khung nhỏ và «Khung nhỏ cùng đảo» riêng.")
@@ -1329,6 +1547,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "secPhan ver 1.9.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.7.0 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "secPhan ver 1.10.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 1.10.0 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)
