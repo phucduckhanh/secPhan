@@ -10,7 +10,7 @@ secPhan giúp theo dõi hướng giá, tín hiệu BUY/SELL/THOÁT, ngưỡng Su
 
 1. Dùng biểu đồ nến chuẩn **Candles**, kiểm đúng sản phẩm và nhà cung cấp ở dòng **Nguồn**. Ví dụ OANDA:XAUUSD khác hợp đồng vàng futures; BINANCE:ETHUSDT khác ETHUSD hoặc perpetual.
 2. Giữ **Nhóm mã = Tự động**, **Chiều tín hiệu = Theo sản phẩm**, **Khung tham chiếu = Theo mã**. Chỉ sửa tay khi nhận diện hoặc mục đích phân tích thực sự khác.
-3. Giữ **Cá nhân hoá (khảo sát TV) bật**. Giữ **nguồn1m tắt**, **Lọc vào theo khung tham chiếu tắt**, **Thoát theo khung nhỏ = Tắt — theo khung xem** để bắt đầu với cấu hình đang được đối chiếu.
+3. Giữ **Cá nhân hoá (khảo sát TV) bật**. Giữ **nguồn1m tắt**, **Lọc vào theo khung tham chiếu tắt**, **Thoát theo khung nhỏ = Theo nhóm (khuyến nghị, mặc định 1.8.0)** để bắt đầu với cấu hình đang được đối chiếu.
 4. Đọc lần lượt: **Nguồn → Nhóm/tham số → Tín hiệu → ST nguồn → Lệnh/SL/TP → Trạng thái**. Rê chuột cột trái để xem ý nghĩa/công thức, cột phải để xem giá trị và tiêu chí.
 5. Xem hàng **Xu hướng** (mặc định 1m/5m/15m/45m; mục cài đặt «3. Hàng Xu hướng» cho tích bật/tắt và chọn từng khung, tự xếp nhỏ→lớn) và dòng **Tham chiếu** riêng bên dưới. BUY/SELL chính do khung nguồn tín hiệu quyết định; các ô khác mặc định là bối cảnh.
 6. Bật **Đầy đủ tiêu chí** khi muốn xem EMA, động lượng, biên còn và kịch bản. Bật **Bảng hướng dẫn** khi cần tra cứu, có thể tắt sau khi đọc.

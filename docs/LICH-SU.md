@@ -1,5 +1,13 @@
 # Lịch sử phiên bản secPhan
 
+## 1.8.0 — 17/12/2026
+
+- Người dùng 17/12 07:28 «Hoàn thiện và làm đi» (theo khuyến nghị đợt 4 và mục 9.6):
+  - «Thoát theo khung nhỏ» thêm lựa chọn **Theo nhóm (khuyến nghị)**, là mặc định: Ngoại tệ/CFD/khác và Crypto thoát theo khung nhỏ hơn 1 bậc (vd 45m → 15m); Vàng/bạc, Mỹ + Chỉ số, Cổ phiếu VN và mã có hồ sơ riêng TV theo khung xem. Căn cứ: [KET-QUA-TV-DOT4.md](KET-QUA-TV-DOT4.md).
+  - Dòng Tín hiệu ghi rõ «45m · thoát 15m · theo nhóm» hoặc «… · theo khung xem (nhóm)».
+  - Dòng Trạng thái thêm «· đang âm x%» khi giá hiện tại ngược điểm vào, và «· khung nhỏ ngược (1m/5m…)» khi ≥2 khung nhỏ đang bật cùng ngược lệnh mà «Khung nhỏ cùng đảo» đang Tắt (mục 9.6).
+  - Điều kiện BUY/SELL không đổi; thoát ở Ngoại tệ/Crypto đổi do mặc định mới.
+
 ## 1.7.1 — 17/12/2026
 
 - [hiển thị] Bảng hướng dẫn: sửa dòng nguồn 1m (ô tích riêng) và dòng Xu hướng (chọn/bật khung, Tham chiếu dòng riêng) cho đúng 1.5.0–1.7.0. Bảng hướng dẫn dùng nền trong theo «Độ trong nền bảng thông tin» (mặc định 90%) như bảng thông tin, không che nến và chỉ báo (người dùng 17/12 06:47). Không đổi tín hiệu.
