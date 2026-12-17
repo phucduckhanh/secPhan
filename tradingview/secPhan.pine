@@ -475,13 +475,14 @@ f_rec(string rules, string key) =>
     string r = na(p) ? "" : str.substring(rules, p + str.length(key))
     r == "" ? "" : str.substring(r, 0, str.pos(r, "|"))
 f_why(string r) => str.length(r) > 2 ? str.substring(r, 2) : ""
-string symRec = f_rec(symRules, "|" + syminfo.prefix + ":" + syminfo.ticker + "@" + tfBucket + "=")
-string typeRec = f_rec(typeRules, "|" + str.tostring(cls) + "@" + tfBucket + "=")
-int symRule = symRec == "" ? -1 : str.startswith(symRec, "1") ? 1 : 0
-bool typeLtf = str.startswith(typeRec, "1")
+string symKey = "|" + syminfo.prefix + ":" + syminfo.ticker + "@" + tfBucket + "="
+string typeKey = "|" + str.tostring(cls) + "@" + tfBucket + "="
+// Quy tắc dùng str.contains (giữ kiểu simple cho request.security_lower_tf); f_rec chỉ để ghi số đo lên bảng.
+int symRule = str.contains(symRules, symKey + "1") ? 1 : str.contains(symRules, symKey + "0") ? 0 : -1
+bool typeLtf = str.contains(typeRules, typeKey + "1")
 ltfByGroup = ltfIn == "Theo mã → loại (khuyến nghị)"
 ltfGroupOn = ltfByGroup and activeProfile == 0 and (symRule == 1 or (symRule == -1 and typeLtf))
-string ruleBy = activeProfile != 0 ? "hồ sơ riêng" : symRule != -1 ? "theo mã: " + f_why(symRec) : "theo loại " + assetName + ": " + f_why(typeRec)
+string ruleBy = not barstate.islast ? "" : activeProfile != 0 ? "hồ sơ riêng" : symRule != -1 ? "theo mã: " + f_why(f_rec(symRules, symKey)) : "theo loại " + assetName + ": " + f_why(f_rec(typeRules, typeKey))
 ltfOff = ltfIn == "Tắt — theo khung xem" or (ltfByGroup and not ltfGroupOn)
 ltfSel = ltfOff ? "1" : ltfIn == "Tự động: nhỏ hơn 1 bậc" or ltfGroupOn ? ltfAuto : ltfIn
 minuteMode = useMinute and chartSec > 60
