@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:05–13:06 — đánh số theo chuẩn GitHub; «kiểm tra lại kỹ, làm đâu ghi chú đó»
+
+- 12:55 «Nguyên tắc đánh ver theo đúng github quy định» → thẻ chọn; 13:05 người dùng chọn **«2.0.0, tag v2.0.0»**: từ 2.0.0 đánh số SemVer MAJOR.MINOR.PATCH, Release/tag dạng `vX.Y.Z` (chuẩn GitHub). Tag cũ `secPhan-1.x` và `v1.0.0`–`v3.5.0` giữ nguyên. Đã sửa dòng quy tắc trong CLAUDE.md; đổi `TAG` trong .github/workflows/phat-hanh.yml làm cùng lượt 2.0.0 (chờ «làm»).
+- Lưu ý trùng tag cũ: kho đã có tag `v2.4.0`, `v3.2.0`, `v3.2.1`, `v3.3.0`, `v3.4.0`, `v3.4.1`, `v3.5.0` (dự án cũ). Workflow dừng nếu tag đã có → khi tới số trùng (vd 2.4.0) phải hỏi người dùng (bỏ qua số đó, vd 2.3.x → 2.5.0), không xoá tag cũ.
+- 13:06 người dùng (trả lời về ô Tham chiếu trống): «Vậy phải kiểm tra lại kỹ, làm đâu ghi chú đó để còn nhớ những gì đã ưng và thống nhất».
+  - Đã so toàn bộ mã 1.10.0 với 1.9.0 (tag secPhan-1.9.0): ngoài phần mô hình, chỉ đổi 2 chỗ gom mã: (1) dòng bảng thông tin vào hàng đợi vẽ cuối → **lỗi duy nhất tìm thấy: ô khung Tham chiếu bị ghi đè** (ô «Chỉ xem/Lọc» vẫn đúng); (2) bảng hướng dẫn gom vào mảng: chữ và thứ tự 4 trang y hệt 1.9.0, không lỗi. Các dòng bảng khác, tooltip, mặc định giữ nguyên.
+  - Từ nay: mỗi bản (a) so mã với bản trước, (b) đi hết **danh sách «Đã ưng — kiểm trước mỗi bản»** ở đầu Phần A trên chart TV, (c) ghi kết quả kiểm vào Phần 0 cùng mục phát hành. Điều mới được người dùng ưng thì thêm vào danh sách đó ngay trong lượt.
+
 ### 17/12/2026 12:55 — yêu cầu cho 2.0.0: bản hướng dẫn đầy đủ (CHƯA LÀM, chờ «làm»)
 
 - Nguyên văn: «Bắt đầu từ 2.0.0, cần: Lập một bản hướng dẫn đầy đủ về secPhan, ghi rõ hết các bản chất ta đã làm như công cụ nào, như thế nào thì quyết, kết hợp những gì, ra chỉ số ra sao, đã thử nghiệm và kết quả sao, mặc định là tốt nhất chưa, đối với từng chỗ lựa chọn trong menu cũng nên phân tích và có khuyến cáo (nếu tích vào hay thay đổi sẽ ra sao, điểm lợi, điểm chưa được là sao).. Lưu ý các thông tin trên bảng hướng dẫn, giải thích cách đọc và sử dụng để giao dịch lợi nhuận tối đa nhất. Sau đó, các bản tiếp theo hoàn thiện cùng nội dung chỉnh sửa.»
@@ -229,7 +237,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 
 ### ĐỌC TRƯỚC — trạng thái 17/12/2026 13:00 (thay các dòng trạng thái cũ bên dưới)
 
-- **Kho đã dọn cho 2.0.0 (17/12 12:52)**: bản cũ ở nhánh `luu-tru-v1`, tài liệu 1.x ở docs/luu-tru/1.x/. Bản tới đánh số **2.0.0** (tag `secPhan-2.0.0`).
+- **Kho đã dọn cho 2.0.0 (17/12 12:52)**: bản cũ ở nhánh `luu-tru-v1`, tài liệu 1.x ở docs/luu-tru/1.x/. Bản tới đánh số **2.0.0** (tag `v2.0.0`, chuẩn GitHub, người dùng chọn 13:05).
 - **Bản hiện hành: secPhan 1.10.0** (main, Release `secPhan-1.10.0`, PR19). Mã: `tradingview/secPhan.pine`. Lịch sử: docs/LICH-SU.md; logic: docs/LOGIC.md; hướng dẫn: docs/HUONG-DAN.md.
 - **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
 - **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
@@ -237,7 +245,36 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–12:55): Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
 - **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
-- Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; tag `secPhan-X.Y.Z`.
+- Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
+
+### Đã ưng — kiểm trước mỗi bản (người dùng 13:06: «làm đâu ghi chú đó để còn nhớ những gì đã ưng và thống nhất»)
+
+So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pine`), rồi kiểm từng dòng dưới đây trên chart TV. Lỗi nào thấy: ghi Phần 0, sửa trước khi phát hành. Điều mới được ưng: thêm vào đây.
+
+*Bảng thông tin*
+1. Tiêu đề «secPhan vX.Y.Z» trái; «MÃ · khung» sát mép phải, khung viết kiểu TV (1m, 5m, 15m, 1h, 4h, 1D).
+2. Hàng Xu hướng: 5 ô chọn/bật, mặc định 1m/5m/15m/45m, xếp nhỏ→lớn, nền khác ở khung đang xem, ↑ xanh tăng / ↓ đỏ giảm.
+3. Dòng Tham chiếu riêng: **ô khung tham chiếu chuẩn theo nhóm có mũi tên** (vd «4h ↑») + ô «Chỉ xem/Lọc» (lỗi 1.10.0: ô khung trống).
+4. Viết đủ tên, không viết tắt: «Supertrend» (không «ST», chờ 2.0.0), «quy chiếu/tham chiếu» (không QC); không chữ «gợi ý».
+5. Dòng Tín hiệu ghi khung thực tế (vd «45m · thoát 15m · theo nhóm»); Trạng thái có «đang âm x%», «khung nhỏ ngược»; dòng Giờ biến động; Mô hình (khi bật).
+6. Nền bảng trong (90%), không che nến/chỉ báo; bảng hướng dẫn cũng nền trong; bản quyền tím trên phải, tooltip email/telegram.
+7. Rê nhãn trái: ý nghĩa; rê kết quả phải: số liệu. Chữ trên chart ngắn 1–2 dòng, chi tiết trong tooltip.
+
+*Vẽ trên chart*
+8. Cột khuyến nghị bên phải như 3.5.0: mũi tên ngang thẳng đúng giá, chỉ trùng/quá gần mới góc vuông, không chéo; mũi tên cách nến cuối 1 nến.
+9. Nhãn SL cam «SL giá (%)», TP có %; vùng SL cam; vùng mục tiêu 5 phần đậm→nhạt, không chữ 1/5; vạch chấm mảnh ở mỗi mức.
+10. Vùng SL/TP bắt đầu đúng nến tín hiệu, **dừng ở nến cuối** (không vẽ quá nến hiện tại); đường TP/SL bậc thang, cập nhật từng nến.
+11. Nhãn vào/đóng sát nến, không chèn nhau, không chèn nến; MUA dưới, BÁN trên; SL/TP tạm trong nến nét đứt màu khác.
+12. Lịch sử mặc định ẩn; giá trục phải tắt mặc định; Supertrend/EMA50/200 bật.
+
+*Lựa chọn và mặc định*
+13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
+14. Thoát khung nhỏ mặc định «Theo nhóm» (Ngoại tệ/CFD + Crypto nhỏ hơn 1 bậc, nhóm khác theo khung xem); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
+15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 nhóm mã như 3.5.0; calc_bars_count 2500.
+
+*Sau khi phát hành*
+16. Dán đè script đã lưu trên TV, Save, đổi tên «secPhan X.Y.Z», chart chạy bản mới, giữ «Hiện lịch sử» BẬT, lưu bố cục. Không Publish.
+
 
 **Chỉ dẫn mới nhất sau phát hành: kế hoạch nghiên cứu tiếp theo CHƯA BẮT ĐẦU.** Người dùng yêu cầu ghi vào GitHub để làm lần sau, “hiện chưa làm”. Lần cập nhật tài liệu này không chạy nghiên cứu TV, không thu/đo dữ liệu mới, không đổi tham số hoặc phát hành. Khi người dùng yêu cầu tiếp tục nghiên cứu, triển khai [kế hoạch đã ghi](#phan-b-ke-hoach). Chỉ dẫn này ưu tiên hơn các đoạn cho phép chủ động nghiên cứu/build trước đây.
 
