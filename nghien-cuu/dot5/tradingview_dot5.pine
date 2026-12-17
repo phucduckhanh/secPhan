@@ -1,0 +1,317 @@
+//@version=6
+// ĐỢT 5 (nghiên cứu, 17/12/2026): đo các mô hình giá phổ biến trên TradingView (khung đang xem).
+// Người dùng 09:26 «phải nghiên cứu các mô hình phổ biến», 09:42 «mô hình nến quan trọng, giữ cả», 09:45 «Triển khai luôn»,
+// 09:46 «kiểm tra và so sánh để lựa chọn phương án tối ưu».
+// Chấm 2 cách: (1) sau H nến giá đi đúng chiều; (2) chạm mục tiêu trước mức sai (tối đa 3H nến).
+indicator("dot5 mô hình phổ biến", shorttitle = "dot5", overlay = true, calc_bars_count = 20000)
+L = input.int(5, "Số nến mỗi bên đỉnh/đáy", minval = 2)
+TOL = input.float(8, "Sai số Fibonacci (%)")
+H = input.int(10, "Số nến đo kết quả")
+atr = ta.atr(14)
+NK = 27
+// 0 Cờ, 1 Đỉnh đôi, 2 Đáy đôi, 3 VĐV, 4 VĐV ngược, 5 Tam giác tăng, 6 Tam giác giảm, 7 Tam giác cân, 8 Nêm tăng, 9 Nêm giảm, 10 Chữ nhật,
+// 11 AB=CD, 12 Gartley, 13 Dơi, 14 Bướm, 15 Cua,
+// 16 Nhấn chìm, 17 Harami, 18 Nến trong (phá mẹ), 19 Búa/Người treo cổ, 20 Búa ngược/Sao băng, 21 Doji chuồn chuồn/bia mộ,
+// 22 Đường xuyên/Mây đen, 23 Nhíp đáy/đỉnh, 24 Sao mai/hôm, 25 Ba lính/Ba quạ, 26 Marubozu (tiếp diễn)
+// Thống kê theo (mô hình, chiều): chỉ số k*2 + (d == 1 ? 0 : 1)
+var array<int> c1 = array.new<int>(NK * 2, 0)
+var array<int> w1 = array.new<int>(NK * 2, 0)
+var array<float> m1 = array.new<float>(NK * 2, 0.0)
+var array<int> n2 = array.new<int>(NK * 2, 0)
+var array<int> w2 = array.new<int>(NK * 2, 0)
+var array<int> t2 = array.new<int>(NK * 2, 0)
+var array<float> rr = array.new<float>(NK * 2, 0.0)
+var array<float> eR = array.new<float>(NK * 2, 0.0)   // tổng kết quả theo R: thắng +R mục tiêu, thua −1, hết giờ theo giá đóng
+// hàng đợi chấm
+var array<int> qI = array.new<int>()
+var array<int> qS = array.new<int>()
+var array<int> qD = array.new<int>()
+var array<float> qP = array.new<float>()
+var array<float> qA = array.new<float>()
+var array<float> qT = array.new<float>()
+var array<float> qX = array.new<float>()
+var array<int> qDone = array.new<int>()   // 0 chưa xong cách 2, 1 xong
+f_fire(int k, int d, float tgt, float stp) =>
+    int s = k * 2 + (d == 1 ? 0 : 1)
+    bool ok2 = not na(tgt) and not na(stp) and (tgt - close) * d > 0 and (close - stp) * d > 0
+    qI.push(bar_index)
+    qS.push(s)
+    qD.push(d)
+    qP.push(close)
+    qA.push(atr)
+    qT.push(ok2 ? tgt : na)
+    qX.push(ok2 ? stp : na)
+    qDone.push(ok2 ? 0 : 1)
+    if ok2
+        n2.set(s, n2.get(s) + 1)
+        rr.set(s, rr.get(s) + math.abs(tgt - close) / math.abs(close - stp))
+// mô hình chờ phá vỡ: mức phá lên/xuống, mục tiêu theo chiều cao, mức sai
+var array<float> aUp = array.new<float>(NK, na)
+var array<float> aDn = array.new<float>(NK, na)
+var array<float> aHt = array.new<float>(NK, na)
+var array<float> aSU = array.new<float>(NK, na)   // mức sai khi phá lên
+var array<float> aSD = array.new<float>(NK, na)   // mức sai khi phá xuống
+var array<int> aEx = array.new<int>(NK, 0)
+// Nến: điểm sai ở đáy/đỉnh mô hình, rủi ro tối thiểu 0.3 ATR, mục tiêu 1R (đối xứng, sửa 17/12 10:20)
+f_c(int k, int d, float ext, float c0, float minR) =>
+    float rk = math.max(math.abs(c0 - ext), minR)
+    f_fire(k, d, c0 + d * rk, c0 - d * rk)
+
+f_arm(int k, float up, float dn, float ht, float stU, float stD, int life) =>
+    aUp.set(k, up)
+    aDn.set(k, dn)
+    aHt.set(k, ht)
+    aSU.set(k, stU)
+    aSD.set(k, stD)
+    aEx.set(k, bar_index + life)
+// ZigZag
+float ph = ta.pivothigh(high, L, L)
+float pl = ta.pivotlow(low, L, L)
+var array<float> zP = array.new<float>()
+var array<int> zD = array.new<int>()
+f_add(float p, int d) =>
+    bool ch = false
+    if zD.size() > 0 and zD.last() == d
+        if (d == 1 and p > zP.last()) or (d == -1 and p < zP.last())
+            zP.set(zP.size() - 1, p)
+            ch := true
+    else
+        zP.push(p)
+        zD.push(d)
+        ch := true
+        if zP.size() > 8
+            zP.shift()
+            zD.shift()
+    ch
+f_p(int k) => zP.get(zP.size() - 1 - k)
+f_fib(float r, float lo, float hi) => r >= lo * (1 - TOL / 100) and r <= hi * (1 + TOL / 100)
+var int t0 = time
+var int baseN = 0
+var int baseUp = 0
+var float baseM = 0.0
+var int flagLast = -100
+float fHi = ta.highest(high, 8)[1]
+float fLo = ta.lowest(low, 8)[1]
+float pole = close[8] - close[18]
+float poleAtr = atr[8]
+if barstate.isconfirmed and atr > 0
+    // ---- chấm ----
+    int qi = 0
+    while qi < qI.size()
+        int age = bar_index - qI.get(qi)
+        int s = qS.get(qi)
+        int d = qD.get(qi)
+        if qDone.get(qi) == 0
+            float tg = qT.get(qi)
+            float sp = qX.get(qi)
+            bool hitS = d == 1 ? low <= sp : high >= sp
+            bool hitT = d == 1 ? high >= tg : low <= tg
+            float rk = math.abs(qP.get(qi) - sp)
+            if hitS
+                eR.set(s, eR.get(s) - 1)
+                qDone.set(qi, 1)
+            else if hitT
+                w2.set(s, w2.get(s) + 1)
+                eR.set(s, eR.get(s) + math.abs(tg - qP.get(qi)) / rk)
+                qDone.set(qi, 1)
+            else if age >= 3 * H
+                t2.set(s, t2.get(s) + 1)
+                eR.set(s, eR.get(s) + (close - qP.get(qi)) * d / rk)
+                qDone.set(qi, 1)
+        if age == H
+            c1.set(s, c1.get(s) + 1)
+            w1.set(s, w1.get(s) + ((close - qP.get(qi)) * d > 0 ? 1 : 0))
+            m1.set(s, m1.get(s) + (close - qP.get(qi)) * d / qA.get(qi))
+        if age >= H and qDone.get(qi) == 1
+            qI.remove(qi)
+            qS.remove(qi)
+            qD.remove(qi)
+            qP.remove(qi)
+            qA.remove(qi)
+            qT.remove(qi)
+            qX.remove(qi)
+            qDone.remove(qi)
+        else
+            qi += 1
+    if bar_index >= H
+        baseN += 1
+        baseUp += close > close[H] ? 1 : 0
+        baseM += na(atr[H]) ? 0.0 : (close - close[H]) / atr[H]
+    // ---- phá vỡ ----
+    for k = 1 to 18
+        if not na(aUp.get(k)) or not na(aDn.get(k))
+            if bar_index > aEx.get(k)
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aUp.get(k)) and close > aUp.get(k)
+                f_fire(k, 1, aUp.get(k) + aHt.get(k), aSU.get(k))
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aDn.get(k)) and close < aDn.get(k)
+                f_fire(k, -1, aDn.get(k) - aHt.get(k), aSD.get(k))
+                aUp.set(k, na)
+                aDn.set(k, na)
+    // ---- 0 Cờ ----
+    if bar_index - flagLast > 18 and fHi - fLo <= 0.5 * math.abs(pole)
+        if pole >= 3 * poleAtr and close > fHi and fLo > close[8] - 0.5 * pole
+            f_fire(0, 1, close + pole, fLo)
+            flagLast := bar_index
+        else if pole <= -3 * poleAtr and close < fLo and fHi < close[8] - 0.5 * pole
+            f_fire(0, -1, close + pole, fHi)
+            flagLast := bar_index
+    // ---- ZigZag: mô hình biểu đồ + harmonic ----
+    bool zNew = false
+    if not na(ph)
+        zNew := f_add(ph, 1) or zNew
+    if not na(pl)
+        zNew := f_add(pl, -1) or zNew
+    int n = zP.size()
+    float tol = 0.3 * atr
+    int life = 3 * L + 10
+    if zNew and n >= 4
+        int d0 = zD.last()
+        float p0 = f_p(0)
+        float p1 = f_p(1)
+        float p2 = f_p(2)
+        float p3 = f_p(3)
+        if d0 == 1 and math.abs(p0 - p2) <= 0.5 * atr and math.min(p0, p2) - p1 >= 2 * atr and p2 > p3
+            f_arm(1, na, p1, math.max(p0, p2) - p1, na, math.max(p0, p2), life)
+        if d0 == -1 and math.abs(p0 - p2) <= 0.5 * atr and p1 - math.max(p0, p2) >= 2 * atr and p2 < p3
+            f_arm(2, p1, na, p1 - math.min(p0, p2), math.min(p0, p2), na, life)
+        float h2 = d0 == 1 ? p0 : p1
+        float l2 = d0 == 1 ? p1 : p0
+        float h1 = d0 == 1 ? p2 : p3
+        float l1 = d0 == 1 ? p3 : p2
+        bool hiFlat = math.abs(h2 - h1) <= tol
+        bool loFlat = math.abs(l2 - l1) <= tol
+        bool hiUp = h2 > h1 + tol
+        bool hiDn = h2 < h1 - tol
+        bool loUp = l2 > l1 + tol
+        bool loDn = l2 < l1 - tol
+        float ht = math.max(h1, h2) - math.min(l1, l2)
+        if math.min(h1, h2) - math.max(l1, l2) >= 1.5 * atr
+            if hiFlat and loFlat
+                f_arm(10, math.max(h1, h2), math.min(l1, l2), ht, math.min(l1, l2), math.max(h1, h2), life)
+            else if hiFlat and loUp
+                f_arm(5, math.max(h1, h2), l2, ht, l2, math.max(h1, h2), life)
+            else if loFlat and hiDn
+                f_arm(6, h2, math.min(l1, l2), ht, math.min(l1, l2), h2, life)
+            else if hiDn and loUp
+                f_arm(7, h2, l2, ht, l2, h2, life)
+            else if hiUp and loUp and l2 - l1 > h2 - h1
+                f_arm(8, na, l2, ht, na, h2, life)
+            else if hiDn and loDn and h1 - h2 > l1 - l2
+                f_arm(9, h2, na, ht, l2, na, life)
+        float ab = math.abs(p2 - p3)
+        float bc = math.abs(p1 - p2)
+        if ab > 0 and bc > 0 and f_fib(bc / ab, 0.618, 0.786) and f_fib(math.abs(p0 - p1) / bc, 1.272, 1.618)
+            float ad = math.abs(p0 - p3)
+            f_fire(11, -d0, p0 - d0 * 0.382 * ad, p0 + d0 * 0.5 * atr)
+    if zNew and n >= 5
+        int d0 = zD.last()
+        float pD = f_p(0)
+        float pC = f_p(1)
+        float pB = f_p(2)
+        float pA = f_p(3)
+        float pX = f_p(4)
+        if d0 == 1 and pB > pD + 0.5 * atr and pB > pX + 0.5 * atr and math.abs(pD - pX) <= atr
+            float neck = (pC + pA) / 2
+            f_arm(3, na, neck, pB - neck, na, pD, life)
+        if d0 == -1 and pB < pD - 0.5 * atr and pB < pX - 0.5 * atr and math.abs(pD - pX) <= atr
+            float neck = (pC + pA) / 2
+            f_arm(4, neck, na, neck - pB, pD, na, life)
+        float xa = math.abs(pA - pX)
+        float ab = math.abs(pB - pA)
+        float bc = math.abs(pC - pB)
+        if xa > 0 and ab > 0 and bc > 0
+            float rAB = ab / xa
+            float rBC = bc / ab
+            float rCD = math.abs(pD - pC) / bc
+            float rAD = math.abs(pD - pA) / xa
+            int hk = not f_fib(rBC, 0.382, 0.886) ? -1 : f_fib(rAB, 0.618, 0.618) and f_fib(rCD, 1.272, 1.618) and f_fib(rAD, 0.786, 0.786) ? 12 : f_fib(rAB, 0.382, 0.5) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 0.886, 0.886) ? 13 : f_fib(rAB, 0.786, 0.786) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 1.27, 1.618) ? 14 : f_fib(rAB, 0.382, 0.618) and f_fib(rCD, 2.24, 3.618) and f_fib(rAD, 1.618, 1.618) ? 15 : -1
+            if hk >= 0
+                float ad = math.abs(pD - pA)
+                f_fire(hk, -d0, pD - d0 * 0.382 * ad, pD + d0 * 0.5 * atr)
+    // ---- Mô hình nến (bối cảnh: đảo chiều tăng cần giảm trước, giảm cần tăng trước) ----
+    float o0 = open
+    float c0 = close
+    float body = math.abs(c0 - o0)
+    float rng = high - low
+    float body1 = math.abs(close[1] - open[1])
+    float rng1 = high[1] - low[1]
+    bool dnB = close[1] < close[6]
+    bool upB = close[1] > close[6]
+    float minR = 0.3 * atr
+    if rng > 0 and rng1 > 0
+        float lowW = math.min(o0, c0) - low
+        float upW = high - math.max(o0, c0)
+        float lo2 = math.min(low, low[1])
+        float hi2 = math.max(high, high[1])
+        // 16 Nhấn chìm
+        if dnB and c0 > o0 and close[1] < open[1] and c0 >= open[1] and o0 <= close[1] and body > body1
+            f_c(16, 1, lo2, c0, minR)
+        else if upB and c0 < o0 and close[1] > open[1] and c0 <= open[1] and o0 >= close[1] and body > body1
+            f_c(16, -1, hi2, c0, minR)
+        // 17 Harami: thân nhỏ nằm trong thân lớn trước đó, ngược màu
+        if dnB and close[1] < open[1] and body1 >= 0.6 * rng1 and c0 > o0 and math.max(o0, c0) <= open[1] and math.min(o0, c0) >= close[1] and body <= 0.5 * body1
+            f_c(17, 1, lo2, c0, minR)
+        else if upB and close[1] > open[1] and body1 >= 0.6 * rng1 and c0 < o0 and math.max(o0, c0) <= close[1] and math.min(o0, c0) >= open[1] and body <= 0.5 * body1
+            f_c(17, -1, hi2, c0, minR)
+        // 18 Nến trong: chờ phá nến mẹ trong 5 nến
+        if high < high[1] and low > low[1]
+            f_arm(18, high[1], low[1], rng1, low[1], high[1], 5)
+        // 19 Búa / người treo cổ (cùng dáng, khác bối cảnh)
+        if lowW >= 2 * body and upW <= 0.3 * rng and rng >= 0.8 * atr
+            if dnB
+                f_c(19, 1, low, c0, minR)
+            else if upB
+                f_c(19, -1, high, c0, minR)
+        // 20 Búa ngược / sao băng
+        if upW >= 2 * body and lowW <= 0.3 * rng and rng >= 0.8 * atr
+            if dnB
+                f_c(20, 1, low, c0, minR)
+            else if upB
+                f_c(20, -1, high, c0, minR)
+        // 21 Doji chuồn chuồn / bia mộ
+        if body <= 0.1 * rng and rng >= 0.6 * atr
+            if dnB and lowW >= 0.6 * rng
+                f_c(21, 1, low, c0, minR)
+            else if upB and upW >= 0.6 * rng
+                f_c(21, -1, high, c0, minR)
+        // 22 Đường xuyên / mây đen
+        float mid1 = (open[1] + close[1]) / 2
+        if dnB and close[1] < open[1] and body1 >= 0.6 * rng1 and c0 > o0 and o0 <= close[1] and c0 > mid1 and c0 < open[1]
+            f_c(22, 1, lo2, c0, minR)
+        else if upB and close[1] > open[1] and body1 >= 0.6 * rng1 and c0 < o0 and o0 >= close[1] and c0 < mid1 and c0 > open[1]
+            f_c(22, -1, hi2, c0, minR)
+        // 23 Nhíp đáy / đỉnh
+        if dnB and math.abs(low - low[1]) <= 0.05 * atr and close[1] < open[1] and c0 > o0
+            f_c(23, 1, lo2, c0, minR)
+        else if upB and math.abs(high - high[1]) <= 0.05 * atr and close[1] > open[1] and c0 < o0
+            f_c(23, -1, hi2, c0, minR)
+        // 24 Sao mai / sao hôm
+        bool big2 = math.abs(close[2] - open[2]) >= 0.6 * (high[2] - low[2])
+        bool small1 = body1 <= 0.3 * rng1
+        float lo3 = math.min(low, math.min(low[1], low[2]))
+        float hi3 = math.max(high, math.max(high[1], high[2]))
+        if big2 and small1 and close[2] < open[2] and c0 > o0 and c0 > (open[2] + close[2]) / 2 and close[3] < close[8]
+            f_c(24, 1, lo3, c0, minR)
+        else if big2 and small1 and close[2] > open[2] and c0 < o0 and c0 < (open[2] + close[2]) / 2 and close[3] > close[8]
+            f_c(24, -1, hi3, c0, minR)
+        // 25 Ba chàng lính / ba con quạ (lần đầu)
+        bool s3 = c0 > o0 and close[1] > open[1] and close[2] > open[2] and c0 > close[1] and close[1] > close[2] and body >= 0.5 * rng and body1 >= 0.5 * rng1 and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        bool k3 = c0 < o0 and close[1] < open[1] and close[2] < open[2] and c0 < close[1] and close[1] < close[2] and body >= 0.5 * rng and body1 >= 0.5 * rng1 and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        if s3 and not (close[3] > open[3]) and dnB
+            f_c(25, 1, lo3, c0, minR)
+        else if k3 and not (close[3] < open[3]) and upB
+            f_c(25, -1, hi3, c0, minR)
+        // 26 Marubozu: thân ≥ 90% biên, biên ≥ 1.2 ATR, theo chiều thân
+        if body >= 0.9 * rng and rng >= 1.2 * atr
+            int md = c0 > o0 ? 1 : -1
+            f_fire(26, md, c0 + md * rng, md == 1 ? low : high)
+if barstate.islast
+    string s = "DOT5|" + syminfo.prefix + ":" + syminfo.ticker + "|" + timeframe.period + "|bars=" + str.tostring(bar_index + 1) + "|from=" + str.format_time(t0, "yyyy-MM-dd", "Asia/Ho_Chi_Minh") + "|base=" + str.tostring(baseUp) + "/" + str.tostring(baseN) + "|bm=" + str.tostring(baseM, "#.#")
+    for i = 0 to NK * 2 - 1
+        if c1.get(i) > 0 or n2.get(i) > 0
+            s += "|" + str.tostring(i) + ":" + str.tostring(w1.get(i)) + "," + str.tostring(c1.get(i)) + "," + str.tostring(m1.get(i), "#.#") + "," + str.tostring(w2.get(i)) + "," + str.tostring(n2.get(i)) + "," + str.tostring(t2.get(i)) + "," + str.tostring(rr.get(i), "#.#") + "," + str.tostring(eR.get(i), "#.#")
+    log.info(s)

@@ -203,7 +203,7 @@ class Contract(unittest.TestCase):
         self.assertEqual(len(arrs),4)
         for a in arrs:
             self.assertEqual(len(a.split(',')),24)
-        self.assertIn('f_row(15, "Giờ biến động"',PINE)
+        self.assertIn('f_rq(15, "Giờ biến động"',PINE)
         self.assertIn('table.new(posName, 6, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
         self.assertIn('patOn = input.bool(false',PINE)
         # (b) ★ ghi rõ là số xác nhận

@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 09:42–11:45 — «Triển khai luôn» → đợt 5 (27 mô hình) và secPhan 1.10.0
+
+- 09:42 «đo kết quả 10 nến là sao?»: cách 1 = sau 10 nến giá đi đúng chiều mô hình không (so nền cùng mã×khung). Thêm cách 2 cho công bằng: tới mục tiêu sách giáo khoa trước điểm huỷ trong 30 nến, tính R. 09:45 «Triển khai luôn»; 09:46 «phải kiểm tra và so sánh để lựa chọn phương án tối ưu»; 09:57 «đúng».
+- Đợt 5 đo trên TV 52 mã×khung (12 mã × 15m/45m/4h/1D + HOSE FPT/VCB/HPG/VNM 1D), 27 mô hình, 2 cách chấm. Lần 1 lỗi điểm huỷ búa/người treo cổ quá sát → sửa 1R đối xứng, đo lại. Kết quả: docs/KET-QUA-TV-DOT5.md.
+- Kết luận: mô hình nến ngang nền ở mọi nhóm/khung (mẫu lớn), vẫn giữ cả (người dùng); mô hình giá có lợi thế nhỏ theo nhóm, 1D tốt hơn khung nhỏ. Bộ «Theo nhóm»: Ngoại tệ/CFD Bướm; Vàng/bạc Tam giác tăng, Ba lính/Ba quạ; Crypto Đỉnh đôi, Tam giác cân, Nêm tăng, Gartley; Mỹ Cờ, Đáy đôi, VĐV ngược, Tam giác cân, Nêm giảm, Chữ nhật, Marubozu; VN Cờ, Tam giác giảm, Tam giác cân, Harami, Marubozu.
+- **secPhan 1.10.0**: 27 mô hình, mặc định tắt; «Mô hình hiện» Theo nhóm (khuyến nghị) / Tất cả / Chỉ mô hình giá / Chỉ mô hình nến; dòng «Mô hình» ghi % đúng và TB R đo trên chart đang xem. Pine vượt giới hạn 100.256 token và thời gian Basic → gom thành hàm, hàng đợi mảng, nhãn chỉ 300 nến cuối. Kiểm TV EURUSD 45m, SPY 1D. Script đã lưu nay «secPhan 1.10.0» (bản 224, so khớp nguồn); chart EURUSD 45m giữ cài đặt, bố cục đã lưu.
+
 ### 17/12/2026 09:22–09:27 — «Đã so sánh hiệu quả chưa»; mô hình phổ biến; «Trao đổi đã»
 
 - 09:22 «Đã so sánh hiệu quả chưa»: các lựa chọn thoát (đợt 4) đã so; mô hình giá 1.9.0 mới tự đo trên EURUSD, chưa so theo nhóm.
