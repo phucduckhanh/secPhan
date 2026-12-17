@@ -29,3 +29,42 @@ class SignalRecord:
 
 def compatible(a: SignalRecord, b: SignalRecord) -> bool:
     return a.spec == b.spec and a.direction in (-1, 1) and b.direction in (-1, 1)
+
+
+def compare_signals(baseline: list[SignalRecord], candidate: list[SignalRecord], tolerance_bars: int = 1) -> dict[str, float]:
+    """Compare candidate timing against baseline under one canonical dataset.
+
+    Records are matched once by direction and nearest bar time. This measures
+    timing/coverage only; profitability still requires the trade evaluator.
+    """
+    if any(not compatible(a, b) for a in baseline for b in candidate if a.spec != b.spec):
+        raise ValueError("signals must use the same dataset spec")
+    used = set()
+    matched = 0
+    earlier = 0
+    added = 0
+    for row in candidate:
+        options = [
+            (abs(row.bar_time - base.bar_time), i, base)
+            for i, base in enumerate(baseline)
+            if i not in used and row.direction == base.direction
+        ]
+        if not options:
+            added += 1
+            continue
+        distance, index, base = min(options)
+        if distance <= tolerance_bars:
+            used.add(index)
+            matched += 1
+            if row.bar_time < base.bar_time:
+                earlier += 1
+        else:
+            added += 1
+    return {
+        "baseline_signals": float(len(baseline)),
+        "candidate_signals": float(len(candidate)),
+        "matched": float(matched),
+        "candidate_earlier": float(earlier),
+        "candidate_added": float(added),
+        "baseline_unmatched": float(len(baseline) - matched),
+    }
