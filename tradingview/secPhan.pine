@@ -1134,6 +1134,7 @@ if barstate.isfirst
     panel.merge_cells(0, 0, 2, 0)
     panel.merge_cells(3, 0, 5, 0)
     panel.merge_cells(0, 19, 5, 19)
+    panel.merge_cells(1, 20, 5, 20)   // 1.9.0: dòng Mô hình
     for row = 2 to 18
         if row == 10
             panel.merge_cells(2, row, 5, row)   // 1.7.0: ô khung tham chiếu riêng + ô chế độ
