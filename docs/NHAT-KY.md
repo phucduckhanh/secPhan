@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:55 — yêu cầu cho 2.0.0: bản hướng dẫn đầy đủ (CHƯA LÀM, chờ «làm»)
+
+- Nguyên văn: «Bắt đầu từ 2.0.0, cần: Lập một bản hướng dẫn đầy đủ về secPhan, ghi rõ hết các bản chất ta đã làm như công cụ nào, như thế nào thì quyết, kết hợp những gì, ra chỉ số ra sao, đã thử nghiệm và kết quả sao, mặc định là tốt nhất chưa, đối với từng chỗ lựa chọn trong menu cũng nên phân tích và có khuyến cáo (nếu tích vào hay thay đổi sẽ ra sao, điểm lợi, điểm chưa được là sao).. Lưu ý các thông tin trên bảng hướng dẫn, giải thích cách đọc và sử dụng để giao dịch lợi nhuận tối đa nhất. Sau đó, các bản tiếp theo hoàn thiện cùng nội dung chỉnh sửa.»
+- Kế hoạch: viết lại docs/HUONG-DAN.md thành hướng dẫn đầy đủ 2.0.0: (1) công cụ và cách ra quyết định (Supertrend, EMA50/200, động lượng, khối lượng, khung tham chiếu, ★ xác nhận, SL/TP 5 phần); (2) bảng thông tin từng dòng: cách đọc; (3) từng lựa chọn menu: mặc định, nếu đổi thì sao, lợi/hại, số liệu đo TV (đợt 3–6); (4) mặc định đã tốt nhất chưa theo nhóm/khung; (5) cách dùng theo nhóm mã và khung khuyến nghị; (6) giới hạn. Bảng hướng dẫn trong chỉ báo khớp nội dung này. Từ 2.0.0 mỗi bản cập nhật hướng dẫn cùng thay đổi.
+- Lưu ý nguyên tắc dự án: secPhan không tính vốn/phí/lợi nhuận tiền; «lợi nhuận tối đa» diễn giải là cách dùng tín hiệu có tỉ lệ thuận lợi cao nhất theo số liệu đo (% lệnh dương, lời/lỗ theo % giá), không phải lời khuyên đầu tư.
+- Danh sách cho 2.0.0 (chờ «làm»): đề xuất đợt 6 (Crypto 1D thoát khung xem; 15m thoát nhỏ hơn 1 bậc), Supertrend ghi đủ tên, sửa ô Tham chiếu trống, hướng dẫn đầy đủ.
+
 ### 17/12/2026 12:53–12:54 — ghi chú cho bản 2.0.0 (CHƯA LÀM, chờ «làm»)
 
 - 12:53 «Bản mới lưu ý trước khi nói làm» → chỉ ghi, chưa sửa Pine.
@@ -227,6 +234,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
 - **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
 - **Mặc định hiện tại đã kiểm ở đợt 6 là tốt nhất trong các lựa chọn có sẵn.**
+- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–12:55): Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
 - **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; tag `secPhan-X.Y.Z`.
