@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:09–13:10 — xoá nhánh cũ bằng Terminal; «dọn hết những gì không cần»
+
+- 13:09 người dùng muốn lệnh Terminal để tự xoá nhánh (Claude bị 403). 13:10 «dọn hết những gì không cần».
+- Kiểm: trong kho không còn tệp thừa (out/, __pycache__ không được theo dõi; tài liệu/script cũ đã vào luu-tru từ PR25). Chỉ còn nhánh: 33 nhánh làm việc đã gộp + `tv-v2`, `wip-350` (dự án cũ, nội dung riêng, không có ở nhánh/tag lưu trữ nào) → lệnh cho người dùng tạo tag `luu-tru-tv-v2`, `luu-tru-wip-350` trước rồi mới xoá. Danh sách + SHA ở docs/luu-tru/nhanh-cu-17-12-2026.md. Giữ main, luu-tru-v1, luu-tru-v3, claude/project-thread-6fqrt8.
+
 ### 17/12/2026 13:08 — đề xuất đợt 6 cũng hiện trên bảng thông tin, mặc định theo từng loại (CHƯA LÀM, chờ «làm»)
 
 - Người dùng (trả lời về Crypto 1D thoát khung xem, 15m thoát nhỏ hơn 1 bậc): «Những cái này cũng thêm vào bảng thông tin, đo mặc định theo từng loại.»
