@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 07:28–07:40 — «Hoàn thiện và làm đi» → secPhan 1.8.0, cập nhật script TV
+
+- Người dùng 07:28 «Hoàn thiện và làm đi»: làm theo các khuyến nghị đang chờ (2 thẻ: khung thoát theo nhóm, lưu đè script TV) và mục 9.6.
+- **1.8.0:** «Thoát theo khung nhỏ» thêm «Theo nhóm (khuyến nghị)», là mặc định: Ngoại tệ/CFD/khác và Crypto thoát nhỏ hơn 1 bậc; Vàng/bạc, Mỹ + Chỉ số, CP VN và mã có hồ sơ riêng TV theo khung xem. Dòng Tín hiệu ghi «45m · thoát 15m · theo nhóm». Trạng thái thêm «· đang âm x%» và «· khung nhỏ ngược (…)» (khi «Khung nhỏ cùng đảo» Tắt). Hết lệch 2, lệch 3 của mục 07:20.
+- **Hết lệch 1:** script đã lưu trên TV dán đè 1.8.0 (kiểm hash), Save (bản 222), đổi tên «secPhan 1.8.0»; Add to chart, gỡ v1.4.0, giữ cài đặt người dùng («Hiện lịch sử» bật), lưu bố cục. Kiểm EURUSD, BTCUSDT, XAUUSD 45m: không lỗi.
+- Từ nay mỗi bản Pine: dán đè script đã lưu, Save, đổi tên, thay bản trên chart, lưu bố cục.
+- Tiếp theo: 1.9.0 mô hình giá (góp ý 12: cờ, bướm, cua; mặc định tắt, kèm tỉ lệ đúng đo trên TV).
+
 ### 17/12/2026 07:20 — rà các điều đã chốt so với 1.7.1 (người dùng 06:53 «rất nhiều thứ chốt rồi nhưng bạn đang cố quên»)
 
 - **1.7.1 [hiển thị] đã phát hành** (PR12): bảng hướng dẫn nền trong; chữ hướng dẫn sửa dòng 1m (ô tích riêng) và dòng Xu hướng (chọn/bật khung, Tham chiếu dòng riêng) — trước vẫn ghi «Công tắc 1m đổi cả vào và thoát», «5 ô 1m·5m·15m·45m·R».
