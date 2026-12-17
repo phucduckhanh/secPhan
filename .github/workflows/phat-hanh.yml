@@ -31,8 +31,9 @@ jobs:
           # Từ 2.0.0 tag chuẩn GitHub vX.Y.Z (người dùng chọn 17/12/2026); bản 1.x giữ secPhan-1.x.
           case "$VER" in 1.*) TAG="secPhan-$VER" ;; *) TAG="v$VER" ;; esac
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::Release $TAG đã có; tăng phiên bản, không ghi đè."
-            exit 1
+            # Người dùng có thể giữ số bản khi sửa hiển thị (17/12/2026 16:51): giữ Release/tag cũ, không ghi đè, không báo lỗi.
+            echo "::notice::Release $TAG đã có; giữ nguyên, không ghi đè."
+            exit 0
           fi
           if git rev-parse "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "::error::Tag $TAG đã có; không đổi đích tag cũ."
