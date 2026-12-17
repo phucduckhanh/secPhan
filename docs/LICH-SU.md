@@ -1,5 +1,15 @@
 # Lịch sử phiên bản secPhan
 
+## 1.10.0 — 17/12/2026
+
+- Mô hình phổ biến (người dùng 17/12 09:26–09:46): mở rộng từ 3 lên **27 mô hình**, mặc định tắt (mục «6. Mô hình giá + nến (tham khảo)»):
+  - **Mô hình giá:** cờ, đỉnh đôi, đáy đôi, vai-đầu-vai, vai-đầu-vai ngược, tam giác tăng/giảm/cân, nêm tăng/giảm, chữ nhật.
+  - **Harmonic:** AB=CD, Gartley, Dơi, Bướm, Cua.
+  - **Mô hình nến:** nhấn chìm, harami, nến trong phá, búa/người treo cổ, búa ngược/sao băng, doji chuồn chuồn/bia mộ, đường xuyên/mây đen, nhíp, sao mai/hôm, ba lính/ba quạ, marubozu.
+- **«Mô hình hiện»** mặc định *Theo nhóm (khuyến nghị)*: chỉ hiện mô hình vượt nền trong nhóm mã theo đo TradingView đợt 5 (docs/KET-QUA-TV-DOT5.md); chọn được Tất cả / Chỉ mô hình giá / Chỉ mô hình nến.
+- Chấm 2 cách ngay trên chart đang xem (khung nào cũng đo): hướng sau N nến (mặc định 10) và tới mục tiêu trước điểm huỷ trong 3N nến (R). Nhãn và dòng «Mô hình» ghi «đúng x/y (%) · TB ±R».
+- Nhãn mô hình chỉ vẽ ở 300 nến cuối (tránh vượt giới hạn thời gian gói Basic); không đổi BUY/SELL/SL/TP.
+
 ## 1.9.0 — 17/12/2026
 
 - Góp ý 12 (16/12): mô hình giá, mặc định tắt (mục «6. Mô hình giá (tham khảo)»):

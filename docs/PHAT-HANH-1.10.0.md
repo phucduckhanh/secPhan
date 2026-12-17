@@ -1,0 +1,3 @@
+secPhan 1.10.0 (17/12/2026): mô hình phổ biến — 27 mô hình (11 mô hình giá, 5 harmonic, 11 mô hình nến), mặc định tắt. «Mô hình hiện» mặc định Theo nhóm (khuyến nghị): chỉ hiện các mô hình vượt nền trong nhóm mã theo đo TradingView đợt 5 (52 mã×khung, docs/KET-QUA-TV-DOT5.md); chọn được Tất cả / Chỉ mô hình giá / Chỉ mô hình nến. Mỗi mô hình chấm 2 cách trên chart đang xem (hướng sau N nến; mục tiêu trước điểm huỷ, R), dòng «Mô hình» ghi % đúng và TB R. Không đổi BUY/SELL/SL/TP.
+
+Script đã lưu trên TradingView của người dùng đã cập nhật thành «secPhan 1.10.0» (bản 224). Không Publish. Giữ mọi release cũ.
