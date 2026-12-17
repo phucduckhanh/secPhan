@@ -23,6 +23,7 @@ m1Sell = input.bool(false, "1m cho SELL", inline = "m1", group = grpG, display =
 m1Exit = input.bool(false, "1m cho thoát", inline = "m1", group = grpG, tooltip = "Tích riêng từng việc (1.5.0). Tích cả 3: toàn bộ BUY/SELL/thoát theo Supertrend nến 1m đã đóng như bản cũ (ATR, TP, động lượng cùng nguồn 1m). Tích BUY và/hoặc SELL: vào lệnh khi ST 1m đảo CÙNG chiều ST khung xem đã đóng (vào sớm trong xu hướng, lọc nhiễu tích tắc); SL/TP theo khung xem. Tích thoát: thoát theo 1m, 2 nến đảo xác nhận và còn lời, không đủ thì theo ST khung xem. Ô không tích dùng khung xem. Khi đã tích 1m, ô «Thoát theo khung nhỏ» chỉ dùng khi không tích BUY/SELL 1m.", display = display.none)
 useMinute = m1Buy and m1Sell and m1Exit
 filterRef = input.bool(false, "Lọc vào theo khung tham chiếu", group = grpG, tooltip = "Tắt: 5 ô chỉ để xem. Bật: chỉ vào cùng hướng khung tham chiếu ĐÃ ĐÓNG và lớn hơn khung chính.", display = display.none)
+forphanMode = input.string("Cân bằng", "forPhan: chế độ mục tiêu", options = ["Bắt nhịp mạnh", "Cân bằng", "Bảo toàn"], group = grpG, tooltip = "Chỉ điều chỉnh cảnh báo advisory forPhan, không thay BUY/SELL lõi. Bắt nhịp mạnh ưu tiên recall và chấp nhận nhiều cảnh báo hơn; Cân bằng dùng breakout20; Bảo toàn yêu cầu breakout30 và động lượng chặt hơn.", display = display.none)
 earlySignalOn = input.bool(false, "Cảnh báo tín hiệu sớm", group = grpG, tooltip = "forPhan: chỉ cảnh báo khi giá đóng phá đỉnh/đáy 20 nến và động lượng/hoạt động cùng hướng. Không tạo vị thế, không thay BUY/SELL xác nhận của secPhan.", display = display.none)
 continuationSignalOn = input.bool(false, "Cảnh báo tiếp diễn/breakout", group = grpG, tooltip = "forPhan: cảnh báo advisory khi vị thế đang giữ tiếp tục phá biên 20 nến cùng hướng. Không đổi vị thế, SL/TP hoặc tín hiệu xác nhận.", display = display.none)
 reEntrySignalOn = input.bool(false, "Cảnh báo vào lại sau pullback", group = grpG, tooltip = "forPhan: cảnh báo advisory sau pullback về EMA50 rồi đóng nến trở lại cùng hướng. Không tự mở vị thế.", display = display.none)
@@ -292,6 +293,11 @@ f_goodflags() =>
 [goodBuy, goodSell] = f_goodflags()
 lo20 = ta.lowest(low, 20)[1]
 hi20 = ta.highest(high, 20)[1]
+int forphanBreakoutLen = forphanMode == "Bắt nhịp mạnh" ? 10 : forphanMode == "Bảo toàn" ? 30 : 20
+float forphanHi = ta.highest(high, forphanBreakoutLen)[1]
+float forphanLo = ta.lowest(low, forphanBreakoutLen)[1]
+bool forphanLongMomentum = strongLong or (forphanMode == "Bắt nhịp mạnh" and mom > 0 and mom > mom[1])
+bool forphanShortMomentum = strongShort or (forphanMode == "Bắt nhịp mạnh" and mom < 0 and mom < mom[1])
 hh52 = ta.highest(high, 52)
 ll52 = ta.lowest(low, 52)
 ph = ta.pivothigh(high, 5, 5)
@@ -688,10 +694,10 @@ bool chartSideOn = not (m1Entry and (trend == 1 ? m1Buy : m1Sell))
 // EARLY is advisory only: it never changes pos, SL/TP, history, or the
 // confirmed signal path.  It requires a closed-bar breakout and the existing
 // momentum/activity confirmation, so it cannot fire from an intrabar wick.
-earlyBuyEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and chartSideOn and side != "Chỉ SELL" and ta.crossover(close, hi20) and strongLong
-earlySellEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and chartSideOn and side != "Chỉ BUY" and ta.crossunder(close, lo20) and strongShort
-continuationBuyEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == 1 and ta.crossover(close, hi20) and strongLong
-continuationSellEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == -1 and ta.crossunder(close, lo20) and strongShort
+earlyBuyEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and chartSideOn and side != "Chỉ SELL" and ta.crossover(close, forphanHi) and forphanLongMomentum
+earlySellEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and chartSideOn and side != "Chỉ BUY" and ta.crossunder(close, forphanLo) and forphanShortMomentum
+continuationBuyEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == 1 and ta.crossover(close, forphanHi) and forphanLongMomentum
+continuationSellEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == -1 and ta.crossunder(close, forphanLo) and forphanShortMomentum
 if reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0
     if trend == 1 and low <= ema50
         reEntryBuyReady := true

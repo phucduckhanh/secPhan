@@ -133,14 +133,22 @@ class Contract(unittest.TestCase):
         # The event identity must be the key passed to the de-duplication layer.
         self.assertGreaterEqual(PINE.count('f_notify(f_eventId('), 4)
 
+    def test_forphan_modes_change_advisory_sensitivity_only(self):
+        self.assertIn('forphanMode = input.string("Cân bằng"', PINE)
+        self.assertIn('forphanMode == "Bắt nhịp mạnh" ? 10', PINE)
+        self.assertIn('forphanMode == "Bảo toàn" ? 30', PINE)
+        self.assertIn('forphanLongMomentum', PINE)
+        self.assertIn('forphanShortMomentum', PINE)
+        self.assertIn('không thay BUY/SELL lõi', PINE)
+
     def test_early_signal_is_advisory_and_opt_in(self):
         self.assertIn('earlySignalOn = input.bool(false', PINE)
         early = PINE.split('earlyBuyEvent :=', 1)[1].split('if not minuteMode and barstate.isconfirmed and flip', 1)[0]
         self.assertIn('barstate.isconfirmed', early)
-        self.assertIn('ta.crossover(close, hi20)', early)
-        self.assertIn('ta.crossunder(close, lo20)', early)
-        self.assertIn('strongLong', early)
-        self.assertIn('strongShort', early)
+        self.assertIn('ta.crossover(close, forphanHi)', early)
+        self.assertIn('ta.crossunder(close, forphanLo)', early)
+        self.assertIn('forphanLongMomentum', early)
+        self.assertIn('forphanShortMomentum', early)
         self.assertNotIn('pos :=', early)
         self.assertIn('f_eventId("EARLY_ENTRY"', PINE)
 
@@ -150,9 +158,9 @@ class Contract(unittest.TestCase):
         self.assertIn('pos == 1', block)
         self.assertIn('pos == -1', block)
         self.assertIn('barstate.isconfirmed', block)
-        self.assertIn('ta.crossover(close, hi20)', block)
-        self.assertIn('ta.crossunder(close, lo20)', block)
-        self.assertIn('strongLong', block)
+        self.assertIn('ta.crossover(close, forphanHi)', block)
+        self.assertIn('ta.crossunder(close, forphanLo)', block)
+        self.assertIn('forphanLongMomentum', block)
         self.assertIn('strongShort', block)
         self.assertNotIn('pos :=', block)
         self.assertIn('f_eventId("CONTINUATION"', PINE)
