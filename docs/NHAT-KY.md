@@ -19,6 +19,18 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:33 — lưu ghi chú robPhan vào nhật ký (trước khi xoá project)
+
+- Người dùng hỏi xoá project được chưa; mở project mới đọc GitHub làm tiếp được (CLAUDE.md → NHAT-KY). Tệp `robPhan-ghi-chu.md` chỉ có ở thư mục project → người dùng «lưu vào nhật ký». Nguyên văn tệp (ghi 11/12/2026, việc thuộc robot MT5, kho phucduckhanh/robPhan; secPhan không vốn/phí/lợi nhuận tiền):
+
+> 1. **Lịch "Lọc danh sách mã" 6:04 sáng hằng ngày** (CRON_TZ=Asia/Ho_Chi_Minh 4 6 * * *). Không đặt ở secPhan vì tiêu chí lọc là "cộng R sau phí ở 3 mốc toàn kỳ / 2 năm / 6 tháng". Nội dung lịch: secPhan docs/LICH.md mục 2. Xếp theo R sau phí 6 tháng, bằng nhau thì theo 2 năm (người dùng chưa xác nhận). Bước cập nhật danh sách theo dõi TradingView phần "secPhan chọn" cần Chrome trên Mac. Dữ liệu CP VN dùng chung: /mnt/project-files/secphan/du-lieu-vn (lịch "Thu dữ liệu VN cuối phiên" 15:10 T2–T6 vẫn chạy ở secPhan).
+> 2. **Chuyển từ kho secPhan sang robPhan** khi secPhan làm bản 1.0.0: thư mục `mt5/` (robot v3.5.0), `kiem-thu/` (s1–s78, có phí), phần lợi nhuận của `docs/NGHIEN-CUU.md`, workflow build MT5 (`.github/workflows/build-mt5.yml`). Bản cũ của secPhan sẽ cất ở nhánh `luu-tru-v3`. Release/tag cũ v1.0.0–v3.5.0 (có tệp .ex5) sẽ bị xoá khỏi secPhan; bản .ex5 cũ còn ở OneDrive > Claude > secPhan.
+> 3. **Danh sách chờ cho robot** (bảng ghi chú mục 72): SL 2,5 ATR cả 3 mã cần kiểm theo năm; vàng vào sớm khi có nến nhấn chìm/búa + khối lượng > 1,5–2 lần MA20 + cùng quy chiếu; xem lại phân bổ 50/30/20 (BTC nhạy mốc nến 45'); so robot với TradingView trên demo Pepperstone; mục 52 (lệnh con), 56 (ETH 15') chờ quyết.
+> 4. **Quản lý vốn, margin, tối đa hoá lợi nhuận tiền** (người dùng 14:32): yêu cầu chốt lời "bảo toàn và phát triển vốn, tối đa hoá lợi nhuận", tỷ lệ margin theo loại mã (CP VN 1:1, vàng/crypto 1:100, chỉnh được). Người dùng chọn: secPhan chỉ làm phần kỹ thuật (chốt theo % khối lượng tại mức giá kỹ thuật, ô đòn bẩy chỉ để xem ký quỹ %). Phần tính khối lượng theo vốn, lãi/lỗ tiền, tối ưu theo lợi nhuận sau phí làm ở robPhan.
+> 5. **Đối chiếu khi secPhan 1.0.0 xong**: robot nên build theo logic tín hiệu và cách chốt lời của secPhan 1.0.0 (bảng ghi chú mục 77–83), rồi mới thêm phần vốn/phí riêng của robot.
+
+- Trạng thái sau đó (17/12): lịch «Lọc danh sách mã» không đặt ở secPhan; lịch «Thu dữ liệu VN» đã tắt 16:27; mt5/ đã bỏ khỏi main (còn ở nhánh luu-tru-v3); Release/tag cũ v1.0.0–v3.5.0 GIỮ NGUYÊN (người dùng đổi ý 11/12 mục 99, không xoá).
+
 ### 17/12/2026 16:25 — TẠM DỪNG thu dữ liệu VN cuối phiên
 
 - Người dùng hỏi mục đích lịch «Thu dữ liệu VN cuối phiên». Trả lời: lịch chạy 15:10 thứ Hai–thứ Sáu, thu nến 1' và nến ngày (26 mã + VNINDEX, VN30, VN30F1M) cho các script `nghien-cuu/` chấm khung. Lịch cũng lưu khớp lệnh từng giao dịch, nước ngoài mua/bán, room và sổ lệnh cuối phiên, là những thứ TV không cho tải và nguồn miễn phí chỉ giữ vài ngày. Dữ liệu đẩy lên `du-lieu-vn/` để máy nào cũng dùng được.
