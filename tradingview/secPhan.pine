@@ -969,10 +969,10 @@ if minuteMode
                     if zoneTime.size() > zoneBars
                         zoneTime.shift(), zoneSL.shift(), zoneTP.shift()
 // Thiếu dữ liệu 1m: không đổi sang khung cha để tạo tín hiệu giả khác chế độ.
-alertcondition(buyEvent, "secPhan BUY", "secPhan {{ticker}}: BUY xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
-alertcondition(sellEvent, "secPhan SELL", "secPhan {{ticker}}: SELL xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
-alertcondition(exitEvent, "secPhan THOÁT", "secPhan {{ticker}}: THOÁT xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
-alertcondition(tpEvent, "secPhan CHẠM TP", "secPhan {{ticker}}: đã chạm TP có hiệu lực")
+alertcondition(buyEvent, "forPhan BUY", "forPhan {{ticker}}: BUY xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
+alertcondition(sellEvent, "forPhan SELL", "forPhan {{ticker}}: SELL xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
+alertcondition(exitEvent, "forPhan THOÁT", "forPhan {{ticker}}: THOÁT xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
+alertcondition(tpEvent, "forPhan CHẠM TP", "forPhan {{ticker}}: đã chạm TP có hiệu lực")
 
 f_reflow(activeLabels, activeLines)
 f_reflow(oldLabels, oldLines)
