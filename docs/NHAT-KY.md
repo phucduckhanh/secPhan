@@ -19,6 +19,14 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:07 — «Nghiên cứu nguyên tắc và phân tích để tìm ra phương án tối ưu hơn» → đợt 8 (bộ lọc VÀO lệnh), CHƯA ĐO
+
+- Rà đợt 3–7: đợt 4–7 tối ưu phần THOÁT; phần VÀO vẫn là Supertrend đảo (lệnh dương 30–45%, lời dựa vào vài nhịp dài). Đợt 3: RSI/CCI/Stoch… dùng để bắt ĐẢO CHIỀU ≈ 50% (không có lợi thế), hội tụ ≥ 3 công cụ hiếm.
+- Giả thuyết đợt 8: dùng chúng làm bộ lọc THUẬN xu hướng tại lúc Supertrend đảo (vào khi cùng chiều, không thì đứng ngoài tới lần đảo sau), mỗi lần đổi một yếu tố, so với cơ sở K (thoát theo khung xem): ADX>20, giá cùng phía EMA200, RSI>50, CCI>0, Stoch>50, RSI+CCI+Stoch cùng chiều (điểm E), KL ≥ MA20, Choppiness<61,8, Supertrend 10/4, 14/2.
+- Quy tắc chọn khoá trước khi đo: thắng khi tổng % và hệ số lời/lỗ tốt hơn cơ sở ở ≥ 2/3 số mã của loại × khung VÀ cùng chiều ở cả hai nửa thời gian; mã cần ≥ 30 lệnh cơ sở.
+- Script: nghien-cuu/dot8/tradingview_dot8.pine (8 mã/lượt qua request.security, kết quả đọc từ runtime.error, không lưu từng lệnh). 40 mã đợt 7 × 15m/45m/4h/1D, tới 5000 nến.
+- Chưa đo: TradingView đang mở trên Chrome của người dùng (TV chỉ cho 1 phiên/tài khoản; kết nối sẽ ngắt phiên của người dùng) → hỏi người dùng thời điểm đo.
+
 ### 17/12/2026 17:46–17:48 — «bạn làm»: dán bản rút gọn chữ vào script TV, giữ tên «secPhan 2.0.0»
 
 - PR45 đã gộp (main 25d1e01, workflow xanh, Release v2.0.0 giữ nguyên, không ghi đè).
