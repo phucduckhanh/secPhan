@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:33 — CHỐT phương án 2.0.0; hướng dẫn thành 1 file PDF phát hành cùng bản
+
+- Người dùng: «Rà soát làm phương án tốt nhất, hướng dẫn xây thành 1 file pdf phát hành cùng bản».
+- Chốt theo đề xuất 13:26 (phương án tốt nhất): A đợt 7 đo thêm mã từng loại (≥30 lệnh, cùng chiều 2 nửa thời gian; VN sau cùng), mặc định thoát mã → loại; B thiếu token thì rút gọn tooltip, không bỏ chức năng; C hướng dẫn đầy đủ + bảng hướng dẫn trên chart 4 trang tóm tắt khớp nội dung; D đo lại 1m thoát Vàng/Mỹ và thoát sớm CP VN trong đợt 7, chỉ đổi nếu vượt; E phối hợp nhiều chỉ báo để sau 2.0.0; F sửa nhãn các ghi chú 14/12 đã làm thành «ĐÃ LÀM».
+- Hướng dẫn: nguồn docs/HUONG-DAN.md → sinh **1 file PDF** (`secPhan-huong-dan-X.Y.Z.pdf`, tiếng Việt đủ dấu) đính kèm Release vX.Y.Z mỗi bản; PDF cũng lưu ở docs/ để đối chiếu. Mỗi bản sau cập nhật cùng nội dung sửa. Thêm vào danh sách «Đã ưng» và quy trình phát hành.
+- Thứ tự khi «làm»: đợt 7 đo → sửa Pine → hướng dẫn + PDF → kiểm «Đã ưng» trên chart → phát hành v2.0.0 → cập nhật script TV.
+
 ### 17/12/2026 13:29–13:31 — CHỐT: mặc định thoát chỉ 2 bậc mã → loại (không có nhóm)
 
 - 13:29 «Giải thích lại» (mã → nhóm → loại). 13:31 người dùng: «Không có nhóm, chỉ là loại mà đã từng chia ở 3.5.0».
@@ -308,6 +315,7 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
 14. Thoát khung nhỏ mặc định «Theo nhóm» (Ngoại tệ/CFD + Crypto nhỏ hơn 1 bậc, nhóm khác theo khung xem); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
 15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 nhóm mã như 3.5.0; calc_bars_count 2500.
+15c. Mỗi bản phát hành kèm 1 file PDF hướng dẫn đầy đủ (tiếng Việt đủ dấu) trên Release, khớp bản đó (13:33).
 15b. Phân loại mã chỉ 5 loại như 3.5.0, không chia nhóm/ngành con; mặc định riêng chỉ theo mã đã đo, còn lại theo loại (13:31).
 
 *Sau khi phát hành*
