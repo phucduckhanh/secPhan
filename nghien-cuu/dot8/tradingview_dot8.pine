@@ -41,7 +41,7 @@ f_stats() =>
     bool fA = ok and dirA != dirA[1] and not na(dirA[1])
     bool fB = ok and dirB != dirB[1] and not na(dirB[1])
     for v = 0 to NV - 1
-        int d = v == 9 ? dirA : v == 10 ? dirB : dir
+        float d = v == 9 ? dirA : v == 10 ? dirB : dir
         bool flip = v == 9 ? fA : v == 10 ? fB : f0
         if flip
             int s = d < 0 ? 1 : -1
@@ -73,14 +73,17 @@ f_stats() =>
                 pos.set(v, s)
                 ent.set(v, close)
                 entT.set(v, time)
+    R
+f_txt(array<float> R) =>
     string out = ""
-    if barstate.islast
+    if not na(R)
         for v = 0 to NV - 1
             int k = v * 6
             out += str.tostring(v) + ":" + str.tostring(R.get(k)) + "," + str.tostring(R.get(k + 1)) + "," + str.tostring(R.get(k + 2), "#.###") + "," + str.tostring(R.get(k + 3), "#.###") + "," + str.tostring(R.get(k + 4), "#.###") + "," + str.tostring(R.get(k + 5), "#.###") + ";"
     out
 f_get(simple string sym) =>
-    sym == "" ? "" : request.security(sym, tf, f_stats(), lookahead = barmerge.lookahead_off) 
+    array<float> R = sym == "" ? na : request.security(sym, tf, f_stats(), lookahead = barmerge.lookahead_off)
+    barstate.islast ? f_txt(R) : ""
 r1 = f_get(s1)
 r2 = f_get(s2)
 r3 = f_get(s3)
