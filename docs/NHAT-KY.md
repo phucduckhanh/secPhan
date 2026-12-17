@@ -1192,6 +1192,24 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Đã chạy 26 test forPhan và 56 test hợp đồng/hồ sơ: đều đạt. Dữ liệu hiện có trong kho vẫn chủ yếu là bảng tổng hợp; chưa được dùng để giả lập kết quả cho 3 chế độ mới.
 - Việc còn phụ thuộc bên ngoài: người dùng cần giữ TradingView/Pine Editor để xác nhận native compile và cung cấp/cho phép lấy OHLC thô từ đúng feed. Sau khi có, chạy lần lượt `Bắt nhịp mạnh`, `Cân bằng`, `Bảo toàn`, so sánh với secPhan, rồi walk-forward; không nâng mặc định trước khi release gate mở.
 
+### Bảng việc phải làm — triển khai đến cùng
+
+| Giai đoạn | Việc | Trạng thái / điều kiện hoàn tất |
+|---|---|---|
+| A | Giữ nhánh `forPhan` độc lập, fetch trước khi sửa, không force-push | Đã làm; remote sạch |
+| B | Pine nhận diện `forPhan v1.0.0`, 7 khung, alert riêng, 3 chế độ advisory | Đã làm; cần native compile xác nhận |
+| C | Chuẩn hóa Event Engine, risk/TP/SL mô phỏng và chính sách mã → loại → khung | Đã làm; chưa nối mặc định vào exit lõi |
+| D | So sánh tín hiệu secPhan–forPhan cùng dataset, đo latency/recall/bổ sung/bỏ sót | Đã làm bộ công cụ; cần dữ liệu OHLC thật |
+| E | Cổng dữ liệu: feed, mã, khung, thời gian, warm-up, phí, slippage, lookahead | Đã làm; từ chối dữ liệu tổng hợp thiếu OHLC |
+| F | Chạy 3 chế độ Bắt nhịp mạnh/Cân bằng/Bảo toàn trên cùng dữ liệu | Chưa đủ OHLC thô |
+| G | Walk-forward: in-sample → validation → out-of-sample, không chọn theo OOS | Chưa chạy; bắt buộc trước đổi mặc định |
+| H | Native compile và kiểm trực tiếp ít nhất ETHUSDT/XAUUSD/COST | Chưa có biên bản native mới |
+| I | Soát giao diện, alert, nhãn không che nến, giới hạn Basic | Chờ H |
+| J | Chốt cấu hình tốt nhất theo recall + precision + expectancy + DD, không chỉ lợi nhuận | Chờ F/G/H |
+| K | Tag/release `forPhan v1.0.0`, giữ secPhan làm rollback | Chưa phát hành |
+
+Mỗi lần tiếp tục phải làm phần đầu tiên còn thiếu trong bảng, cập nhật trạng thái và commit vào nhật ký. Không chuyển sang bước sau chỉ vì bước trước khó hoặc chưa có dữ liệu.
+
 ### 11/12/2026 — chờ "làm" một lượt (chi tiết: bảng ghi chú mục 68–74, docs/NGHIEN-CUU.md)
 - 69: đổi tên danh sách theo dõi TV thành "secPhan" (bỏ số phiên bản), chia 2 phần mã đang có / secPhan chọn.
 - 71, 73: TV độc lập: bỏ nhóm Khối lượng (vốn, rủi ro %, lô, đòn bẩy) và dòng Cỡ lệnh; SL = đường Supertrend lúc vào; mức thoát theo đường mỗi nến. Chốt: dòng Tổng R / thắng % giữ hay bỏ.
