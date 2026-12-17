@@ -1104,7 +1104,7 @@ f_patFire(int k, int d, float tgt, float stp) =>
     qX.push(stp)
     if ok2
         patN2.set(k, patN2.get(k) + 1)
-    if f_patShow(k)
+    if f_patShow(k) and bar_index >= last_bar_index - 300   // chỉ vẽ nhãn gần cuối (giữ 12), nhẹ giới hạn thời gian
         string nm = patNames.get(k)
         color pc = d == 1 ? cBuy : cSell
         string tip = nm + (d == 1 ? " ↑ · " : " ↓ · ") + f_time(time) + "\n" + (k == 0 ? "Cán ≥ 3 ATR / 10 nến, thân cờ ≤ 50% cán." : k <= 10 or k == 18 ? "Giá đóng phá ra; mục tiêu = mức phá ± chiều cao." : k <= 15 ? "Harmonic: điểm D xác nhận trễ " + str.tostring(patLen) + " nến." : k == 26 ? "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn." : "Nến: điểm sai ở đáy/đỉnh mô hình, mục tiêu 1R.") + "\nMục tiêu " + f_fmt(tgt) + " · điểm sai " + f_fmt(stp) + "\nTrên chart này trước mẫu này: " + f_patStat(k) + " (cách 1: % giá sau «số nến đo» đi đúng chiều; cách 2: kết quả TB theo R khi chờ mục tiêu/điểm sai).\nĐợt 5 TV nhóm này (T tốt, K khá, N ngang nền, E kém, I ít mẫu): " + str.substring(patRate, k, k + 1) + ". Chỉ tham khảo, không phải tín hiệu vào lệnh."
@@ -1232,7 +1232,7 @@ f_patRun() =>
                             hk := 12 + h
                 if hk >= 0
                     int hd = -d0
-                    if f_patShow(hk)
+                    if f_patShow(hk) and bar_index >= last_bar_index - 300
                         for q = 0 to 3
                             patLines.push(line.new(zzI.get(zn - 5 + q), zzP.get(zn - 5 + q), zzI.get(zn - 4 + q), zzP.get(zn - 4 + q), color = color.new(hd == 1 ? cBuy : cSell, 35), width = 1))
                         while patLines.size() > 20
@@ -1289,8 +1289,8 @@ f_patList() =>
     s
 int patLastK = patLast.get(0)
 int patLastDir = patLast.get(1)
-string patRowText = patLastK < 0 ? "chưa thấy" : patNames.get(patLastK) + (patLastDir == 1 ? " ↑ " : " ↓ ") + str.tostring(bar_index - patLast.get(2)) + " nến trước · " + f_patStat(patLastK)
-string patRowTip = patOn ? "Đang hiện: " + patSel + " (nhóm " + assetName + "). Đo trên chart này: cách 1 = giá sau " + str.tostring(patHold) + " nến đi đúng chiều; cách 2 = chạm mục tiêu trước điểm sai trong " + str.tostring(3 * patHold) + " nến, kết quả TB theo R." + f_patList() + "\n(TV nhóm: T tốt, K khá, N ngang nền, E kém, I ít mẫu.)\nĐợt 5 (52 mã×khung TV, 17/12/2026): mô hình nến ngang nền ở mọi nhóm; chỉ vài mô hình giá vượt nền theo nhóm. Chỉ tham khảo, không đổi BUY/SELL/SL/TP." : ""
+string patRowText = not barstate.islast ? "" : patLastK < 0 ? "chưa thấy" : patNames.get(patLastK) + (patLastDir == 1 ? " ↑ " : " ↓ ") + str.tostring(bar_index - patLast.get(2)) + " nến trước · " + f_patStat(patLastK)
+string patRowTip = patOn and barstate.islast ? "Đang hiện: " + patSel + " (nhóm " + assetName + "). Đo trên chart này: cách 1 = giá sau " + str.tostring(patHold) + " nến đi đúng chiều; cách 2 = chạm mục tiêu trước điểm sai trong " + str.tostring(3 * patHold) + " nến, kết quả TB theo R." + f_patList() + "\n(TV nhóm: T tốt, K khá, N ngang nền, E kém, I ít mẫu.)\nĐợt 5 (52 mã×khung TV, 17/12/2026): mô hình nến ngang nền ở mọi nhóm; chỉ vài mô hình giá vượt nền theo nhóm. Chỉ tham khảo, không đổi BUY/SELL/SL/TP." : ""
 
 var table panel = table.new(posName, 6, 22, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
 if barstate.isfirst
