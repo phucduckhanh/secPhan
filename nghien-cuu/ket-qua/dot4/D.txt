@@ -1,0 +1,48 @@
+DOT4|D|BATS:MSFT|45|nến 2500|từ 2025-11-06
+Tất cả: 36 lệnh · dương 28% · TB -0.225% · giữ 22.4 nến · TP 3.8/5
+Thoát ST: 22 · TB -0.483% · thoát đúng 50%/22
+Thoát sớm: 14 · TB 0.179% · thoát đúng 57%/14
+DOT4|D|BATS:AAPL|45|nến 2500|từ 2025-11-06
+Tất cả: 39 lệnh · dương 28% · TB 0.163% · giữ 24.8 nến · TP 3.6/5
+Thoát ST: 23 · TB -0.037% · thoát đúng 61%/23
+Thoát sớm: 16 · TB 0.452% · thoát đúng 44%/16
+DOT4|D|BATS:NVDA|45|nến 2500|từ 2025-11-06
+Tất cả: 40 lệnh · dương 28% · TB -0.786% · giữ 22.7 nến · TP 3.6/5
+Thoát ST: 25 · TB -1.074% · thoát đúng 56%/25
+Thoát sớm: 15 · TB -0.306% · thoát đúng 47%/15
+DOT4|D|BATS:SPY|45|nến 2500|từ 2025-11-06
+Tất cả: 45 lệnh · dương 40% · TB 0.130% · giữ 24.7 nến · TP 3.7/5
+Thoát ST: 27 · TB 0.142% · thoát đúng 63%/27
+Thoát sớm: 18 · TB 0.111% · thoát đúng 67%/18
+DOT4|D|BINANCE:BTCUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 56 lệnh · dương 50% · TB 0.488% · giữ 33.1 nến · TP 4.2/5
+Thoát ST: 35 · TB 0.026% · thoát đúng 51%/35
+Thoát sớm: 21 · TB 1.257% · thoát đúng 45%/20
+DOT4|D|BINANCE:ETHUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 91 lệnh · dương 48% · TB 0.427% · giữ 22.8 nến · TP 3.9/5
+Thoát ST: 66 · TB 0.336% · thoát đúng 45%/65
+Thoát sớm: 25 · TB 0.668% · thoát đúng 44%/25
+DOT4|D|BINANCE:SOLUSDT|45|nến 2500|từ 2026-09-30
+Tất cả: 56 lệnh · dương 38% · TB 0.437% · giữ 33.3 nến · TP 3.6/5
+Thoát ST: 31 · TB -0.228% · thoát đúng 42%/31
+Thoát sớm: 25 · TB 1.261% · thoát đúng 52%/25
+DOT4|D|OANDA:XAUUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 102 lệnh · dương 35% · TB 0.111% · giữ 19.9 nến · TP 3.6/5
+Thoát ST: 71 · TB 0.044% · thoát đúng 48%/71
+Thoát sớm: 31 · TB 0.266% · thoát đúng 40%/30
+DOT4|D|OANDA:XAGUSD|45|nến 2500|từ 2026-08-26
+Tất cả: 68 lệnh · dương 37% · TB -0.047% · giữ 26.1 nến · TP 4.0/5
+Thoát ST: 44 · TB -0.135% · thoát đúng 43%/44
+Thoát sớm: 24 · TB 0.116% · thoát đúng 46%/24
+DOT4|D|OANDA:EURUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 65 lệnh · dương 54% · TB 0.043% · giữ 27.7 nến · TP 3.9/5
+Thoát ST: 34 · TB 0.029% · thoát đúng 50%/34
+Thoát sớm: 31 · TB 0.059% · thoát đúng 58%/31
+DOT4|D|OANDA:GBPUSD|45|nến 2500|từ 2026-08-29
+Tất cả: 62 lệnh · dương 35% · TB 0.018% · giữ 28.0 nến · TP 3.8/5
+Thoát ST: 36 · TB -0.013% · thoát đúng 56%/36
+Thoát sớm: 26 · TB 0.060% · thoát đúng 62%/26
+DOT4|D|OANDA:USDJPY|45|nến 2500|từ 2026-08-29
+Tất cả: 57 lệnh · dương 33% · TB 0.027% · giữ 30.0 nến · TP 4.2/5
+Thoát ST: 32 · TB 0.051% · thoát đúng 56%/32
+Thoát sớm: 25 · TB -0.004% · thoát đúng 48%/25

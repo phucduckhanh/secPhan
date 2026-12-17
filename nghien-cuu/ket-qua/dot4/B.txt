@@ -1,0 +1,25 @@
+# B = 1m vào lệnh (BUY+SELL), chỉ có lệnh trong vùng có nến 1m (LTF từ ...). So với A cùng khoảng (30 ngày / 7 ngày).
+DOT4|B|BATS:MSFT|45|LTF từ 2026-11-10
+Tất cả: 5 lệnh · dương 0% · TB -2.066% · giữ 5.8 nến · TP 1.0/5
+DOT4|B|BATS:AAPL|45|LTF từ 2026-11-10
+Tất cả: 4 lệnh · dương 25% · TB -0.604% · giữ 22.8 nến · TP 3.8/5
+DOT4|B|BATS:NVDA|45|LTF từ 2026-11-10
+Tất cả: 6 lệnh · dương 33% · TB -3.917% · giữ 6.3 nến · TP 0.5/5
+DOT4|B|BATS:SPY|45|LTF từ 2026-11-10
+Tất cả: 5 lệnh · dương 20% · TB -0.621% · giữ 16.8 nến · TP 2.2/5
+DOT4|B|BINANCE:BTCUSDT|45|LTF từ 2026-12-10
+Tất cả: 5 lệnh · dương 60% · TB 0.623% · giữ 36.6 nến · TP 3.0/5
+DOT4|B|BINANCE:ETHUSDT|45|LTF từ 2026-12-10
+Tất cả: 5 lệnh · dương 20% · TB -0.444% · giữ 38.6 nến · TP 3.2/5
+DOT4|B|BINANCE:SOLUSDT|45|LTF từ 2026-12-10
+Tất cả: 8 lệnh · dương 25% · TB -0.585% · giữ 17.8 nến · TP 1.4/5
+DOT4|B|OANDA:XAUUSD|45|LTF từ 2026-12-07
+Tất cả: 10 lệnh · dương 30% · TB -0.425% · giữ 21.5 nến · TP 3.2/5
+DOT4|B|OANDA:XAGUSD|45|LTF từ 2026-12-07
+Tất cả: 12 lệnh · dương 25% · TB -0.868% · giữ 17.2 nến · TP 2.3/5
+DOT4|B|OANDA:EURUSD|45|LTF từ 2026-12-08
+Tất cả: 10 lệnh · dương 20% · TB -0.055% · giữ 18.6 nến · TP 2.4/5
+DOT4|B|OANDA:GBPUSD|45|LTF từ 2026-12-08
+Tất cả: 9 lệnh · dương 44% · TB -0.016% · giữ 21.2 nến · TP 3.1/5
+DOT4|B|OANDA:USDJPY|45|LTF từ 2026-12-08
+Tất cả: 11 lệnh · dương 27% · TB -0.128% · giữ 17.5 nến · TP 1.5/5
