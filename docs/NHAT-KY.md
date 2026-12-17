@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 13:29–13:31 — CHỐT: mặc định thoát chỉ 2 bậc mã → loại (không có nhóm)
+
+- 13:29 «Giải thích lại» (mã → nhóm → loại). 13:31 người dùng: «Không có nhóm, chỉ là loại mà đã từng chia ở 3.5.0».
+- Chốt: mặc định khung thoát theo **mã** (đã đo riêng đủ mẫu trên TV) → nếu chưa có thì theo **loại** (5 loại như 3.5.0: Vàng/bạc, Crypto, Cổ phiếu Mỹ + Chỉ số, Cổ phiếu VN, Ngoại tệ/CFD/khác). KHÔNG chia nhóm/ngành con. Dòng Tín hiệu ghi «theo mã» hoặc «theo loại». Thay nội dung mục 13:11 và điểm A mục 13:26 (bỏ «nhóm»).
+
 ### 17/12/2026 13:26 — «Rà lại 1 lượt cuối xem có cần trao đổi thống nhất gì trước khi làm» (chờ trả lời)
 
 Phạm vi 2.0.0 đã ghi: (1) Supertrend ghi đủ tên; (2) sửa ô Tham chiếu trống; (3) «Theo nhóm» thêm Crypto 1D theo khung xem + 15m nhỏ hơn 1 bậc; (4) dòng Tín hiệu ghi quy tắc đang áp dụng + số đo; (5) mặc định thoát theo bậc mã → nhóm → loại; (6) hướng dẫn đầy đủ; (7) tag v2.0.0.
@@ -38,7 +43,7 @@ Phạm vi 2.0.0 đã ghi: (1) Supertrend ghi đủ tên; (2) sửa ô Tham chi�
 ### 17/12/2026 13:11 — mặc định thoát theo từng mã, nhóm, loại (CHƯA LÀM, chờ «làm»)
 
 - Người dùng (về 2 tinh chỉnh «Theo nhóm» đợt 6): «Để mặc định theo từng mã, nhóm, loại cổ phiếu».
-- Ghi cho 2.0.0: mặc định khung thoát chọn theo bậc **mã → nhóm/ngành → loại tài sản → khung xem**: mã đã đo đủ mẫu trên TV thì dùng kết quả riêng của mã; chưa đủ thì theo nhóm (vd nhóm ngành cổ phiếu); chưa có thì theo loại (Ngoại tệ/CFD, Vàng/bạc, Crypto, Mỹ + Chỉ số, CP VN), gồm 2 quy tắc đợt 6 (Crypto 1D theo khung xem; 15m nhỏ hơn 1 bậc). Dòng Tín hiệu ghi rõ đang theo bậc nào («riêng mã» / «theo nhóm» / «theo loại») + số đo (13:08).
+- (ĐÃ SỬA 13:31: bỏ bậc nhóm, chỉ mã → loại) Ghi cho 2.0.0: mặc định khung thoát chọn theo bậc **mã → nhóm/ngành → loại tài sản → khung xem**: mã đã đo đủ mẫu trên TV thì dùng kết quả riêng của mã; chưa đủ thì theo nhóm (vd nhóm ngành cổ phiếu); chưa có thì theo loại (Ngoại tệ/CFD, Vàng/bạc, Crypto, Mỹ + Chỉ số, CP VN), gồm 2 quy tắc đợt 6 (Crypto 1D theo khung xem; 15m nhỏ hơn 1 bậc). Dòng Tín hiệu ghi rõ đang theo bậc nào («riêng mã» / «theo nhóm» / «theo loại») + số đo (13:08).
 - Cần đo thêm trên TV cho mặc định riêng mã/nhóm cổ phiếu (đợt 6 mới có 2–4 mã mỗi loại); ngưỡng đủ mẫu và cách chống khớp quá mức (chia đoạn thời gian) ghi trong hướng dẫn 2.0.0.
 
 ### 17/12/2026 13:09–13:10 — xoá nhánh cũ bằng Terminal; «dọn hết những gì không cần»
@@ -274,7 +279,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
 - **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
 - **Mặc định hiện tại đã kiểm ở đợt 6 là tốt nhất trong các lựa chọn có sẵn.**
-- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–13:08): đề xuất đợt 6 vào «Theo nhóm» và hiện quy tắc theo loại trên dòng Tín hiệu (13:08); mặc định thoát theo bậc mã → nhóm → loại (13:11, cần đo thêm); Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
+- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–13:08): đề xuất đợt 6 vào «Theo nhóm» và hiện quy tắc theo loại trên dòng Tín hiệu (13:08); mặc định thoát theo bậc mã → loại, không có nhóm (chốt 13:31, cần đo thêm); Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
 - **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
@@ -303,6 +308,7 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
 14. Thoát khung nhỏ mặc định «Theo nhóm» (Ngoại tệ/CFD + Crypto nhỏ hơn 1 bậc, nhóm khác theo khung xem); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
 15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 nhóm mã như 3.5.0; calc_bars_count 2500.
+15b. Phân loại mã chỉ 5 loại như 3.5.0, không chia nhóm/ngành con; mặc định riêng chỉ theo mã đã đo, còn lại theo loại (13:31).
 
 *Sau khi phát hành*
 16. Dán đè script đã lưu trên TV, Save, đổi tên «secPhan X.Y.Z», chart chạy bản mới, giữ «Hiện lịch sử» BẬT, lưu bố cục. Không Publish.
