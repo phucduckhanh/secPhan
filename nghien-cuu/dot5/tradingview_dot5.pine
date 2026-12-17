@@ -1,92 +1,165 @@
 //@version=6
-// ĐỢT 5 (nghiên cứu): chỉ phần mô hình giá của secPhan 1.9.0 (cùng mã), tách riêng để đo nhiều nến hơn trên TV Basic.
-indicator("dot5 mô hình", shorttitle = "dot5", overlay = true, max_labels_count = 500, max_lines_count = 500, max_boxes_count = 100, calc_bars_count = 20000)
-grpP = "Mô hình"
-patOn = true
-patLen = input.int(5, "Mô hình: số nến mỗi bên đỉnh/đáy", minval = 2, maxval = 20, group = grpP, display = display.none)
-patTol = input.float(8, "Mô hình: sai số tỉ lệ Fibonacci (%)", minval = 2, maxval = 20, step = 1, group = grpP, display = display.none)
-patHold = input.int(10, "Mô hình: số nến đo kết quả", minval = 3, maxval = 50, group = grpP, display = display.none)
+// ĐỢT 5 (nghiên cứu, 17/12/2026): đo các mô hình giá phổ biến trên TradingView theo nhóm mã.
+// Người dùng 09:26: «cờ, cua... là ví dụ, phải nghiên cứu các mô hình phổ biến».
+// Mỗi mô hình chấm sau H nến: đúng khi giá đi đúng chiều; ghi thêm độ dịch chuyển theo ATR (không phải lợi nhuận tài khoản).
+indicator("dot5 mô hình phổ biến", shorttitle = "dot5", overlay = true, calc_bars_count = 20000)
+L = input.int(5, "Số nến mỗi bên đỉnh/đáy", minval = 2)
+TOL = input.float(8, "Sai số Fibonacci (%)")
+H = input.int(10, "Số nến đo kết quả")
 atr = ta.atr(14)
-cBuy = #2962ff
-cSell = #c2185b
-light = color.r(chart.bg_color) + color.g(chart.bg_color) + color.b(chart.bg_color) > 382
-f_time(int t) => na(t) ? "—" : str.format_time(t, "dd/MM HH:mm", "Asia/Ho_Chi_Minh")
-// 8. MÔ HÌNH GIÁ (1.9.0, góp ý 12): cờ, bướm, cua. Mặc định tắt; chỉ vẽ và thống kê, không đổi BUY/SELL/SL/TP.
-float patPH = ta.pivothigh(high, patLen, patLen)
-float patPL = ta.pivotlow(low, patLen, patLen)
-float flagHi = ta.highest(high, 8)[1]
-float flagLo = ta.lowest(low, 8)[1]
-float flagPole = close[8] - close[18]
-float flagAtr = atr[8]
-var array<float> zzP = array.new<float>()
-var array<int> zzI = array.new<int>()
-var array<int> zzD = array.new<int>()
-var array<int> pendI = array.new<int>()
-var array<float> pendP = array.new<float>()
-var array<int> pendD = array.new<int>()
-var array<int> pendK = array.new<int>()
-var array<int> patCnt = array.from(0, 0, 0)
-var array<int> patWin = array.from(0, 0, 0)
-var array<line> patLines = array.new<line>()
-var array<label> patLabels = array.new<label>()
-var array<box> patBoxes = array.new<box>()
-var int patLastD = na
-var int flagLast = na
-var string patLastName = ""
-var int patLastDir = 0
-var int patLastBar = na
-patNames = array.from("Cờ", "Bướm", "Cua")
-f_zzAdd(float p, int i, int d) =>
-    bool changed = false
-    if zzD.size() > 0 and zzD.last() == d
-        if (d == 1 and p > zzP.last()) or (d == -1 and p < zzP.last())
-            zzP.set(zzP.size() - 1, p)
-            zzI.set(zzI.size() - 1, i)
-            changed := true
+// ---- ZigZag từ đỉnh/đáy đã xác nhận (trễ L nến) ----
+float ph = ta.pivothigh(high, L, L)
+float pl = ta.pivotlow(low, L, L)
+var array<float> zP = array.new<float>()
+var array<int> zD = array.new<int>()
+f_add(float p, int d) =>
+    bool ch = false
+    if zD.size() > 0 and zD.last() == d
+        if (d == 1 and p > zP.last()) or (d == -1 and p < zP.last())
+            zP.set(zP.size() - 1, p)
+            ch := true
     else
-        zzP.push(p)
-        zzI.push(i)
-        zzD.push(d)
-        changed := true
-        if zzP.size() > 8
-            zzP.shift()
-            zzI.shift()
-            zzD.shift()
-    changed
-f_fib(float r, float lo, float hi) => r >= lo * (1 - patTol / 100) and r <= hi * (1 + patTol / 100)
-f_patStat(int k) =>
-    int c = patCnt.get(k)
-    c == 0 ? "chưa có mẫu" : str.tostring(patWin.get(k)) + "/" + str.tostring(c) + " (" + str.tostring(100.0 * patWin.get(k) / c, "#") + "%)"
-f_patMark(int k, int d, string ratios) =>
-    color pc = d == 1 ? cBuy : cSell
-    string tip = patNames.get(k) + (d == 1 ? " tăng" : " giảm") + " · " + f_time(time) + (ratios != "" ? "\n" + ratios : "") + "\nTỉ lệ đúng trên chart này trước mẫu này: " + f_patStat(k) + " sau " + str.tostring(patHold) + " nến.\nChỉ tham khảo, không phải tín hiệu vào lệnh."
-    label lb = label.new(bar_index, d == 1 ? low - atr * 0.6 : high + atr * 0.6, patNames.get(k) + (d == 1 ? " ↑" : " ↓"), style = d == 1 ? label.style_label_up : label.style_label_down, color = color.new(pc, 70), textcolor = light ? #131722 : color.white, size = size.small, tooltip = tip)
-    patLabels.push(lb)
-    if patLabels.size() > 10
-        patLabels.shift().delete()
-    pendI.push(bar_index)
-    pendP.push(close)
-    pendD.push(d)
-    pendK.push(k)
-if patOn and barstate.isconfirmed
-    while pendI.size() > 0 and bar_index - pendI.first() >= patHold
-        int k0 = pendK.shift()
-        patCnt.set(k0, patCnt.get(k0) + 1)
-        if (close - pendP.shift()) * pendD.shift() > 0
-            patWin.set(k0, patWin.get(k0) + 1)
-        pendI.shift()
-    bool zzNew = false
-    if not na(patPH)
-        zzNew := f_zzAdd(patPH, bar_index - patLen, 1) or zzNew
-    if not na(patPL)
-        zzNew := f_zzAdd(patPL, bar_index - patLen, -1) or zzNew
-    int zn = zzP.size()
-    if zzNew and zn >= 5 and (na(patLastD) or zzI.get(zn - 1) != patLastD)
-        float pX = zzP.get(zn - 5)
-        float pA = zzP.get(zn - 4)
-        float pB = zzP.get(zn - 3)
-        float pC = zzP.get(zn - 2)
-        float pD = zzP.get(zn - 1)
+        zP.push(p)
+        zD.push(d)
+        ch := true
+        if zP.size() > 8
+            zP.shift()
+            zD.shift()
+    ch
+f_p(int k) => zP.get(zP.size() - 1 - k)
+f_fib(float r, float lo, float hi) => r >= lo * (1 - TOL / 100) and r <= hi * (1 + TOL / 100)
+// ---- Thống kê ----
+NK = 20
+// 0 Cờ, 1 Đỉnh đôi, 2 Đáy đôi, 3 Vai-đầu-vai, 4 VĐV ngược, 5 Tam giác tăng, 6 Tam giác giảm, 7 Tam giác cân,
+// 8 Nêm tăng, 9 Nêm giảm, 10 Chữ nhật, 11 AB=CD, 12 Gartley, 13 Dơi, 14 Bướm, 15 Cua,
+// 16 Nhấn chìm, 17 Búa/Sao băng, 18 Sao mai/Sao hôm, 19 Ba nến cùng chiều
+var array<int> cnt = array.new<int>(NK, 0)
+var array<int> win = array.new<int>(NK, 0)
+var array<float> mv = array.new<float>(NK, 0.0)
+var array<int> qI = array.new<int>()
+var array<int> qK = array.new<int>()
+var array<int> qD = array.new<int>()
+var array<float> qP = array.new<float>()
+var array<float> qA = array.new<float>()
+f_fire(int k, int d) =>
+    qI.push(bar_index)
+    qK.push(k)
+    qD.push(d)
+    qP.push(close)
+    qA.push(atr)
+// Mô hình chờ phá vỡ (1–10)
+var array<float> aUp = array.new<float>(NK, na)
+var array<float> aDn = array.new<float>(NK, na)
+var array<int> aEx = array.new<int>(NK, 0)
+f_arm(int k, float up, float dn) =>
+    aUp.set(k, up)
+    aDn.set(k, dn)
+    aEx.set(k, bar_index + 3 * L + 10)
+var int t0 = time
+var int baseN = 0
+var int baseUp = 0
+var int flagLast = -100
+if barstate.isconfirmed and atr > 0
+    // chấm kết quả
+    while qI.size() > 0 and bar_index - qI.first() >= H
+        int k = qK.shift()
+        int d = qD.shift()
+        float p0 = qP.shift()
+        float a0 = qA.shift()
+        qI.shift()
+        cnt.set(k, cnt.get(k) + 1)
+        win.set(k, win.get(k) + ((close - p0) * d > 0 ? 1 : 0))
+        mv.set(k, mv.get(k) + (close - p0) * d / a0)
+    if bar_index >= H
+        baseN += 1
+        baseUp += close > close[H] ? 1 : 0
+    // phá vỡ của mô hình đã hình thành
+    for k = 1 to 10
+        if not na(aUp.get(k)) or not na(aDn.get(k))
+            if bar_index > aEx.get(k)
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aUp.get(k)) and close > aUp.get(k)
+                f_fire(k, 1)
+                aUp.set(k, na)
+                aDn.set(k, na)
+            else if not na(aDn.get(k)) and close < aDn.get(k)
+                f_fire(k, -1)
+                aUp.set(k, na)
+                aDn.set(k, na)
+    // 0 Cờ / cờ đuôi nheo (như secPhan 1.9.0)
+    float fHi = ta.highest(high, 8)[1]
+    float fLo = ta.lowest(low, 8)[1]
+    float pole = close[8] - close[18]
+    float pa = atr[8]
+    if bar_index - flagLast > 18 and fHi - fLo <= 0.5 * math.abs(pole)
+        if pole >= 3 * pa and close > fHi and fLo > close[8] - 0.5 * pole
+            f_fire(0, 1)
+            flagLast := bar_index
+        else if pole <= -3 * pa and close < fLo and fHi < close[8] - 0.5 * pole
+            f_fire(0, -1)
+            flagLast := bar_index
+    // ZigZag
+    bool zNew = false
+    if not na(ph)
+        zNew := f_add(ph, 1) or zNew
+    if not na(pl)
+        zNew := f_add(pl, -1) or zNew
+    int n = zP.size()
+    float tol = 0.3 * atr
+    if zNew and n >= 4
+        int d0 = zD.last()
+        float p0 = f_p(0)
+        float p1 = f_p(1)
+        float p2 = f_p(2)
+        float p3 = f_p(3)
+        // Đỉnh đôi / đáy đôi: hai đỉnh (đáy) ngang nhau, cách đáy (đỉnh) giữa ≥ 2 ATR; phá đường cổ.
+        if d0 == 1 and math.abs(p0 - p2) <= 0.5 * atr and math.min(p0, p2) - p1 >= 2 * atr and p2 > p3
+            f_arm(1, na, p1)
+        if d0 == -1 and math.abs(p0 - p2) <= 0.5 * atr and p1 - math.max(p0, p2) >= 2 * atr and p2 < p3
+            f_arm(2, p1, na)
+        // Tam giác / nêm / chữ nhật từ 2 đỉnh và 2 đáy gần nhất
+        float h2 = d0 == 1 ? p0 : p1
+        float l2 = d0 == 1 ? p1 : p0
+        float h1 = d0 == 1 ? p2 : p3
+        float l1 = d0 == 1 ? p3 : p2
+        bool hiFlat = math.abs(h2 - h1) <= tol
+        bool loFlat = math.abs(l2 - l1) <= tol
+        bool hiUp = h2 > h1 + tol
+        bool hiDn = h2 < h1 - tol
+        bool loUp = l2 > l1 + tol
+        bool loDn = l2 < l1 - tol
+        bool tall = math.min(h1, h2) - math.max(l1, l2) >= 1.5 * atr
+        if tall
+            if hiFlat and loFlat
+                f_arm(10, math.max(h1, h2), math.min(l1, l2))
+            else if hiFlat and loUp
+                f_arm(5, math.max(h1, h2), l2)
+            else if loFlat and hiDn
+                f_arm(6, h2, math.min(l1, l2))
+            else if hiDn and loUp
+                f_arm(7, h2, l2)
+            else if hiUp and loUp and l2 - l1 > h2 - h1
+                f_arm(8, na, l2)
+            else if hiDn and loDn and h1 - h2 > l1 - l2
+                f_arm(9, h2, na)
+        // AB=CD (4 điểm): đảo chiều tại D
+        float ab = math.abs(p2 - p3)
+        float bc = math.abs(p1 - p2)
+        if ab > 0 and bc > 0 and f_fib(bc / ab, 0.618, 0.786) and f_fib(math.abs(p0 - p1) / bc, 1.272, 1.618)
+            f_fire(11, -d0)
+    if zNew and n >= 5
+        int d0 = zD.last()
+        float pD = f_p(0)
+        float pC = f_p(1)
+        float pB = f_p(2)
+        float pA = f_p(3)
+        float pX = f_p(4)
+        // Vai-đầu-vai: đầu cao hơn 2 vai ≥ 0.5 ATR, 2 vai lệch ≤ 1 ATR; phá đường cổ (TB 2 đáy).
+        if d0 == 1 and pB > pD + 0.5 * atr and pB > pX + 0.5 * atr and math.abs(pD - pX) <= atr
+            f_arm(3, na, (pC + pA) / 2)
+        if d0 == -1 and pB < pD - 0.5 * atr and pB < pX - 0.5 * atr and math.abs(pD - pX) <= atr
+            f_arm(4, (pC + pA) / 2, na)
         float xa = math.abs(pA - pX)
         float ab = math.abs(pB - pA)
         float bc = math.abs(pC - pB)
@@ -95,42 +168,40 @@ if patOn and barstate.isconfirmed
             float rBC = bc / ab
             float rCD = math.abs(pD - pC) / bc
             float rAD = math.abs(pD - pA) / xa
-            bool isBfly = f_fib(rAB, 0.786, 0.786) and f_fib(rBC, 0.382, 0.886) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 1.27, 1.618)
-            bool isCrab = not isBfly and f_fib(rAB, 0.382, 0.618) and f_fib(rBC, 0.382, 0.886) and f_fib(rCD, 2.24, 3.618) and f_fib(rAD, 1.618, 1.618)
-            if isBfly or isCrab
-                int hk = isBfly ? 1 : 2
-                int hd = -zzD.get(zn - 1)
-                patLastD := zzI.get(zn - 1)
-                for q = 0 to 3
-                    patLines.push(line.new(zzI.get(zn - 5 + q), zzP.get(zn - 5 + q), zzI.get(zn - 4 + q), zzP.get(zn - 4 + q), color = color.new(hd == 1 ? cBuy : cSell, 35), width = 1))
-                while patLines.size() > 20
-                    patLines.shift().delete()
-                f_patMark(hk, hd, "X-A-B-C-D: AB/XA " + str.tostring(rAB, "0.000") + " · BC/AB " + str.tostring(rBC, "0.000") + " · CD/BC " + str.tostring(rCD, "0.00") + " · AD/XA " + str.tostring(rAD, "0.000") + "\nĐiểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
-                patLastName := patNames.get(hk)
-                patLastDir := hd
-                patLastBar := bar_index
-    bool flagRoom = na(flagLast) or bar_index - flagLast > 18
-    bool flagTight = flagHi - flagLo <= 0.5 * math.abs(flagPole)
-    int fd = flagPole >= 3 * flagAtr and close > flagHi and flagLo > close[8] - 0.5 * flagPole ? 1 : flagPole <= -3 * flagAtr and close < flagLo and flagHi < close[8] - 0.5 * flagPole ? -1 : 0
-    if flagRoom and flagTight and fd != 0 and flagAtr > 0
-        flagLast := bar_index
-        patBoxes.push(box.new(bar_index - 8, flagHi, bar_index - 1, flagLo, border_color = color.new(fd == 1 ? cBuy : cSell, 40), bgcolor = color.new(fd == 1 ? cBuy : cSell, 92)))
-        if patBoxes.size() > 5
-            patBoxes.shift().delete()
-        f_patMark(0, fd, "Cán " + str.tostring(math.abs(flagPole) / flagAtr, "0.0") + " ATR / 10 nến; thân cờ " + str.tostring((flagHi - flagLo) / math.abs(flagPole) * 100, "#") + "% cán; phá ra " + (fd == 1 ? "trên" : "dưới") + ".")
-        patLastName := "Cờ"
-        patLastDir := fd
-        patLastBar := bar_index
-string patRowText = (patLastName == "" ? "chưa thấy" : patLastName + (patLastDir == 1 ? " ↑ " : " ↓ ") + str.tostring(bar_index - patLastBar) + " nến trước") + (patLastName == "" ? "" : " · đúng " + f_patStat(patLastName == "Cờ" ? 0 : patLastName == "Bướm" ? 1 : 2))
-string patRowTip = "Tỉ lệ đúng đo trên chart này (giá sau " + str.tostring(patHold) + " nến đi đúng chiều mô hình):\nCờ: " + f_patStat(0) + "\nBướm: " + f_patStat(1) + "\nCua: " + f_patStat(2) + "\nChỉ tham khảo, không đổi BUY/SELL/SL/TP. Harmonic báo trễ " + str.tostring(patLen) + " nến (chờ xác nhận đỉnh/đáy)."
-
-
-// Tỉ lệ nền: mọi nến, giá sau patHold nến tăng (để so với mô hình tăng/giảm).
-var int t0 = time
-var int baseN = 0
-var int baseUp = 0
-if barstate.isconfirmed and bar_index >= patHold
-    baseN += 1
-    baseUp += close > close[patHold] ? 1 : 0
+            bool bcOK = f_fib(rBC, 0.382, 0.886)
+            int hk = not bcOK ? -1 : f_fib(rAB, 0.618, 0.618) and f_fib(rCD, 1.272, 1.618) and f_fib(rAD, 0.786, 0.786) ? 12 : f_fib(rAB, 0.382, 0.5) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 0.886, 0.886) ? 13 : f_fib(rAB, 0.786, 0.786) and f_fib(rCD, 1.618, 2.618) and f_fib(rAD, 1.27, 1.618) ? 14 : f_fib(rAB, 0.382, 0.618) and f_fib(rCD, 2.24, 3.618) and f_fib(rAD, 1.618, 1.618) ? 15 : -1
+            if hk >= 0
+                f_fire(hk, -d0)
+    // Mô hình nến (có bối cảnh: tăng cần giảm trước đó, giảm cần tăng trước đó)
+    float body = math.abs(close - open)
+    float rng = high - low
+    bool downBefore = close[1] < close[6]
+    bool upBefore = close[1] > close[6]
+    if rng > 0
+        if downBefore and close > open and close[1] < open[1] and close >= open[1] and open <= close[1] and body > math.abs(close[1] - open[1])
+            f_fire(16, 1)
+        else if upBefore and close < open and close[1] > open[1] and close <= open[1] and open >= close[1] and body > math.abs(close[1] - open[1])
+            f_fire(16, -1)
+        float lowW = math.min(open, close) - low
+        float upW = high - math.max(open, close)
+        if downBefore and lowW >= 2 * body and upW <= 0.3 * rng and rng >= 0.8 * atr
+            f_fire(17, 1)
+        else if upBefore and upW >= 2 * body and lowW <= 0.3 * rng and rng >= 0.8 * atr
+            f_fire(17, -1)
+        bool bigPrev2 = math.abs(close[2] - open[2]) >= 0.6 * (high[2] - low[2])
+        bool smallPrev = math.abs(close[1] - open[1]) <= 0.3 * (high[1] - low[1])
+        if bigPrev2 and smallPrev and close[2] < open[2] and close > open and close > (open[2] + close[2]) / 2 and close[3] < close[8]
+            f_fire(18, 1)
+        else if bigPrev2 and smallPrev and close[2] > open[2] and close < open and close < (open[2] + close[2]) / 2 and close[3] > close[8]
+            f_fire(18, -1)
+        bool s3 = close > open and close[1] > open[1] and close[2] > open[2] and close > close[1] and close[1] > close[2] and body >= 0.5 * rng and math.abs(close[1] - open[1]) >= 0.5 * (high[1] - low[1]) and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        bool c3 = close < open and close[1] < open[1] and close[2] < open[2] and close < close[1] and close[1] < close[2] and body >= 0.5 * rng and math.abs(close[1] - open[1]) >= 0.5 * (high[1] - low[1]) and math.abs(close[2] - open[2]) >= 0.5 * (high[2] - low[2])
+        if s3 and not (close[1] > open[1] and close[2] > open[2] and close[3] > open[3])
+            f_fire(19, 1)
+        else if c3 and not (close[1] < open[1] and close[2] < open[2] and close[3] < open[3])
+            f_fire(19, -1)
 if barstate.islast
-    log.info("DOT5|" + syminfo.prefix + ":" + syminfo.ticker + "|" + timeframe.period + "|bars=" + str.tostring(bar_index + 1) + "|from=" + str.format_time(t0, "yyyy-MM-dd", "Asia/Ho_Chi_Minh") + "|flag=" + str.tostring(patWin.get(0)) + "/" + str.tostring(patCnt.get(0)) + "|bfly=" + str.tostring(patWin.get(1)) + "/" + str.tostring(patCnt.get(1)) + "|crab=" + str.tostring(patWin.get(2)) + "/" + str.tostring(patCnt.get(2)) + "|baseUp=" + str.tostring(baseUp) + "/" + str.tostring(baseN))
+    string s = "DOT5|" + syminfo.prefix + ":" + syminfo.ticker + "|" + timeframe.period + "|bars=" + str.tostring(bar_index + 1) + "|from=" + str.format_time(t0, "yyyy-MM-dd", "Asia/Ho_Chi_Minh") + "|base=" + str.tostring(baseUp) + "/" + str.tostring(baseN)
+    for k = 0 to NK - 1
+        s += "|" + str.tostring(k) + ":" + str.tostring(win.get(k)) + "/" + str.tostring(cnt.get(k)) + "/" + str.tostring(mv.get(k), "#.##")
+    log.info(s)
