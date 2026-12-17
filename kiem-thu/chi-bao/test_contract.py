@@ -101,9 +101,10 @@ class Contract(unittest.TestCase):
         self.assertIn('barstate.isconfirmed and flip',PINE)
     def test_ltf_confirm_still_profitable(self):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
-        # 1.8.0: mặc định Theo nhóm (đợt 4): Crypto + Ngoại tệ/CFD thoát nhỏ hơn 1 bậc, nhóm khác và hồ sơ riêng theo khung xem.
-        self.assertIn('ltfIn = input.string("Theo nhóm (khuyến nghị)"',PINE)
-        self.assertIn('ltfGroupOn = ltfByGroup and (cls == 1 or cls == 4) and activeProfile == 0',PINE)
+        # 2.0.0: mặc định Theo mã → loại (đợt 6–7): mã đã đo riêng trước, còn lại theo loại × khung; hồ sơ riêng theo khung xem.
+        self.assertIn('ltfIn = input.string("Theo mã → loại (khuyến nghị)"',PINE)
+        self.assertIn('ltfGroupOn = ltfByGroup and activeProfile == 0 and (symRule == 1 or (symRule == -1 and typeLtf))',PINE)
+        self.assertNotIn('@@',PINE)  # đã điền quy tắc đo
     def test_display_defaults_and_source(self):
         self.assertIn('showHistory = input.bool(false',PINE)
         self.assertIn('showScale = input.bool(false',PINE)
@@ -132,7 +133,7 @@ class Contract(unittest.TestCase):
     def test_supertrend_precision_not_cash_tick_rounding(self):
         self.assertIn('f_stfmt(float x)',PINE)
         self.assertIn('syminfo.pricescale <= 1 ? "#"',PINE)
-        self.assertIn('" · ST " + f_stfmt(confirmedST)',PINE)
+        self.assertIn('" · Supertrend " + f_stfmt(confirmedST)',PINE)
     def test_shared_table_size_and_font(self):
         self.assertIn('tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)"',PINE)
         guide=PINE.split('f_guide(int row, string caption, string tip) =>')[1].split('if barstate.islast')[0]
@@ -145,7 +146,7 @@ class Contract(unittest.TestCase):
     def test_guide_is_opt_in(self):
         self.assertIn('showGuide = input.bool(false',PINE)
         self.assertIn('if showGuide and guidePage',PINE)
-        self.assertIn('Nhóm mã và tham số',PINE)
+        self.assertIn('Loại mã và tham số',PINE)
         self.assertIn('Đổi mã/khung: tự đối chiếu hồ sơ',PINE)
         self.assertIn('Supertrend: hướng + SL',PINE)
         self.assertIn('guide.clear(0, 0, 0, 11)',PINE)
