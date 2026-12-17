@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "status": "passed",
+  "scope": "Native compile and observed UI check of 2.0.0: exit default 'Theo mã → loại' (round-7 rules), Supertrend spelled out, reference timeframe cell restored, Tín hiệu row showing rule and measured numbers",
+  "pine_sha256": "a81b673cddc92c27effc1e55e8cb5e92a39ebcfb1ecb66b54dc6cc2b92e7a749",
+  "source_commit": "db55278f750dd952605de708cee2348b06fe0901",
+  "compiled_observed_by_vn": "2026-12-17T14:02:46+07:00",
+  "last_observed_vn": "2026-12-17T14:03:30+07:00",
+  "method": "Read committed raw source by commit SHA in browser (137421 characters), pasted into the Untitled indicator and updated on chart. First attempts failed (series int in calc_bars_count; main body too long; 106801 tokens > 100256) and were fixed by keeping the rule simple-qualified, wrapping it in a function and compacting the rule tables/tooltips. Not published.",
+  "final_exact_source": [
+    "OANDA:GBPUSD 15m: Tín hiệu '15m · thoát 5m · theo mã: đo nhỏ hơn 1 bậc +2.9% / khung xem +1.3%'; Tham chiếu '3h ↓' + 'Chỉ xem'; 'Supertrend nguồn ... Supertrend 1.27583'",
+    "BINANCE:BTCUSDT 45m: Tín hiệu '45m · thoát 15m · theo loại Crypto: 4/8 mã chưa rõ, giữ đợt 6'; Tham chiếu '4h ↓'",
+    "HOSE:FPT 1D: Tín hiệu '1D · theo khung xem · theo mã: đo nhỏ hơn 1 bậc +59.1% / khung xem +110.2%'; Tham chiếu '1W ↓'; T+2 row present",
+    "SL/TP zones stop at the last candle; arrows one bar before the last candle; title 'secPhan v2.0.0', 'MÃ · khung' right"
+  ],
+  "limits": [
+    "Pine token count close to the 100256 limit; further additions need compaction",
+    "No TradingView script published or paid upgrade"
+  ]
+}
