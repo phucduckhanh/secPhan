@@ -115,6 +115,8 @@ Chỉ áp khi đúng nguồn, khung, phiên thường, biểu đồ chuẩn và 
 
 27 mô hình: 11 mô hình giá (cờ, đỉnh/đáy đôi, vai-đầu-vai, tam giác, nêm, chữ nhật), 5 harmonic (AB=CD, Gartley, Dơi, Bướm, Cua), 11 mô hình nến (nhấn chìm, harami, búa, sao băng, doji, sao mai/hôm, ba lính/ba quạ, marubozu…). Đợt 5 đo 52 mã×khung: **mô hình nến ngang nền** ở mọi loại; **mô hình giá có lợi thế nhỏ** (+3…+10 điểm), tốt hơn ở 1D. «Theo loại» chỉ hiện mô hình đã vượt nền ở loại mã đó. Mô hình không đổi BUY/SELL/SL/TP.
 
+Danh sách «Theo loại» (đợt 5): Vàng/bạc: tam giác tăng, ba lính/ba quạ. Crypto: đỉnh đôi, tam giác cân, nêm tăng, Gartley. Mỹ + Chỉ số: cờ, đáy đôi, vai-đầu-vai ngược, tam giác cân, nêm giảm, chữ nhật, marubozu. Cổ phiếu VN: cờ, tam giác giảm, tam giác cân, harami, marubozu. Ngoại tệ/CFD: Bướm. Tỉ lệ đúng đo ngay trên chart theo 2 cách: (1) giá sau «số nến đo kết quả» đi đúng chiều; (2) chạm mục tiêu trước điểm sai, kết quả trung bình theo R.
+
 ### 3.10 Giờ biến động, giờ sàn, T+2
 
 - **Giờ biến động:** giờ VN có biên độ nến lớn theo loại (đo đợt 3): Ngoại tệ 20–22h, 14–16h; Vàng 20–22h, 8–9h; Crypto 20–22h; Mỹ 21:30 (mở phiên). Dòng thứ hai ghi «lúc này bằng 90% mức trung bình ngày»; ô màu cam khi từ 130% trở lên.
