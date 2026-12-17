@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:25 — «Những lựa chọn tốt nhất đã để mặc định chứ»
+
+- Kiểm code 1.10.0: Thoát theo khung nhỏ = Theo nhóm (tốt nhất đợt 4); 1m BUY/SELL/thoát tắt và Khung nhỏ cùng đảo = Tắt (đo không cải thiện); RSI/WT Tự động (tắt cho CP VN, đợt 3); Mô hình hiện = Theo nhóm, công tắc tổng tắt (lợi thế nhỏ, tham khảo).
+- Chưa đo riêng: «Lọc vào theo khung tham chiếu» (tắt), «Hoãn thoát sớm khi động lượng + hoạt động còn khoẻ» (bật) → đề xuất đo ở đợt 6 khi người dùng bảo làm.
+
 ### 17/12/2026 12:05 — «so các ver đã làm, bản nào hiệu quả nhất, chuẩn báo hơn cả»
 
 - Trả lời: dùng 1.10.0. Tín hiệu MUA/BÁN/SL/TP của 1.8.0 = 1.9.0 = 1.10.0 (1.9.0/1.10.0 chỉ thêm mô hình tham khảo). Cải thiện đã đo duy nhất: 1.8.0 thoát «Theo nhóm» (đợt 4: Ngoại tệ dương 38%→53%, TB +0,011%→+0,023%; Crypto 44%→56%, TB ngang; Vàng/Mỹ giữ thoát theo khung xem vì TB tốt hơn). 1.4.1–1.7.1 chủ yếu hiển thị/lựa chọn, lõi Supertrend không đổi.
