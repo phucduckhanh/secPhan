@@ -19,6 +19,23 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:50 — «Trước khi làm, dọn lại toàn bộ trên github để bắt đầu bản mới này là ver 2.0.0»
+
+- Bản tinh chỉnh từ đợt 6 sẽ là **secPhan 2.0.0**. Đã chụp toàn bộ main (1.10.0) vào nhánh `luu-tru-v1` (a344ff8).
+- Đề xuất (thẻ chọn, chờ người dùng): «Dọn gọn» = xoá 26 nhánh làm việc claude/codex đã gộp; tài liệu 1.x (CHAT-LUONG, PHAT-HANH, kiem-chung, native) vào docs/luu-tru/1.x/; script nghiên cứu cũ vào nghien-cuu/luu-tru/; bỏ mt5/ khỏi main (còn ở luu-tru-v3); giữ du-lieu-vn/, backups/, nhật ký, mọi tag/Release.
+- Phát hiện: GitHub chỉ còn 1 Release (secPhan-1.10.0); tag mọi bản cũ còn đủ; workflow phát hành không xoá Release → đã báo người dùng.
+
+### 17/12/2026 12:47 — «Mình cần để lưu trữ để có thể dùng tiếp tục bất cứ lúc nào»
+
+- Đã lưu: mã, số liệu, kết quả đợt 3–6 và nhật ký trên GitHub (main); khối «ĐỌC TRƯỚC — trạng thái 17/12 13:00» đầu Phần A; bản sao KET-QUA-TV-DOT5/DOT6 ở thư mục dự án; chart TV về EURUSD 45m với secPhan 1.10.0, gỡ bản đo, bật lại «Hiện lịch sử» (bị tắt trong lúc đo), lưu bố cục.
+
+### 17/12/2026 12:26–12:46 — «Bạn đo lại hết và cho nhận xét, khuyến nghị» → đợt 6
+
+- Đợt 6: script đo sinh từ 1.10.0 (nghien-cuu/tao_dot6.py), đổi lựa chọn bằng ô cài đặt; 383 lượt trên TV, 52 mã×khung. Kết quả: docs/KET-QUA-TV-DOT6.md.
+- 12:45 «bạn đang đo mã của sàn nào?»: OANDA (ngoại tệ, vàng/bạc), BINANCE (crypto), BATS (Mỹ, nguồn miễn phí TV), HOSE (VN, chỉ 1D).
+- 12:46 «tất cả đã đưa lên nhật ký chưa?»: đến 12:25 đã ghi; các mục 12:26 trở đi ghi ở đây.
+- Kết luận: mặc định 1.10.0 tốt nhất trong các lựa chọn hiện có. Đề xuất (chờ «làm»): Theo nhóm thêm Crypto 1D thoát theo khung xem, 15m thoát nhỏ hơn 1 bậc mọi nhóm. Khung: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h. Lọc tham chiếu tăng lời/lỗ nhưng giảm lệnh (giữ tắt). 1m thoát (Vàng/Mỹ) và Thoát sớm (VN) có dấu hiệu tốt, mẫu nhỏ, chưa đổi.
+
 ### 17/12/2026 12:25 — «Những lựa chọn tốt nhất đã để mặc định chứ»
 
 - Kiểm code 1.10.0: Thoát theo khung nhỏ = Theo nhóm (tốt nhất đợt 4); 1m BUY/SELL/thoát tắt và Khung nhỏ cùng đảo = Tắt (đo không cải thiện); RSI/WT Tự động (tắt cho CP VN, đợt 3); Mô hình hiện = Theo nhóm, công tắc tổng tắt (lợi thế nhỏ, tham khảo).
