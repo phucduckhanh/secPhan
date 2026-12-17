@@ -207,7 +207,7 @@ class Contract(unittest.TestCase):
         for a in arrs:
             self.assertEqual(len(a.split(',')),24)
         self.assertIn('f_rq(15, "Giờ biến động"',PINE)
-        self.assertIn('table.new(posName, 8, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
+        self.assertIn('table.new(posName, L + 1, 22,',PINE)   # 1.9.0: thêm dòng Mô hình (20), khoảng trống 21
         self.assertIn('patOn = input.bool(false',PINE)
         # (b) ★ ghi rõ là số xác nhận
         self.assertIn('★ là SỐ XÁC NHẬN, không phải xác suất',PINE)
@@ -258,9 +258,9 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('float w = tblWidth > 0 ? tblWidth * 0.74 / 7 : 3.2',PINE)
+        self.assertIn('float w = tblWidth > 0 ? tblWidth * 0.74 / L : 4.0',PINE)
         self.assertIn('width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : w * paneAspect',PINE)
-        self.assertIn('panel.merge_cells(1, row, 7, row)',PINE)
+        self.assertIn('panel.merge_cells(1, row, L, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
         self.assertNotIn('f_hex(',PINE)
