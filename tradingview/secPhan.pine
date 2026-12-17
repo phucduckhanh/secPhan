@@ -1023,8 +1023,7 @@ string posName = tblPos == "Trên phải" ? position.top_right : tblPos == "Trê
 // 11 AB=CD, 12 Gartley, 13 Dơi, 14 Bướm, 15 Cua, 16 Nhấn chìm, 17 Harami, 18 Nến trong (phá), 19 Búa/Người treo cổ, 20 Búa ngược/Sao băng,
 // 21 Doji chuồn chuồn/bia mộ, 22 Đường xuyên/Mây đen, 23 Nhíp, 24 Sao mai/hôm, 25 Ba lính/Ba quạ, 26 Marubozu.
 PAT_N = 27
-patNames = array.from("Cờ", "Đỉnh đôi", "Đáy đôi", "Vai-đầu-vai", "VĐV ngược", "Tam giác tăng", "Tam giác giảm", "Tam giác cân", "Nêm tăng", "Nêm giảm", "Chữ nhật", "AB=CD", "Gartley", "Dơi", "Bướm", "Cua", "Nhấn chìm", "Harami", "Nến trong", "Búa", "Búa ngược", "Doji", "Đường xuyên", "Nhíp", "Sao mai", "Ba lính", "Marubozu")
-patNamesDn = array.from("Cờ", "Đỉnh đôi", "Đáy đôi", "Vai-đầu-vai", "VĐV ngược", "Tam giác tăng", "Tam giác giảm", "Tam giác cân", "Nêm tăng", "Nêm giảm", "Chữ nhật", "AB=CD", "Gartley", "Dơi", "Bướm", "Cua", "Nhấn chìm", "Harami", "Nến trong", "Người treo cổ", "Sao băng", "Doji bia mộ", "Mây đen", "Nhíp", "Sao hôm", "Ba quạ", "Marubozu")
+patNames = array.from("Cờ", "Đỉnh đôi", "Đáy đôi", "Vai-đầu-vai", "VĐV ngược", "Tam giác tăng", "Tam giác giảm", "Tam giác cân", "Nêm tăng", "Nêm giảm", "Chữ nhật", "AB=CD", "Gartley", "Dơi", "Bướm", "Cua", "Nhấn chìm", "Harami", "Nến trong", "Búa/Người treo cổ", "Búa ngược/Sao băng", "Doji chuồn chuồn/bia mộ", "Đường xuyên/Mây đen", "Nhíp", "Sao mai/hôm", "Ba lính/Ba quạ", "Marubozu")
 // Kết quả đợt 5 (52 mã×khung TV, 2 cách chấm; docs/KET-QUA-TV-DOT5.md): T tốt, K khá, N ngang nền, E kém, I ít mẫu. Thứ tự nhóm theo cls.
 patRate = cls == 0 ? "NNNNNTNNNNNNNININNNNNENNNKN" : cls == 1 ? "NKNNNNNKKNNNKININNENNNNNNNN" : cls == 2 ? "KNKKKNNTNKKNNNNIEEENNENENNK" : cls == 3 ? "KNNNINKKNNINIIIINKNNNENNNNK" : "NNNNNNNNNNNNNITINNENNNNNNNN"
 // «Theo nhóm»: chỉ hiện mô hình vượt nền (T/K) và kết quả TB theo R dương ở nhóm đó.
@@ -1050,11 +1049,9 @@ var array<int> patW2 = array.new<int>(PAT_N, 0)
 var array<float> patR2 = array.new<float>(PAT_N, 0.0)
 var array<int> qI = array.new<int>()
 var array<int> qK = array.new<int>()
-var array<int> qD = array.new<int>()
 var array<float> qP = array.new<float>()
 var array<float> qT = array.new<float>()
 var array<float> qX = array.new<float>()
-var array<int> qDone = array.new<int>()
 // mô hình chờ phá vỡ
 var array<float> aUp = array.new<float>(19, na)
 var array<float> aDn = array.new<float>(19, na)
@@ -1064,8 +1061,6 @@ var array<float> aSD = array.new<float>(19, na)
 var array<int> aEx = array.new<int>(19, 0)
 var array<line> patLines = array.new<line>()
 var array<label> patLabels = array.new<label>()
-var array<label> candleLabels = array.new<label>()
-var array<box> patBoxes = array.new<box>()
 var array<int> flagLast = array.from(-100)
 var array<int> patLast = array.from(-1, 0, 0)   // loại, chiều, bar_index của mẫu hiện gần nhất
 f_zzAdd(float p, int i, int d) =>
@@ -1097,39 +1092,30 @@ var array<int> fK = array.new<int>()
 var array<int> fDir = array.new<int>()
 var array<float> fTg = array.new<float>()
 var array<float> fSp = array.new<float>()
-var array<string> fNote = array.new<string>()
-f_q(int k, int d, float tgt, float stp, string note) =>
+f_q(int k, int d, float tgt, float stp) =>
     fK.push(k)
     fDir.push(d)
     fTg.push(tgt)
     fSp.push(stp)
-    fNote.push(note)
 // Ghi nhận một mẫu: đưa vào hàng chờ chấm, vẽ nhãn nếu loại này đang hiện.
-f_patFire(int k, int d, float tgt, float stp, string note) =>
+f_patFire(int k, int d, float tgt, float stp) =>
     bool ok2 = not na(tgt) and not na(stp) and (tgt - close) * d > 0 and (close - stp) * d > 0
     qI.push(bar_index)
-    qK.push(k)
-    qD.push(d)
+    qK.push(k * 4 + d + 1)   // loại và chiều gộp một số
     qP.push(close)
-    qT.push(ok2 ? tgt : na)
-    qX.push(ok2 ? stp : na)
-    qDone.push(ok2 ? 0 : 1)
+    qT.push(ok2 ? tgt : na)   // na = đã xong cách 2
+    qX.push(stp)
     if ok2
         patN2.set(k, patN2.get(k) + 1)
     if f_patShow(k)
         bool isCandle = k >= 16
-        string nm = d == 1 ? patNames.get(k) : patNamesDn.get(k)
+        string nm = patNames.get(k)
         color pc = d == 1 ? cBuy : cSell
-        string tip = nm + " · " + f_time(time) + "\n" + note + "\nMục tiêu " + f_fmt(tgt) + " · điểm sai " + f_fmt(stp) + "\nTrên chart này trước mẫu này: " + f_patStat(k) + " (cách 1: % giá sau «số nến đo» đi đúng chiều; cách 2: kết quả TB theo R khi chờ mục tiêu/điểm sai).\nĐợt 5 TV nhóm này: " + f_patRateText(k) + ". Chỉ tham khảo, không phải tín hiệu vào lệnh."
+        string tip = nm + (d == 1 ? " ↑ · " : " ↓ · ") + f_time(time) + "\n" + (k == 0 ? "Cán ≥ 3 ATR / 10 nến, thân cờ ≤ 50% cán." : k <= 10 or k == 18 ? "Giá đóng phá ra; mục tiêu = mức phá ± chiều cao." : k <= 15 ? "Harmonic: điểm D xác nhận trễ " + str.tostring(patLen) + " nến." : k == 26 ? "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn." : "Nến: điểm sai ở đáy/đỉnh mô hình, mục tiêu 1R.") + "\nMục tiêu " + f_fmt(tgt) + " · điểm sai " + f_fmt(stp) + "\nTrên chart này trước mẫu này: " + f_patStat(k) + " (cách 1: % giá sau «số nến đo» đi đúng chiều; cách 2: kết quả TB theo R khi chờ mục tiêu/điểm sai).\nĐợt 5 TV nhóm này: " + f_patRateText(k) + ". Chỉ tham khảo, không phải tín hiệu vào lệnh."
         label lb = label.new(bar_index, d == 1 ? low - atr * (isCandle ? 0.35 : 0.6) : high + atr * (isCandle ? 0.35 : 0.6), nm + (d == 1 ? " ↑" : " ↓"), style = d == 1 ? label.style_label_up : label.style_label_down, color = color.new(pc, isCandle ? 82 : 70), textcolor = light ? #131722 : color.white, size = isCandle ? size.tiny : size.small, tooltip = tip)
-        if isCandle
-            candleLabels.push(lb)
-            if candleLabels.size() > 8
-                candleLabels.shift().delete()
-        else
-            patLabels.push(lb)
-            if patLabels.size() > 10
-                patLabels.shift().delete()
+        patLabels.push(lb)
+        if patLabels.size() > 12
+            patLabels.shift().delete()
         patLast.set(0, k)
         patLast.set(1, d)
         patLast.set(2, bar_index)
@@ -1147,59 +1133,45 @@ f_patRun() =>
         int qi = 0
         while qi < qI.size()
             int age = bar_index - qI.get(qi)
-            int k0 = qK.get(qi)
-            int d0 = qD.get(qi)
-            if qDone.get(qi) == 0
-                float tg = qT.get(qi)
+            int k0 = int(math.floor(qK.get(qi) / 4))
+            int d0 = qK.get(qi) % 4 - 1
+            float tg = qT.get(qi)
+            if not na(tg)
                 float sp = qX.get(qi)
                 float rk = math.abs(qP.get(qi) - sp)
-                if (d0 == 1 and low <= sp) or (d0 == -1 and high >= sp)
-                    patR2.set(k0, patR2.get(k0) - 1)
-                    qDone.set(qi, 1)
-                else if (d0 == 1 and high >= tg) or (d0 == -1 and low <= tg)
-                    patW2.set(k0, patW2.get(k0) + 1)
-                    patR2.set(k0, patR2.get(k0) + math.abs(tg - qP.get(qi)) / rk)
-                    qDone.set(qi, 1)
-                else if age >= 3 * patHold
-                    patR2.set(k0, patR2.get(k0) + (close - qP.get(qi)) * d0 / rk)
-                    qDone.set(qi, 1)
+                // −1 chạm điểm sai trước (cùng nến tính thua), 1 chạm mục tiêu, 0 hết 3×patHold nến, 2 còn chờ
+                int res = (d0 == 1 ? low <= sp : high >= sp) ? -1 : (d0 == 1 ? high >= tg : low <= tg) ? 1 : age >= 3 * patHold ? 0 : 2
+                if res != 2
+                    patR2.set(k0, patR2.get(k0) + (res == -1 ? -1 : res == 1 ? math.abs(tg - qP.get(qi)) / rk : (close - qP.get(qi)) * d0 / rk))
+                    patW2.set(k0, patW2.get(k0) + (res == 1 ? 1 : 0))
+                    qT.set(qi, na)
             if age == patHold
                 patC1.set(k0, patC1.get(k0) + 1)
                 patW1.set(k0, patW1.get(k0) + ((close - qP.get(qi)) * d0 > 0 ? 1 : 0))
-            if age >= patHold and qDone.get(qi) == 1
+            if age >= patHold and na(qT.get(qi))
                 qI.remove(qi)
                 qK.remove(qi)
-                qD.remove(qi)
                 qP.remove(qi)
                 qT.remove(qi)
                 qX.remove(qi)
-                qDone.remove(qi)
             else
                 qi += 1
         // ---- phá vỡ (mô hình biểu đồ, nến trong) ----
         for k = 1 to 18
-            if not na(aUp.get(k)) or not na(aDn.get(k))
-                if bar_index > aEx.get(k)
-                    aUp.set(k, na)
-                    aDn.set(k, na)
-                else if not na(aUp.get(k)) and close > aUp.get(k)
-                    f_q(k, 1, aUp.get(k) + aHt.get(k), aSU.get(k), "Phá vỡ; mục tiêu = mức phá ± chiều cao mô hình.")
-                    aUp.set(k, na)
-                    aDn.set(k, na)
-                else if not na(aDn.get(k)) and close < aDn.get(k)
-                    f_q(k, -1, aDn.get(k) - aHt.get(k), aSD.get(k), "Phá vỡ; mục tiêu = mức phá ± chiều cao mô hình.")
-                    aUp.set(k, na)
-                    aDn.set(k, na)
+            float u = aUp.get(k)
+            float w = aDn.get(k)
+            int bd = bar_index > aEx.get(k) ? 0 : close > u ? 1 : close < w ? -1 : 0
+            if bd != 0
+                f_q(k, bd, (bd == 1 ? u : w) + bd * aHt.get(k), bd == 1 ? aSU.get(k) : aSD.get(k))
+            if bd != 0 or bar_index > aEx.get(k)
+                aUp.set(k, na)
+                aDn.set(k, na)
         // ---- 0 Cờ ----
         if bar_index - flagLast.get(0) > 18 and flagHi - flagLo <= 0.5 * math.abs(flagPole) and flagAtr > 0
             int fd = flagPole >= 3 * flagAtr and close > flagHi and flagLo > close[8] - 0.5 * flagPole ? 1 : flagPole <= -3 * flagAtr and close < flagLo and flagHi < close[8] - 0.5 * flagPole ? -1 : 0
             if fd != 0
                 flagLast.set(0, bar_index)
-                if f_patShow(0)
-                    patBoxes.push(box.new(bar_index - 8, flagHi, bar_index - 1, flagLo, border_color = color.new(fd == 1 ? cBuy : cSell, 40), bgcolor = color.new(fd == 1 ? cBuy : cSell, 92)))
-                    if patBoxes.size() > 5
-                        patBoxes.shift().delete()
-                f_q(0, fd, close + flagPole, fd == 1 ? flagLo : flagHi, "Cán ≥ 3 ATR / 10 nến, thân cờ ≤ 50% cán; mục tiêu = 1 cán.")
+                f_q(0, fd, close + flagPole, fd == 1 ? flagLo : flagHi)
         // ---- ZigZag: mô hình biểu đồ + harmonic ----
         bool zzNew = false
         for z = 0 to 1
@@ -1236,7 +1208,7 @@ f_patRun() =>
             float abL = math.abs(p2 - p3)
             float bcL = math.abs(p1 - p2)
             if abL > 0 and bcL > 0 and f_in(bcL / abL, 0.618, 0.786) and f_in(math.abs(p0 - p1) / bcL, 1.272, 1.618)
-                f_q(11, -d0, p0 - d0 * 0.382 * math.abs(p0 - p3), p0 + d0 * 0.5 * atr, "A-B-C-D: BC 0.618–0.786 AB, CD 1.272–1.618 BC; điểm D xác nhận trễ.")
+                f_q(11, -d0, p0 - d0 * 0.382 * math.abs(p0 - p3), p0 + d0 * 0.5 * atr)
         if zzNew and zn >= 5
             int d0 = zzD.last()
             float pD = zzP.get(zn - 1)
@@ -1269,7 +1241,7 @@ f_patRun() =>
                             patLines.push(line.new(zzI.get(zn - 5 + q), zzP.get(zn - 5 + q), zzI.get(zn - 4 + q), zzP.get(zn - 4 + q), color = color.new(hd == 1 ? cBuy : cSell, 35), width = 1))
                         while patLines.size() > 20
                             patLines.shift().delete()
-                    f_q(hk, hd, pD + hd * 0.382 * math.abs(pD - pA), pD - hd * 0.5 * atr, "X-A-B-C-D đạt tỉ lệ Fibonacci; điểm D xác nhận trễ " + str.tostring(patLen) + " nến.")
+                    f_q(hk, hd, pD + hd * 0.382 * math.abs(pD - pA), pD - hd * 0.5 * atr)
         // ---- mô hình nến (nến đã đóng). Viết một lần cho 2 chiều: d = 1 tăng, −1 giảm; giá trị «theo chiều d».
         // Mô hình đảo chiều cần bối cảnh: 5 nến trước đi ngược chiều d. Điểm sai ở đáy/đỉnh mô hình (tối thiểu 0.3 ATR), mục tiêu 1R.
         float bodyC = math.abs(close - open)
@@ -1299,30 +1271,29 @@ f_patRun() =>
                 for i = 0 to 8
                     if hit.get(i)
                         float rk = math.max(math.abs(close - ext.get(i)), 0.3 * atr)
-                        f_q(array.from(16, 17, 19, 20, 21, 22, 23, 24, 25).get(i), d, close + d * rk, close - d * rk, "Điểm sai ở đáy/đỉnh mô hình, mục tiêu 1R.")
+                        f_q(array.from(16, 17, 19, 20, 21, 22, 23, 24, 25).get(i), d, close + d * rk, close - d * rk)
             if bodyC >= 0.9 * rngC and rngC >= 1.2 * atr
                 int md = close > open ? 1 : -1
-                f_q(26, md, close + md * rngC, md == 1 ? low : high, "Thân ≥ 90% biên, biên ≥ 1.2 ATR: tiếp diễn theo chiều thân; mục tiêu 1 biên nến.")
+                f_q(26, md, close + md * rngC, md == 1 ? low : high)
         int j = 0
         while j < fK.size()
-            f_patFire(fK.get(j), fDir.get(j), fTg.get(j), fSp.get(j), fNote.get(j))
+            f_patFire(fK.get(j), fDir.get(j), fTg.get(j), fSp.get(j))
             j += 1
         fK.clear()
         fDir.clear()
         fTg.clear()
         fSp.clear()
-        fNote.clear()
     true
 f_patRun()
 f_patList() =>
     string s = ""
     for k = 0 to PAT_N - 1
         if f_patShow(k)
-            s += "\n" + patNames.get(k) + (k <= 15 or k == 18 or k == 23 or k == 26 ? "" : "/" + patNamesDn.get(k)) + ": " + f_patStat(k) + " · TV nhóm: " + f_patRateText(k)
+            s += "\n" + patNames.get(k) + ": " + f_patStat(k) + " · TV nhóm: " + f_patRateText(k)
     s
 int patLastK = patLast.get(0)
 int patLastDir = patLast.get(1)
-string patRowText = patLastK < 0 ? "chưa thấy" : (patLastDir == 1 ? patNames.get(patLastK) + " ↑ " : patNamesDn.get(patLastK) + " ↓ ") + str.tostring(bar_index - patLast.get(2)) + " nến trước · " + f_patStat(patLastK)
+string patRowText = patLastK < 0 ? "chưa thấy" : patNames.get(patLastK) + (patLastDir == 1 ? " ↑ " : " ↓ ") + str.tostring(bar_index - patLast.get(2)) + " nến trước · " + f_patStat(patLastK)
 string patRowTip = patOn ? "Đang hiện: " + patSel + " (nhóm " + assetName + "). Đo trên chart này: cách 1 = giá sau " + str.tostring(patHold) + " nến đi đúng chiều; cách 2 = chạm mục tiêu trước điểm sai trong " + str.tostring(3 * patHold) + " nến, kết quả TB theo R." + f_patList() + "\nĐợt 5 (52 mã×khung TV, 17/12/2026): mô hình nến ngang nền ở mọi nhóm; chỉ vài mô hình giá vượt nền theo nhóm. Chỉ tham khảo, không đổi BUY/SELL/SL/TP." : ""
 
 var table panel = table.new(posName, 6, 22, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
