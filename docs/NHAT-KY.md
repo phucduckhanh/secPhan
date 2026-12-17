@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 12:52 — chọn «Dọn gọn, giữ đủ bản lưu trữ» → đã dọn kho cho 2.0.0
+
+- Nhánh `luu-tru-v1` = toàn bộ kho bản 1.10.0 (a344ff8). Tài liệu CHAT-LUONG/PHAT-HANH 1.3.0–1.9.0 và kiem-chung-1.3.x → docs/luu-tru/1.x/; NGHIEN-CUU.md (VN 11/12) → docs/luu-tru/; 10 script nghiên cứu cũ → nghien-cuu/luu-tru/; kiem-thu/2026-12 → kiem-thu/luu-tru/; bỏ mt5/ và __pycache__ khỏi main. Giữ ở chỗ cũ: native-*.json (workflow phát hành theo dõi), kiem-chung-1.4.0 (script đang dùng), du-lieu-vn/, backups/. build.py không đóng gói CHAT-LUONG-1.3.0 nữa. Xoá 26 nhánh làm việc claude/codex đã gộp. Tag/Release giữ nguyên.
+
 ### 17/12/2026 12:50 — «Trước khi làm, dọn lại toàn bộ trên github để bắt đầu bản mới này là ver 2.0.0»
 
 - Bản tinh chỉnh từ đợt 6 sẽ là **secPhan 2.0.0**. Đã chụp toàn bộ main (1.10.0) vào nhánh `luu-tru-v1` (a344ff8).
@@ -210,6 +214,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 
 ### ĐỌC TRƯỚC — trạng thái 17/12/2026 13:00 (thay các dòng trạng thái cũ bên dưới)
 
+- **Kho đã dọn cho 2.0.0 (17/12 12:52)**: bản cũ ở nhánh `luu-tru-v1`, tài liệu 1.x ở docs/luu-tru/1.x/. Bản tới đánh số **2.0.0** (tag `secPhan-2.0.0`).
 - **Bản hiện hành: secPhan 1.10.0** (main, Release `secPhan-1.10.0`, PR19). Mã: `tradingview/secPhan.pine`. Lịch sử: docs/LICH-SU.md; logic: docs/LOGIC.md; hướng dẫn: docs/HUONG-DAN.md.
 - **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
 - **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).

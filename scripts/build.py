@@ -31,14 +31,14 @@ def main():
     out=args.output.resolve(); out.mkdir(parents=True,exist_ok=True)
     stem='secPhan-'+version
     files=[(source,stem+'-TradingView.txt'),(source,'tradingview/secPhan.pine'),(ROOT/'README.md','README.md')]
-    for name in dict.fromkeys(['LOGIC.md','HUONG-DAN.md','NGUON-DU-LIEU.md','PHIEN-GIAO-DICH.md','NGHIEN-CUU-TV.md','KET-QUA-TV.md','DANH-MUC-TV.md','CHAT-LUONG-'+version+'.md','PHAT-HANH-'+version+'.md','CHAT-LUONG-1.3.0.md','NHAT-KY.md','LICH-SU.md','luu-tru/LOGIC-v1.2.1.md']):
+    for name in dict.fromkeys(['LOGIC.md','HUONG-DAN.md','NGUON-DU-LIEU.md','PHIEN-GIAO-DICH.md','NGHIEN-CUU-TV.md','KET-QUA-TV.md','DANH-MUC-TV.md','CHAT-LUONG-'+version+'.md','PHAT-HANH-'+version+'.md','NHAT-KY.md','LICH-SU.md','luu-tru/LOGIC-v1.2.1.md']):
         files.append((ROOT/'docs'/name,'docs/'+name))
     files.append((ROOT/'tradingview/secPhan-watchlist.txt','tradingview/secPhan-watchlist.txt'))
     for name in ['cau-hinh/danh-muc-co-phieu.json','cau-hinh/ho-so-tham-so-tv.json','tradingview/secPhan-co-phieu-TV.txt','scripts/stock_catalog.py','scripts/analyze_tv_profiles.py']:
         files.append((ROOT/name,name))
     files.append((ROOT/'nghien-cuu/tradingview_research.pine','nghien-cuu/tradingview_research.pine'))
     files.append((ROOT/'nghien-cuu/tradingview_profiles.pine','nghien-cuu/tradingview_profiles.pine'))
-    for proof_version in dict.fromkeys(['1.3.0',version]):
+    for proof_version in [version]:
         for path in sorted((ROOT/('docs/kiem-chung-'+proof_version)).glob('*')):
             if path.is_file(): files.append((path,'docs/kiem-chung-'+proof_version+'/'+path.name))
     if receipt.exists(): files.append((receipt,'kiem-thu/chi-bao/'+receipt.name))
