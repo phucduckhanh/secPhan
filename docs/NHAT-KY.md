@@ -28,6 +28,7 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
   - Đo trên TV: 12 mã 45m (4 nhóm như đợt 4), VN 1D sau cùng; mỗi mô hình: số lần, % đúng chiều sau 10 nến, dịch chuyển TB theo ATR, so tỉ lệ nền ~50%.
   - Chỉ đưa vào secPhan mô hình tốt hơn nền rõ ở nhóm đó; mặc định theo nhóm; vẫn tắt mặc định tổng nếu không mô hình nào vượt rõ; bảng ghi % đúng theo nhóm.
   - Câu hỏi: khung đo (45m hay thêm 1h/4h/1D), số nến đo kết quả (10), có giữ mô hình nến không.
+  - 09:41 người dùng chốt khung: «Đo theo khung hiện tại, khung nào cũng đo» → trong chỉ báo, tỉ lệ đúng tính theo khung đang xem (mọi khung); nghiên cứu đo nhiều khung (5m, 15m, 45m, 1h, 4h, 1D) cho từng nhóm để chọn mặc định. Còn chờ: số nến đo kết quả, có giữ mô hình nến; rồi «làm».
 
 ### 17/12/2026 07:40–07:50 — secPhan 1.9.0: mô hình giá (góp ý 12, việc cuối của 13 góp ý)
 
