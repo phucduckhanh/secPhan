@@ -1,5 +1,15 @@
 # Lịch sử phiên bản secPhan
 
+## 2.0.0 — 17/12/2026
+
+- **Đánh số SemVer** (người dùng 12:55, chọn 13:05): từ 2.0.0 tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`. Kho đã dọn (bản 1.10.0 đầy đủ ở nhánh `luu-tru-v1`).
+- **Thoát theo mã → loại** (đợt 7, 272 lượt TV, 40 mã × 15m/45m/4h/1D, docs/KET-QUA-TV-DOT7.md): «Thoát theo khung nhỏ» mặc định *Theo mã → loại (khuyến nghị)*. Mã đã đo đủ mẫu (≥ 30 lệnh, thắng cả hai nửa thời gian) dùng cách tốt hơn của chính mã (56 cặp mã × khung); mã khác theo loại × khung (5 loại như 3.5.0, không có nhóm con). Đổi so với 1.10.0: Vàng/bạc, Mỹ, Cổ phiếu VN ở ≤ 15m thoát nhỏ hơn 1 bậc; Crypto 15m và 1D thoát theo khung xem; Ngoại tệ giữ nhỏ hơn 1 bậc mọi khung.
+- Dòng **Tín hiệu** ghi rõ «theo mã: đo …» hoặc «theo loại …: x/y mã …».
+- **Supertrend** ghi đủ tên (không «ST»); «Nhóm mã» → «Loại mã».
+- Sửa lỗi 1.10.0: ô khung **Tham chiếu** trống (bị dòng hàng đợi ghi đè) → hiện lại, vd «4h ↑».
+- **Hướng dẫn đầy đủ** docs/HUONG-DAN.md: công cụ, cách quyết định, kết hợp, chỉ số, số đo từng đợt, mặc định đã tốt nhất chưa, từng lựa chọn menu (đổi thì sao, lợi, hại), cách đọc bảng và dùng để giao dịch. Phát hành kèm **secPhan-huong-dan-2.0.0.pdf**. Bảng hướng dẫn trên chart giữ 4 trang tóm tắt khớp nội dung.
+- 1m cho thoát và thoát sớm VN đo lại (đợt 7): chưa thắng ở cả hai nửa → giữ Tắt.
+
 ## 1.10.0 — 17/12/2026
 
 - Mô hình phổ biến (người dùng 17/12 09:26–09:46): mở rộng từ 3 lên **27 mô hình**, mặc định tắt (mục «6. Mô hình giá + nến (tham khảo)»):
