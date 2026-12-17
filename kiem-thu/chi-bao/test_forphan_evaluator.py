@@ -28,6 +28,14 @@ class ForPhanEvaluatorTests(unittest.TestCase):
         self.assertEqual(EVAL.evaluate([])["trades"], 0.0)
         self.assertEqual(EVAL.evaluate([EVAL.TradeResult(1.0)])['profit_factor'], float('inf'))
 
+    def test_optimization_score_protects_recall_and_drawdown(self):
+        baseline = {"max_drawdown_r": 4.0, "win_rate": 0.55, "strong_move_recall": 0.60}
+        good = {"expectancy_r": 0.20, "strong_move_recall": 0.75, "win_rate": 0.57,
+                "avg_signal_latency_bars": 1.0, "max_drawdown_r": 4.0}
+        risky = {"expectancy_r": 0.30, "strong_move_recall": 0.50, "win_rate": 0.48,
+                 "avg_signal_latency_bars": 0.5, "max_drawdown_r": 6.0}
+        self.assertGreater(EVAL.optimization_score(good, baseline), EVAL.optimization_score(risky, baseline))
+
 
 if __name__ == "__main__":
     unittest.main()

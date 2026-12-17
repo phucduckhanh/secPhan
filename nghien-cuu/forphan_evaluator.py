@@ -1,7 +1,7 @@
 """Dependency-free evaluation primitives for secPhan/forPhan comparisons."""
 
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Iterable, Optional
 
 
 @dataclass(frozen=True)
@@ -36,3 +36,26 @@ def evaluate(trades: Iterable[TradeResult]) -> dict[str, float]:
         "avg_signal_latency_bars": sum(x.signal_latency_bars for x in rows) / len(rows) if rows else 0.0,
         "strong_moves_missed": float(sum(x.strong_move_missed for x in rows)),
     }
+
+
+def optimization_score(metrics: dict[str, float], baseline: Optional[dict[str, float]] = None) -> float:
+    """Rank a candidate while protecting precision and drawdown.
+
+    This is a ranking aid for walk-forward folds, not a profit guarantee.
+    """
+    base = baseline or {}
+    score = (
+        2.0 * metrics.get("expectancy_r", 0.0)
+        + 1.5 * metrics.get("strong_move_recall", 0.0)
+        + metrics.get("win_rate", 0.0)
+        - 0.15 * metrics.get("avg_signal_latency_bars", 0.0)
+        - 0.25 * metrics.get("max_drawdown_r", 0.0)
+    )
+    if base:
+        if metrics.get("max_drawdown_r", 0.0) > base.get("max_drawdown_r", 0.0) * 1.10:
+            score -= 2.0
+        if metrics.get("win_rate", 0.0) < base.get("win_rate", 0.0) - 0.05:
+            score -= 1.0
+        if metrics.get("strong_move_recall", 0.0) < base.get("strong_move_recall", 0.0) - 0.05:
+            score -= 1.0
+    return score
