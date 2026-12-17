@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:38–16:41 — dọn nhánh; robPhan thành nhánh của secPhan
+
+- Người dùng mở nhánh `forPhan` (để xây forPhan) → đã đưa lên ngang main (2.0.0).
+- Nhánh `claude/project-thread-6fqrt8` (nến ngày VN 11/12, main đã có bản mới hơn) → người dùng xoá bằng Terminal.
+- «xoá robPhan là như thế nào? Có thể đưa thành 1 nhánh của secPhan không?» → người dùng chép kho robPhan vào nhánh `robPhan` (06cb91d, 8 commit, lịch sử riêng không chung gốc với main; workflow build MT5 chỉ chạy tay). Kho GitHub robPhan riêng vẫn còn: chỉ xoá sau khi kiểm đủ (Release .ex5, issue, cài đặt); khuyên Archive trước vì xoá kho không hoàn tác.
+- Kho còn các nhánh: main, forPhan, luu-tru-v1, luu-tru-v3, robPhan. CLAUDE.md, README cập nhật «robot ở nhánh robPhan».
+
 ### 17/12/2026 16:33 — lưu ghi chú robPhan vào nhật ký (trước khi xoá project)
 
 - Người dùng hỏi xoá project được chưa; mở project mới đọc GitHub làm tiếp được (CLAUDE.md → NHAT-KY). Tệp `robPhan-ghi-chu.md` chỉ có ở thư mục project → người dùng «lưu vào nhật ký». Nguyên văn tệp (ghi 11/12/2026, việc thuộc robot MT5, kho phucduckhanh/robPhan; secPhan không vốn/phí/lợi nhuận tiền):
