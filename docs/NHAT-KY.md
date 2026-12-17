@@ -19,6 +19,13 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:42 — 3 dự án trong một kho, chạy độc lập; lưu 2.0.0
+
+- Người dùng: «Vậy là secPhan sẽ có 3 bản phải không» / «chạy độc lập hay có liên quan» / «hoàn thiện nốt những gì còn dở phía trên và lưu 2.0.0».
+- Kho secPhan: `main` = secPhan (Release tag `vX.Y.Z`); `forPhan` = dự án forPhan bắt đầu từ secPhan 2.0.0 (tag `forPhan-vX.Y.Z`); `robPhan` = robot MT5, lịch sử riêng (tag `robPhan-vX.Y.Z`). Chạy độc lập: sửa nhánh này không đổi nhánh kia; muốn mang sửa lỗi sang thì chép/gộp chọn lọc.
+- ĐÃ LÀM: dong-bo.yml chỉ chạy trên main và claude/** (trước chạy mọi nhánh); phat-hanh.yml vốn chỉ chạy trên main; quy ước nhánh/tag ghi vào CLAUDE.md; nhánh lưu `luu-tru-v2` = trạng thái kho bản 2.0.0 (cùng Release v2.0.0 + PDF).
+- Vẫn CHỜ «làm»: 2.0.1 [hiển thị] theo góp ý 14:11.
+
 ### 17/12/2026 16:38–16:41 — dọn nhánh; robPhan thành nhánh của secPhan
 
 - Người dùng mở nhánh `forPhan` (để xây forPhan) → đã đưa lên ngang main (2.0.0).
@@ -333,6 +340,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.0.0» (bản 225); chart OANDA:XAUUSD 15m chạy v2.0.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: Pine Editor → menu tên script → Recently used → dán đè → Save script → Rename → kiểm chart → lưu bố cục. Không Publish. Lấy mã bằng trang raw theo SHA commit (raw theo nhánh bị cache).
 - **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.
 - **Nghiên cứu TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động; đợt 4 thoát khung nhỏ; đợt 5 mô hình; đợt 6 đo lại mọi lựa chọn; **đợt 7 thoát theo mã → loại** (KET-QUA-TV-DOT7.md).
+- **Kho nhiều dự án (16:42):** main = secPhan; nhánh `forPhan` (dự án mới, từ 2.0.0), `robPhan` (robot MT5); bản lưu `luu-tru-v1` 1.10.0, `luu-tru-v2` 2.0.0, `luu-tru-v3` 3.5.0. Chạy độc lập; tag riêng `forPhan-v…`, `robPhan-v…`.
 - **CHỜ «làm»:** góp ý bảng thông tin 14:11 (Phần 0) → đề xuất 2.0.1 [hiển thị]. Để sau: phối hợp nhiều chỉ báo (điểm E).
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
