@@ -16,10 +16,10 @@ indicator("secPhan v2.0.0", shorttitle = "secPhan v2.0.0", overlay = true, max_l
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
-personalOn = input.bool(true, "Cá nhân hoá (khảo sát TV)", group = grpG, tooltip = "Mặc định bật: cấu hình Supertrend qua sàng độ bền trên dữ liệu TV, chỉ đúng nguồn/mã/khung đã đo. XAUUSD OANDA45m:14/2; XAGUSD OANDA45m:7/3; ETHUSDT Binance45m:14/2; COST BATS1D:14/2. Trạng thái khảo sát, chưa chứng minh tối ưu ngoài mẫu. Nguồn/khung chưa có hồ sơ dùng tham số cơ sở bên dưới. Tắt để dùng tham số tay. Lịch sử tính lại bằng cấu hình mới không phải kiểm chứng ngoài mẫu. Đổi cấu hình cần tạo lại alert.", display = display.none)
+personalOn = input.bool(true, "Cá nhân hoá (khảo sát TV)", group = grpG, tooltip = "Supertrend riêng cho nguồn/mã/khung đã đo trên TV: OANDA XAUUSD 45m 14/2; XAGUSD 45m 7/3; Binance ETHUSDT 45m 14/2; BATS COST 1D 14/2. Khảo sát, chưa kiểm ngoài mẫu. Mã khác dùng tham số cơ sở; tắt để dùng tham số tay. Đổi cấu hình: tạo lại alert.", display = display.none)
 m1Buy = input.bool(false, "1m cho BUY", inline = "m1", group = grpG, display = display.none)
 m1Sell = input.bool(false, "1m cho SELL", inline = "m1", group = grpG, display = display.none)
-m1Exit = input.bool(false, "1m cho thoát", inline = "m1", group = grpG, tooltip = "Tích riêng từng việc (1.5.0). Tích cả 3: toàn bộ BUY/SELL/thoát theo Supertrend nến 1m đã đóng như bản cũ (ATR, TP, động lượng cùng nguồn 1m). Tích BUY và/hoặc SELL: vào lệnh khi Supertrend 1m đảo CÙNG chiều Supertrend khung xem đã đóng (vào sớm trong xu hướng, lọc nhiễu tích tắc); SL/TP theo khung xem. Tích thoát: thoát theo 1m, 2 nến đảo xác nhận và còn lời, không đủ thì theo Supertrend khung xem. Ô không tích dùng khung xem. Khi đã tích 1m, ô «Thoát theo khung nhỏ» chỉ dùng khi không tích BUY/SELL 1m.", display = display.none)
+m1Exit = input.bool(false, "1m cho thoát", inline = "m1", group = grpG, tooltip = "Tích cả 3: mọi BUY/SELL/thoát theo Supertrend 1m đã đóng (ATR, TP, động lượng cùng nguồn 1m). Tích BUY/SELL: vào khi Supertrend 1m đảo cùng chiều Supertrend khung xem; SL/TP theo khung xem. Tích thoát: thoát theo 1m khi 2 nến đảo xác nhận và còn lời. Ô không tích dùng khung xem.", display = display.none)
 useMinute = m1Buy and m1Sell and m1Exit
 filterRef = input.bool(false, "Lọc vào theo khung tham chiếu", group = grpG, tooltip = "Tắt: 5 ô chỉ để xem. Bật: chỉ vào cùng hướng khung tham chiếu ĐÃ ĐÓNG và lớn hơn khung chính.", display = display.none)
 groupIn = input.string("Tự động", "Loại mã", options = ["Tự động", "Vàng/bạc", "Crypto", "Cổ phiếu Mỹ + Chỉ số", "Cổ phiếu VN", "Ngoại tệ/CFD/khác"], group = grpG, display = display.none)
@@ -30,8 +30,8 @@ sourceNote = input.string("", "Ghi chú feed (nếu đã xác minh)", group = gr
 
 grpL = "2. Thoát và mục tiêu"
 holdOn = input.bool(true, "Hoãn thoát sớm khi động lượng + hoạt động còn khoẻ", group = grpL, display = display.none)
-earlyIn = input.string("Tắt", "Khung nhỏ cùng đảo ngược lệnh", options = ["Tắt", "Chỉ cảnh báo", "Thoát sớm (cả khi lỗ)"], group = grpL, tooltip = "1.7.0, thử nghiệm (mục 9 kế hoạch). Xét các khung đang BẬT ở hàng Xu hướng và NHỎ hơn khung tín hiệu (nến đã đóng, có dữ liệu). Khi có ít nhất 2 khung như vậy và TẤT CẢ cùng ngược chiều lệnh: «Chỉ cảnh báo» đổi trạng thái + alert; «Thoát sớm» thoát ở đóng nến khung xem, kể cả khi đang lỗ, không chờ Supertrend khung xem đảo. Không vào lại cho tới tín hiệu Supertrend mới. Chưa có mặc định đã kiểm chứng.", display = display.none)
-ltfIn = input.string("Theo mã → loại (khuyến nghị)", "Thoát theo khung nhỏ", options = ["Theo mã → loại (khuyến nghị)", "Tắt — theo khung xem", "Tự động: nhỏ hơn 1 bậc", "1", "2", "3", "5", "15", "45", "60", "240"], group = grpL, tooltip = "Theo mã → loại (mặc định 2.0.0, đo TV đợt 6–7): mã đã đo đủ mẫu (≥30 lệnh, thắng cả hai nửa thời gian) dùng cách tốt hơn của mã; mã khác theo loại × khung: Ngoại tệ/CFD: mọi khung nhỏ hơn 1 bậc. Vàng/bạc, Mỹ + Chỉ số, Cổ phiếu VN: ≤15m nhỏ hơn 1 bậc, khung khác theo khung xem. Crypto: 45m–4h nhỏ hơn 1 bậc, khung khác theo khung xem. Tự động: nhỏ hơn khung xem 1 bậc (1m→5m→15m→45m→1h→4h→1D). Chỉ dùng nến khung nhỏ đã đóng, nến đảo thứ hai phải còn lời; thiếu dữ liệu trở về khung xem. Mã có hồ sơ riêng TV giữ khung xem.", display = display.none)
+earlyIn = input.string("Tắt", "Khung nhỏ cùng đảo ngược lệnh", options = ["Tắt", "Chỉ cảnh báo", "Thoát sớm (cả khi lỗ)"], group = grpL, tooltip = "Thử nghiệm. Khi ≥2 khung đang bật ở hàng Xu hướng, nhỏ hơn khung tín hiệu, đều ngược chiều lệnh (nến đã đóng): «Chỉ cảnh báo» đổi trạng thái + alert; «Thoát sớm» thoát ở đóng nến khung xem, kể cả khi lỗ. Chờ Supertrend mới mới vào lại.", display = display.none)
+ltfIn = input.string("Theo mã → loại (khuyến nghị)", "Thoát theo khung nhỏ", options = ["Theo mã → loại (khuyến nghị)", "Tắt — theo khung xem", "Tự động: nhỏ hơn 1 bậc", "1", "2", "3", "5", "15", "45", "60", "240"], group = grpL, tooltip = "Theo mã → loại (đo TV đợt 6–7): mã đủ mẫu dùng kết quả riêng; còn lại theo loại × khung (Ngoại tệ/CFD mọi khung, Vàng/bạc, Mỹ, VN ≤15m, Crypto 45m–4h: nhỏ hơn 1 bậc; khác: khung xem). Tự động: nhỏ hơn 1 bậc. Cần 2 nến khung nhỏ đã đóng, nến thứ hai còn lời.", display = display.none)
 nearAtr = input.float(0.1, "Vùng tiếp cận TP (ATR, chỉnh tay)", minval = 0, maxval = 1, step = 0.05, group = grpL, tooltip = "Khoảng cảnh báo tiếp cận, không tính là đã chạm. Mức cơ sở, chưa tối ưu theo mã.", display = display.none)
 
 grpT = "3. Hàng Xu hướng (chọn / bật từng khung)"
@@ -60,10 +60,10 @@ showSTScale = input.bool(true, "Giá Supertrend ở trục phải", group = grpD
 showEma = input.bool(true, "EMA 50 / 200", group = grpD, display = display.none)
 showEmaScale = input.bool(true, "Giá EMA 50 / 200 ở trục phải", group = grpD, tooltip = "Ẩn riêng giá trục phải; tắt EMA 50 / 200 để ẩn cả đường và giá.", display = display.none)
 showZone = input.bool(true, "Vùng SL / TP theo từng nến", group = grpD, display = display.none)
-showLive = input.bool(false, "SL / TP tạm theo giá trong nến (nét đứt)", group = grpD, tooltip = "1.7.0. Chỉ ở nến đang chạy (thời gian thực): SL = Supertrend đang hình thành, TP = mục tiêu tính lại theo giá hiện tại; nét đứt màu xanh ngọc, nhảy theo từng nhịp giá. Không phải tín hiệu: chỉ nến đã đóng mới quyết định SL/TP và thoát. Nến quá khứ không có giá trong nến nên không vẽ lại.", display = display.none)
+showLive = input.bool(false, "SL / TP tạm theo giá trong nến (nét đứt)", group = grpD, tooltip = "Chỉ nến đang chạy: SL = Supertrend đang hình thành, TP tính lại theo giá hiện tại; nét đứt xanh ngọc. Không phải tín hiệu: chỉ nến đã đóng mới quyết định.", display = display.none)
 showScale = input.bool(false, "Giá BUY / SELL / SL / TP ở trục phải", group = grpD, display = display.none)
 showHistory = input.bool(false, "Hiện lịch sử", group = grpD, tooltip = "Mặc định ẩn lệnh đã qua. Không thay đổi tín hiệu hoặc tính toán.", display = display.none)
-goodIn = input.string("Tự động", "Điểm RSI / WaveTrend tham khảo", options = ["Tự động", "Bật", "Tắt"], group = grpD, tooltip = "Tự động: tắt cho Cổ phiếu VN, bật cho loại khác. Đo TV 16/12/2026: ở cổ phiếu VN (1D) tín hiệu đảo chiều quá mua/quá bán (RSI, Stoch, CCI, WaveTrend, phân kỳ) chỉ đúng 41–45% sau 10 nến, giá hay đi tiếp theo đà. Chỉ hiện khi bật Hiện lịch sử.", display = display.none)
+goodIn = input.string("Tự động", "Điểm RSI / WaveTrend tham khảo", options = ["Tự động", "Bật", "Tắt"], group = grpD, tooltip = "Tự động: tắt cho Cổ phiếu VN (đo TV 16/12: đảo chiều quá mua/bán chỉ đúng 41–45%), bật cho loại khác. Chỉ hiện khi bật Hiện lịch sử.", display = display.none)
 showVolHour = input.bool(true, "Giờ biến động (theo loại mã)", group = grpD, tooltip = "Dòng trong bảng: các giờ biến động mạnh của loại mã (giờ VN) và mức biến động của giờ hiện tại so với trung bình ngày. Số đo trên TV 16/12/2026, khung 45m.", display = display.none)
 showSR = input.bool(false, "Vùng hỗ trợ / kháng cự", group = grpD, tooltip = "Mặc định tắt. Vùng pivot đã xác nhận, chỉ để tham khảo; không thay BUY/SELL/SL/TP.", display = display.none)
 showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, tooltip = "Ước tính theo ngày có dữ liệu của mã, không xác nhận quyền bán tại CTCK.", display = display.none)
@@ -91,8 +91,8 @@ keepN = input.int(10, "Số lệnh lịch sử lưu", minval = 1, maxval = 12, g
 zoneBars = input.int(150, "Số nến vùng chi tiết tối đa", minval = 20, maxval = 500, group = grpD, display = display.none)
 
 grpP = "6. Mô hình giá + nến (tham khảo)"
-patOn = input.bool(false, "Mô hình giá và mô hình nến", group = grpP, tooltip = "1.10.0. Mặc định tắt. 27 mô hình phổ biến: biểu đồ (cờ, đỉnh/đáy đôi, vai-đầu-vai thuận/ngược, tam giác tăng/giảm/cân, nêm tăng/giảm, chữ nhật — báo khi giá đóng phá ra), harmonic (AB=CD, Gartley, Dơi, Bướm, Cua — điểm D xác nhận trễ), nến (nhấn chìm, harami, nến trong phá mẹ, búa/người treo cổ, búa ngược/sao băng, doji chuồn chuồn/bia mộ, đường xuyên/mây đen, nhíp, sao mai/sao hôm, ba chàng lính/ba con quạ, marubozu). Tỉ lệ đúng đo NGAY TRÊN CHART đang xem theo 2 cách: (1) giá sau «số nến đo kết quả» đi đúng chiều; (2) chạm mục tiêu trước điểm sai, kết quả TB theo R. Đợt 5 đo TV 17/12/2026 trên 52 mã×khung: mô hình nến ngang nền ở mọi loại; chỉ vài mô hình giá vượt nền và khác nhau theo loại. Chỉ tham khảo, không đổi BUY/SELL/SL/TP.", display = display.none)
-patSel = input.string("Theo loại (khuyến nghị)", "Mô hình hiện", options = ["Theo loại (khuyến nghị)", "Tất cả", "Chỉ mô hình giá", "Chỉ mô hình nến"], group = grpP, tooltip = "Theo loại: chỉ hiện mô hình vượt nền ở loại mã này trong đợt 5 (cả % đúng lẫn kết quả TB theo R). Vàng/bạc: tam giác tăng, ba lính/ba quạ. Crypto: đỉnh đôi, tam giác cân, nêm tăng, Gartley. Mỹ + Chỉ số: cờ, đáy đôi, VĐV ngược, tam giác cân, nêm giảm, chữ nhật, marubozu. CP VN: cờ, tam giác giảm, tam giác cân, harami, marubozu. Ngoại tệ/CFD: Bướm. Chọn Tất cả / Chỉ mô hình nến để xem mọi mô hình (tỉ lệ đúng vẫn đo trên chart).", display = display.none)
+patOn = input.bool(false, "Mô hình giá và mô hình nến", group = grpP, tooltip = "Mặc định tắt. 27 mô hình: biểu đồ (báo khi giá đóng phá ra), harmonic (điểm D xác nhận trễ), nến. Tỉ lệ đúng đo ngay trên chart: (1) đúng chiều sau «số nến đo kết quả»; (2) chạm mục tiêu trước điểm sai, TB theo R. Chỉ tham khảo, không đổi BUY/SELL/SL/TP.", display = display.none)
+patSel = input.string("Theo loại (khuyến nghị)", "Mô hình hiện", options = ["Theo loại (khuyến nghị)", "Tất cả", "Chỉ mô hình giá", "Chỉ mô hình nến"], group = grpP, tooltip = "Theo loại: chỉ hiện mô hình vượt nền ở loại mã này (đo TV đợt 5, danh sách trong PDF hướng dẫn). Tất cả / Chỉ giá / Chỉ nến: xem mọi mô hình cùng nhóm.", display = display.none)
 patLen = input.int(5, "Mô hình: số nến mỗi bên đỉnh/đáy", minval = 2, maxval = 20, group = grpP, display = display.none)
 patTol = input.float(8, "Mô hình: sai số tỉ lệ Fibonacci (%)", minval = 2, maxval = 20, step = 1, group = grpP, display = display.none)
 patHold = input.int(10, "Mô hình: số nến đo kết quả", minval = 3, maxval = 50, group = grpP, display = display.none)
@@ -147,7 +147,7 @@ f_vn(int m) => str.tostring(int((m + vnShift) % 1440 / 60), "00") + ":" + str.to
 f_open(int a, int b, string days, string brk) => "Mở " + f_vn(a) + " → " + f_vn(b) + ((a + vnShift) % 1440 > (b + vnShift) % 1440 ? " hôm sau" : "") + "\n" + days + " (giờ VN)" + brk
 string sessionHours = sessionProfile == 1 ? "Mở cả tuần 24/7" : sessionProfile == 2 ? f_open(1025, 1019, "T2–T7", " · nghỉ ~6 phút/ngày") : sessionProfile == 3 ? f_open(1085, 1019, "T2–T7", " · nghỉ ~1 giờ/ngày") : sessionProfile == 4 ? f_open(570, 960, "phiên T2–T6", "") : sessionProfile == 5 ? f_open(1260, 1200, "T2–T7", " · nghỉ 1 giờ/ngày") : sessionProfile >= 6 ? "T2–T6 · sáng 09:00–11:30\nchiều 13:00–" + (sessionProfile == 6 ? "14:45" : "15:00") : "Chưa xác minh lịch feed"
 string sessionSource = sessionProfile == 1 ? "Binance Spot" : sessionProfile == 2 or sessionProfile == 3 ? "OANDA BVI · hours-of-operation" : sessionProfile == 4 or sessionProfile == 5 ? "Nasdaq / NYSE / Cboe Hours · theo nguồn trên chart" : sessionProfile >= 6 ? "Quy định HOSE/HNX/UPCoM · gồm phiên đấu giá" : "Tra thông tin mã trên TradingView và lịch nhà cung cấp. Không suy lịch từ loại mã."
-string sessionTip = sourceText + "\n" + sessionSource + "\nMúi giờ " + sessionZone + " (tự theo giờ hè nếu có).\nPhiên chart: " + syminfo.session + ". Giờ địa phương tại lần script cập nhật: " + str.format_time(timenow, "dd/MM/yyyy HH:mm:ss", sessionZone) + ".\nLịch chuẩn tuần, chưa gồm ngày lễ, đóng sớm, bảo trì hoặc tạm ngừng riêng. Trong giờ chuẩn không xác nhận sàn đang mở hay mã đang có thanh khoản. Pine chỉ cập nhật khi có lần chạy mới; không phải đồng hồ chạy độc lập."
+string sessionTip = sourceText + "\n" + sessionSource + "\nMúi giờ " + sessionZone + " (tự theo giờ hè nếu có).\nPhiên chart: " + syminfo.session + ". Giờ địa phương tại lần script cập nhật: " + str.format_time(timenow, "dd/MM/yyyy HH:mm:ss", sessionZone) + ".\nLịch chuẩn tuần, chưa gồm lễ, đóng sớm, bảo trì."
 
 // 1.6.0 Giờ biến động theo nhóm (đo TV 16/12/2026, 45m): biên nến/ATR so trung bình ngày, theo giờ sàn.
 // Ngoại tệ, Vàng/bạc: giờ New York; Crypto: UTC; Mỹ: giờ chính New York (9 = nến 9:30). VN/CFD: chưa đo.
@@ -162,7 +162,7 @@ f_vnh(int h) => str.tostring((h + volVNShift) % 24) + "h"
 string volPeaks = cls == 0 ? f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(20) + "–" + f_vnh(22) : cls == 1 ? f_vnh(13) + "–" + f_vnh(16) : cls == 2 ? "nến đầu " + f_vnh(9) + "30" : f_vnh(8) + "–" + f_vnh(11) + ", " + f_vnh(2) + "–" + f_vnh(5)
 float volNow = volKnown ? f_volFactor(hour(timenow, volZone)) : na
 string volText = not volKnown ? "chưa đo cho loại này" : volPeaks + "\nlúc này " + (volNow > 0 ? "bằng " + str.tostring(volNow * 100, "0") + "% mức trung bình ngày" : "nghỉ phiên")
-string volTip = "Giờ VN (tự đổi theo giờ hè Mỹ). Số đo TV 16/12/2026, khung 45m, ~5000 nến: biên độ nến (cao − thấp) chia ATR, so trung bình cả ngày = 1.0.\nNgoại tệ: OANDA EURUSD, GBPUSD, USDJPY, AUDUSD. Vàng/bạc: OANDA XAUUSD, XAGUSD. Crypto: Binance BTCUSDT, ETHUSDT, SOLUSDT. Mỹ: BATS AAPL, NVDA, MSFT, SPY (giờ chính).\nCổ phiếu VN: TV Basic chỉ có 1D nên chưa đo trong ngày. Biến động cao không phải tín hiệu mua/bán."
+string volTip = "Giờ VN (tự đổi theo giờ hè Mỹ). Đo TV 16/12/2026, khung 45m: biên độ nến/ATR so trung bình ngày = 1.0. Cổ phiếu VN chưa đo. Biến động cao không phải tín hiệu mua/bán."
 
 cBuy = #2962ff
 cSell = #c2185b
@@ -204,7 +204,7 @@ int activeProfile = f_profile(useMinute ? "1" : timeframe.period)
 int activeStN = activeProfile == 1 ? 14 : activeProfile == 2 ? 7 : stN
 float activeStF = activeProfile == 1 ? 2.0 : activeProfile == 2 ? 3.0 : stF
 string paramStatus = activeProfile != 0 ? "riêng TV · khảo sát" : personalOn ? "cơ sở · chưa có hồ sơ phù hợp" : "tham số tay"
-string paramTip = "Supertrend" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus + ".\nHồ sơ13/12/2026 theo đúng provider:ticker/khung/phiên/chiều. Nến, giá và KL chỉ từTV. Chưa kiểm chứng ngoài mẫu mới; chưa tối ưu RSI/WT/EMA/TP từ lưới Supertrend. Tắt Cá nhân hoá để trở về tham số tay; lịch sử tính lại là tái mô phỏng."
+string paramTip = "Supertrend" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus + ".\nHồ sơ 13/12/2026 theo đúng provider:ticker/khung/phiên, dữ liệu TV, chưa kiểm ngoài mẫu. Tắt Cá nhân hoá để dùng tham số tay."
 f_dir() =>
     [l, d] = f_st()
     na(l) ? 0 : d < 0 ? 1 : -1
@@ -1351,23 +1351,23 @@ if barstate.isfirst
         panel.merge_cells(nOn + 1, 1, L, 1)
 f_explain(string key) =>
     switch key
-        "Nguồn" => "NGUỒN DỮ LIỆU\nTên nhà cung cấp:sản phẩm đang mở trên chart. Cùng tên tài sản nhưng spot, CFD, futures, USD/USDT có thể khác giá, phiên và volume. Không tự đổi feed."
-        "Loại" => "LOẠI MÃ (5 loại như 3.5.0)\nNhận diện từ loại sản phẩm, sàn và đồng tiền; có thể chọn tay. Loại quyết định tham chiếu cơ sở, cách thoát mặc định và cách diễn giải, không phải bộ tham số đã tối ưu riêng từng mã."
-        "Supertrend" => "SUPERTREND — HƯỚNG VÀ NGƯỠNG ĐẢO\nDải cơ sở = (High+Low)/2 ± hệ số × ATR(n). Dải cuối giữ mức trước theo điều kiện đóng giá; hướng đổi khi giá đóng vượt dải đối diện. ATR dùng Wilder RMA của True Range. Chỉ so với nến nguồn đã đóng."
-        "Lệnh" => "TÍN HIỆU ĐANG THEO DÕI\nBUY/SELL hình thành khi Supertrend nến nguồn đã đóng đổi hướng và thoả chiều/lọc đang bật. Giá vào là giá đóng tín hiệu; không xác nhận khớp lệnh thật. EMA/RSI/WaveTrend không phải cửa bắt buộc."
-        "SL" => "NGƯỠNG VÔ HIỆU / THOÁT\nSL theo Supertrend nến nguồn đã đóng. BUY bị vô hiệu khi đóng dưới Supertrend; SELL khi đóng trên Supertrend. Chạm trong nến khác đóng vượt. Đây không phải lệnh stop tự gửi tới broker."
-        "TP" => "MỤC TIÊU KỸ THUẬT ĐỘNG\nỨng viên: pivot5/5, Bollinger20/2, đỉnh/đáy52 nến và Fib1,272/1,618. Hai họ khác nhau cách≤0,5ATR mới gọi hội tụ; thiếu mức dùng ATR dự phòng. TP chỉ dời thuận, giữ dấu mốc TP gốc. Đạt k/5 = floor(5×biên thuận/biên TP gốc), chặn0..5. Không phải xác suất thắng."
-        "Trạng thái" => "ĐỌC TRẠNG THÁI\nGiữ / tiếp cận / chạm TP / chờ khung nhỏ xác nhận là các điều kiện khác nhau. Khoẻ = Squeeze cùng hướng và tăng lực, volume/MA20≥1 và thoả bộ lọc tham chiếu nếu bật. Thiếu volume không tự kết luận xu hướng yếu. Chạm TP không tự chốt."
-        "Tín hiệu" => "KHUNG QUYẾT ĐỊNH\nBUY/SELL theo Supertrend khung chart đã đóng. Thoát: mặc định «Theo mã → loại» chọn giữa Supertrend khung xem và khung nhỏ hơn 1 bậc (hai nến xác nhận, còn lời) theo số đo TV của mã, nếu chưa đo thì của loại. Bật 1m đổi việc đã tích sang Supertrend 1m đã đóng."
-        "Tham chiếu" => "KHUNG BỐI CẢNH\nTheo loại: khung nhỏ dùng crypto4h, vàng/Forex3h, cổ phiếu/chỉ số1D; khung lớn nâng lên ngày/tuần. Mũi tên là Supertrend nến tham chiếu đã đóng. Chỉ khi bật Lọc mới tác động điểm vào."
-        "Lịch sử" => "KẾT QUẢ LỆNH ĐÃ QUA\nThay đổi giá = (giá thoát−giá vào)/giá vào × chiều ×100%. Trung bình trên số lệnh đang lưu; không phải hiệu suất tài khoản, chưa gồm chi phí/khớp lệnh/quyền bán. Tắt chỉ ẩn hình, không đổi tín hiệu."
-        "T+2" => "NGÀY QUAN SÁT T+2 DỰ KIẾN\nĐếm ngày có dữ liệu kể từ BUY, hàng chờ độc lập với lệnh và nút hiện/ẩn. Không thay lịch thanh toán chính thức hay xác nhận quyền bán tại CTCK."
+        "Nguồn" => "NGUỒN DỮ LIỆU\nNhà cung cấp:sản phẩm trên chart. Spot, CFD, futures, USD/USDT có thể khác giá, phiên, volume."
+        "Loại" => "LOẠI MÃ (5 loại như 3.5.0)\nNhận diện theo sản phẩm, sàn, đồng tiền; chọn tay được. Quyết định tham chiếu và cách thoát mặc định."
+        "Supertrend" => "SUPERTREND — HƯỚNG VÀ NGƯỠNG ĐẢO\nDải = (High+Low)/2 ± hệ số × ATR(n) (Wilder). Hướng đổi khi giá đóng vượt dải đối diện, chỉ xét nến đã đóng."
+        "Lệnh" => "TÍN HIỆU ĐANG THEO DÕI\nBUY/SELL khi Supertrend nến đã đóng đổi hướng và thoả chiều/lọc đang bật. Giá vào = giá đóng tín hiệu, không phải giá khớp thật."
+        "SL" => "NGƯỠNG VÔ HIỆU / THOÁT\nSL = Supertrend nến đã đóng. BUY vô hiệu khi đóng dưới, SELL khi đóng trên. Chạm trong nến chưa tính. Không phải lệnh stop gửi broker."
+        "TP" => "MỤC TIÊU KỸ THUẬT ĐỘNG\nỨng viên: pivot5/5, Bollinger20/2, đỉnh/đáy52 nến và Fib1,272/1,618. Hai họ cách ≤0,5ATR mới gọi hội tụ; thiếu mức dùng ATR. TP chỉ dời thuận, giữ mốc TP gốc. Đạt k/5 = tiến độ giá, không phải xác suất."
+        "Trạng thái" => "ĐỌC TRẠNG THÁI\nKhoẻ = Squeeze cùng hướng và tăng lực, volume/MA20 ≥ 1, thoả lọc tham chiếu nếu bật. Chạm TP không tự chốt."
+        "Tín hiệu" => "KHUNG QUYẾT ĐỊNH\nBUY/SELL theo Supertrend khung chart đã đóng. Thoát «Theo mã → loại»: khung xem hoặc nhỏ hơn 1 bậc theo số đo TV. Ô 1m đổi việc đã tích sang Supertrend 1m."
+        "Tham chiếu" => "KHUNG BỐI CẢNH\nCrypto 4h, vàng/Forex 3h, cổ phiếu/chỉ số 1D; khung xem lớn thì nâng lên ngày/tuần. Chỉ tác động khi bật Lọc."
+        "Lịch sử" => "KẾT QUẢ LỆNH ĐÃ QUA\nThay đổi giá = (thoát−vào)/vào × chiều × 100%, trung bình các lệnh đang lưu. Không phải hiệu suất tài khoản."
+        "T+2" => "NGÀY QUAN SÁT T+2 DỰ KIẾN\nĐếm ngày có dữ liệu kể từ BUY. Quyền bán kiểm tại CTCK."
         "Giờ sàn" => "GIỜ VIỆT NAM VÀ TRẠNG THÁI PHIÊN\nĐang mở/nghỉ theo lịch chuẩn của sàn (giờ gốc sàn ở dưới). Tính tại lần Pine chạy gần nhất."
-        "Lịch phiên" => "LỊCH TUẦN THEO ĐÚNG FEED / SẢN PHẨM\nPhân biệt24/7, khoảng nghỉ hằng ngày, cuối tuần, phiên cổ phiếu và nghỉ trưa. Lịch chuẩn chưa tự tích hợp lễ, đóng sớm, bảo trì hoặc tạm ngừng riêng."
-        "EMA50/200" => "TRUNG BÌNH MŨ VÀ ĐỘ CO\nEMA(n) = α×Close + (1−α)×EMA trước, α=2/(n+1). Co khi |EMA50−EMA200| nhỏ hơn3 nến nguồn trước. Khoảng cách chuẩn hoá = |EMA50−EMA200|/ATR14. Co có thể là hồi/đi ngang; không tự xác nhận đảo chiều."
-        "Động lượng" => "SQUEEZE VÀ HOẠT ĐỘNG\nBase = (trung điểm Highest20/Lowest20 + SMA20(Close))/2. M = hồi quy tuyến tính20 của Close−Base. M>0 hướng tăng; M<0 hướng giảm. Tăng lực khi M đi xa0 hơn nến trước. V = Volume/SMA20(Volume); Forex/CFD có thể chỉ là tick."
-        "Biên còn" => "DƯ ĐỊA THEO GIÁ HIỆN TẠI\nTP còn = (TP−Close nguồn)×chiều. SL còn = (Close nguồn−Supertrend)×chiều. Chia ATR14 để so mức biến động; tỷ lệ TP/SL chỉ tính khi cả hai dương. Không tính phí, gap hoặc khả năng khớp. Không phải bộ lọc vào mặc định."
-        "Kịch bản" => "KỊCH BẢN CÓ ĐIỀU KIỆN\nDiễn giải hướng hiện tại và điều kiện mất hiệu lực theo Supertrend, cùng mốc TP kỹ thuật. Công thức không biết tương lai và không đưa xác suất thắng. Không cộng MA co + break thành tín hiệu chắc chắn vì đều dựa vào giá."
+        "Lịch phiên" => "LỊCH TUẦN THEO FEED / SẢN PHẨM\nLịch chuẩn, chưa gồm lễ, đóng sớm, bảo trì."
+        "EMA50/200" => "TRUNG BÌNH MŨ VÀ ĐỘ CO\nEMA(n) = α×Close + (1−α)×EMA trước, α=2/(n+1). Co khi |EMA50−EMA200| nhỏ hơn 3 nến trước; chuẩn hoá chia ATR14."
+        "Động lượng" => "SQUEEZE VÀ HOẠT ĐỘNG\nBase = (trung điểm Highest20/Lowest20 + SMA20(Close))/2. M = hồi quy tuyến tính20 của Close−Base. M>0 tăng, M<0 giảm; tăng lực khi |M| lớn hơn nến trước. V = Volume/SMA20."
+        "Biên còn" => "DƯ ĐỊA THEO GIÁ HIỆN TẠI\nTP còn = (TP−Close nguồn)×chiều. SL còn = (Close nguồn−Supertrend)×chiều. Chia ATR14; TP/SL chỉ tính khi cả hai dương."
+        "Kịch bản" => "KỊCH BẢN CÓ ĐIỀU KIỆN\nHướng hiện tại, điều kiện mất hiệu lực theo Supertrend và mốc TP. Không phải dự báo hay xác suất."
         => "Rê cột phải để đọc số liệu hiện tại và tiêu chí."
 f_eval(string key) =>
     string priceST = "Close " + srcTfName + " đã đóng " + f_stfmt(srcClose) + (srcClose >= confirmedST ? " ≥ " : " < ") + "Supertrend " + f_stfmt(confirmedST) + ". Δ/ATR=" + f_num(srcATR > 0 ? (srcClose - confirmedST) / srcATR : na)
@@ -1418,7 +1418,7 @@ f_frameCell(int col, int row, string tf, int d, int stamp, bool reference, int n
 if barstate.islast
     panel.cell(0, 0, "secPhan v2.0.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(hc, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
-    panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Các khung đang bật (chọn ở mục 3), xếp từ nhỏ đến lớn, mỗi ô tính Supertrend riêng trên nến đã đóng. ↑ xanh tăng/↓ đỏ giảm, nền xanh dương là khung đang xem. Khung tham chiếu ở dòng Tham chiếu. Các ô chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo». Không cộng số ô cùng màu thành xác suất thắng.")
+    panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Supertrend từng khung đang bật (mục 3) trên nến đã đóng; ↑ xanh tăng, ↓ đỏ giảm, nền xanh dương = khung đang xem. Chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo».")
     // 1.7.0: chỉ các ô đang bật, xếp theo thời lượng nhỏ → lớn (không theo thứ tự nhập); tham chiếu ở dòng riêng.
     frameSeconds = array.new<float>()
     for j = 0 to 6
@@ -1436,11 +1436,11 @@ if barstate.islast
     panel.clear(0, 2, L, 2)   // 2.0.0: bỏ dòng Nguồn
     f_rq(3, "Loại", assetName + (groupIn != "Tự động" ? " · chọn tay" : "") + (activeProfile != 0 ? " · riêng TV" : ""), "Phân loại như 3.5.0. Chiều: " + side + ".\n" + paramTip, cText)
     f_rq(4, "Supertrend", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · " + f_stfmt(confirmedST), "Nến đã đóng. Giá Supertrend đang hình thành chỉ là tham khảo trên đường chart.\n" + paramTip, confirmedTrend == 1 ? bullColor : bearColor)
-    f_rq(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " " + f_starText(entryStars), "Vào tại đóng nến " + f_time(entryTime) + ". Giá tín hiệu, không phải xác nhận khớp thực tế.\n★ 1–5: 1 nền (Supertrend đổi chiều) + động lượng cùng chiều + khối lượng ≥ MA20 + giá cùng phía EMA50/200 + khung tham chiếu cùng chiều. ★ là SỐ XÁC NHẬN, không phải xác suất: đo TV 16/12/2026 (16 mã, 5 loại) nhiều ★ hơn không làm tỉ lệ đúng tăng đều.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
+    f_rq(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " " + f_starText(entryStars), "Vào tại đóng nến " + f_time(entryTime) + ".\n★ 1–5 = số xác nhận (Supertrend đổi chiều, động lượng, khối lượng ≥ MA20, phía EMA50/200, tham chiếu), không phải xác suất.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
     f_rq(6, "SL", pos == 0 ? "—" : f_stfmt(confirmedST) + " · " + f_pct((confirmedST - entry) / entry * 100 * pos) + (liveOn ? " · tạm " + f_stfmt(liveSLv) : ""), (liveOn ? "Tạm (nét đứt xanh ngọc) = Supertrend của nến đang chạy, chưa chính thức.\n" : "") + "Thoát khi đóng nến qua Supertrend hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
     f_rq(7, "TP", pos == 0 ? "—" : f_fmt(target) + " · " + f_pct((target - entry) / entry * 100 * pos) + " · đạt " + str.tostring(maxPart) + "/5 gốc" + (liveOn ? " · tạm " + f_fmt(liveTPv) : ""), (liveOn ? "Tạm (nét đứt xanh ngọc) = mục tiêu tính theo giá nến đang chạy, chưa chính thức.\n" : "") + "TP gốc " + f_fmt(firstTarget) + "\n" + targetWhy + "\n" + (reached ? "Đã chạm " + f_time(reachedTime) : "Chưa chạm TP gốc"), cTP)
-    f_rq(8, "Trạng thái", status, "«đang âm x%» = giá hiện tại ngược điểm vào (lệnh đang lỗ dù Supertrend còn giữ). «khung nhỏ ngược» = ≥2 khung nhỏ đang bật cùng ngược lệnh (chỉ báo, không thoát khi «Khung nhỏ cùng đảo» Tắt).\nTiếp cận khác đã chạm. Chạm không tự động thoát. Dấu mốc TP gốc được giữ sau khi TP mới dời.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
-    f_rq(9, "Tín hiệu", m1Text != "" ? m1Text : useLtf ? f_tf(timeframe.period) + " · thoát " + f_tf(ltf) + (ltfCoverage ? (ltfGroupOn ? "\n" + ruleBy : "") : "\nthiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem" + (ltfByGroup ? "\n" + ruleBy : ""), "Mặc định «Theo mã → loại» (2.0.0): mã đo đủ mẫu theo số đo của mã, mã khác theo loại × khung (xem chú thích ô Thoát theo khung nhỏ).\nThoát nhỏ hơn 1 bậc: hai nến khung nhỏ đã đóng đảo chiều, nến xác nhận còn lời. Bật 1m: BUY/SELL/thoát theo Supertrend 1m đã đóng.", useLtf ? cSL : cText)
+    f_rq(8, "Trạng thái", status, "«đang âm x%» = giá ngược điểm vào. «khung nhỏ ngược» = ≥2 khung nhỏ đang bật cùng ngược lệnh.\nChạm TP không tự thoát.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
+    f_rq(9, "Tín hiệu", m1Text != "" ? m1Text : useLtf ? f_tf(timeframe.period) + " · thoát " + f_tf(ltf) + (ltfCoverage ? (ltfGroupOn ? "\n" + ruleBy : "") : "\nthiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem" + (ltfByGroup ? "\n" + ruleBy : ""), "Mặc định «Theo mã → loại»: xem chú thích ô Thoát theo khung nhỏ.", useLtf ? cSL : cText)
     f_rq(10, "Tham chiếu", "", "", cMuted)
     string history = showHistory ? str.tostring(histPct.size()) + " lệnh · TB " + f_pct(histPct.size() > 0 ? histPct.avg() : 0) : "Ẩn · bật ở Hiển thị"
     string historyTip = "Phần trăm thay đổi giá, không phải lợi nhuận tài khoản.\n"
@@ -1495,14 +1495,14 @@ f_g(string c, string t) =>
     gTip.push(t)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_g("secPhan 2.0.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh. Hướng dẫn đầy đủ (công cụ, cách quyết định, từng lựa chọn menu, số đo TV): file PDF secPhan-huong-dan-2.0.0.pdf kèm Release v2.0.0.")
+        f_g("secPhan 2.0.0 · HƯỚNG DẪN", "Hướng dẫn đầy đủ: file PDF kèm Release trên GitHub.")
         f_g("BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_g("Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
-        f_g("Vào: Supertrend khung xem · thoát theo mã → loại\nÔ tích 1m riêng: BUY · SELL · thoát", "Thoát mặc định: theo mã đã đo, còn lại theo loại × khung (dòng Tín hiệu ghi rõ). Tích cả ba: toàn bộ BUY/SELL/thoát theo Supertrend 1m đã đóng (ATR/TP/EMA/động lượng cùng nguồn 1m). Tích riêng BUY/SELL: vào khi Supertrend 1m đảo cùng chiều Supertrend khung xem. Không tích: khung đang xem; có lựa chọn thoát theo khung nhỏ và «Khung nhỏ cùng đảo» riêng.")
+        f_g("Vào: Supertrend khung xem · thoát theo mã → loại\nÔ tích 1m riêng: BUY · SELL · thoát", "Thoát theo mã đã đo, còn lại theo loại × khung (dòng Tín hiệu ghi rõ). Ô 1m: xem tooltip mục 1 cài đặt.")
         f_g("ATR14: biên độ · TP động\nPivot + BB20/2 + đỉnh/đáy + Fib", "Hai họ công cụ khác nhau mới là hội tụ. TP chỉ dời thuận; dấu mốc TP gốc và mức cao nhất đạt được giữ riêng. Chạm TP không tự chốt.")
         f_g("EMA50/200: hướng tham khảo\nSqueeze + volume/MA20: sức nhịp", "Động lượng cùng chiều và tăng lên, hoạt động đủ mạnh là căn cứ giữ/hoãn LTF khi đã bật. Thiếu volume không tự coi là yếu. EMA không phải điều kiện bắt buộc vào.")
         f_g("RSI14 + WaveTrend10/21\nChấm gợi ý, không phải lệnh mới", "RSI thoát30/70 hoặc WaveTrend cắt ở vùng cực trị. Chỉ dùng tham khảo, không thay điều kiện Supertrend. Hiện lịch sử để xem chấm đã qua.")
-        f_g("Xu hướng: 7 ô (1m·5m·15m·45m·4h·1D, 1W tắt)\nTham chiếu dòng riêng · nền khác: khung chính", "Mục 3 cài đặt: tích bật/tắt và chọn khung từng ô, tự xếp nhỏ→lớn; ↑ xanh tăng, ↓ đỏ giảm theo nến đã đóng. Tham chiếu theo loại ở dòng riêng. Mặc định chỉ xem; chỉ bật Lọc tham chiếu mới chặn tín hiệu khác hướng. Mỗi khung dùng hồ sơ đúng khung đó khi có, không mang bộ45m sang1m.")
+        f_g("Xu hướng: 7 ô (1m·5m·15m·45m·4h·1D, 1W tắt)\nTham chiếu dòng riêng · nền khác: khung chính", "Mục 3 cài đặt: bật/tắt và chọn khung từng ô. Chỉ để xem; chỉ Lọc tham chiếu mới chặn tín hiệu khác hướng.")
         f_g("Nguồn = mã/feed trên chart\nLoại mã có thể chọn lại bằng tay", "EURUSD là Forex; XAUUSD là vàng. Spot/CFD/futures và USD/USDT không đồng nhất. Kiểm feed, múi giờ, phiên, volume và quyền realtime.")
         f_g("Lịch sử mặc định ẩn\nAlert: Any alert() function call", "Bật Hiện lịch sử không đổi tín hiệu. Dùng alert() để lấy đúng giá/giờ, nhất là nhiều sự kiện1m trong một nến lớn. Đổi cấu hình cần tạo lại alert tương ứng.")
         f_g("VN: T+2 chỉ dự kiến\nKiểm quyền bán tại CTCK", "Tính theo ngày có dữ liệu, không thay lịch thanh toán chính thức. T+2 độc lập với hướng tín hiệu và nút hiển thị.")
@@ -1513,13 +1513,13 @@ if barstate.islast
         f_g("ATR14: biên độ Wilder\nTR=max(H−L,|H−C₋₁|,|L−C₋₁|)", "ATR14=RMA14(True Range), khởi tạo trung bình14 quan sát; sau đó ATR=(13×ATR trước+TR)/14. Dùng đo biên độ, không xác định hướng hay xác suất.")
         f_g("EMA50/200: α=2/(n+1)\nCo = chênh nhỏ hơn3 nến trước", f_explain("EMA50/200"))
         f_g("Squeeze M: hướng / tăng lực\nV/MA20≥1: đủ hoạt động", f_explain("Động lượng"))
-        f_g("RSI14: hồi30 / rơi70\nWaveTrend10/21: cắt ở cực trị", "RSI=100−100/(1+RMA14(tăng)/RMA14(giảm)). WaveTrend: EMA10(HLC3), độ lệchEMA10, CI=(HLC3−EMA10)/(0,015×độ lệch); WT1=EMA21(CI), WT2=SMA4(WT1). Chấm khi RSI thoát30/70 hoặc WT cắt dưới−53/trên53. Là tham khảo, không là lệnh mới.")
-        f_g("BB20/2 · pivot5/5 · đỉnh đáy52\nFib1,272/1,618: ứng viên TP", "BB=SMA20(Close) ±2 độ lệch chuẩn20. Pivot5/5 chỉ biết sau5 nến bên phải; không dùng thời điểm đỉnh như lúc đã biết. Fib từ swing và biên thuận đã quan sát, không chọn đỉnh tương lai.")
+        f_g("RSI14: hồi30 / rơi70\nWaveTrend10/21: cắt ở cực trị", "RSI=100−100/(1+RMA14(tăng)/RMA14(giảm)). WaveTrend: EMA10(HLC3), độ lệchEMA10, CI=(HLC3−EMA10)/(0,015×độ lệch); WT1=EMA21(CI), WT2=SMA4(WT1). Chấm khi RSI thoát 30/70 hoặc WT cắt ngoài ±53; chỉ tham khảo.")
+        f_g("BB20/2 · pivot5/5 · đỉnh đáy52\nFib1,272/1,618: ứng viên TP", "BB=SMA20(Close) ±2 độ lệch chuẩn20. Pivot5/5 chỉ biết sau 5 nến bên phải. Fib từ swing đã quan sát.")
         f_g("TP: ≥2 họ mới gọi hội tụ\nDấu✓ giữ việc chạm TP gốc", f_explain("TP"))
         f_g("Biên còn chuẩn hoá theo ATR\nTP/SL chỉ khi hai biên dương", f_explain("Biên còn"))
         f_g("Kịch bản: nếu… thì…\nKhông phải chắc chắn / xác suất", f_explain("Kịch bản"))
-        f_g("HT/KC: pivot xác nhận, vùng±0,2ATR\nNgắn/Trung/Dài có khung ghi rõ", "Mặc định tắt. Ngắn=khung chart; Trung=khung tham chiếu lớn hơn theo loại; Dài thêm bậc ngày/tuần/tháng. Tối đa40 pivot gần nhất; chọn mức gần nhất dưới/trên Close đã đóng của nguồn. Nguồn cao dùng nến trước đã đóng, không nhìn trước. Vùng chưa biết không vẽ lùi về pivot. Không có mức thì không bịa vùng.")
-        f_g("MA co + break vẫn có thể sai\nKhông bắt chờ EMA cắt ở mọi lệnh", "Cả MA và Supertrend dựa vào giá. Co có thể chỉ là hồi/đi ngang, break có thể giả. Nghiên cứu vào sớm tách khỏi lõi đang dùng; chưa có xác suất hoặc tham số tối ưu đủ5 loại.")
+        f_g("HT/KC: pivot xác nhận, vùng±0,2ATR\nNgắn/Trung/Dài có khung ghi rõ", "Mặc định tắt. Ngắn = khung chart; Trung = tham chiếu theo loại; Dài thêm bậc ngày/tuần/tháng. Mức pivot gần nhất dưới/trên Close đã đóng, không nhìn trước.")
+        f_g("MA co + break vẫn có thể sai\nKhông bắt chờ EMA cắt ở mọi lệnh", "MA và Supertrend đều dựa vào giá; co có thể chỉ là hồi, break có thể giả.")
     else if showGuide and guidePage == "Loại mã và tham số"
         f_g("secPhan · LOẠI MÃ / THAM SỐ", "5 loại tài sản như 3.5.0; chưa phải phân ngành hoặc bộ tham số tối ưu từng cổ phiếu.")
         f_g("Vàng/bạc · tham chiếu 3h\nXAU/XAG/COMEX · hai chiều", "Nhận tài sản gốc trước sản phẩm: XAUUSD là vàng dù feed ghi forex. Phân biệt spot, CFD và kỳ hạn futures.")
@@ -1530,22 +1530,22 @@ if barstate.islast
         f_g("Khác theo loại: nguồn / phiên\nTham chiếu / chiều / loại volume", "Tham chiếu3h/4h/1D áp dụng khi khung xem≤1h. >1h dùng1D, từ1D dùng1W. Chọn tay được; mặc định chỉ để xem.")
         f_g("Cá nhân hoá: mặc định bật\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, paramTip)
         f_g("RSI14 · WaveTrend10/21\nSqueeze / volume MA20: chung", "Chấm RSI/WaveTrend là tham khảo; động lượng/hoạt động giúp diễn giải giữ/chốt. Không bắt mọi chỉ báo cùng chiều mới vào.")
-        f_g("31 cổ phiếu ·15 nhóm khảo sát\nSupertrend 9 bộ ·3 đoạn ·nguồn TV riêng", "1377 dòng số liệu theo51 mã/nguồn/khung. Từng ngành có đặc thù thanh khoản/biên/gap. Hồ sơ hiện có4 ngữ cảnh, chưa đủ kiểm chứng mạnh cho mọi ngành/cổ phiếu; mã chưa có giữ cơ sở. Xem báo cáo/JSON/CSV trong repo để phát triển tiếp.")
-        f_g("Tắt Cá nhân hoá: tham số tay\nĐổi mã/khung: tự đối chiếu hồ sơ", "Hồ sơ chỉ khớp đúng provider:ticker/khung/phiên/chiều và phép thử không lọc tham chiếu/thoátLTF. Ngoài phạm vi dùng cơ sở. Input tay giữ khi đổi mã; không coi một kết quả áp cho mọi nguồn.\n" + paramTip)
+        f_g("31 cổ phiếu ·15 nhóm khảo sát\nSupertrend 9 bộ ·3 đoạn ·nguồn TV riêng", "1377 dòng số liệu, 51 mã/nguồn/khung. Hồ sơ có 4 ngữ cảnh; mã khác giữ cơ sở. Chi tiết trong repo.")
+        f_g("Tắt Cá nhân hoá: tham số tay\nĐổi mã/khung: tự đối chiếu hồ sơ", "Hồ sơ chỉ khớp đúng provider:ticker/khung/phiên; ngoài phạm vi dùng cơ sở.\n" + paramTip)
         f_g("Chưa bảo đảm tối đa lợi nhuận\nCần dữ liệu đúng và ngoài mẫu", "Đo nhiễu, độ trễ và phần nhịp giữ được theo loại/mã trước khi thay mặc định. Không lấy kết quả một loại áp cho cả5 loại.")
     else if showGuide
         f_g("secPhan · QUY TẮC SỬ DỤNG", "Chọn đúng sản phẩm/nguồn, hiểu khung quyết định trước khi đọc tín hiệu. secPhan không tự đặt lệnh.")
         f_g("1. Kiểm nguồn + loại sản phẩm\nUSD/USDT, spot/CFD/futures khác", f_explain("Nguồn") + "\n" + f_explain("Loại"))
         f_g("2. Chọn nguồn tín hiệu trước\nKhung chart hoặc toàn bộ theo1m", f_explain("Tín hiệu"))
         f_g("3. Phân biệt chạm / đóng vượt Supertrend\nBUY/SELL chỉ khi đủ điều kiện", f_explain("Lệnh") + "\n" + f_explain("SL"))
-        f_g("4. LTF thoát sớm:2 nến xác nhận\nNến xác nhận vẫn phải còn lời", "Chỉ dùng khi tắt nguồn1m. Nến nhỏ đảo, nến kế cùng hướng đảo và giá vẫn có lợi so với vào. Nếu đã bật giữ khi khoẻ: hoãn theo điều kiện động lượng/hoạt động. Thiếu LTF báo rõ và trở về Supertrend khung chart cho phần thoát này.")
+        f_g("4. LTF thoát sớm:2 nến xác nhận\nNến xác nhận vẫn phải còn lời", "Nến nhỏ đảo, nến kế cùng hướng và giá còn lời. Bật giữ khi khoẻ thì hoãn theo động lượng/hoạt động. Thiếu dữ liệu: về Supertrend khung chart.")
         f_g("5. TP không tự chốt\nĐạt5/5 không phải100% chắc thắng", f_explain("TP") + "\nDữ liệu sau thoát không được cộng vào biên thuận lệnh đã kết thúc.")
         f_g("6. Rê trái: ý nghĩa / công thức\nRê phải: số liệu / tiêu chí / kịch bản", "Chọn Đầy đủ tiêu chí để hiện thêm EMA, động lượng, biên còn và kịch bản trực tiếp. Kịch bản là điều kiện theo nguồn đóng, không dự đoán nến tiếp hoặc bảo đảm đi tới TP.")
-        f_g("7. Hai bảng: rộng / cao dòng / chữ\nDùng chung hoặc hướng dẫn chỉnh riêng", "Thông tin dùng Độ rộng các bảng, Độ cao dòng thông tin, Cỡ chữ các bảng. Hướng dẫn mặc định dùng chung; chọn Chỉnh riêng để dùng rộng/cao/chữ riêng. 0 tự vừa; chọn% theo vùng vẽ, giảm chữ/cao dòng nếu bị cắt.")
-        f_g("8. Nền bảng trong để thấy giá\nNến ở giữa: lưu bố cục chart", "Độ trong nền bảng0=đặc,100=trong; mặc định90. Pine cố định table ở lớp trên plots/labels cùng script; nền trong không phải đảo lớp. Right margin củaTradingView theo số nến; bố cục200bars đã căn giữa ở mức zoom đã kiểm, cần canh lại khi đổi zoom/kích thước.")
+        f_g("7. Hai bảng: rộng / cao dòng / chữ\nDùng chung hoặc hướng dẫn chỉnh riêng", "Hướng dẫn mặc định dùng chung kích thước với bảng thông tin; chọn Chỉnh riêng để đổi. 0 = tự vừa; bị cắt chữ thì giảm cỡ chữ/cao dòng.")
+        f_g("8. Nền bảng trong để thấy giá\nNến ở giữa: lưu bố cục chart", "Độ trong nền: 0 đặc, 100 trong, mặc định 90. Bảng luôn nằm trên nến cùng script. Muốn nến ở giữa: chỉnh lề phải chart rồi lưu bố cục.")
         f_g("9. VN: ngày có dữ liệu / T+2 dự kiến\nGiờ sàn là lịch chuẩn, có ngoại lệ", f_explain("T+2") + "\n" + f_explain("Lịch phiên"))
-        f_g("10. Đổi mã/khung/thông số → kiểm lại\nAlert cũ giữ bản chụp lúc tạo", "Tạo Any alert() function call để nhận giá/giờ chi tiết; khi đổi cấu hình hoặc cập nhật, tạo lại alert. Chưa có kiểm toàn bộ alert thời gian thực hoặc bảo đảm khớp giá thực tế. Biểu đồ chuẩn OHLC là mốc kiểm.")
-        f_g("11. Hồ sơ TV còn thử nghiệm\nVào sớm RSI/WT chưa thay lõi", "Chỉ dùng dữ liệuTV, VN để nghiên cứu sau cùng. Cả ba đoạn đã xem dùng sàng hồ sơ không còn là ngoài mẫu mới. Lịch sử bằng tham số mới là tái mô phỏng. Cần theo dõi giai đoạn mới; chưa chứng minh tối đa lợi nhuận hoặc loại hết nhiễu.")
+        f_g("10. Đổi mã/khung/thông số → kiểm lại\nAlert cũ giữ bản chụp lúc tạo", "Dùng Any alert() function call; đổi cấu hình hoặc cập nhật thì tạo lại alert.")
+        f_g("11. Hồ sơ TV còn thử nghiệm\nVào sớm RSI/WT chưa thay lõi", "Chỉ dữ liệu TV; chưa kiểm ngoài mẫu mới, lịch sử với tham số mới là tái mô phỏng.")
     else
         guide.clear(0, 0, 0, 11)
     int gi = 0
