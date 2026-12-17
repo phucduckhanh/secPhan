@@ -19,6 +19,18 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 09:22–09:27 — «Đã so sánh hiệu quả chưa»; mô hình phổ biến; «Trao đổi đã»
+
+- 09:22 «Đã so sánh hiệu quả chưa»: các lựa chọn thoát (đợt 4) đã so; mô hình giá 1.9.0 mới tự đo trên EURUSD, chưa so theo nhóm.
+- 09:26 người dùng: «cờ, cua… là ví dụ, phải nghiên cứu các mô hình phổ biến». 09:27: «Trao đổi đã, khi nào chốt xong bảo làm thì làm cả thể» → DỪNG đo/sửa, chỉ trao đổi. Bản thử đã gỡ khỏi chart; script đo nháp ở nhánh `claude/dot5-mo-hinh` (chưa gộp, chưa chạy xong).
+- ĐỀ XUẤT chờ chốt (đợt 5 rồi bản 1.10.0 làm một lượt):
+  - Danh sách ~20 mô hình phổ biến: biểu đồ (cờ/cờ đuôi nheo, đỉnh đôi, đáy đôi, vai-đầu-vai và ngược, tam giác tăng/giảm/cân, nêm tăng/giảm, chữ nhật); harmonic (AB=CD, Gartley, Dơi, Bướm, Cua); nến (nhấn chìm, búa/sao băng, sao mai/sao hôm, ba nến cùng chiều). Cốc tay cầm, đỉnh/đáy ba để sau (hiếm, khó nhận dạng chắc).
+  - Đo trên TV: 12 mã 45m (4 nhóm như đợt 4), VN 1D sau cùng; mỗi mô hình: số lần, % đúng chiều sau 10 nến, dịch chuyển TB theo ATR, so tỉ lệ nền ~50%.
+  - Chỉ đưa vào secPhan mô hình tốt hơn nền rõ ở nhóm đó; mặc định theo nhóm; vẫn tắt mặc định tổng nếu không mô hình nào vượt rõ; bảng ghi % đúng theo nhóm.
+  - Câu hỏi: khung đo (45m hay thêm 1h/4h/1D), số nến đo kết quả (10), có giữ mô hình nến không.
+  - 09:41 người dùng chốt khung: «Đo theo khung hiện tại, khung nào cũng đo» → trong chỉ báo, tỉ lệ đúng tính theo khung đang xem (mọi khung); nghiên cứu đo nhiều khung (5m, 15m, 45m, 1h, 4h, 1D) cho từng nhóm để chọn mặc định. Còn chờ: số nến đo kết quả, có giữ mô hình nến; rồi «làm».
+  - 09:42 người dùng: «Mô hình nến là quan trọng mà, giữ cả» → giữ toàn bộ; mở rộng nhóm nến phổ biến: nhấn chìm, búa/người treo cổ, sao băng/búa ngược, doji (chuồn chuồn, bia mộ), harami, đường xuyên/mây đen, nhíp đỉnh/đáy, sao mai/sao hôm, ba chàng lính/ba con quạ, marubozu, nến trong (inside bar). Còn chờ: số nến đo kết quả (đề xuất 10, xem thêm 5 và 20); rồi «làm».
+
 ### 17/12/2026 07:40–07:50 — secPhan 1.9.0: mô hình giá (góp ý 12, việc cuối của 13 góp ý)
 
 - Cờ/cờ đuôi nheo, harmonic Bướm và Cua; mặc định tắt (Cài đặt «6. Mô hình giá (tham khảo)»). Tỉ lệ đúng từng loại đo trên chart đang xem (giá sau 10 nến đi đúng chiều), hiện ở nhãn và dòng «Mô hình».
