@@ -1,0 +1,18 @@
+{
+  "version": "1.7.1",
+  "status": "passed",
+  "scope": "Native compile and observed UI smoke check on exact final Pine source for display fix: guide table uses the info-panel transparency; guide text updated for 1m checkboxes and selectable trend frames",
+  "pine_sha256": "760d551a6d92e0ac6b7d11b6c94c6dcd16917e01f972cad8bf32e1bb66856d8e",
+  "source_commit": "719369dd8f70098bfe1d268bbf42ea8bf361f753",
+  "compiled_observed_by_vn": "2026-12-17T07:15:31+07:00",
+  "last_observed_vn": "2026-12-17T07:16:04+07:00",
+  "method": "Read committed raw source in browser (99531 characters, check hash 601149), paste into Untitled indicator, copy back and compare (CRLF->LF): identical. Added on OANDA:USDJPY 45m without cloud Save or Publish.",
+  "final_exact_source": [
+    "Rendered without runtime error; info table, plan labels and zones as 1.7.0",
+    "Guide table (checked on preceding commit 9e9ec87 with only the transparency change): candles and EMA visible through the rows, header no longer solid"
+  ],
+  "limits": [
+    "Only USDJPY 45m observed natively",
+    "No TradingView script published or paid upgrade"
+  ]
+}
