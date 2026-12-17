@@ -191,6 +191,16 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 
 ## Phần A. Trạng thái và tiếp nối (trước là TIEP-NOI.md)
 
+### ĐỌC TRƯỚC — trạng thái 17/12/2026 13:00 (thay các dòng trạng thái cũ bên dưới)
+
+- **Bản hiện hành: secPhan 1.10.0** (main, Release `secPhan-1.10.0`, PR19). Mã: `tradingview/secPhan.pine`. Lịch sử: docs/LICH-SU.md; logic: docs/LOGIC.md; hướng dẫn: docs/HUONG-DAN.md.
+- **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
+- **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
+- **Mặc định hiện tại đã kiểm ở đợt 6 là tốt nhất trong các lựa chọn có sẵn.**
+- **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
+- Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
+- Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; tag `secPhan-X.Y.Z`.
+
 **Chỉ dẫn mới nhất sau phát hành: kế hoạch nghiên cứu tiếp theo CHƯA BẮT ĐẦU.** Người dùng yêu cầu ghi vào GitHub để làm lần sau, “hiện chưa làm”. Lần cập nhật tài liệu này không chạy nghiên cứu TV, không thu/đo dữ liệu mới, không đổi tham số hoặc phát hành. Khi người dùng yêu cầu tiếp tục nghiên cứu, triển khai [kế hoạch đã ghi](#phan-b-ke-hoach). Chỉ dẫn này ưu tiên hơn các đoạn cho phép chủ động nghiên cứu/build trước đây.
 
 Đọc tiếp đầu [NHAT-KY.md](#phan-1), [hướng dẫn sử dụng](HUONG-DAN.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Giữ các lựa chọn đã chốt, không yêu cầu người dùng nhắc lại.
