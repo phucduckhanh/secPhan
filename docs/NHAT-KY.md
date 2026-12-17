@@ -19,12 +19,25 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:49–17:05 — «Làm» góp ý bảng 14:11, GIỮ SỐ 2.0.0
+
+- Người dùng 16:49 «vẫn chưa sửa mấy note à» (= làm góp ý 14:11 ngay); 16:49 «vẫn lưu 2.0.0 nhé»; 16:51 «sửa xong lưu ver 2.0.0» → **không đổi số thành 2.0.1**: cập nhật đè 2.0.0 trên main và script TV «secPhan 2.0.0». Bản 2.0.0 sáng (trước khi sửa bảng) còn nguyên ở nhánh `luu-tru-v2`, tag/Release `v2.0.0` và bản 225 trong lịch sử script TV.
+- ĐÃ LÀM [hiển thị], không đổi tín hiệu/SL/TP/thoát:
+  1. Bỏ dòng **Nguồn** (sàn:mã + loại volume vào tooltip dòng Loại và tiêu đề). «Supertrend nguồn» → **Supertrend**, giá trị gọn «↑ TĂNG · 3665.914».
+  2. **Tín hiệu 2 dòng**: «15m · thoát 5m» / «theo mã: nhỏ hơn 1 bậc +6.5% · khung xem +0.2%».
+  3. **Xu hướng 7 ô** (1m/5m/15m/45m/4h/1D bật, 1W tắt); số cột bảng = số ô đang bật nên không còn ô trống/ô giãn do gộp nhầm (lỗi cũ: ô cuối gộp với các cột trống); ô rộng cố định 5,5% khi độ rộng bảng tự động.
+  4. **Giờ sàn → giờ VN**: «16:55 VN · đang mở phiên» / «nghỉ phiên»; giờ gốc sàn trong tooltip.
+  5. **Lịch phiên theo giờ VN, tự đổi giờ hè Mỹ**: Vàng «Mở 06:05 → 04:59 hôm sau / T2–T7 (giờ VN) · nghỉ ~1 giờ/ngày»; Ngoại tệ «Mở 05:05 → 04:59 hôm sau … nghỉ ~6 phút/ngày»; Mỹ «Mở 21:30 → 04:00 hôm sau / phiên T2–T6 (giờ VN)»; Crypto «Mở cả tuần 24/7»; VN «T2–T6 · sáng 09:00–11:30 / chiều 13:00–14:45».
+  6. **Giờ biến động**: dòng 2 «lúc này bằng 91% mức trung bình ngày» (thay «giờ này 0.9×»), cam khi ≥130%.
+- Kiểm trên chart TV (XAUUSD 15m, script «secPhan 2.0.0» bản 226–228): biên dịch được, bảng đúng như trên. «Đã ưng» 1, 3, 4, 5, 6, 7 đạt trên bảng; phần vẽ (8–12) không đổi mã.
+- Sửa CLAUDE.md: script TV đã lưu nay là «secPhan 2.0.0» (không còn bitPhan).
+
 ### 17/12/2026 16:42 — 3 dự án trong một kho, chạy độc lập; lưu 2.0.0
 
 - Người dùng: «Vậy là secPhan sẽ có 3 bản phải không» / «chạy độc lập hay có liên quan» / «hoàn thiện nốt những gì còn dở phía trên và lưu 2.0.0».
 - Kho secPhan: `main` = secPhan (Release tag `vX.Y.Z`); `forPhan` = dự án forPhan bắt đầu từ secPhan 2.0.0 (tag `forPhan-vX.Y.Z`); `robPhan` = robot MT5, lịch sử riêng (tag `robPhan-vX.Y.Z`). Chạy độc lập: sửa nhánh này không đổi nhánh kia; muốn mang sửa lỗi sang thì chép/gộp chọn lọc.
 - ĐÃ LÀM: dong-bo.yml chỉ chạy trên main và claude/** (trước chạy mọi nhánh); phat-hanh.yml vốn chỉ chạy trên main; quy ước nhánh/tag ghi vào CLAUDE.md; nhánh lưu `luu-tru-v2` = trạng thái kho bản 2.0.0 (cùng Release v2.0.0 + PDF).
-- Vẫn CHỜ «làm»: 2.0.1 [hiển thị] theo góp ý 14:11.
+- (16:49–17:05 đã làm góp ý 14:11, giữ số 2.0.0 — xem mục trên.)
 
 ### 17/12/2026 16:38–16:41 — dọn nhánh; robPhan thành nhánh của secPhan
 
@@ -341,7 +354,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 - **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.
 - **Nghiên cứu TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động; đợt 4 thoát khung nhỏ; đợt 5 mô hình; đợt 6 đo lại mọi lựa chọn; **đợt 7 thoát theo mã → loại** (KET-QUA-TV-DOT7.md).
 - **Kho nhiều dự án (16:42):** main = secPhan; nhánh `forPhan` (dự án mới, từ 2.0.0), `robPhan` (robot MT5); bản lưu `luu-tru-v1` 1.10.0, `luu-tru-v2` 2.0.0, `luu-tru-v3` 3.5.0. Chạy độc lập; tag riêng `forPhan-v…`, `robPhan-v…`.
-- **CHỜ «làm»:** góp ý bảng thông tin 14:11 (Phần 0) → đề xuất 2.0.1 [hiển thị]. Để sau: phối hợp nhiều chỉ báo (điểm E).
+- Góp ý bảng 14:11 ĐÃ LÀM 17:05, giữ số 2.0.0 (người dùng 16:51). Để sau: phối hợp nhiều chỉ báo (điểm E).
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
 
@@ -351,11 +364,12 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 
 *Bảng thông tin*
 1. Tiêu đề «secPhan vX.Y.Z» trái; «MÃ · khung» sát mép phải, khung viết kiểu TV (1m, 5m, 15m, 1h, 4h, 1D).
-2. Hàng Xu hướng: 5 ô chọn/bật, mặc định 1m/5m/15m/45m, xếp nhỏ→lớn, nền khác ở khung đang xem, ↑ xanh tăng / ↓ đỏ giảm.
+2. Hàng Xu hướng: 7 ô chọn/bật, mặc định 1m/5m/15m/45m/4h/1D (1W tắt), ô rộng đều không ô trống, xếp nhỏ→lớn, nền khác ở khung đang xem, ↑ xanh tăng / ↓ đỏ giảm.
 3. Dòng Tham chiếu riêng: **ô khung tham chiếu chuẩn theo nhóm có mũi tên** (vd «4h ↑») + ô «Chỉ xem/Lọc» (lỗi 1.10.0: ô khung trống).
 4. Viết đủ tên, không viết tắt: «Supertrend» (không «ST», có từ 2.0.0), «quy chiếu/tham chiếu» (không QC); không chữ «gợi ý».
 5. Dòng Tín hiệu ghi khung thực tế và quy tắc đang dùng (vd «45m · thoát 15m · theo loại Crypto: …» / «theo mã: đo …»); Trạng thái có «đang âm x%», «khung nhỏ ngược»; dòng Giờ biến động; Mô hình (khi bật).
 6. Nền bảng trong (90%), không che nến/chỉ báo; bảng hướng dẫn cũng nền trong; bản quyền tím trên phải, tooltip email/telegram.
+7b. Không có dòng Nguồn (sàn:mã trong tooltip); Tín hiệu dài thì xuống 2 dòng; Giờ sàn, Lịch phiên, Giờ biến động ghi theo **giờ VN**, chữ dễ hiểu (không «0.9×»).
 7. Rê nhãn trái: ý nghĩa; rê kết quả phải: số liệu. Chữ trên chart ngắn 1–2 dòng, chi tiết trong tooltip.
 
 *Vẽ trên chart*
@@ -373,7 +387,7 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 15b. Phân loại mã chỉ 5 loại như 3.5.0, không chia nhóm/ngành con; mặc định riêng chỉ theo mã đã đo, còn lại theo loại (13:31).
 
 *Sau khi phát hành*
-16. Dán đè script đã lưu trên TV, Save, đổi tên «secPhan X.Y.Z», chart chạy bản mới, giữ «Hiện lịch sử» BẬT, lưu bố cục. Không Publish.
+16. Dán đè script đã lưu trên TV, Save, đổi tên «secPhan X.Y.Z» (người dùng có thể bảo giữ số cũ, như 17/12 16:51), chart chạy bản mới, giữ «Hiện lịch sử» BẬT, lưu bố cục. Không Publish.
 
 
 **Chỉ dẫn mới nhất sau phát hành: kế hoạch nghiên cứu tiếp theo CHƯA BẮT ĐẦU.** Người dùng yêu cầu ghi vào GitHub để làm lần sau, “hiện chưa làm”. Lần cập nhật tài liệu này không chạy nghiên cứu TV, không thu/đo dữ liệu mới, không đổi tham số hoặc phát hành. Khi người dùng yêu cầu tiếp tục nghiên cứu, triển khai [kế hoạch đã ghi](#phan-b-ke-hoach). Chỉ dẫn này ưu tiên hơn các đoạn cho phép chủ động nghiên cứu/build trước đây.

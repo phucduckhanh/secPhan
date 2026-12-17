@@ -2,6 +2,7 @@
 
 ## 2.0.0 — 17/12/2026
 
+- **Cập nhật 17/12 chiều [hiển thị], giữ số 2.0.0** (người dùng 16:51 «sửa xong lưu ver 2.0.0»; bản 2.0.0 sáng còn nguyên ở nhánh `luu-tru-v2` và tag `v2.0.0`): bỏ dòng Nguồn (sàn:mã trong tooltip); «Supertrend» gọn «↑ TĂNG · giá»; Tín hiệu 2 dòng; Xu hướng 7 ô rộng đều, mặc định 1m/5m/15m/45m/4h/1D bật, 1W tắt; Giờ sàn và Lịch phiên theo giờ VN; Giờ biến động ghi «lúc này bằng x% mức trung bình ngày». Không đổi tín hiệu, SL, TP, thoát.
 - **Đánh số SemVer** (người dùng 12:55, chọn 13:05): từ 2.0.0 tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`. Kho đã dọn (bản 1.10.0 đầy đủ ở nhánh `luu-tru-v1`).
 - **Thoát theo mã → loại** (đợt 7, 272 lượt TV, 40 mã × 15m/45m/4h/1D, docs/KET-QUA-TV-DOT7.md): «Thoát theo khung nhỏ» mặc định *Theo mã → loại (khuyến nghị)*. Mã đã đo đủ mẫu (≥ 30 lệnh, thắng cả hai nửa thời gian) dùng cách tốt hơn của chính mã (56 cặp mã × khung); mã khác theo loại × khung (5 loại như 3.5.0, không có nhóm con). Đổi so với 1.10.0: Vàng/bạc, Mỹ, Cổ phiếu VN ở ≤ 15m thoát nhỏ hơn 1 bậc; Crypto 15m và 1D thoát theo khung xem; Ngoại tệ giữ nhỏ hơn 1 bậc mọi khung.
 - Dòng **Tín hiệu** ghi rõ «theo mã: đo …» hoặc «theo loại …: x/y mã …».

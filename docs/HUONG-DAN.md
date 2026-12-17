@@ -31,9 +31,9 @@
 
 Giữ **toàn bộ mặc định**. Đó là cấu hình đã đo tốt nhất trong các lựa chọn có sẵn (mục 7). Sau đó:
 
-1. Mở đúng mã và nguồn (vd OANDA:XAUUSD, BINANCE:BTCUSDT, BATS:NVDA, HOSE:FPT). Kiểm dòng **Nguồn** và **Loại** trên bảng.
+1. Mở đúng mã và nguồn (vd OANDA:XAUUSD, BINANCE:BTCUSDT, BATS:NVDA, HOSE:FPT). Kiểm dòng **Loại** trên bảng (rê chuột vào để xem sàn:mã và loại volume).
 2. Chọn khung xem theo loại (mục 8): Ngoại tệ 15m/45m, Vàng/bạc 15m–4h, Crypto 15m/45m/1D, Mỹ 4h/1D, Cổ phiếu VN 1D.
-3. Đọc theo thứ tự: **Supertrend nguồn → Lệnh → SL → TP → Trạng thái → Tín hiệu**.
+3. Đọc theo thứ tự: **Supertrend → Lệnh → SL → TP → Trạng thái → Tín hiệu**.
 4. Chờ nhãn **BUY/SELL** xuất hiện ở nến đã đóng. Đặt dừng lỗ ở mức SL, theo dõi TP, thoát khi có nhãn **THOÁT**.
 5. Bật **Hiện lịch sử** để xem các lệnh đã qua trên chính mã và khung đang xem, trước khi tin vào tín hiệu.
 
@@ -97,7 +97,7 @@ RSI 14 thoát vùng 30/70 hoặc WaveTrend 10/21 cắt ở vùng cực trị →
 
 ### 3.7 Nhiều khung: hàng Xu hướng và Tham chiếu
 
-- **Xu hướng:** 5 ô tự chọn (mặc định 1m/5m/15m/45m bật, ô 5 tắt), xếp nhỏ → lớn; mỗi ô là Supertrend nến đã đóng của khung đó (↑ xanh tăng, ↓ đỏ giảm), ô khung đang xem có nền khác. Chỉ để xem, trừ khi bật «Khung nhỏ cùng đảo».
+- **Xu hướng:** 7 ô rộng đều, tự chọn (mặc định 1m/5m/15m/45m/4h/1D bật, 1W tắt), xếp nhỏ → lớn; mỗi ô là Supertrend nến đã đóng của khung đó (↑ xanh tăng, ↓ đỏ giảm), ô khung đang xem có nền khác. Chỉ để xem, trừ khi bật «Khung nhỏ cùng đảo».
 - **Tham chiếu:** khung lớn theo loại (Crypto 4h; Vàng/Ngoại tệ 3h; cổ phiếu/chỉ số 1D; khung xem > 1h dùng 1D, từ 1D dùng 1W), ô hiện khung + mũi tên. Mặc định «Chỉ xem»; bật «Lọc vào theo khung tham chiếu» thì chỉ vào lệnh cùng chiều.
 
 ### 3.8 Cá nhân hoá (4 hồ sơ Supertrend riêng)
@@ -117,8 +117,8 @@ Chỉ áp khi đúng nguồn, khung, phiên thường, biểu đồ chuẩn và 
 
 ### 3.10 Giờ biến động, giờ sàn, T+2
 
-- **Giờ biến động:** giờ VN có biên độ nến lớn theo loại (đo đợt 3): Ngoại tệ 20–22h, 14–16h; Vàng 20–22h, 8–9h; Crypto 20–22h; Mỹ 21:30 (mở phiên). Ô màu cam khi giờ hiện tại ≥ 1,3 lần trung bình.
-- **Giờ sàn / Lịch phiên:** theo đúng feed; chưa gồm ngày lễ.
+- **Giờ biến động:** giờ VN có biên độ nến lớn theo loại (đo đợt 3): Ngoại tệ 20–22h, 14–16h; Vàng 20–22h, 8–9h; Crypto 20–22h; Mỹ 21:30 (mở phiên). Dòng thứ hai ghi «lúc này bằng 90% mức trung bình ngày»; ô màu cam khi từ 130% trở lên.
+- **Giờ sàn / Lịch phiên:** ghi theo **giờ Việt Nam** (vd «16:25 VN · đang mở phiên»; Vàng «Mở 06:05 → 04:59 hôm sau, T2–T7 (giờ VN) · nghỉ ~1 giờ/ngày», giờ tự đổi theo giờ hè Mỹ). Giờ gốc của sàn nằm trong tooltip. Chưa gồm ngày lễ.
 - **T+2 (VN):** đếm ngày có dữ liệu từ BUY; dự kiến, phải kiểm tại công ty chứng khoán.
 
 ---
@@ -131,19 +131,18 @@ Rê chuột **cột trái** để xem ý nghĩa/công thức, **cột phải** �
 |---|---|---|
 | Tiêu đề | «secPhan v2.0.0» · «MÃ · khung» | Kiểm đúng bản và khung |
 | Xu hướng | Supertrend từng khung bật (↑/↓) | Nhiều khung nhỏ cùng chiều lệnh = nhịp khoẻ; khung nhỏ ngược = cẩn thận |
-| Nguồn | Nhà cung cấp:mã, loại volume | Kiểm đúng sản phẩm (spot/CFD/futures, USD/USDT) |
-| Loại | 1 trong 5 loại (như 3.5.0), «riêng TV» nếu có hồ sơ | Loại quyết định tham chiếu, cách thoát mặc định |
-| Supertrend nguồn | ↑ TĂNG/↓ GIẢM · giá Supertrend | Đóng nến qua mức này là đảo chiều |
+| Loại | 1 trong 5 loại (như 3.5.0), «riêng TV» nếu có hồ sơ; rê chuột xem sàn:mã | Loại quyết định tham chiếu, cách thoát mặc định |
+| Supertrend | ↑ TĂNG/↓ GIẢM · giá Supertrend | Đóng nến qua mức này là đảo chiều |
 | Lệnh | BUY/SELL giá vào · ★ | Giá đóng nến tín hiệu, không phải giá khớp |
 | SL | Mức Supertrend · % so với giá vào · «tạm» | Mức dừng lỗ kỹ thuật, cập nhật mỗi nến |
 | TP | Mục tiêu · % · đạt k/5 gốc | Mục tiêu kỹ thuật; chạm không tự thoát |
 | Trạng thái | Giữ / tiếp cận / chạm TP / «đang âm x%» / «khung nhỏ ngược» | Âm hoặc khung nhỏ ngược: theo dõi sát |
-| Tín hiệu | Khung vào · khung thoát · theo mã/loại | Cho biết lệnh sẽ thoát theo khung nào |
+| Tín hiệu | Dòng 1: khung vào · khung thoát; dòng 2: theo mã/loại và số đo | Cho biết lệnh sẽ thoát theo khung nào |
 | Tham chiếu | Khung lớn + mũi tên · Chỉ xem/Lọc | Cùng chiều lệnh = thuận xu hướng lớn |
 | Lịch sử | Số lệnh · % TB (khi bật) | Rê để xem từng lệnh |
 | T+2 | Cổ phiếu VN | Dự kiến |
-| Giờ sàn / Lịch phiên | Giờ địa phương, trong/ngoài giờ | Tránh tín hiệu ngoài phiên/thanh khoản thấp |
-| Giờ biến động | Giờ mạnh trong ngày · mức hiện tại | Giờ mạnh: tín hiệu đi nhanh, trượt giá nhiều |
+| Giờ sàn / Lịch phiên | Giờ VN, đang mở/nghỉ phiên, lịch theo giờ VN | Tránh tín hiệu ngoài phiên/thanh khoản thấp |
+| Giờ biến động | Giờ mạnh trong ngày (giờ VN) · lúc này bằng x% trung bình ngày | Giờ mạnh: tín hiệu đi nhanh, trượt giá nhiều |
 | EMA, Động lượng, Biên còn, Kịch bản | Khi chọn «Đầy đủ tiêu chí» | Bối cảnh, không phải điều kiện vào |
 | Mô hình | Mô hình gần nhất, % đúng trên chart | Khi bật Mô hình |
 
@@ -188,7 +187,7 @@ Ký hiệu: **(MĐ)** = mặc định. Số đo lấy từ các đợt TV (mục
 
 ### 6.3 Hàng Xu hướng
 
-5 ô: tích bật/tắt và chọn khung. MĐ 1m/5m/15m/45m bật, ô 5 (1h) tắt. Bật nhiều ô tăng thời gian tính (gói Basic có giới hạn thời gian). Ô chỉ để xem, trừ khi bật «Khung nhỏ cùng đảo».
+7 ô: tích bật/tắt và chọn khung. MĐ 1m/5m/15m/45m/4h/1D bật, ô 7 (1W) tắt. Bật nhiều ô tăng thời gian tính (gói Basic có giới hạn thời gian). Ô chỉ để xem, trừ khi bật «Khung nhỏ cùng đảo».
 
 ### 6.4 Thông số
 
