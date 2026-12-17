@@ -19,6 +19,60 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 17/12/2026 16:42 — 3 dự án trong một kho, chạy độc lập; lưu 2.0.0
+
+- Người dùng: «Vậy là secPhan sẽ có 3 bản phải không» / «chạy độc lập hay có liên quan» / «hoàn thiện nốt những gì còn dở phía trên và lưu 2.0.0».
+- Kho secPhan: `main` = secPhan (Release tag `vX.Y.Z`); `forPhan` = dự án forPhan bắt đầu từ secPhan 2.0.0 (tag `forPhan-vX.Y.Z`); `robPhan` = robot MT5, lịch sử riêng (tag `robPhan-vX.Y.Z`). Chạy độc lập: sửa nhánh này không đổi nhánh kia; muốn mang sửa lỗi sang thì chép/gộp chọn lọc.
+- ĐÃ LÀM: dong-bo.yml chỉ chạy trên main và claude/** (trước chạy mọi nhánh); phat-hanh.yml vốn chỉ chạy trên main; quy ước nhánh/tag ghi vào CLAUDE.md; nhánh lưu `luu-tru-v2` = trạng thái kho bản 2.0.0 (cùng Release v2.0.0 + PDF).
+- Vẫn CHỜ «làm»: 2.0.1 [hiển thị] theo góp ý 14:11.
+
+### 17/12/2026 16:38–16:41 — dọn nhánh; robPhan thành nhánh của secPhan
+
+- Người dùng mở nhánh `forPhan` (để xây forPhan) → đã đưa lên ngang main (2.0.0).
+- Nhánh `claude/project-thread-6fqrt8` (nến ngày VN 11/12, main đã có bản mới hơn) → người dùng xoá bằng Terminal.
+- «xoá robPhan là như thế nào? Có thể đưa thành 1 nhánh của secPhan không?» → người dùng chép kho robPhan vào nhánh `robPhan` (06cb91d, 8 commit, lịch sử riêng không chung gốc với main; workflow build MT5 chỉ chạy tay). Kho GitHub robPhan riêng vẫn còn: chỉ xoá sau khi kiểm đủ (Release .ex5, issue, cài đặt); khuyên Archive trước vì xoá kho không hoàn tác.
+- Kho còn các nhánh: main, forPhan, luu-tru-v1, luu-tru-v3, robPhan. CLAUDE.md, README cập nhật «robot ở nhánh robPhan».
+
+### 17/12/2026 16:33 — lưu ghi chú robPhan vào nhật ký (trước khi xoá project)
+
+- Người dùng hỏi xoá project được chưa; mở project mới đọc GitHub làm tiếp được (CLAUDE.md → NHAT-KY). Tệp `robPhan-ghi-chu.md` chỉ có ở thư mục project → người dùng «lưu vào nhật ký». Nguyên văn tệp (ghi 11/12/2026, việc thuộc robot MT5, kho phucduckhanh/robPhan; secPhan không vốn/phí/lợi nhuận tiền):
+
+> 1. **Lịch "Lọc danh sách mã" 6:04 sáng hằng ngày** (CRON_TZ=Asia/Ho_Chi_Minh 4 6 * * *). Không đặt ở secPhan vì tiêu chí lọc là "cộng R sau phí ở 3 mốc toàn kỳ / 2 năm / 6 tháng". Nội dung lịch: secPhan docs/LICH.md mục 2. Xếp theo R sau phí 6 tháng, bằng nhau thì theo 2 năm (người dùng chưa xác nhận). Bước cập nhật danh sách theo dõi TradingView phần "secPhan chọn" cần Chrome trên Mac. Dữ liệu CP VN dùng chung: /mnt/project-files/secphan/du-lieu-vn (lịch "Thu dữ liệu VN cuối phiên" 15:10 T2–T6 vẫn chạy ở secPhan).
+> 2. **Chuyển từ kho secPhan sang robPhan** khi secPhan làm bản 1.0.0: thư mục `mt5/` (robot v3.5.0), `kiem-thu/` (s1–s78, có phí), phần lợi nhuận của `docs/NGHIEN-CUU.md`, workflow build MT5 (`.github/workflows/build-mt5.yml`). Bản cũ của secPhan sẽ cất ở nhánh `luu-tru-v3`. Release/tag cũ v1.0.0–v3.5.0 (có tệp .ex5) sẽ bị xoá khỏi secPhan; bản .ex5 cũ còn ở OneDrive > Claude > secPhan.
+> 3. **Danh sách chờ cho robot** (bảng ghi chú mục 72): SL 2,5 ATR cả 3 mã cần kiểm theo năm; vàng vào sớm khi có nến nhấn chìm/búa + khối lượng > 1,5–2 lần MA20 + cùng quy chiếu; xem lại phân bổ 50/30/20 (BTC nhạy mốc nến 45'); so robot với TradingView trên demo Pepperstone; mục 52 (lệnh con), 56 (ETH 15') chờ quyết.
+> 4. **Quản lý vốn, margin, tối đa hoá lợi nhuận tiền** (người dùng 14:32): yêu cầu chốt lời "bảo toàn và phát triển vốn, tối đa hoá lợi nhuận", tỷ lệ margin theo loại mã (CP VN 1:1, vàng/crypto 1:100, chỉnh được). Người dùng chọn: secPhan chỉ làm phần kỹ thuật (chốt theo % khối lượng tại mức giá kỹ thuật, ô đòn bẩy chỉ để xem ký quỹ %). Phần tính khối lượng theo vốn, lãi/lỗ tiền, tối ưu theo lợi nhuận sau phí làm ở robPhan.
+> 5. **Đối chiếu khi secPhan 1.0.0 xong**: robot nên build theo logic tín hiệu và cách chốt lời của secPhan 1.0.0 (bảng ghi chú mục 77–83), rồi mới thêm phần vốn/phí riêng của robot.
+
+- Trạng thái sau đó (17/12): lịch «Lọc danh sách mã» không đặt ở secPhan; lịch «Thu dữ liệu VN» đã tắt 16:27; mt5/ đã bỏ khỏi main (còn ở nhánh luu-tru-v3); Release/tag cũ v1.0.0–v3.5.0 GIỮ NGUYÊN (người dùng đổi ý 11/12 mục 99, không xoá).
+
+### 17/12/2026 16:25 — TẠM DỪNG thu dữ liệu VN cuối phiên
+
+- Người dùng hỏi mục đích lịch «Thu dữ liệu VN cuối phiên». Trả lời: lịch chạy 15:10 thứ Hai–thứ Sáu, thu nến 1' và nến ngày (26 mã + VNINDEX, VN30, VN30F1M) cho các script `nghien-cuu/` chấm khung. Lịch cũng lưu khớp lệnh từng giao dịch, nước ngoài mua/bán, room và sổ lệnh cuối phiên, là những thứ TV không cho tải và nguồn miễn phí chỉ giữ vài ngày. Dữ liệu đẩy lên `du-lieu-vn/` để máy nào cũng dùng được.
+- Người dùng: «tạm thời ghi chú lại nhật ký», «chưa thu dữ liệu giai đoạn này», «Dữ liệu Việt Nam khó chứ dữ liệu khác trên TV có mà».
+- Đã làm: dừng lượt thu 17/12 giữa chừng, không đẩy gì lên kho (`du-lieu-vn/` trên main vẫn tới phiên 16/12). Thư mục dự án còn `tick/2026-12-17/` dở dang (6 mã), để nguyên. Lịch chạy hằng ngày đã tạm tắt, chưa xoá. Script `thu_vn.py` và `tai_ngay.py` giữ nguyên ở thư mục dự án.
+- Giai đoạn này kiểm nghiệm bằng dữ liệu có sẵn trên TV. Muốn thu lại thì bật lịch là chạy tiếp.
+
+### 17/12/2026 14:11 — góp ý bảng thông tin (CHƯA LÀM, chờ «làm»; 16:24 «tiếp tục» = phát hành nốt 2.0.0)
+
+- Nguyên văn: «Bảng thông báo sửa Supertrend, không có nguồn để ngắn gọn. Trình bày lại thông tin ngắn gọn, Tín hiệu có thể chia thành 2 dòng nếu dài quá, Xu hướng đang để khoảng cách chưa đều giữa các khung, có thể thêm các khung giờ dài hơn để nhìn tổng quan, Giờ sàn nên chuyển qua giờ VN, lịch phiên ghi dễ hiểu hơn, giờ biến động có chỗ "giờ này 1.0x" khó hiểu.»
+- Đề xuất cho **2.0.1 [hiển thị]** (không đổi tín hiệu):
+  1. Bỏ dòng «Nguồn» (mã đã ở tiêu đề, sàn:mã vào tooltip tiêu đề); «Supertrend nguồn» → «Supertrend», giá trị gọn «↑ TĂNG · 3665.914».
+  2. Tín hiệu tách 2 dòng trong ô: «15m · thoát 5m» / «theo mã: nhỏ hơn 1 bậc +6.5% · khung xem +0.2%».
+  3. Xu hướng: các ô khung rộng đều nhau; thêm khung dài để nhìn tổng quan: 7 ô 1m/5m/15m/45m/4h/1D/1W, mặc định bật 1m/5m/15m/45m/4h/1D, 1W tắt (mỗi ô một lần nạp dữ liệu, cần kiểm giới hạn thời gian và token gói Basic).
+  4. Giờ sàn → giờ VN: «16:25 VN · đang mở phiên» (giờ sàn gốc trong tooltip).
+  5. Lịch phiên theo giờ VN, câu dễ hiểu, vd Vàng: «Mở 05:05 → 03:59 hôm sau (T2–T7 giờ VN), nghỉ ~1 giờ mỗi ngày».
+  6. Giờ biến động: thay «giờ này 0.9×» bằng «lúc này bằng 90% mức trung bình ngày» (hoặc «sôi động hơn TB 30%»).
+- Thêm vào danh sách «Đã ưng» khi làm xong: không dòng Nguồn; giờ hiển thị theo giờ VN.
+
+### 17/12/2026 13:33–16:30 — «Làm»: secPhan 2.0.0 ĐÃ LÀM
+
+- Đợt 7 đo TV (272 lượt, 40 mã × 15m/45m/4h/1D, 0 lỗi): docs/KET-QUA-TV-DOT7.md. Mặc định thoát **Theo mã → loại**: 56 cặp mã × khung đủ mẫu (≥30 lệnh, thắng cả hai nửa) dùng kết quả riêng; còn lại theo loại × khung (Ngoại tệ mọi khung nhỏ hơn 1 bậc; Vàng/bạc, Mỹ, VN ≤15m nhỏ hơn 1 bậc, khác theo khung xem; Crypto 45m–4h nhỏ hơn 1 bậc, khác theo khung xem). 1m cho thoát (Vàng/Mỹ) và thoát sớm VN: chưa thắng cả hai nửa → giữ Tắt (điểm D).
+- Pine: «Supertrend» ghi đủ; «Nhóm mã» → «Loại mã»; ô Tham chiếu hiện lại; dòng Tín hiệu ghi «theo mã: đo …» / «theo loại …: x/y mã …». Vượt giới hạn token (106.801 > 100.256) → nén bảng quy tắc và rút chú thích (điểm B, không bỏ chức năng).
+- Hướng dẫn đầy đủ docs/HUONG-DAN.md + docs/secPhan-huong-dan-2.0.0.pdf đính kèm Release v2.0.0.
+- **Kiểm «Đã ưng» trên chart** (GBPUSD 15m, BTCUSDT 45m, FPT 1D, XAUUSD 15m): đạt 1–12, 15, 15b, 15c; chi tiết docs/CHAT-LUONG-2.0.0.md. So mã với 1.10.0: không đổi điều kiện BUY/SELL/SL/TP.
+- TV: script đã lưu nay «secPhan 2.0.0» (bản 225), chart OANDA:XAUUSD 15m chạy v2.0.0, «Hiện lịch sử» bật, bố cục đã lưu; đã gỡ script đo đợt 6. Không Publish.
+- Điểm F: các ghi chú 14/12 «chưa làm» về bố cục Xu hướng/Tham chiếu và thoát sớm khi khung nhỏ cùng đảo đã gắn nhãn «ĐÃ LÀM (1.7.0–1.8.0)»; RSI/CCI/Stochastic gắn «Để sau 2.0.0 (điểm E)».
+
 ### 17/12/2026 13:33 — CHỐT phương án 2.0.0; hướng dẫn thành 1 file PDF phát hành cùng bản
 
 - Người dùng: «Rà soát làm phương án tốt nhất, hướng dẫn xây thành 1 file pdf phát hành cùng bản».
@@ -279,15 +333,15 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 
 ## Phần A. Trạng thái và tiếp nối (trước là TIEP-NOI.md)
 
-### ĐỌC TRƯỚC — trạng thái 17/12/2026 13:00 (thay các dòng trạng thái cũ bên dưới)
+### ĐỌC TRƯỚC — trạng thái 17/12/2026 16:30 (thay các dòng trạng thái cũ bên dưới)
 
-- **Kho đã dọn cho 2.0.0 (17/12 12:52)**: bản cũ ở nhánh `luu-tru-v1`, tài liệu 1.x ở docs/luu-tru/1.x/. Bản tới đánh số **2.0.0** (tag `v2.0.0`, chuẩn GitHub, người dùng chọn 13:05).
-- **Bản hiện hành: secPhan 1.10.0** (main, Release `secPhan-1.10.0`, PR19). Mã: `tradingview/secPhan.pine`. Lịch sử: docs/LICH-SU.md; logic: docs/LOGIC.md; hướng dẫn: docs/HUONG-DAN.md.
-- **TradingView của người dùng:** script đã lưu duy nhất (gói Basic) tên «secPhan 1.10.0» (bản 224, khớp kho); chart OANDA:EURUSD 45m chạy v1.10.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: mở script này → dán đè → menu tên script → Save script → Rename → kiểm chart → lưu bố cục. Không Publish.
-- **Nghiên cứu đã làm trên TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động (KET-QUA-TV-DOT3.md); đợt 4 thoát khung nhỏ / 1m / thoát sớm (DOT4); đợt 5 27 mô hình giá + nến (DOT5); **đợt 6 đo lại mọi lựa chọn 1.10.0** (DOT6, 383 lượt).
-- **Mặc định hiện tại đã kiểm ở đợt 6 là tốt nhất trong các lựa chọn có sẵn.**
-- **CHỜ «làm» cho 2.0.0** (danh sách ở Phần 0, mục 12:53–13:08): đề xuất đợt 6 vào «Theo nhóm» và hiện quy tắc theo loại trên dòng Tín hiệu (13:08); mặc định thoát theo bậc mã → loại, không có nhóm (chốt 13:31, cần đo thêm); Supertrend ghi đủ tên; sửa ô Tham chiếu trống (lỗi 1.10.0); hướng dẫn đầy đủ (docs/HUONG-DAN.md + bảng hướng dẫn) và cập nhật theo mỗi bản.
-- **CHỜ người dùng «làm»** (đề xuất từ đợt 6): (1) «Theo nhóm» thêm Crypto 1D thoát theo khung xem và khung 15m thoát nhỏ hơn 1 bậc mọi nhóm; (2) cân nhắc «1m cho thoát» cho Vàng/Mỹ và «Thoát sớm» cho CP VN khi có thêm dữ liệu (mẫu nhỏ). Khuyến nghị khung xem: Mỹ 4h/1D, tránh Mỹ 15m và Crypto 4h.
+- **Bản hiện hành: secPhan 2.0.0** (main, Release `v2.0.0` kèm secPhan-huong-dan-2.0.0.pdf). Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`, toàn bộ kho 1.10.0 ở nhánh `luu-tru-v1`.
+- Mã: `tradingview/secPhan.pine`; hướng dẫn đầy đủ docs/HUONG-DAN.md (sinh PDF: `python3 scripts/huong_dan_pdf.py X.Y.Z`, build bắt buộc có PDF); lịch sử docs/LICH-SU.md; logic docs/LOGIC.md.
+- **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.0.0» (bản 225); chart OANDA:XAUUSD 15m chạy v2.0.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: Pine Editor → menu tên script → Recently used → dán đè → Save script → Rename → kiểm chart → lưu bố cục. Không Publish. Lấy mã bằng trang raw theo SHA commit (raw theo nhánh bị cache).
+- **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.
+- **Nghiên cứu TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động; đợt 4 thoát khung nhỏ; đợt 5 mô hình; đợt 6 đo lại mọi lựa chọn; **đợt 7 thoát theo mã → loại** (KET-QUA-TV-DOT7.md).
+- **Kho nhiều dự án (16:42):** main = secPhan; nhánh `forPhan` (dự án mới, từ 2.0.0), `robPhan` (robot MT5); bản lưu `luu-tru-v1` 1.10.0, `luu-tru-v2` 2.0.0, `luu-tru-v3` 3.5.0. Chạy độc lập; tag riêng `forPhan-v…`, `robPhan-v…`.
+- **CHỜ «làm»:** góp ý bảng thông tin 14:11 (Phần 0) → đề xuất 2.0.1 [hiển thị]. Để sau: phối hợp nhiều chỉ báo (điểm E).
 - Cách đo lại: `python3 nghien-cuu/tao_dot6.py` → dán `nghien-cuu/dot6/tradingview_dot6.pine` vào Untitled indicator → đổi ô cài đặt bằng TradingViewApi, đọc dòng `DOT6|` ở Pine logs → `nghien-cuu/dot6/tong_hop.py`.
 - Quy tắc: tiếng Việt; chỉ sửa khi người dùng nói «làm»/«triển khai»; mỗi trao đổi ghi Phần 0; giữ mọi bản cũ; từ 2.0.0 tag `vX.Y.Z` (bản 1.x giữ tag `secPhan-1.x`).
 
@@ -299,8 +353,8 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 1. Tiêu đề «secPhan vX.Y.Z» trái; «MÃ · khung» sát mép phải, khung viết kiểu TV (1m, 5m, 15m, 1h, 4h, 1D).
 2. Hàng Xu hướng: 5 ô chọn/bật, mặc định 1m/5m/15m/45m, xếp nhỏ→lớn, nền khác ở khung đang xem, ↑ xanh tăng / ↓ đỏ giảm.
 3. Dòng Tham chiếu riêng: **ô khung tham chiếu chuẩn theo nhóm có mũi tên** (vd «4h ↑») + ô «Chỉ xem/Lọc» (lỗi 1.10.0: ô khung trống).
-4. Viết đủ tên, không viết tắt: «Supertrend» (không «ST», chờ 2.0.0), «quy chiếu/tham chiếu» (không QC); không chữ «gợi ý».
-5. Dòng Tín hiệu ghi khung thực tế (vd «45m · thoát 15m · theo nhóm»); Trạng thái có «đang âm x%», «khung nhỏ ngược»; dòng Giờ biến động; Mô hình (khi bật).
+4. Viết đủ tên, không viết tắt: «Supertrend» (không «ST», có từ 2.0.0), «quy chiếu/tham chiếu» (không QC); không chữ «gợi ý».
+5. Dòng Tín hiệu ghi khung thực tế và quy tắc đang dùng (vd «45m · thoát 15m · theo loại Crypto: …» / «theo mã: đo …»); Trạng thái có «đang âm x%», «khung nhỏ ngược»; dòng Giờ biến động; Mô hình (khi bật).
 6. Nền bảng trong (90%), không che nến/chỉ báo; bảng hướng dẫn cũng nền trong; bản quyền tím trên phải, tooltip email/telegram.
 7. Rê nhãn trái: ý nghĩa; rê kết quả phải: số liệu. Chữ trên chart ngắn 1–2 dòng, chi tiết trong tooltip.
 
@@ -313,8 +367,8 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 
 *Lựa chọn và mặc định*
 13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
-14. Thoát khung nhỏ mặc định «Theo nhóm» (Ngoại tệ/CFD + Crypto nhỏ hơn 1 bậc, nhóm khác theo khung xem); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
-15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 nhóm mã như 3.5.0; calc_bars_count 2500.
+14. Thoát khung nhỏ mặc định «Theo mã → loại» (2.0.0, đợt 7); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
+15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 loại mã như 3.5.0; calc_bars_count 2500.
 15c. Mỗi bản phát hành kèm 1 file PDF hướng dẫn đầy đủ (tiếng Việt đủ dấu) trên Release, khớp bản đó (13:33).
 15b. Phân loại mã chỉ 5 loại như 3.5.0, không chia nhóm/ngành con; mặc định riêng chỉ theo mã đã đo, còn lại theo loại (13:31).
 
@@ -326,19 +380,19 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 
 Đọc tiếp đầu [NHAT-KY.md](#phan-1), [hướng dẫn sử dụng](HUONG-DAN.md), [LOGIC.md](LOGIC.md) và [KET-QUA-TV.md](KET-QUA-TV.md). Giữ các lựa chọn đã chốt, không yêu cầu người dùng nhắc lại.
 
-**Bổ sung14/12/2026, chưa làm:** thêm phép thử RSI + CCI + Stochastic theo vùng/cắt ngưỡng/điều kiện đồng thời, có/không khối lượng, để đo cải thiện định hướng và đánh đổi nhiễu/độ trễ/bỏ nhịp theo nhóm/mã. Xem [mục7 kế hoạch](#7-ý-tưởng-bổ-sung-14122026-rsi--cci--stochastic--khối-lượng). Chưa thêm chỉ số/bộ lọc, đổi ngưỡng hoặc mặc định trong bản hiện tại.
+**[Để sau 2.0.0 — điểm E 17/12]** **Bổ sung14/12/2026, chưa làm:** thêm phép thử RSI + CCI + Stochastic theo vùng/cắt ngưỡng/điều kiện đồng thời, có/không khối lượng, để đo cải thiện định hướng và đánh đổi nhiễu/độ trễ/bỏ nhịp theo nhóm/mã. Xem [mục7 kế hoạch](#7-ý-tưởng-bổ-sung-14122026-rsi--cci--stochastic--khối-lượng). Chưa thêm chỉ số/bộ lọc, đổi ngưỡng hoặc mặc định trong bản hiện tại.
 
-**Mở rộng14/12/2026, chưa làm:** nghiên cứu nhiều bộ chỉ báo có công thức chuẩn/kiểm được, so sánh từng thành phần và phối hợp, hiệu chỉnh theo loại/nhóm/mã/nguồn/khung/phiên. Không chỉ giới hạn RSI–CCI–Stochastic. Danh sách họ ứng viên, cách kiểm và lưu kết quả ở mục8 kế hoạch; chưa chọn bộ thắng hoặc sửa mặc định.
+**[Để sau 2.0.0 — điểm E 17/12]** **Mở rộng14/12/2026, chưa làm:** nghiên cứu nhiều bộ chỉ báo có công thức chuẩn/kiểm được, so sánh từng thành phần và phối hợp, hiệu chỉnh theo loại/nhóm/mã/nguồn/khung/phiên. Không chỉ giới hạn RSI–CCI–Stochastic. Danh sách họ ứng viên, cách kiểm và lưu kết quả ở mục8 kế hoạch; chưa chọn bộ thắng hoặc sửa mặc định.
 
-**Bổ sung14/12/2026, chưa làm:** nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm trước ST4h đảo (và đối xứng cho SELL); đo riêng tín hiệu đang lỗ vì LTF cũ chỉ thoát sớm khi còn lời. Tách nghĩa “Giữ, còn khoẻ” khỏi lời/lỗ và khuyến nghị giữ giao dịch thực. Xem mục9 kế hoạch; chưa sửa logic/nhãn hoặc tạo alert.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Bổ sung14/12/2026, chưa làm:** nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm trước ST4h đảo (và đối xứng cho SELL); đo riêng tín hiệu đang lỗ vì LTF cũ chỉ thoát sớm khi còn lời. Tách nghĩa “Giữ, còn khoẻ” khỏi lời/lỗ và khuyến nghị giữ giao dịch thực. Xem mục9 kế hoạch; chưa sửa logic/nhãn hoặc tạo alert.
 
-**Chốt bổ sung14/12/2026, chưa làm:** bản sau nghiên cứu một lựa chọn thoát sớm **cả khi đang lỗ**, khi khung nhỏ đồng thuận giảm trước ST4h đảo; tách khỏi lọc vào và LTF cũ yêu cầu còn lời. Thử bật/tắt theo nhóm/mã, đo thoát nhầm và bỏ lỡ nhịp hồi; chưa chốt ngưỡng/mặc định. Chi tiết ở phần bổ sung mục9 kế hoạch.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Chốt bổ sung14/12/2026, chưa làm:** bản sau nghiên cứu một lựa chọn thoát sớm **cả khi đang lỗ**, khi khung nhỏ đồng thuận giảm trước ST4h đảo; tách khỏi lọc vào và LTF cũ yêu cầu còn lời. Thử bật/tắt theo nhóm/mã, đo thoát nhầm và bỏ lỡ nhịp hồi; chưa chốt ngưỡng/mặc định. Chi tiết ở phần bổ sung mục9 kế hoạch.
 
-**Chốt14/12/2026: bố cục cũng CHƯA LÀM.** Ghi mục10 kế hoạch: chuyển4hR/khung tham chiếu xuống Tham chiếu, tách ô khung và Chỉ xem/Lọc có màu hướng; cho phép thêm/chọn khung khác ở hàng Xu hướng. Người dùng yêu cầu làm sau; đã hoàn lại mã bố cục thử, giữ nguyên Pine hiện tại.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Chốt14/12/2026: bố cục cũng CHƯA LÀM.** Ghi mục10 kế hoạch: chuyển4hR/khung tham chiếu xuống Tham chiếu, tách ô khung và Chỉ xem/Lọc có màu hướng; cho phép thêm/chọn khung khác ở hàng Xu hướng. Người dùng yêu cầu làm sau; đã hoàn lại mã bố cục thử, giữ nguyên Pine hiện tại.
 
-**Bổ sung chốt14/12/2026, CHƯA LÀM:** hàng Xu hướng cho chọn và bật/tắt từng khung độc lập; mặc định giữ1m/5m/15m/45m. Tham chiếu hiển thị riêng ở dưới. Yêu cầu này xác định danh sách mặc định còn để mở ở mục10; chưa sửa mã hoặc phát hành.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Bổ sung chốt14/12/2026, CHƯA LÀM:** hàng Xu hướng cho chọn và bật/tắt từng khung độc lập; mặc định giữ1m/5m/15m/45m. Tham chiếu hiển thị riêng ở dưới. Yêu cầu này xác định danh sách mặc định còn để mở ở mục10; chưa sửa mã hoặc phát hành.
 
-**Bổ sung14/12/2026, CHƯA LÀM:** các khung chọn/bật xếp theo thời lượng nhỏ→lớn; khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ áp dụng cả hàng Xu hướng và ô Tham chiếu riêng. Giữ mặc định1m/5m/15m/45m, xem bổ sung mục10 kế hoạch. Chỉ ghi chú, không sửa mã hiện tại.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Bổ sung14/12/2026, CHƯA LÀM:** các khung chọn/bật xếp theo thời lượng nhỏ→lớn; khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ áp dụng cả hàng Xu hướng và ô Tham chiếu riêng. Giữ mặc định1m/5m/15m/45m, xem bổ sung mục10 kế hoạch. Chỉ ghi chú, không sửa mã hiện tại.
 
 ### Trạng thái thực tế
 
@@ -510,7 +564,7 @@ Tối ưu theo loại thị trường → ngành/nhóm → mã → nguồn/khung
 
 Lưu toàn bộ cấu hình/tham số đã thử, công thức/phiên bản/hash, dữ liệu/bằng chứng TV, kết quả và quyết định theo mục5; tạo bảng so sánh các bộ theo từng nhóm/mã, ghi giới hạn và việc tiếp theo. Chọn một số ít ứng viên mỗi lượt để tiết kiệm usage và giảm chọn quá khớp. Chỉ đề xuất đưa vào bản mới sau khi có kết quả; lần bổ sung ghi chú này không thu dữ liệu, chạy thử hoặc đổi mã/mặc định.
 
-### 9. Cảnh báo/thoát sớm đa khung và diễn giải “Giữ, còn khoẻ” — 14/12/2026
+### 9. Cảnh báo/thoát sớm đa khung và diễn giải “Giữ, còn khoẻ” — 14/12/2026 — ĐÃ LÀM (1.7.0–1.8.0)
 
 **CHƯA LÀM — ghi cho bản sau.** Người dùng yêu cầu nghiên cứu cảnh báo và thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, nhằm hạn chế tiếp tục giữ tín hiệu đang lỗ; dòng “Giữ, còn khoẻ” cần rõ hơn để tránh hiểu nhầm. Lần này chỉ ghi chú, không thay Pine, tham số, cảnh báo hoặc bản phát hành.
 
@@ -528,7 +582,7 @@ Nội dung cần nghiên cứu khi triển khai:
 
 Lưu thiết kế, toàn bộ biến thể/ngưỡng, số liệu TV, mã/hash, kết quả tốt/xấu, cỡ mẫu/loại trừ và quyết định theo mục5. Đầu ra là báo cáo so với cơ sở và đề xuất diễn giải bảng, chỉ đưa vào bản mới sau khi có bằng chứng và yêu cầu triển khai.
 
-#### Bổ sung yêu cầu lựa chọn thoát khi đang lỗ — 14/12/2026
+#### Bổ sung yêu cầu lựa chọn thoát khi đang lỗ — 14/12/2026 — ĐÃ LÀM (1.7.0–1.8.0)
 
 **CHƯA LÀM, dành cho bản sau.** Người dùng chốt thêm: bổ sung một lựa chọn cho phép thoát sớm cả khi tín hiệu/lệnh đang lỗ nếu các khung nhỏ cùng giảm, không phải chờ ST4h đảo; phải thử nghiệm theo từng nhóm và từng mã để tránh thoát nhầm, bỏ lỡ nhịp hồi.
 
@@ -536,7 +590,7 @@ Phạm vi đề xuất: công tắc/chế độ riêng, phân biệt rõ với L
 
 Kiểm riêng trường hợp đang lỗ và đang lời; đo mức đi ngược/lỗ giảm được, thoát nhầm, nhịp hồi bị bỏ lỡ, chất lượng vào lại, nhiễu và độ trễ trên cùng nguồn TV/khung/phiên/cửa sổ. Phân tích theo loại thị trường → nhóm → từng mã, nhiều trạng thái và đoạn mới chưa xem; giữ cả cấu hình không đạt. Với SELL có thể nghiên cứu điều kiện đối xứng khi khung nhỏ cùng tăng nếu sản phẩm cho phép. Lưu đầy đủ thiết kế, tham số, kết quả, giới hạn và quyết định theo mục5. Không tự bỏ yêu cầu còn lời của LTF cũ hoặc thay logic/mặc định hiện tại trong lần ghi chú này.
 
-### 10. Bố cục Xu hướng và Tham chiếu — ghi14/12/2026, CHƯA LÀM
+### 10. Bố cục Xu hướng và Tham chiếu — ghi14/12/2026, CHƯA LÀM — ĐÃ LÀM (1.7.0)
 
 Người dùng chốt chỉ ghi chú, thực hiện sau:
 
@@ -546,11 +600,11 @@ Người dùng chốt chỉ ghi chú, thực hiện sau:
 
 Đã hoàn lại mã bố cục từng sửa thử theo chỉ dẫn “Chưa làm, bổ sung ghi chú làm sau”; mã Pine và bài kiểm trở về bản trước. Chỉ lưu yêu cầu, chưa đưa vào chỉ báo, chưa kiểm native hoặc phát hành bố cục mới. Khi thực hiện sau phải cập nhật hướng dẫn/tooltip cho khớp bố cục và kiểm trên TV.
 
-#### Chốt lựa chọn từng khung — bổ sung14/12/2026, CHƯA LÀM
+#### Chốt lựa chọn từng khung — bổ sung14/12/2026, CHƯA LÀM — ĐÃ LÀM (1.7.0)
 
 Người dùng xác định thêm: cho phép **chọn khung và bật/tắt riêng từng khung** trong hàng Xu hướng. **Mặc định giữ bốn khung1m,5m,15m,45m**. Khung tham chiếu hiển thị riêng ở dòng bên dưới, không chiếm một ô của hàng Xu hướng. Yêu cầu này thay phần chưa chốt danh sách mặc định ở mục10; số ô tối đa/cách trình bày các khung bổ sung vẫn cần xác định khi triển khai. Chỉ ghi chú cho bản sau, chưa đổi Pine, input, mặc định hiện tại, bảng hoặc bản phát hành.
 
-#### Thứ tự khung và màu hướng — bổ sung14/12/2026, CHƯA LÀM
+#### Thứ tự khung và màu hướng — bổ sung14/12/2026, CHƯA LÀM — ĐÃ LÀM (1.7.0)
 
 Người dùng yêu cầu cho bản sau:
 
@@ -568,16 +622,16 @@ Giữ mặc định1m/5m/15m/45m và lựa chọn bật/tắt từng khung đã 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
 
 
-- **Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.
+- **[ĐÃ LÀM 1.7.0–1.8.0] Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.
 
 
-- **Bổ sung14/12/2026 — chỉ ghi chú cho bản sau, chưa làm:** người dùng yêu cầu nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, tránh giữ tín hiệu lỗ; làm rõ dòng “Giữ, còn khoẻ”. Đã ghi mục9 kế hoạch: cảnh báo và thoát thử riêng, phân biệt sức động lượng với biến động giá từ điểm vào, đo lỗ tránh được cùng thoát nhầm/bỏ phục hồi, kiểm theo nhóm/mã và ngoài mẫu. Bộ LTF hiện tại chỉ thoát sớm khi còn lời, chưa bao phủ ý tưởng mới. Chưa đổi Pine/mặc định/nhãn hoặc tạo cảnh báo.
+- **[ĐÃ LÀM 1.7.0–1.8.0] Bổ sung14/12/2026 — chỉ ghi chú cho bản sau, chưa làm:** người dùng yêu cầu nghiên cứu cảnh báo/thoát sớm khi các khung nhỏ cùng giảm mà4h chưa đảo, tránh giữ tín hiệu lỗ; làm rõ dòng “Giữ, còn khoẻ”. Đã ghi mục9 kế hoạch: cảnh báo và thoát thử riêng, phân biệt sức động lượng với biến động giá từ điểm vào, đo lỗ tránh được cùng thoát nhầm/bỏ phục hồi, kiểm theo nhóm/mã và ngoài mẫu. Bộ LTF hiện tại chỉ thoát sớm khi còn lời, chưa bao phủ ý tưởng mới. Chưa đổi Pine/mặc định/nhãn hoặc tạo cảnh báo.
 
 
-- **Bổ sung14/12/2026 — kế hoạch, chưa làm:** người dùng đề nghị nghiên cứu thêm nhiều bộ chỉ số chuẩn, thử và so sánh, điều chỉnh từng chỉ số phù hợp từng loại/mã. Đã mở rộng mục8 kế hoạch theo các họ xu hướng/động lượng/biến động/khối lượng/cấu trúc; yêu cầu công thức kiểm được, thử từng thành phần rồi phối hợp, đối chứng cơ sở và ngoài mẫu, lưu cả kết quả không đạt. Chưa thu dữ liệu, chạy nghiên cứu, chọn tham số hoặc thay Pine.
+- **[Để sau 2.0.0 — điểm E] Bổ sung14/12/2026 — kế hoạch, chưa làm:** người dùng đề nghị nghiên cứu thêm nhiều bộ chỉ số chuẩn, thử và so sánh, điều chỉnh từng chỉ số phù hợp từng loại/mã. Đã mở rộng mục8 kế hoạch theo các họ xu hướng/động lượng/biến động/khối lượng/cấu trúc; yêu cầu công thức kiểm được, thử từng thành phần rồi phối hợp, đối chứng cơ sở và ngoài mẫu, lưu cả kết quả không đạt. Chưa thu dữ liệu, chạy nghiên cứu, chọn tham số hoặc thay Pine.
 
 
-- **Bổ sung 14/12/2026 — chỉ ghi chú, chưa làm:** người dùng đề xuất nghiên cứu vùng chỉ số RSI, CCI, Stochastic định hướng BUY/SELL; thử phối hợp hoặc điều kiện đồng thời, kết hợp khối lượng để đánh giá có cải thiện định hướng không. Thêm phép thử riêng cho bản sau; tối ưu/kiểm theo nhóm và từng mã trên TV, giữ cả kết quả không đạt. Chưa thêm CCI/Stochastic hoặc bộ lọc mới vào Pine, chưa chọn ngưỡng/tham số mới và chưa chạy thử. Chi tiết ở mục7 kế hoạch nghiên cứu tiếp theo.
+- **[Để sau 2.0.0 — điểm E] Bổ sung 14/12/2026 — chỉ ghi chú, chưa làm:** người dùng đề xuất nghiên cứu vùng chỉ số RSI, CCI, Stochastic định hướng BUY/SELL; thử phối hợp hoặc điều kiện đồng thời, kết hợp khối lượng để đánh giá có cải thiện định hướng không. Thêm phép thử riêng cho bản sau; tối ưu/kiểm theo nhóm và từng mã trên TV, giữ cả kết quả không đạt. Chưa thêm CCI/Stochastic hoặc bộ lọc mới vào Pine, chưa chọn ngưỡng/tham số mới và chưa chạy thử. Chi tiết ở mục7 kế hoạch nghiên cứu tiếp theo.
 
 
 - **Yêu cầu sau phát hành — chỉ ghi để lần sau, hiện chưa nghiên cứu:** “Ghi vào github để triển khai việc nghiên cứu lần tiếp theo, hiện chưa làm. Tiếp tục kiểm chứng trên dữ liệu TV, thống kê và tối ưu tham số riêng từng nhóm, từng mã, lưu đầy đủ kết quả và ghi chú vào repo.” Trạng thái kế hoạch là **chưa bắt đầu**; lần cập nhật này chỉ viết tài liệu, không thu dữ liệu/đo mới, không đổi tham số hoặc build/phát hành mới. Ghi rõ tại đầu TIEP-NOI và kế hoạch riêng để ưu tiên hơn quyền chủ động triển khai ở các đoạn cũ. Khi người dùng yêu cầu tiếp tục nghiên cứu mới thực hiện kế hoạch.
@@ -1050,10 +1104,10 @@ Người dùng hỏi có thể thêm khung khác vào hàng Xu hướng: có th�
 **Chốt mới nhất14/12/2026:** người dùng nói “Chưa làm, bổ sung ghi chú làm sau” cho việc chuyển ô tham chiếu và thêm các khung vào hàng Xu hướng. Đã hoàn lại toàn bộ sửa thử Pine/bài kiểm; chỉ giữ ghi chú ở mục10 kế hoạch và TIEP-NOI. Các mô tả nhánh thử ở trên là lịch sử, không có thay đổi bố cục được giữ hoặc phát hành. Chưa chốt số ô/khung mặc định, chưa triển khai.
 
 
-**Bổ sung14/12/2026 — chỉ ghi chú, chưa làm:** người dùng yêu cầu chọn và bật/tắt từng khung trong hàng Xu hướng, mặc định1m/5m/15m/45m, khung tham chiếu ở dòng riêng phía dưới. Đã bổ sung mục10 kế hoạch và TIEP-NOI; thay phần trước chưa chốt danh sách mặc định. Không sửa Pine/input/bảng hoặc phát hành mới.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Bổ sung14/12/2026 — chỉ ghi chú, chưa làm:** người dùng yêu cầu chọn và bật/tắt từng khung trong hàng Xu hướng, mặc định1m/5m/15m/45m, khung tham chiếu ở dòng riêng phía dưới. Đã bổ sung mục10 kế hoạch và TIEP-NOI; thay phần trước chưa chốt danh sách mặc định. Không sửa Pine/input/bảng hoặc phát hành mới.
 
 
-**Bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau xếp các khung đã chọn từ nhỏ đến lớn, khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ, áp dụng cả ô Tham chiếu. Đã ghi mục10 kế hoạch và TIEP-NOI; giữ danh sách mặc định và lựa chọn bật/tắt đã chốt. Chỉ thay tài liệu, không sửa Pine hoặc phát hành.
+**[ĐÃ LÀM 1.7.0–1.8.0 — ghi 17/12]** **Bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau xếp các khung đã chọn từ nhỏ đến lớn, khung đang xem có nền khác; mũi tên tăng xanh/giảm đỏ, áp dụng cả ô Tham chiếu. Đã ghi mục10 kế hoạch và TIEP-NOI; giữ danh sách mặc định và lựa chọn bật/tắt đã chốt. Chỉ thay tài liệu, không sửa Pine hoặc phát hành.
 
 <a id="phu-luc-cho-chot-cu"></a>
 
