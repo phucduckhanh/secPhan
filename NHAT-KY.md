@@ -1876,3 +1876,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Bộ xét duyệt hàng loạt chặn báo cáo có điểm rủi ro lệnh không hợp lệ và điểm số thiếu hoặc không hữu hạn. Lệnh qua ranh giới cửa sổ vẫn có thể không được tính vào cửa sổ đó.
 - Thêm kiểm thử hồi quy. Chưa có dữ liệu native ngoài mẫu mới để xác nhận hiệu quả; giữ nguyên Pine.
+
+### 18/12/2026 — forPhan, walk-forward hồi cứu 96 tổ hợp
+
+- [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-native-retrospective-wf-20261218.json) chạy trên log Pine lưu cục bộ, so sánh luồng xác nhận cố định. 79 tổ hợp có biên nhận toàn đoạn, 17 chỉ có biên nhận ở đoạn chồng lấp.
+- 95/96 tổ hợp có ít nhất ba cửa sổ theo thứ tự thời gian. Có 84 tổ hợp đủ kết quả để so expectancy hai bên, trong đó 5 có forPhan cao hơn. Quy tắc chọn trên huấn luyện và xác thực giữ secPhan ở cả 382 cửa sổ.
+- Trong 382 cửa sổ, 362 thiếu số lệnh huấn luyện, 16 thiếu số lệnh xác thực và 4 không vượt expectancy của secPhan.
+- Không tổ hợp nào có ít nhất 30 lệnh mỗi bên trong các cửa sổ kiểm tra gộp. Các mẫu đã được xem trước, chi phí 10 điểm cơ bản mỗi vòng là giả định. Kết quả không xác nhận ba chế độ hoặc đủ điều kiện phát hành. Giữ nguyên Pine và mặc định.

@@ -174,3 +174,9 @@ python3 forPhan/scripts/native_review_batch.py --manifest /tmp/manifest.json --o
 ```
 
 Thư mục đầu vào chứa log `.csv`, `.log` hoặc `.txt`. Công cụ kiểm tra biên nhận, nguồn, mã, khung và mốc thời gian. Mỗi tổ hợp cần log secPhan, forPhan và ba probe chế độ. Công cụ chọn bản mới nhất theo thời gian nến, chặn trường hợp cùng thời điểm nhưng khác nội dung và kiểm tra các log đã chọn khớp nhau. Manifest chỉ chứa tổ hợp đủ log khớp; báo cáo kiểm kê ghi các tổ hợp còn thiếu. Giữ log và manifest có đường dẫn cục bộ ngoài Git theo điều khoản nguồn dữ liệu.
+
+### Walk-forward hồi cứu
+
+[Báo cáo](../nghien-cuu-chung/doi-chieu/forphan-native-retrospective-wf-20261218.json) ghi từng cửa sổ huấn luyện, xác thực và kiểm tra của 96 tổ hợp. Quy tắc chọn giữa hai luồng xác nhận cố định trên dữ liệu huấn luyện và xác thực. Điểm kiểm tra chỉ được tính sau bước chọn. Có 79 tổ hợp có biên nhận cho toàn bộ đoạn và 17 chỉ có biên nhận trên đoạn chồng lấp.
+
+Chạy lại từ gốc kho khi có log gốc trong `forPhan/kiem-thu/native-captures-local` bằng `python3 forPhan/scripts/native_retrospective_walk_forward.py --out /tmp/forphan-wf.json`. Báo cáo ghi chi phí giả định 10 điểm cơ bản mỗi vòng, bỏ lệnh cắt ranh giới cửa sổ. Dữ liệu đã được xem trước nên kết quả chỉ dùng nghiên cứu, chưa xác nhận ba chế độ hoặc mở phát hành.

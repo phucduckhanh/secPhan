@@ -1029,6 +1029,14 @@
       "timeframe": "1m–1W",
       "scope": "Kiểm kê bằng chứng ba chế độ theo mã băm Pine",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-native-retrospective-wf-20261218.json",
+      "sha256": "a8d5302df899752d7464c75108ea1ef75bf5c4b41a4c7e2b03cf073b05f6cdd1",
+      "feed": "MULTI",
+      "timeframe": "1/5/15/45/60/240/1D/1W",
+      "scope": "Walk-forward hồi cứu hai luồng Pine native trên 96 tổ hợp",
+      "status": "research_only"
     }
   ]
 }
