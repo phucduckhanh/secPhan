@@ -1,5 +1,9 @@
 # Lịch sử phiên bản secPhan
 
+## 2.1.1 — 18/12/2026
+
+- [hiển thị] Tooltip «Cá nhân hoá» nêu 2 ô Supertrend theo loại (Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5) và việc hai ô này thoát theo khung xem. README/HUONG-DAN cập nhật 2.1.x (tên script TV, đợt 8–9). Không đổi tín hiệu/SL/TP.
+
 ## 2.1.0 — 18/12/2026
 
 - **Supertrend theo loại × khung** (đợt 9, docs/KET-QUA-TV-DOT9.md; người dùng chọn 18/12 07:07 «Đổi 2 ô, giữ 10/3 còn lại»): khi bật Cá nhân hoá, Mỹ + Chỉ số 4h dùng 20/5, Crypto 45m dùng 10/2,5 (thắng 10/3 ở nửa sau dữ liệu, 6/8 mã). Hồ sơ theo mã (XAUUSD/ETH 45m 14/2, XAGUSD 45m 7/3, COST 1D 14/2) ưu tiên trước; mọi ô khác giữ 10/3. Ô Xu hướng 4h/45m dùng cùng tham số. Ô có Supertrend theo loại thoát theo khung xem (như hồ sơ riêng, đúng cách đo).

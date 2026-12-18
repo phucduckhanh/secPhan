@@ -1,6 +1,6 @@
-# Hướng dẫn đầy đủ secPhan 2.1.0
+# Hướng dẫn đầy đủ secPhan 2.1.1
 
-**Phiên bản 2.1.0 · cập nhật 18/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
+**Phiên bản 2.1.1 · cập nhật 18/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
 
 > secPhan **không** đặt lệnh, **không** tính vốn, phí, đòn bẩy hay lợi nhuận tiền. Mọi con số «tốt/kém» trong tài liệu là **% thay đổi giá theo chiều tín hiệu** đo trên dữ liệu TradingView trong quá khứ. Đây là thông tin kỹ thuật để tham khảo, không phải lời khuyên đầu tư và không bảo đảm kết quả tương lai.
 
@@ -21,7 +21,7 @@
 
 ## 1. Cài đặt và cập nhật
 
-1. Tải mã `secPhan.pine` từ Release `v2.1.0` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu «secPhan 2.0.0» (tên script TV giữ nguyên, dán đè bản mới).
+1. Tải mã `secPhan.pine` từ Release `v2.1.1` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu trên TradingView (tên «secPhan X.Y.Z» theo bản đang dùng, mỗi bản dán đè và đổi tên).
 2. TradingView → **Pine Editor** → tạo indicator mới (hoặc mở script đã lưu) → dán toàn bộ mã → **Save** → **Add to chart**.
 3. Không Publish. Gói Basic chỉ lưu 1 script: cập nhật bản mới bằng cách dán đè lên script đã lưu rồi Save.
 4. Sau khi cập nhật, kiểm lại các lựa chọn bạn đã đổi tay (vd «Hiện lịch sử»), vì TradingView giữ giá trị cũ của từng ô.
@@ -56,7 +56,7 @@ Có hai cách thoát:
 - **Theo khung xem:** thoát khi Supertrend khung đang xem đảo chiều. Giữ được nhịp dài, nhưng trả lại nhiều lời khi đảo.
 - **Nhỏ hơn 1 bậc:** dãy bậc 1m → 5m → 15m → 45m → 1h → 4h → 1D (vd xem 45m thì thoát theo 15m). Thoát khi **2 nến khung nhỏ đã đóng** cùng đảo chiều và nến xác nhận **còn lời**. Chốt sớm hơn, tăng % lệnh dương, nhưng có thể cắt nhịp dài.
 
-Mặc định 2.0.0 chọn cách thoát theo 2 bậc:
+Mặc định (từ 2.0.0) chọn cách thoát theo 2 bậc:
 
 1. **Theo mã:** mã đã đo riêng trên TradingView, đủ ≥ 30 lệnh và cách thoát thắng ở **cả hai nửa thời gian**, dùng cách thắng của chính mã đó ở khung đó.
 2. **Theo loại:** mã khác dùng quy tắc của loại × khung.
@@ -73,7 +73,7 @@ Quy tắc theo loại × khung (đợt 7: 40 mã × 4 khung trên TradingView; �
 
 **Theo mã:** 56 cặp mã × khung đủ điều kiện (≥ 30 lệnh, thắng cả hai nửa thời gian). 49 cặp trùng quy tắc loại; 7 cặp khác loại nên dùng kết quả riêng: OANDA:AUDUSD 45m (khung xem), OANDA:USDCAD 4h (khung xem), BINANCE:ETHUSDT 15m (nhỏ), ETHUSDT 45m (khung xem), BNBUSDT 45m (khung xem), BATS:AMZN 4h (nhỏ), BATS:TSLA 15m (khung xem). Khoá mã là đúng «sàn:mã» trên TV (vd OANDA:XAUUSD khác TVC:GOLD); mã cùng tên ở sàn khác đi theo loại. Bảng đầy đủ: docs/KET-QUA-TV-DOT7.md.
 
-Dòng **Tín hiệu** trên bảng ghi rõ đang áp dụng gì, vd OANDA:GBPUSD «15m · thoát 5m · theo mã: đo nhỏ hơn 1 bậc +2.9% / khung xem +1.3%» hoặc «1D · theo khung xem · theo loại Crypto: 1/8 mã thoát nhỏ hơn 1 bậc tốt hơn». Mã có hồ sơ Cá nhân hoá luôn thoát theo khung xem (hồ sơ được đo theo cách đó).
+Dòng **Tín hiệu** trên bảng ghi rõ đang áp dụng gì, vd OANDA:GBPUSD «15m · thoát 5m · theo mã: đo nhỏ hơn 1 bậc +2.9% / khung xem +1.3%» hoặc «1D · theo khung xem · theo loại Crypto: 1/8 mã thoát nhỏ hơn 1 bậc tốt hơn». Mã có hồ sơ Cá nhân hoá và 2 ô Supertrend theo loại (Mỹ + Chỉ số 4h, Crypto 45m, từ 2.1.0) luôn thoát theo khung xem (được đo theo cách đó), kể cả khi đợt 7 có quy tắc theo mã khác.
 
 ### 3.3 Mục tiêu TP động, chia 5 phần
 
@@ -133,7 +133,7 @@ Rê chuột **cột trái** để xem ý nghĩa/công thức, **cột phải** �
 
 | Dòng | Nội dung | Cách dùng |
 |---|---|---|
-| Tiêu đề | «secPhan v2.1.0» · «MÃ · khung» | Kiểm đúng bản và khung |
+| Tiêu đề | «secPhan v2.1.1» · «MÃ · khung» | Kiểm đúng bản và khung |
 | Xu hướng | Supertrend từng khung bật (↑/↓) | Nhiều khung nhỏ cùng chiều lệnh = nhịp khoẻ; khung nhỏ ngược = cẩn thận |
 | Loại | 1 trong 5 loại (như 3.5.0), «riêng TV» nếu có hồ sơ; rê chuột xem sàn:mã | Loại quyết định tham chiếu, cách thoát mặc định |
 | Supertrend | ↑ TĂNG/↓ GIẢM · giá Supertrend | Đóng nến qua mức này là đảo chiều |
@@ -237,8 +237,10 @@ Tất cả đo trên TradingView, đúng nguồn của từng mã, 2.500 nến m
 | 5 | 17/12 | 52 mã×khung, 27 mô hình | Nến ngang nền, giá lợi thế nhỏ → «Mô hình hiện: Theo loại» (1.10.0) |
 | 6 | 17/12 | 383 lượt, mọi lựa chọn của 1.10.0 | Mặc định 1.10.0 tốt nhất; đề xuất Crypto 1D theo khung xem, 15m nhỏ hơn 1 bậc |
 | 7 | 17/12 | 272 lượt: 40 mã (8 Ngoại tệ, 4 Vàng/bạc, 8 Crypto, 8 Mỹ, 8 VN) × 15m/45m/4h/1D; khung xem vs nhỏ hơn 1 bậc, 1m cho thoát, thoát sớm VN | Mặc định thoát «Theo mã → loại» (2.0.0): 56 cặp mã đủ mẫu dùng kết quả riêng, còn lại theo loại × khung. 1m cho thoát và thoát sớm VN giữ Tắt |
+| 8 | 18/12 | 19 lượt, 40 mã × 4 khung: 10 bộ lọc vào lệnh (ADX, EMA200, RSI, CCI, Stoch, điểm E, khối lượng, Choppiness, Supertrend 10/4, 14/2) | Chỉ 10/190 phép thử đạt, không thành quy luật → giữ phần vào như 2.0.0 |
+| 9 | 18/12 | 17 lượt, 28 bộ Supertrend × 40 mã × 4 khung, chọn nửa đầu, kiểm nửa sau | Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5 (2.1.0); còn lại 10/3 |
 
-**Kết luận cho 2.0.0:** mọi mặc định là lựa chọn tốt nhất trong các phương án đã đo. Những lựa chọn khác có ích trong tình huống riêng (lọc tham chiếu khi muốn ít lệnh; 1m cho thoát khi giao dịch rất ngắn) nhưng không thắng mặc định ở đa số mã. Giới hạn: 2.500 nến mỗi mã×khung (vài tuần ở 15m, vài năm ở 1D), chưa có đoạn ngoài mẫu mới.
+**Kết luận (2.0.0, bổ sung đợt 8–9 ở 2.1.0):** mọi mặc định là lựa chọn tốt nhất trong các phương án đã đo. Những lựa chọn khác có ích trong tình huống riêng (lọc tham chiếu khi muốn ít lệnh; 1m cho thoát khi giao dịch rất ngắn) nhưng không thắng mặc định ở đa số mã. Giới hạn: 2.500 nến mỗi mã×khung (vài tuần ở 15m, vài năm ở 1D), chưa có đoạn ngoài mẫu mới.
 
 ## 8. Dùng theo loại mã và khung để có kết quả tốt nhất
 
@@ -277,8 +279,10 @@ Tóm lại: cổ phiếu (Mỹ, VN) và Crypto dùng tốt nhất ở 1D; Vàng/
 
 ## 10. Nguồn số liệu, lịch sử bản
 
-- Kết quả đo: docs/KET-QUA-TV-DOT3.md … DOT7.md; số liệu tổng hợp nghien-cuu/ket-qua/dot3…dot7/.
+- Kết quả đo: docs/KET-QUA-TV-DOT3.md … DOT9.md; số liệu tổng hợp nghien-cuu/ket-qua/dot3…dot9/.
 - Lịch sử bản: docs/LICH-SU.md. Logic: docs/LOGIC.md. Nhật ký trao đổi: docs/NHAT-KY.md.
+- **2.1.1 (18/12/2026):** [hiển thị] tooltip Cá nhân hoá nêu 2 ô theo loại; tài liệu cập nhật.
+- **2.1.0 (18/12/2026):** Supertrend theo loại × khung khi bật Cá nhân hoá: Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5 (đợt 9); bộ lọc vào lệnh đợt 8 không thắng → giữ phần vào.
 - **2.0.0 (17/12/2026):** Supertrend ghi đủ tên; sửa ô Tham chiếu trống của 1.10.0; mặc định thoát «Theo mã → loại» (đợt 6–7); dòng Tín hiệu ghi quy tắc đang dùng; 5 loại mã như 3.5.0 (bỏ chữ «nhóm»); hướng dẫn đầy đủ phát hành kèm PDF; tag theo chuẩn GitHub `v2.0.0`.
 
 © 2026 phucduckhanh. Bảo lưu mọi quyền.
