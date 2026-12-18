@@ -264,8 +264,11 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('float w = tblWidth > 0 ? tblWidth * 0.74 / L : 5.5',PINE)
-        self.assertIn('width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : w * paneAspect',PINE)
+        self.assertIn('float w = tblWidth > 0 ? tblWidth * 0.74 / L : 5.5 * tScale',PINE)
+        self.assertIn('width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 * tScale : w * paneAspect',PINE)
+        self.assertIn('tScale = tblSz == "Nhỏ" ? 0.75 : tblSz == "Lớn" ? 1.4 : 1.0',PINE)
+        self.assertIn('[_, _, adx] = ta.dmi(14, 14)',PINE)
+        self.assertIn('Chỉ bối cảnh, không chặn tín hiệu (đợt 8',PINE)
         self.assertIn('panel.merge_cells(1, row, L, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)
