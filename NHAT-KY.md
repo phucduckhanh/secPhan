@@ -55,6 +55,12 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 — [forPhan] Ưu tiên cổ phiếu có hồ sơ riêng
+
+- Theo yêu cầu, nhóm giữ quy tắc chung. Khi chọn Theo nhóm và bật Cá nhân hoá, 15 tổ hợp cổ phiếu/khung đã khảo sát từ secPhan được ưu tiên theo đúng nguồn, phiên chính, chiều BUY/THOÁT và điều kiện thử. Hồ sơ này chỉ đổi cách thoát. COST 1D giữ ST riêng đã có.
+- Bảng thông tin dòng Tín hiệu hiện «riêng mã» và giải thích nguồn, khung, cách thoát khi rê chuột. Chọn thoát thủ công hoặc đổi điều kiện sẽ không dùng hồ sơ riêng.
+- 100 test đạt. Mã Pine thay đổi nên biên bản native compile cũ không còn khớp hash. Chưa xác nhận biên dịch và hiển thị trên TradingView. Chưa đủ cổng phát hành.
+
 ### 18/12/2026 — [forPhan] Ma trận nghiên cứu theo mã và khung
 
 - Lập 96 tổ hợp cho 12 mã, từ 1m đến 1W gồm 1m, 5m, 15m, 45m, 1h, 4h, 1D và 1W. Dùng nguồn riêng từng mã, phân biệt hồ sơ đã khảo sát và giả thuyết.
