@@ -1,0 +1,18 @@
+{
+  "version": "2.1.2",
+  "status": "passed",
+  "scope": "2.1.2 [display only]: Trend-row cells scale with table font size when table width is auto; ADX14 (chart timeframe, closed bar) shown as context in the EMA50/200 row and tooltip, not used as a filter; Personalisation tooltip notes round 10. Signal logic identical to 2.1.1",
+  "pine_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+  "source_commit": "9f287aa5b4af537ef65ed6abb502391befad40b3",
+  "compiled_observed_by_vn": "2026-12-18T12:34:35+07:00",
+  "last_observed_vn": "2026-12-18T12:35:30+07:00",
+  "method": "Raw source fetched by commit SHA (SHA256 checked in page) pasted into an Untitled script in the Pine Editor (user's Chrome), Compiled and Added to chart; not saved over the user's script, not published, removed from chart afterwards; layout not saved.",
+  "final_exact_source": [
+    "BINANCE:ETHUSDT 45m: compiled within TradingView token limit and added to chart without errors; legend and table title 'secPhan v2.1.2', credit 'secPhan ver 2.1.2'",
+    "Table font Nhỏ / Vừa / Lớn: Trend row shrinks / unchanged / grows with font; EMA50/200 row (full detail) shows 'ADX 37.77'"
+  ],
+  "limits": [
+    "No TradingView script published",
+    "Saved script «secPhan 2.1.1» on the user's account not yet overwritten (done after merge per checklist item 16)"
+  ]
+}

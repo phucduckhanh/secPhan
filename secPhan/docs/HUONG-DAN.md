@@ -1,6 +1,6 @@
-# Hướng dẫn đầy đủ secPhan 2.1.1
+# Hướng dẫn đầy đủ secPhan 2.1.2
 
-**Phiên bản 2.1.1 · cập nhật 18/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
+**Phiên bản 2.1.2 · cập nhật 18/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
 
 > secPhan **không** đặt lệnh, **không** tính vốn, phí, đòn bẩy hay lợi nhuận tiền. Mọi con số «tốt/kém» trong tài liệu là **% thay đổi giá theo chiều tín hiệu** đo trên dữ liệu TradingView trong quá khứ. Đây là thông tin kỹ thuật để tham khảo, không phải lời khuyên đầu tư và không bảo đảm kết quả tương lai.
 
@@ -21,7 +21,7 @@
 
 ## 1. Cài đặt và cập nhật
 
-1. Tải mã `secPhan.pine` từ Release `v2.1.1` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu trên TradingView (tên «secPhan X.Y.Z» theo bản đang dùng, mỗi bản dán đè và đổi tên).
+1. Tải mã `secPhan.pine` từ Release `v2.1.2` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu trên TradingView (tên «secPhan X.Y.Z» theo bản đang dùng, mỗi bản dán đè và đổi tên).
 2. TradingView → **Pine Editor** → tạo indicator mới (hoặc mở script đã lưu) → dán toàn bộ mã → **Save** → **Add to chart**.
 3. Không Publish. Gói Basic chỉ lưu 1 script: cập nhật bản mới bằng cách dán đè lên script đã lưu rồi Save.
 4. Sau khi cập nhật, kiểm lại các lựa chọn bạn đã đổi tay (vd «Hiện lịch sử»), vì TradingView giữ giá trị cũ của từng ô.
@@ -73,7 +73,7 @@ Quy tắc theo loại × khung (đợt 7: 40 mã × 4 khung trên TradingView; �
 
 **Theo mã:** 56 cặp mã × khung đủ điều kiện (≥ 30 lệnh, thắng cả hai nửa thời gian). 49 cặp trùng quy tắc loại; 7 cặp khác loại nên dùng kết quả riêng: OANDA:AUDUSD 45m (khung xem), OANDA:USDCAD 4h (khung xem), BINANCE:ETHUSDT 15m (nhỏ), ETHUSDT 45m (khung xem), BNBUSDT 45m (khung xem), BATS:AMZN 4h (nhỏ), BATS:TSLA 15m (khung xem). Khoá mã là đúng «sàn:mã» trên TV (vd OANDA:XAUUSD khác TVC:GOLD); mã cùng tên ở sàn khác đi theo loại. Bảng đầy đủ: docs/KET-QUA-TV-DOT7.md.
 
-Dòng **Tín hiệu** trên bảng ghi rõ đang áp dụng gì, vd OANDA:GBPUSD «15m · thoát 5m · theo mã: đo nhỏ hơn 1 bậc +2.9% / khung xem +1.3%» hoặc «1D · theo khung xem · theo loại Crypto: 1/8 mã thoát nhỏ hơn 1 bậc tốt hơn». Mã có hồ sơ Cá nhân hoá và 2 ô Supertrend theo loại (Mỹ + Chỉ số 4h, Crypto 45m, từ 2.1.0) luôn thoát theo khung xem (được đo theo cách đó), kể cả khi đợt 7 có quy tắc theo mã khác.
+Dòng **Tín hiệu** trên bảng ghi rõ đang áp dụng gì, vd OANDA:GBPUSD «15m · thoát 5m · theo mã: đo nhỏ hơn 1 bậc +2.9% / khung xem +1.3%» hoặc «1D · theo khung xem · theo loại Crypto: 1/8 mã thoát nhỏ hơn 1 bậc tốt hơn». Mã có hồ sơ Cá nhân hoá và 2 ô Supertrend theo loại (Mỹ + Chỉ số 4h, Crypto 45m, từ 2.1.0) luôn thoát theo khung xem (được đo theo cách đó), kể cả khi đợt 7 có quy tắc theo mã khác. Đợt 10 (2.1.2) đo lại riêng 2 ô này: thoát theo khung xem tốt hơn quy tắc đợt 7 (Crypto 45m chưa hơn ở cả hai nửa; Mỹ 4h khung xem thắng 8/8 mã).
 
 ### 3.3 Mục tiêu TP động, chia 5 phần
 
@@ -89,6 +89,7 @@ Dòng **Tín hiệu** trên bảng ghi rõ đang áp dụng gì, vd OANDA:GBPUSD
 ### 3.5 EMA50/200, động lượng, khối lượng
 
 - EMA50/200: hướng lớn và độ co giãn (co có thể là đi ngang). Không là điều kiện vào.
+- ADX14 (2.1.2, dòng EMA50/200 khi chọn «Đầy đủ tiêu chí»): độ mạnh xu hướng của khung xem, ≥ 25 xu hướng rõ, < 20 đi ngang. Chỉ bối cảnh, không là điều kiện vào: đợt 8 đo lọc ADX > 20 bỏ khoảng một nửa lệnh và mất phần lớn lời.
 - Động lượng Squeeze (M) và V = Volume/MA20: dùng để **hoãn thoát sớm khi còn khoẻ** (lựa chọn «Hoãn thoát sớm…», mặc định bật). Forex/CFD chỉ có volume tick.
 
 ### 3.6 Điểm RSI / WaveTrend tham khảo
@@ -133,7 +134,7 @@ Rê chuột **cột trái** để xem ý nghĩa/công thức, **cột phải** �
 
 | Dòng | Nội dung | Cách dùng |
 |---|---|---|
-| Tiêu đề | «secPhan v2.1.1» · «MÃ · khung» | Kiểm đúng bản và khung |
+| Tiêu đề | «secPhan v2.1.2» · «MÃ · khung» | Kiểm đúng bản và khung |
 | Xu hướng | Supertrend từng khung bật (↑/↓) | Nhiều khung nhỏ cùng chiều lệnh = nhịp khoẻ; khung nhỏ ngược = cẩn thận |
 | Loại | 1 trong 5 loại (như 3.5.0), «riêng TV» nếu có hồ sơ; rê chuột xem sàn:mã | Loại quyết định tham chiếu, cách thoát mặc định |
 | Supertrend | ↑ TĂNG/↓ GIẢM · giá Supertrend | Đóng nến qua mức này là đảo chiều |
@@ -214,7 +215,7 @@ Supertrend ATR 10, hệ số 3 (MĐ). Hệ số nhỏ → nhạy hơn, nhiều t
 | T+2 (VN) | Bật | |
 | Bảng hướng dẫn | Tắt | 4 trang tóm tắt tài liệu này |
 | Nội dung bảng thông tin | Gọn | «Đầy đủ tiêu chí» thêm EMA, động lượng, biên còn, kịch bản |
-| Vị trí, độ rộng, cỡ chữ, độ trong nền (90%) | | Nền trong để không che nến |
+| Vị trí, độ rộng, cỡ chữ, độ trong nền (90%) | | Nền trong để không che nến. Độ rộng 0 (tự động): ô Xu hướng co/giãn theo cỡ chữ (2.1.2) |
 
 ### 6.6 Mô hình
 
@@ -239,6 +240,7 @@ Tất cả đo trên TradingView, đúng nguồn của từng mã, 2.500 nến m
 | 7 | 17/12 | 272 lượt: 40 mã (8 Ngoại tệ, 4 Vàng/bạc, 8 Crypto, 8 Mỹ, 8 VN) × 15m/45m/4h/1D; khung xem vs nhỏ hơn 1 bậc, 1m cho thoát, thoát sớm VN | Mặc định thoát «Theo mã → loại» (2.0.0): 56 cặp mã đủ mẫu dùng kết quả riêng, còn lại theo loại × khung. 1m cho thoát và thoát sớm VN giữ Tắt |
 | 8 | 18/12 | 19 lượt, 40 mã × 4 khung: 10 bộ lọc vào lệnh (ADX, EMA200, RSI, CCI, Stoch, điểm E, khối lượng, Choppiness, Supertrend 10/4, 14/2) | Chỉ 10/190 phép thử đạt, không thành quy luật → giữ phần vào như 2.0.0 |
 | 9 | 18/12 | 17 lượt, 28 bộ Supertrend × 40 mã × 4 khung, chọn nửa đầu, kiểm nửa sau | Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5 (2.1.0); còn lại 10/3 |
+| 10 | 18/12 | 48 lượt, 2 ô theo loại × 8 mã: thoát khung xem / nhỏ hơn 1 bậc / 2.0.0 | Giữ thoát theo khung xem (2.1.2) |
 
 **Kết luận (2.0.0, bổ sung đợt 8–9 ở 2.1.0):** mọi mặc định là lựa chọn tốt nhất trong các phương án đã đo. Những lựa chọn khác có ích trong tình huống riêng (lọc tham chiếu khi muốn ít lệnh; 1m cho thoát khi giao dịch rất ngắn) nhưng không thắng mặc định ở đa số mã. Giới hạn: 2.500 nến mỗi mã×khung (vài tuần ở 15m, vài năm ở 1D), chưa có đoạn ngoài mẫu mới.
 
@@ -281,6 +283,7 @@ Tóm lại: cổ phiếu (Mỹ, VN) và Crypto dùng tốt nhất ở 1D; Vàng/
 
 - Kết quả đo: docs/KET-QUA-TV-DOT3.md … DOT9.md; số liệu tổng hợp nghien-cuu/ket-qua/dot3…dot9/.
 - Lịch sử bản: docs/LICH-SU.md. Logic: docs/LOGIC.md. Nhật ký trao đổi (chung 3 sản phẩm): NHAT-KY.md ở gốc kho.
+- **2.1.2 (18/12/2026):** [hiển thị] ô Xu hướng co theo cỡ chữ; ADX14 bối cảnh ở dòng EMA50/200; đợt 10 giữ thoát theo khung xem cho 2 ô theo loại.
 - **2.1.1 (18/12/2026):** [hiển thị] tooltip Cá nhân hoá nêu 2 ô theo loại; tài liệu cập nhật.
 - **2.1.0 (18/12/2026):** Supertrend theo loại × khung khi bật Cá nhân hoá: Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5 (đợt 9); bộ lọc vào lệnh đợt 8 không thắng → giữ phần vào.
 - **2.0.0 (17/12/2026):** Supertrend ghi đủ tên; sửa ô Tham chiếu trống của 1.10.0; mặc định thoát «Theo mã → loại» (đợt 6–7); dòng Tín hiệu ghi quy tắc đang dùng; 5 loại mã như 3.5.0 (bỏ chữ «nhóm»); hướng dẫn đầy đủ phát hành kèm PDF; tag theo chuẩn GitHub `v2.0.0`.

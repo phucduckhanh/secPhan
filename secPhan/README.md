@@ -1,8 +1,8 @@
 # secPhan
 
-Chỉ báo TradingView độc lập **v2.1.1** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo loại mã; thoát theo mã → loại đo trên TradingView. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
+Chỉ báo TradingView độc lập **v2.1.2** của @phucduckhanh: BUY/SELL, SL theo Supertrend, TP động giữ dấu mốc đã chạm, bảng hướng 1m · 5m · 15m · 45m · tham chiếu theo loại mã; thoát theo mã → loại đo trên TradingView. Phân tích giá và hoạt động/khối lượng; không tính vốn, phí, đòn bẩy hay lợi nhuận tiền.
 
-Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm vi và giới hạn ở [biên bản 2.1.1](kiem-thu/chi-bao/native-2.1.1.json). Hồ sơ khảo sát chưa phải chứng nhận tối ưu ngoài mẫu.
+Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm vi và giới hạn ở [biên bản 2.1.2](kiem-thu/chi-bao/native-2.1.2.json). Hồ sơ khảo sát chưa phải chứng nhận tối ưu ngoài mẫu.
 
 - [Tải bản phát hành](https://github.com/phucduckhanh/secPhan/releases/latest) · [Mã Pine v6](tradingview/secPhan.pine) · [Hướng dẫn đầy đủ](docs/HUONG-DAN.md) (PDF kèm mỗi Release).
 - [Logic và giới hạn](docs/LOGIC.md) · [Nguồn dữ liệu](docs/NGUON-DU-LIEU.md) · [Nhật ký chung](../NHAT-KY.md) · [Lịch sử phiên bản](docs/LICH-SU.md).
