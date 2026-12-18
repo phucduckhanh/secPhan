@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 07:16 — «mặc định gộp»
+
+- Luật mới: PR của Claude tự gộp vào main khi kiểm tra (CI) xanh, không cần chờ người dùng nói «gộp». Gộp PR 48 (2.1.0, gồm đợt 8–9) → Release v2.1.0; PR 47 đóng vì đã nằm trong PR 48. Dán đè script TV vẫn chờ người dùng.
+
 ### 18/12/2026 07:11 — luật hướng dẫn: hỏi khi xây bản mới
 
 - Người dùng: «việc xây dựng hướng dẫn sẽ hỏi khi xây bản mới, không tự phải làm mặc định». Đã sửa «Đã ưng» 15c (Phần A) và dòng trạng thái Phần A. Luật cũ 17/12 13:33 (mỗi bản kèm PDF) không còn là mặc định.
