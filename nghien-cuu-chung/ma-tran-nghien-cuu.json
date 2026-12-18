@@ -248,7 +248,7 @@
       "factor": 2.5,
       "catalog_status": "hypothesis",
       "direction": "both",
-      "native_pair_report": null,
+      "native_pair_report": "forphan-native-btcusdt-45m-20261218.json",
       "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },

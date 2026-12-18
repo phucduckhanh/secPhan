@@ -125,6 +125,14 @@
       "timeframe": "45/240/1D",
       "scope": "Đối chiếu forPhan–secPhan theo cửa sổ Pine cố định",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-native-btcusdt-45m-20261218.json",
+      "sha256": "b48239c6f52d8b409d96b69c4336840f968fced5cd5afef18ca001dcb5b37410",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine và walk-forward cảnh báo trên cùng OHLC",
+      "status": "research_only"
     }
   ]
 }

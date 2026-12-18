@@ -20,6 +20,7 @@
 
 | Nguồn | Khung | Phạm vi | Báo cáo |
 |---|---|---|---|
+| BINANCE:BTCUSDT | 45 | forPhan 1.0.1 và secPhan 2.1.2, ba chế độ cảnh báo | [Báo cáo native](doi-chieu/forphan-native-btcusdt-45m-20261218.json) |
 | FX_IDC:XAUUSD | 45 | Ghép thời điểm lịch sử | [tv-pair-xauusd-45m-20261218.json](doi-chieu/tv-pair-xauusd-45m-20261218.json) |
 | BATS:AAPL | 1D | Tín hiệu Pine cùng nến | [tv-pine-aapl-1d-20261218.json](doi-chieu/tv-pine-aapl-1d-20261218.json) |
 | BATS:AAPL | 240 | Tín hiệu Pine cùng nến | [tv-pine-aapl-4h-20261218.json](doi-chieu/tv-pine-aapl-4h-20261218.json) |

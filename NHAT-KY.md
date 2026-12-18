@@ -53,6 +53,15 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] đối chiếu native BTCUSDT 45m và kiểm tra ba chế độ
+
+- Học từ: secPhan v2.1.2 — chỉ dùng làm đối chứng độc lập. Không sửa lõi secPhan hoặc robPhan.
+- TradingView biên dịch thành công các bản ghi thử cho secPhan và ba chế độ forPhan v1.0.1. Cùng BINANCE:BTCUSDT 45m có 1.199 nến OHLC trùng nhau, từ 10/11 đến 18/12 UTC. Đã gỡ chỉ báo thử, giữ biểu đồ ban đầu.
+- Sau 200 nến khởi động, hai bản có 31/31 tín hiệu xác nhận cùng nến và chiều. Mỗi bản có 30 lệnh đóng được tính, expectancy 0,235R, PF 1,636, drawdown 2,975R với chi phí giả định 10 bps khứ hồi. Còn 1 vị thế mở cuối mẫu và 1 lệnh thoát không có điểm vào trong cửa sổ.
+- Walk-forward cảnh báo dùng cửa sổ huấn luyện mở rộng, validation và bốn cửa sổ OOS kế tiếp. Chọn lần lượt Cân bằng, Bắt nhịp mạnh, Bắt nhịp mạnh, Cân bằng. Các chế độ chỉ đổi cảnh báo, không đổi lệnh xác nhận. Chưa có bằng chứng vượt secPhan, giữ Cân bằng và đóng cổng phát hành.
+- [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-native-btcusdt-45m-20261218.json) chứa độ chuẩn, độ bao phủ nhịp mạnh, độ trễ, số nhịp bỏ sót, MFE/MAE và kết quả từng cửa sổ. Dữ liệu gốc lưu cục bộ, báo cáo lưu mã băm. Mẫu đã được xem trong nghiên cứu, chưa có tập kiểm tra cuối hoàn toàn mới. Chưa xác minh phí thực hoặc việc gửi alert.
+- Chỉ tổ hợp này có đối chiếu native cho nguồn hiện tại. Cần dữ liệu và kiểm chứng độc lập trên ETHUSDT, vàng và cổ phiếu trước khi mở rộng kết luận. Chưa tag hoặc release.
+
 ### 18/12/2026 — [forPhan] sửa cảnh báo 1.0.1
 
 - Học từ: không. Sửa số nến trong thông báo theo chế độ 10/20/30. Xóa trạng thái pullback khi ngữ cảnh đổi, lọc chiều vào lại và tránh cảnh báo trùng cùng nến.

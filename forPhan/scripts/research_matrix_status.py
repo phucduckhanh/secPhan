@@ -28,6 +28,12 @@ def build():
             continue
         key = (r["symbol"], r["timeframe"])
         evidence[key] = p.name
+    for p in sorted((SHARED / "doi-chieu").glob("forphan-native-*.json")):
+        r = json.loads(p.read_text())
+        if r.get("source_sha256") != hashes or not r.get("comparison", {}).get("full_after_warmup"):
+            continue
+        pair = r["comparison"]
+        evidence[(pair["symbol"], pair["timeframe"])] = p.name
     proxy = {}
     proxy_file = SHARED / "doi-chieu/binance-chart-walk-forward-20261218.json"
     manifest = ROOT / "forPhan/nghien-cuu/ket-qua/priority-binance-manifest.json"
