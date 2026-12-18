@@ -1,0 +1,1554 @@
+{
+ "status": "MEASURED",
+ "engine": "forphan_core_engine.py (Pine port, chưa đối chiếu CSV xuất từ TV)",
+ "commit": "fd20a27",
+ "generated_at": "2026-12-18T05:12:10+00:00",
+ "costs_bps_per_side": {
+  "0": 0.0,
+  "base_12bps": 12.0,
+  "stress_25bps": 25.0
+ },
+ "feed": "BINANCE_SPOT",
+ "timeframe": "45m",
+ "kind": "comparison",
+ "gate_dataset": {
+  "BTCUSDT": {
+   "dataset": "du-lieu/binance/BTCUSDT_45m.csv",
+   "bars": 5759,
+   "supertrend": "10/2.5",
+   "modes": {
+    "Bắt nhịp mạnh": {
+     "confirmed_signal_match": {
+      "baseline_signals": 178.0,
+      "candidate_signals": 178.0,
+      "matched": 178.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 275,
+      "RE_ENTRY": 19
+     },
+     "re_entry_on_confirmed_flip_bar": 19
+    },
+    "Cân bằng": {
+     "confirmed_signal_match": {
+      "baseline_signals": 178.0,
+      "candidate_signals": 178.0,
+      "matched": 178.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 228,
+      "RE_ENTRY": 19
+     },
+     "re_entry_on_confirmed_flip_bar": 19
+    },
+    "Bảo toàn": {
+     "confirmed_signal_match": {
+      "baseline_signals": 178.0,
+      "candidate_signals": 178.0,
+      "matched": 178.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 213,
+      "RE_ENTRY": 19
+     },
+     "re_entry_on_confirmed_flip_bar": 19
+    }
+   },
+   "hai_chieu": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 177,
+      "win_rate": 0.3955,
+      "net_return_pct": 55.43,
+      "expectancy_pct": 0.2803,
+      "profit_factor": 1.456,
+      "max_drawdown_pct": 21.48,
+      "expectancy_r": 0.1756,
+      "avg_bars": 32.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 177,
+      "win_rate": 0.3955,
+      "net_return_pct": 55.43,
+      "expectancy_pct": 0.2803,
+      "profit_factor": 1.456,
+      "max_drawdown_pct": 21.48,
+      "expectancy_r": 0.1756,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 177,
+      "win_rate": 0.3446,
+      "net_return_pct": 83.61,
+      "expectancy_pct": 0.4308,
+      "profit_factor": 1.42,
+      "max_drawdown_pct": 31.13,
+      "expectancy_r": -0.0125,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 177,
+      "win_rate": 0.3333,
+      "net_return_pct": 65.26,
+      "expectancy_pct": 0.3648,
+      "profit_factor": 1.369,
+      "max_drawdown_pct": 27.03,
+      "expectancy_r": -0.0492,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 177,
+      "win_rate": 0.322,
+      "net_return_pct": 83.54,
+      "expectancy_pct": 0.4332,
+      "profit_factor": 1.451,
+      "max_drawdown_pct": 26.18,
+      "expectancy_r": -0.0276,
+      "avg_bars": 32.4
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 177,
+      "win_rate": 0.339,
+      "net_return_pct": 1.68,
+      "expectancy_pct": 0.0403,
+      "profit_factor": 1.052,
+      "max_drawdown_pct": 28.54,
+      "expectancy_r": -0.0388,
+      "avg_bars": 32.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 177,
+      "win_rate": 0.339,
+      "net_return_pct": 1.68,
+      "expectancy_pct": 0.0403,
+      "profit_factor": 1.052,
+      "max_drawdown_pct": 28.54,
+      "expectancy_r": -0.0388,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 177,
+      "win_rate": 0.3107,
+      "net_return_pct": -9.76,
+      "expectancy_pct": 0.0281,
+      "profit_factor": 1.022,
+      "max_drawdown_pct": 45.3,
+      "expectancy_r": -0.2269,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 177,
+      "win_rate": 0.2994,
+      "net_return_pct": -16.62,
+      "expectancy_pct": -0.023,
+      "profit_factor": 0.981,
+      "max_drawdown_pct": 41.94,
+      "expectancy_r": -0.2636,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 177,
+      "win_rate": 0.2938,
+      "net_return_pct": -6.23,
+      "expectancy_pct": 0.0522,
+      "profit_factor": 1.043,
+      "max_drawdown_pct": 38.97,
+      "expectancy_r": -0.242,
+      "avg_bars": 32.4
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 177,
+      "win_rate": 0.3051,
+      "net_return_pct": -35.87,
+      "expectancy_pct": -0.2197,
+      "profit_factor": 0.768,
+      "max_drawdown_pct": 44.87,
+      "expectancy_r": -0.2711,
+      "avg_bars": 32.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 177,
+      "win_rate": 0.3051,
+      "net_return_pct": -35.87,
+      "expectancy_pct": -0.2197,
+      "profit_factor": 0.768,
+      "max_drawdown_pct": 44.87,
+      "expectancy_r": -0.2711,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 177,
+      "win_rate": 0.2542,
+      "net_return_pct": -58.34,
+      "expectancy_pct": -0.4082,
+      "profit_factor": 0.74,
+      "max_drawdown_pct": 69.76,
+      "expectancy_r": -0.4592,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 177,
+      "win_rate": 0.2486,
+      "net_return_pct": -60.39,
+      "expectancy_pct": -0.4431,
+      "profit_factor": 0.708,
+      "max_drawdown_pct": 68.13,
+      "expectancy_r": -0.4959,
+      "avg_bars": 32.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 177,
+      "win_rate": 0.2373,
+      "net_return_pct": -54.84,
+      "expectancy_pct": -0.3605,
+      "profit_factor": 0.757,
+      "max_drawdown_pct": 64.15,
+      "expectancy_r": -0.4743,
+      "avg_bars": 32.4
+     }
+    },
+    "strong_move": {
+     "strong_moves": 327,
+     "captured": 184,
+     "recall": 0.5627,
+     "missed": 143,
+     "avg_latency_bars": 0.42
+    }
+   },
+   "chi_mua": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 89,
+      "win_rate": 0.3596,
+      "net_return_pct": 6.9,
+      "expectancy_pct": 0.1055,
+      "profit_factor": 1.161,
+      "max_drawdown_pct": 17.3,
+      "expectancy_r": 0.1566,
+      "avg_bars": 29.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 89,
+      "win_rate": 0.3596,
+      "net_return_pct": 6.9,
+      "expectancy_pct": 0.1055,
+      "profit_factor": 1.161,
+      "max_drawdown_pct": 17.3,
+      "expectancy_r": 0.1566,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 89,
+      "win_rate": 0.3146,
+      "net_return_pct": 4.88,
+      "expectancy_pct": 0.1278,
+      "profit_factor": 1.122,
+      "max_drawdown_pct": 28.5,
+      "expectancy_r": -0.0267,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 89,
+      "win_rate": 0.3034,
+      "net_return_pct": 2.97,
+      "expectancy_pct": 0.1042,
+      "profit_factor": 1.101,
+      "max_drawdown_pct": 30.11,
+      "expectancy_r": -0.0635,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 89,
+      "win_rate": 0.2809,
+      "net_return_pct": 10.09,
+      "expectancy_pct": 0.1981,
+      "profit_factor": 1.199,
+      "max_drawdown_pct": 30.41,
+      "expectancy_r": -0.0282,
+      "avg_bars": 29.8
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 89,
+      "win_rate": 0.3034,
+      "net_return_pct": -13.67,
+      "expectancy_pct": -0.1345,
+      "profit_factor": 0.835,
+      "max_drawdown_pct": 25.27,
+      "expectancy_r": -0.0625,
+      "avg_bars": 29.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 89,
+      "win_rate": 0.3034,
+      "net_return_pct": -13.67,
+      "expectancy_pct": -0.1345,
+      "profit_factor": 0.835,
+      "max_drawdown_pct": 25.27,
+      "expectancy_r": -0.0625,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 89,
+      "win_rate": 0.2809,
+      "net_return_pct": -26.46,
+      "expectancy_pct": -0.2713,
+      "profit_factor": 0.794,
+      "max_drawdown_pct": 38.67,
+      "expectancy_r": -0.2459,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 89,
+      "win_rate": 0.2584,
+      "net_return_pct": -26.57,
+      "expectancy_pct": -0.276,
+      "profit_factor": 0.786,
+      "max_drawdown_pct": 39.62,
+      "expectancy_r": -0.2827,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 89,
+      "win_rate": 0.2472,
+      "net_return_pct": -21.09,
+      "expectancy_pct": -0.1767,
+      "profit_factor": 0.859,
+      "max_drawdown_pct": 39.74,
+      "expectancy_r": -0.2474,
+      "avg_bars": 29.8
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 89,
+      "win_rate": 0.2697,
+      "net_return_pct": -31.56,
+      "expectancy_pct": -0.3945,
+      "profit_factor": 0.606,
+      "max_drawdown_pct": 33.07,
+      "expectancy_r": -0.3,
+      "avg_bars": 29.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 89,
+      "win_rate": 0.2697,
+      "net_return_pct": -31.56,
+      "expectancy_pct": -0.3945,
+      "profit_factor": 0.606,
+      "max_drawdown_pct": 33.07,
+      "expectancy_r": -0.3,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 89,
+      "win_rate": 0.2472,
+      "net_return_pct": -50.03,
+      "expectancy_pct": -0.7037,
+      "profit_factor": 0.565,
+      "max_drawdown_pct": 50.88,
+      "expectancy_r": -0.4833,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 89,
+      "win_rate": 0.2472,
+      "net_return_pct": -49.18,
+      "expectancy_pct": -0.6879,
+      "profit_factor": 0.564,
+      "max_drawdown_pct": 49.86,
+      "expectancy_r": -0.5201,
+      "avg_bars": 29.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 89,
+      "win_rate": 0.2247,
+      "net_return_pct": -45.08,
+      "expectancy_pct": -0.5828,
+      "profit_factor": 0.623,
+      "max_drawdown_pct": 48.96,
+      "expectancy_r": -0.4848,
+      "avg_bars": 29.8
+     }
+    },
+    "strong_move": {
+     "strong_moves": 327,
+     "captured": 80,
+     "recall": 0.2446,
+     "missed": 247,
+     "avg_latency_bars": 0.5
+    }
+   }
+  },
+  "ETHUSDT": {
+   "dataset": "du-lieu/binance/ETHUSDT_45m.csv",
+   "bars": 5759,
+   "supertrend": "14/2.0",
+   "modes": {
+    "Bắt nhịp mạnh": {
+     "confirmed_signal_match": {
+      "baseline_signals": 220.0,
+      "candidate_signals": 220.0,
+      "matched": 220.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 266,
+      "RE_ENTRY": 18
+     },
+     "re_entry_on_confirmed_flip_bar": 18
+    },
+    "Cân bằng": {
+     "confirmed_signal_match": {
+      "baseline_signals": 220.0,
+      "candidate_signals": 220.0,
+      "matched": 220.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 229,
+      "RE_ENTRY": 18
+     },
+     "re_entry_on_confirmed_flip_bar": 18
+    },
+    "Bảo toàn": {
+     "confirmed_signal_match": {
+      "baseline_signals": 220.0,
+      "candidate_signals": 220.0,
+      "matched": 220.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 193,
+      "RE_ENTRY": 18
+     },
+     "re_entry_on_confirmed_flip_bar": 18
+    }
+   },
+   "hai_chieu": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 219,
+      "win_rate": 0.4201,
+      "net_return_pct": 185.05,
+      "expectancy_pct": 0.5198,
+      "profit_factor": 1.901,
+      "max_drawdown_pct": 18.15,
+      "expectancy_r": 0.2936,
+      "avg_bars": 26.1
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 219,
+      "win_rate": 0.4201,
+      "net_return_pct": 185.05,
+      "expectancy_pct": 0.5198,
+      "profit_factor": 1.901,
+      "max_drawdown_pct": 18.15,
+      "expectancy_r": 0.2936,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 219,
+      "win_rate": 0.3333,
+      "net_return_pct": 313.69,
+      "expectancy_pct": 0.7695,
+      "profit_factor": 1.859,
+      "max_drawdown_pct": 26.94,
+      "expectancy_r": 0.0814,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 219,
+      "win_rate": 0.3379,
+      "net_return_pct": 285.4,
+      "expectancy_pct": 0.7294,
+      "profit_factor": 1.862,
+      "max_drawdown_pct": 22.52,
+      "expectancy_r": 0.0745,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 219,
+      "win_rate": 0.3288,
+      "net_return_pct": 297.14,
+      "expectancy_pct": 0.7401,
+      "profit_factor": 1.927,
+      "max_drawdown_pct": 21.14,
+      "expectancy_r": 0.0685,
+      "avg_bars": 26.1
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 219,
+      "win_rate": 0.3699,
+      "net_return_pct": 68.81,
+      "expectancy_pct": 0.2798,
+      "profit_factor": 1.387,
+      "max_drawdown_pct": 31.33,
+      "expectancy_r": 0.1091,
+      "avg_bars": 26.1
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 219,
+      "win_rate": 0.3699,
+      "net_return_pct": 68.81,
+      "expectancy_pct": 0.2798,
+      "profit_factor": 1.387,
+      "max_drawdown_pct": 31.33,
+      "expectancy_r": 0.1091,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 219,
+      "win_rate": 0.2831,
+      "net_return_pct": 81.93,
+      "expectancy_pct": 0.3914,
+      "profit_factor": 1.345,
+      "max_drawdown_pct": 44.89,
+      "expectancy_r": -0.103,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 219,
+      "win_rate": 0.2922,
+      "net_return_pct": 73.15,
+      "expectancy_pct": 0.3612,
+      "profit_factor": 1.336,
+      "max_drawdown_pct": 36.51,
+      "expectancy_r": -0.11,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 219,
+      "win_rate": 0.274,
+      "net_return_pct": 84.59,
+      "expectancy_pct": 0.3872,
+      "profit_factor": 1.38,
+      "max_drawdown_pct": 36.02,
+      "expectancy_r": -0.1159,
+      "avg_bars": 26.1
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 219,
+      "win_rate": 0.3196,
+      "net_return_pct": -4.44,
+      "expectancy_pct": 0.0198,
+      "profit_factor": 1.022,
+      "max_drawdown_pct": 44.39,
+      "expectancy_r": -0.0907,
+      "avg_bars": 26.1
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 219,
+      "win_rate": 0.3196,
+      "net_return_pct": -4.44,
+      "expectancy_pct": 0.0198,
+      "profit_factor": 1.022,
+      "max_drawdown_pct": 44.39,
+      "expectancy_r": -0.0907,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 219,
+      "win_rate": 0.2511,
+      "net_return_pct": -25.57,
+      "expectancy_pct": -0.0182,
+      "profit_factor": 0.987,
+      "max_drawdown_pct": 59.45,
+      "expectancy_r": -0.3028,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 219,
+      "win_rate": 0.2557,
+      "net_return_pct": -27.49,
+      "expectancy_pct": -0.0377,
+      "profit_factor": 0.972,
+      "max_drawdown_pct": 52.83,
+      "expectancy_r": -0.3098,
+      "avg_bars": 26.1
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 219,
+      "win_rate": 0.2511,
+      "net_return_pct": -19.78,
+      "expectancy_pct": 0.005,
+      "profit_factor": 1.004,
+      "max_drawdown_pct": 52.08,
+      "expectancy_r": -0.3157,
+      "avg_bars": 26.1
+     }
+    },
+    "strong_move": {
+     "strong_moves": 323,
+     "captured": 206,
+     "recall": 0.6378,
+     "missed": 117,
+     "avg_latency_bars": 0.5
+    }
+   },
+   "chi_mua": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 110,
+      "win_rate": 0.4,
+      "net_return_pct": 58.32,
+      "expectancy_pct": 0.4699,
+      "profit_factor": 1.811,
+      "max_drawdown_pct": 14.08,
+      "expectancy_r": 0.3373,
+      "avg_bars": 26.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 110,
+      "win_rate": 0.4,
+      "net_return_pct": 58.32,
+      "expectancy_pct": 0.4699,
+      "profit_factor": 1.811,
+      "max_drawdown_pct": 14.08,
+      "expectancy_r": 0.3373,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 110,
+      "win_rate": 0.3182,
+      "net_return_pct": 75.06,
+      "expectancy_pct": 0.6692,
+      "profit_factor": 1.682,
+      "max_drawdown_pct": 30.86,
+      "expectancy_r": 0.1325,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 110,
+      "win_rate": 0.3182,
+      "net_return_pct": 67.93,
+      "expectancy_pct": 0.6211,
+      "profit_factor": 1.667,
+      "max_drawdown_pct": 30.77,
+      "expectancy_r": 0.1158,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 110,
+      "win_rate": 0.3182,
+      "net_return_pct": 77.13,
+      "expectancy_pct": 0.6663,
+      "profit_factor": 1.786,
+      "max_drawdown_pct": 25.31,
+      "expectancy_r": 0.1166,
+      "avg_bars": 26.8
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 110,
+      "win_rate": 0.3273,
+      "net_return_pct": 21.67,
+      "expectancy_pct": 0.2299,
+      "profit_factor": 1.314,
+      "max_drawdown_pct": 21.42,
+      "expectancy_r": 0.1519,
+      "avg_bars": 26.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 110,
+      "win_rate": 0.3273,
+      "net_return_pct": 21.67,
+      "expectancy_pct": 0.2299,
+      "profit_factor": 1.314,
+      "max_drawdown_pct": 21.42,
+      "expectancy_r": 0.1519,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 110,
+      "win_rate": 0.2455,
+      "net_return_pct": 15.57,
+      "expectancy_pct": 0.2896,
+      "profit_factor": 1.234,
+      "max_drawdown_pct": 41.79,
+      "expectancy_r": -0.0529,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 110,
+      "win_rate": 0.2545,
+      "net_return_pct": 11.93,
+      "expectancy_pct": 0.2502,
+      "profit_factor": 1.213,
+      "max_drawdown_pct": 41.57,
+      "expectancy_r": -0.0697,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 110,
+      "win_rate": 0.2364,
+      "net_return_pct": 20.1,
+      "expectancy_pct": 0.3107,
+      "profit_factor": 1.286,
+      "max_drawdown_pct": 36.13,
+      "expectancy_r": -0.0688,
+      "avg_bars": 26.8
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 110,
+      "win_rate": 0.2636,
+      "net_return_pct": -8.6,
+      "expectancy_pct": -0.0301,
+      "profit_factor": 0.967,
+      "max_drawdown_pct": 28.68,
+      "expectancy_r": -0.049,
+      "avg_bars": 26.8
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 110,
+      "win_rate": 0.2636,
+      "net_return_pct": -8.6,
+      "expectancy_pct": -0.0301,
+      "profit_factor": 0.967,
+      "max_drawdown_pct": 28.68,
+      "expectancy_r": -0.049,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 110,
+      "win_rate": 0.2182,
+      "net_return_pct": -26.44,
+      "expectancy_pct": -0.1217,
+      "profit_factor": 0.921,
+      "max_drawdown_pct": 51.73,
+      "expectancy_r": -0.2538,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 110,
+      "win_rate": 0.2182,
+      "net_return_pct": -28.02,
+      "expectancy_pct": -0.1516,
+      "profit_factor": 0.896,
+      "max_drawdown_pct": 51.42,
+      "expectancy_r": -0.2706,
+      "avg_bars": 26.8
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 110,
+      "win_rate": 0.2091,
+      "net_return_pct": -21.3,
+      "expectancy_pct": -0.0746,
+      "profit_factor": 0.945,
+      "max_drawdown_pct": 46.17,
+      "expectancy_r": -0.2697,
+      "avg_bars": 26.8
+     }
+    },
+    "strong_move": {
+     "strong_moves": 323,
+     "captured": 109,
+     "recall": 0.3375,
+     "missed": 214,
+     "avg_latency_bars": 0.57
+    }
+   }
+  }
+ },
+ "long_dataset": {
+  "BTCUSDT": {
+   "dataset": "BTCUSDT_45m_2023_2026.csv (data.binance.vision 15m → 45m)",
+   "bars": 46306,
+   "supertrend": "10/2.5",
+   "modes": {
+    "Bắt nhịp mạnh": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1386.0,
+      "candidate_signals": 1386.0,
+      "matched": 1386.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 1931,
+      "RE_ENTRY": 250
+     },
+     "re_entry_on_confirmed_flip_bar": 250
+    },
+    "Cân bằng": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1386.0,
+      "candidate_signals": 1386.0,
+      "matched": 1386.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 1689,
+      "RE_ENTRY": 250
+     },
+     "re_entry_on_confirmed_flip_bar": 250
+    },
+    "Bảo toàn": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1386.0,
+      "candidate_signals": 1386.0,
+      "matched": 1386.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 1547,
+      "RE_ENTRY": 250
+     },
+     "re_entry_on_confirmed_flip_bar": 250
+    }
+   },
+   "hai_chieu": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 1385,
+      "win_rate": 0.3458,
+      "net_return_pct": 44.89,
+      "expectancy_pct": 0.0562,
+      "profit_factor": 1.073,
+      "max_drawdown_pct": 59.53,
+      "expectancy_r": 0.0923,
+      "avg_bars": 33.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1385,
+      "win_rate": 0.3458,
+      "net_return_pct": 44.89,
+      "expectancy_pct": 0.0562,
+      "profit_factor": 1.073,
+      "max_drawdown_pct": 59.53,
+      "expectancy_r": 0.0923,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1385,
+      "win_rate": 0.2816,
+      "net_return_pct": 24.14,
+      "expectancy_pct": 0.0974,
+      "profit_factor": 1.08,
+      "max_drawdown_pct": 80.21,
+      "expectancy_r": -0.0867,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1385,
+      "win_rate": 0.2765,
+      "net_return_pct": 19.68,
+      "expectancy_pct": 0.0924,
+      "profit_factor": 1.078,
+      "max_drawdown_pct": 72.5,
+      "expectancy_r": -0.0989,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1385,
+      "win_rate": 0.2736,
+      "net_return_pct": 52.27,
+      "expectancy_pct": 0.1095,
+      "profit_factor": 1.095,
+      "max_drawdown_pct": 72.71,
+      "expectancy_r": -0.1007,
+      "avg_bars": 33.4
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 1385,
+      "win_rate": 0.3047,
+      "net_return_pct": -94.8,
+      "expectancy_pct": -0.1838,
+      "profit_factor": 0.803,
+      "max_drawdown_pct": 96.7,
+      "expectancy_r": -0.0907,
+      "avg_bars": 33.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1385,
+      "win_rate": 0.3047,
+      "net_return_pct": -94.8,
+      "expectancy_pct": -0.1838,
+      "profit_factor": 0.803,
+      "max_drawdown_pct": 96.7,
+      "expectancy_r": -0.0907,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1385,
+      "win_rate": 0.2419,
+      "net_return_pct": -99.41,
+      "expectancy_pct": -0.2895,
+      "profit_factor": 0.805,
+      "max_drawdown_pct": 99.71,
+      "expectancy_r": -0.2697,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1385,
+      "win_rate": 0.2361,
+      "net_return_pct": -99.36,
+      "expectancy_pct": -0.2855,
+      "profit_factor": 0.802,
+      "max_drawdown_pct": 99.63,
+      "expectancy_r": -0.2819,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1385,
+      "win_rate": 0.2347,
+      "net_return_pct": -99.06,
+      "expectancy_pct": -0.2584,
+      "profit_factor": 0.816,
+      "max_drawdown_pct": 99.49,
+      "expectancy_r": -0.2837,
+      "avg_bars": 33.4
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 1385,
+      "win_rate": 0.2621,
+      "net_return_pct": -99.86,
+      "expectancy_pct": -0.4438,
+      "profit_factor": 0.604,
+      "max_drawdown_pct": 99.88,
+      "expectancy_r": -0.289,
+      "avg_bars": 33.4
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1385,
+      "win_rate": 0.2621,
+      "net_return_pct": -99.86,
+      "expectancy_pct": -0.4438,
+      "profit_factor": 0.604,
+      "max_drawdown_pct": 99.88,
+      "expectancy_r": -0.289,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1385,
+      "win_rate": 0.2079,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.7087,
+      "profit_factor": 0.604,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.468,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1385,
+      "win_rate": 0.2058,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.6949,
+      "profit_factor": 0.6,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.4802,
+      "avg_bars": 33.4
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1385,
+      "win_rate": 0.2051,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.6569,
+      "profit_factor": 0.611,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.4819,
+      "avg_bars": 33.4
+     }
+    },
+    "strong_move": {
+     "strong_moves": 2545,
+     "captured": 1459,
+     "recall": 0.5733,
+     "missed": 1086,
+     "avg_latency_bars": 0.35
+    }
+   },
+   "chi_mua": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 693,
+      "win_rate": 0.3622,
+      "net_return_pct": 137.5,
+      "expectancy_pct": 0.1582,
+      "profit_factor": 1.213,
+      "max_drawdown_pct": 42.65,
+      "expectancy_r": 0.148,
+      "avg_bars": 33.6
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 693,
+      "win_rate": 0.3622,
+      "net_return_pct": 137.5,
+      "expectancy_pct": 0.1582,
+      "profit_factor": 1.213,
+      "max_drawdown_pct": 42.65,
+      "expectancy_r": 0.148,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 693,
+      "win_rate": 0.2929,
+      "net_return_pct": 243.13,
+      "expectancy_pct": 0.2686,
+      "profit_factor": 1.23,
+      "max_drawdown_pct": 64.86,
+      "expectancy_r": -0.0383,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 693,
+      "win_rate": 0.2915,
+      "net_return_pct": 258.63,
+      "expectancy_pct": 0.2729,
+      "profit_factor": 1.244,
+      "max_drawdown_pct": 58.01,
+      "expectancy_r": -0.051,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 693,
+      "win_rate": 0.2843,
+      "net_return_pct": 264.22,
+      "expectancy_pct": 0.2767,
+      "profit_factor": 1.25,
+      "max_drawdown_pct": 56.98,
+      "expectancy_r": -0.0529,
+      "avg_bars": 33.6
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 693,
+      "win_rate": 0.3146,
+      "net_return_pct": -55.01,
+      "expectancy_pct": -0.0818,
+      "profit_factor": 0.909,
+      "max_drawdown_pct": 74.52,
+      "expectancy_r": -0.0367,
+      "avg_bars": 33.6
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 693,
+      "win_rate": 0.3146,
+      "net_return_pct": -55.01,
+      "expectancy_pct": -0.0818,
+      "profit_factor": 0.909,
+      "max_drawdown_pct": 74.52,
+      "expectancy_r": -0.0367,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 693,
+      "win_rate": 0.2554,
+      "net_return_pct": -76.79,
+      "expectancy_pct": -0.1211,
+      "profit_factor": 0.916,
+      "max_drawdown_pct": 90.65,
+      "expectancy_r": -0.223,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 693,
+      "win_rate": 0.2468,
+      "net_return_pct": -73.84,
+      "expectancy_pct": -0.106,
+      "profit_factor": 0.923,
+      "max_drawdown_pct": 88.41,
+      "expectancy_r": -0.2357,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 693,
+      "win_rate": 0.2453,
+      "net_return_pct": -72.1,
+      "expectancy_pct": -0.0953,
+      "profit_factor": 0.93,
+      "max_drawdown_pct": 87.98,
+      "expectancy_r": -0.2376,
+      "avg_bars": 33.6
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 693,
+      "win_rate": 0.2684,
+      "net_return_pct": -92.61,
+      "expectancy_pct": -0.3418,
+      "profit_factor": 0.685,
+      "max_drawdown_pct": 94.27,
+      "expectancy_r": -0.2369,
+      "avg_bars": 33.6
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 693,
+      "win_rate": 0.2684,
+      "net_return_pct": -92.61,
+      "expectancy_pct": -0.3418,
+      "profit_factor": 0.685,
+      "max_drawdown_pct": 94.27,
+      "expectancy_r": -0.2369,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 693,
+      "win_rate": 0.2294,
+      "net_return_pct": -98.76,
+      "expectancy_pct": -0.5431,
+      "profit_factor": 0.687,
+      "max_drawdown_pct": 99.16,
+      "expectancy_r": -0.4232,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 693,
+      "win_rate": 0.2208,
+      "net_return_pct": -98.48,
+      "expectancy_pct": -0.5164,
+      "profit_factor": 0.69,
+      "max_drawdown_pct": 98.95,
+      "expectancy_r": -0.4359,
+      "avg_bars": 33.6
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 693,
+      "win_rate": 0.2193,
+      "net_return_pct": -98.3,
+      "expectancy_pct": -0.4982,
+      "profit_factor": 0.697,
+      "max_drawdown_pct": 98.81,
+      "expectancy_r": -0.4378,
+      "avg_bars": 33.6
+     }
+    },
+    "strong_move": {
+     "strong_moves": 2545,
+     "captured": 710,
+     "recall": 0.279,
+     "missed": 1835,
+     "avg_latency_bars": 0.35
+    }
+   }
+  },
+  "ETHUSDT": {
+   "dataset": "ETHUSDT_45m_2023_2026.csv (data.binance.vision 15m → 45m)",
+   "bars": 46306,
+   "supertrend": "14/2.0",
+   "modes": {
+    "Bắt nhịp mạnh": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1860.0,
+      "candidate_signals": 1860.0,
+      "matched": 1860.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 2140,
+      "RE_ENTRY": 200
+     },
+     "re_entry_on_confirmed_flip_bar": 200
+    },
+    "Cân bằng": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1860.0,
+      "candidate_signals": 1860.0,
+      "matched": 1860.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 1840,
+      "RE_ENTRY": 200
+     },
+     "re_entry_on_confirmed_flip_bar": 200
+    },
+    "Bảo toàn": {
+     "confirmed_signal_match": {
+      "baseline_signals": 1860.0,
+      "candidate_signals": 1860.0,
+      "matched": 1860.0,
+      "candidate_earlier": 0.0,
+      "candidate_added": 0.0,
+      "baseline_unmatched": 0.0
+     },
+     "advisory_events": {
+      "CONTINUATION": 1594,
+      "RE_ENTRY": 200
+     },
+     "re_entry_on_confirmed_flip_bar": 200
+    }
+   },
+   "hai_chieu": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 1859,
+      "win_rate": 0.3523,
+      "net_return_pct": 501.81,
+      "expectancy_pct": 0.1367,
+      "profit_factor": 1.162,
+      "max_drawdown_pct": 69.87,
+      "expectancy_r": 0.109,
+      "avg_bars": 24.9
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1859,
+      "win_rate": 0.3523,
+      "net_return_pct": 501.81,
+      "expectancy_pct": 0.1367,
+      "profit_factor": 1.162,
+      "max_drawdown_pct": 69.87,
+      "expectancy_r": 0.109,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1859,
+      "win_rate": 0.2781,
+      "net_return_pct": 351.96,
+      "expectancy_pct": 0.1903,
+      "profit_factor": 1.147,
+      "max_drawdown_pct": 84.14,
+      "expectancy_r": -0.0887,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1859,
+      "win_rate": 0.2776,
+      "net_return_pct": 473.42,
+      "expectancy_pct": 0.1984,
+      "profit_factor": 1.16,
+      "max_drawdown_pct": 78.63,
+      "expectancy_r": -0.0956,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1859,
+      "win_rate": 0.2695,
+      "net_return_pct": 460.4,
+      "expectancy_pct": 0.192,
+      "profit_factor": 1.161,
+      "max_drawdown_pct": 78.45,
+      "expectancy_r": -0.1142,
+      "avg_bars": 24.9
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 1859,
+      "win_rate": 0.3077,
+      "net_return_pct": -93.07,
+      "expectancy_pct": -0.1033,
+      "profit_factor": 0.897,
+      "max_drawdown_pct": 97.19,
+      "expectancy_r": -0.0595,
+      "avg_bars": 24.9
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1859,
+      "win_rate": 0.3077,
+      "net_return_pct": -93.07,
+      "expectancy_pct": -0.1033,
+      "profit_factor": 0.897,
+      "max_drawdown_pct": 97.19,
+      "expectancy_r": -0.0595,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1859,
+      "win_rate": 0.2453,
+      "net_return_pct": -99.57,
+      "expectancy_pct": -0.1851,
+      "profit_factor": 0.881,
+      "max_drawdown_pct": 99.88,
+      "expectancy_r": -0.2571,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1859,
+      "win_rate": 0.241,
+      "net_return_pct": -99.33,
+      "expectancy_pct": -0.1653,
+      "profit_factor": 0.889,
+      "max_drawdown_pct": 99.78,
+      "expectancy_r": -0.264,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1859,
+      "win_rate": 0.2351,
+      "net_return_pct": -99.17,
+      "expectancy_pct": -0.1592,
+      "profit_factor": 0.889,
+      "max_drawdown_pct": 99.74,
+      "expectancy_r": -0.2827,
+      "avg_bars": 24.9
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 1859,
+      "win_rate": 0.2749,
+      "net_return_pct": -99.95,
+      "expectancy_pct": -0.3633,
+      "profit_factor": 0.694,
+      "max_drawdown_pct": 99.97,
+      "expectancy_r": -0.2419,
+      "avg_bars": 24.9
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 1859,
+      "win_rate": 0.2749,
+      "net_return_pct": -99.95,
+      "expectancy_pct": -0.3633,
+      "profit_factor": 0.694,
+      "max_drawdown_pct": 99.97,
+      "expectancy_r": -0.2419,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 1859,
+      "win_rate": 0.2173,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.5918,
+      "profit_factor": 0.679,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.4396,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 1859,
+      "win_rate": 0.2141,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.5593,
+      "profit_factor": 0.683,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.4465,
+      "avg_bars": 24.9
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 1859,
+      "win_rate": 0.2071,
+      "net_return_pct": -100.0,
+      "expectancy_pct": -0.5396,
+      "profit_factor": 0.683,
+      "max_drawdown_pct": 100.0,
+      "expectancy_r": -0.4651,
+      "avg_bars": 24.9
+     }
+    },
+    "strong_move": {
+     "strong_moves": 2589,
+     "captured": 1598,
+     "recall": 0.6172,
+     "missed": 991,
+     "avg_latency_bars": 0.48
+    }
+   },
+   "chi_mua": {
+    "0": {
+     "secPhan_2.1.1": {
+      "trades": 930,
+      "win_rate": 0.3548,
+      "net_return_pct": 287.91,
+      "expectancy_pct": 0.1886,
+      "profit_factor": 1.229,
+      "max_drawdown_pct": 61.43,
+      "expectancy_r": 0.129,
+      "avg_bars": 25.3
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 930,
+      "win_rate": 0.3548,
+      "net_return_pct": 287.91,
+      "expectancy_pct": 0.1886,
+      "profit_factor": 1.229,
+      "max_drawdown_pct": 61.43,
+      "expectancy_r": 0.129,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 930,
+      "win_rate": 0.2817,
+      "net_return_pct": 288.15,
+      "expectancy_pct": 0.2645,
+      "profit_factor": 1.205,
+      "max_drawdown_pct": 76.59,
+      "expectancy_r": -0.0679,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 930,
+      "win_rate": 0.2817,
+      "net_return_pct": 364.09,
+      "expectancy_pct": 0.2764,
+      "profit_factor": 1.228,
+      "max_drawdown_pct": 72.2,
+      "expectancy_r": -0.0754,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 930,
+      "win_rate": 0.2828,
+      "net_return_pct": 392.59,
+      "expectancy_pct": 0.2771,
+      "profit_factor": 1.238,
+      "max_drawdown_pct": 69.34,
+      "expectancy_r": -0.0892,
+      "avg_bars": 25.3
+     }
+    },
+    "base_12bps": {
+     "secPhan_2.1.1": {
+      "trades": 930,
+      "win_rate": 0.3022,
+      "net_return_pct": -58.39,
+      "expectancy_pct": -0.0514,
+      "profit_factor": 0.948,
+      "max_drawdown_pct": 77.08,
+      "expectancy_r": -0.0388,
+      "avg_bars": 25.3
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 930,
+      "win_rate": 0.3022,
+      "net_return_pct": -58.39,
+      "expectancy_pct": -0.0514,
+      "profit_factor": 0.948,
+      "max_drawdown_pct": 77.08,
+      "expectancy_r": -0.0388,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 930,
+      "win_rate": 0.2441,
+      "net_return_pct": -88.46,
+      "expectancy_pct": -0.1144,
+      "profit_factor": 0.926,
+      "max_drawdown_pct": 93.87,
+      "expectancy_r": -0.2356,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 930,
+      "win_rate": 0.2473,
+      "net_return_pct": -84.06,
+      "expectancy_pct": -0.0872,
+      "profit_factor": 0.94,
+      "max_drawdown_pct": 90.69,
+      "expectancy_r": -0.2432,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 930,
+      "win_rate": 0.2462,
+      "net_return_pct": -81.35,
+      "expectancy_pct": -0.0762,
+      "profit_factor": 0.946,
+      "max_drawdown_pct": 90.01,
+      "expectancy_r": -0.257,
+      "avg_bars": 25.3
+     }
+    },
+    "stress_25bps": {
+     "secPhan_2.1.1": {
+      "trades": 930,
+      "win_rate": 0.2753,
+      "net_return_pct": -96.32,
+      "expectancy_pct": -0.3114,
+      "profit_factor": 0.734,
+      "max_drawdown_pct": 97.14,
+      "expectancy_r": -0.2205,
+      "avg_bars": 25.3
+     },
+     "forPhan_1.0.0_mac_dinh": {
+      "trades": 930,
+      "win_rate": 0.2753,
+      "net_return_pct": -96.32,
+      "expectancy_pct": -0.3114,
+      "profit_factor": 0.734,
+      "max_drawdown_pct": 97.14,
+      "expectancy_r": -0.2205,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bắt nhịp mạnh": {
+      "trades": 930,
+      "win_rate": 0.2161,
+      "net_return_pct": -99.75,
+      "expectancy_pct": -0.5248,
+      "profit_factor": 0.715,
+      "max_drawdown_pct": 99.82,
+      "expectancy_r": -0.4174,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Cân bằng": {
+      "trades": 930,
+      "win_rate": 0.2172,
+      "net_return_pct": -99.59,
+      "expectancy_pct": -0.4812,
+      "profit_factor": 0.723,
+      "max_drawdown_pct": 99.68,
+      "expectancy_r": -0.4249,
+      "avg_bars": 25.3
+     },
+     "forPhan_them_1_lot_khi_tiep_dien_Bảo toàn": {
+      "trades": 930,
+      "win_rate": 0.2118,
+      "net_return_pct": -99.47,
+      "expectancy_pct": -0.4589,
+      "profit_factor": 0.725,
+      "max_drawdown_pct": 99.58,
+      "expectancy_r": -0.4388,
+      "avg_bars": 25.3
+     }
+    },
+    "strong_move": {
+     "strong_moves": 2589,
+     "captured": 794,
+     "recall": 0.3067,
+     "missed": 1795,
+     "avg_latency_bars": 0.51
+    }
+   }
+  }
+ },
+ "verdict": {
+  "duong_xac_nhan_trung_secPhan": true,
+  "bien_the_tiep_dien_vuot_secPhan_sau_phi_ca_PF_va_DD": {
+   "BTCUSDT": [],
+   "ETHUSDT": []
+  },
+  "ket_luan": "forPhan 1.0.0 = secPhan 2.1.1 ở BUY/SELL/thoát trên BTC/ETH 45m; chưa có biến thể nào vượt đường cơ sở"
+ }
+}

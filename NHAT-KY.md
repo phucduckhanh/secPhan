@@ -46,7 +46,7 @@
 ## Trạng thái 3 sản phẩm (18/12/2026)
 
 - **secPhan:** bản hiện hành **v2.1.1** (Release `v2.1.1`). Script TV đã lưu «secPhan 2.1.1». Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: (1) ô Xu hướng tự co theo cỡ chữ; (2) đo lại 2 ô Supertrend theo loại so với quy tắc thoát đợt 7; (3) EMA200/ADX chỉ hiển thị bối cảnh.
-- **forPhan:** **v1.0.0 chưa phát hành** (cổng phát hành chặn ở 4 biên nhận: biên dịch TV, OHLC thô, so sánh với secPhan, walk-forward). Mã ở `forPhan/` (chuyển từ nhánh `forPhan` 18/12/2026); đã có biên dịch TV và OHLC thô, còn thiếu so sánh và walk-forward. Chi tiết ở [mục forPhan](#forphan).
+- **forPhan:** **v1.0.0 chưa phát hành** (cổng phát hành chặn ở 4 biên nhận: biên dịch TV, OHLC thô, so sánh với secPhan, walk-forward). Mã ở `forPhan/` (chuyển từ nhánh `forPhan` 18/12/2026); đã có biên dịch TV, OHLC thô và so sánh (trùng secPhan 2.1.1 trên BTC/ETH 45m); walk-forward đã đo 18/12 và KHÔNG ĐẠT (lỗ sau phí ngoài mẫu), cổng còn chặn. Chi tiết ở [mục forPhan](#forphan).
 - **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
 <a id="phan-0"></a>
@@ -54,6 +54,17 @@
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
+
+### 18/12/2026 12:02–12:30 — [forPhan] đo 2 biên nhận còn thiếu: so sánh với secPhan và walk-forward
+
+- Người dùng 12:00 «Nghiên cứu cấu trúc và mở threads»; thread «Open forPhan v1.0.0 release gate» làm trên nhánh `claude/forphan-cong-phat-hanh` (từ `claude/forphan-vao-thu-muc`, PR #61), CHƯA mở PR, chờ người dùng chốt.
+- Công cụ: `forPhan/nghien-cuu/forphan_core_engine.py` port đường xác nhận Pine (Supertrend đúng `ta.supertrend`, vào/thoát ở đóng nến, đảo chiều cùng nến, cảnh báo advisory đúng thứ tự Pine). Supertrend khớp 100% bản tham chiếu `secPhan/nghien-cuu/chi_bao.py` trên 46.306 nến (test). Chưa đối chiếu CSV xuất từ TV từng nến.
+- Dữ liệu thêm: `du-lieu/binance/*_45m_2023_2026.csv` dựng từ data.binance.vision 15m (01/2023–11/2026, checksum khớp) + đoạn 12/2026 của tệp cổng; trùng 100% OHLC với tệp cổng ở 5.211 nến chung; 1 lỗ 90 phút ngày 24/03/2023 (Binance ngừng).
+- Phí: 0 / 12 bps mỗi chiều (taker Binance 0,10% + trượt 0,02%, mức cơ sở) / 25 bps (kiểm áp lực). Các tiêu chí khoá trước khi đo, ghi trong đầu `forPhan/scripts/forphan_compare_walkforward.py`.
+- **So sánh** (`forPhan/kiem-thu/nghien-cuu/forphan-comparison-btc-eth-45m.json`): trên BTC/ETH 45m, BUY/SELL/thoát của forPhan 1.0.0 **trùng 100%** secPhan 2.1.1 (cùng hồ sơ BTC 10/2,5, ETH 14/2; thoát khung nhỏ tắt ở cả hai). Cảnh báo sớm: 0 lần (cần `pos == 0`, mã hai chiều luôn có vị thế); vào lại chỉ rơi đúng nến BUY/SELL; chỉ «tiếp diễn» có tác dụng. Thêm 1 lot ở cảnh báo tiếp diễn không vượt secPhan sau phí ở cả hệ số lời/lỗ lẫn sụt vốn.
+- Số chính, phí cơ sở, hai chiều: tệp cổng 180 ngày BTC 177 lệnh +1,7% PF 1,05; ETH 219 lệnh +68,8% PF 1,39. Cả giai đoạn 01/2023–12/2026: BTC 1.385 lệnh −94,8% PF 0,80; ETH 1.859 lệnh −93,1% PF 0,90 (vốn dồn 100% mỗi lệnh).
+- **Walk-forward** (`forphan-walk-forward-btc-eth-45m.json`): OOS 01–06/2026 (trước cửa sổ TV dùng chọn hồ sơ), phí cơ sở: BTC −47,8% PF 0,68; ETH −42,3% PF 0,83. Cuốn chiếu 12 tháng học / 3 tháng kiểm, 12 lần: mặc định forPhan BTC −92,5% (2/12 lần dương), ETH −81,5% (5/12); chọn lại tham số mỗi lần cũng lỗ (−87,9% / −76,3%). Chỉ 07–12/2026 (đoạn đã xem khi chọn hồ sơ) có lời. Kết luận: **KHÔNG ĐẠT**.
+- Cổng: `forphan_gate_report.py` nay chỉ tính biên nhận có kết luận không phải «KHÔNG ĐẠT» → `ready = false`, chặn ở `walk_forward`. Không phát hành `forPhan-v1.0.0`.
 
 ### 18/12/2026 12:05 — [forPhan] gộp phần chuyển forPhan vào main, không đụng secPhan
 

@@ -32,8 +32,23 @@ def raw_ohlc_receipt() -> bool:
 
 
 def artifact_receipt(kind: str) -> bool:
+    """A receipt counts only when measured and its verdict is not a failure (fail-closed)."""
     markers = {"comparison": "comparison", "walk_forward": "walk-forward"}
-    return any((ROOT / "kiem-thu").rglob(f"*{markers[kind]}*.json"))
+    for path in (ROOT / "kiem-thu").rglob(f"*{markers[kind]}*.json"):
+        data = json.loads(path.read_text())
+        verdict = str(data.get("verdict", {}).get("ket_luan", ""))
+        if data.get("status") == "MEASURED" and verdict and not verdict.startswith("KHÔNG ĐẠT"):
+            return True
+    return False
+
+
+def verdicts() -> dict[str, object]:
+    found = {}
+    for path in sorted((ROOT / "kiem-thu").rglob("*.json")):
+        if "comparison" in path.name or "walk-forward" in path.name:
+            data = json.loads(path.read_text())
+            found[path.name] = data.get("verdict", {}).get("ket_luan", "chưa có kết luận")
+    return found
 
 
 def report() -> dict[str, object]:
@@ -44,7 +59,9 @@ def report() -> dict[str, object]:
         "walk_forward": artifact_receipt("walk_forward"),
     }
     return {**status, "ready": all(status.values()),
-            "blocked_by": [key for key in REQUIRED if not status[key]]}
+            "blocked_by": [key for key in REQUIRED if not status[key]],
+            "ket_luan_bien_nhan": verdicts(),
+            "ghi_chu": "biên nhận có kết luận KHÔNG ĐẠT không được tính; ready chỉ nghĩa là đủ biên nhận đạt"}
 
 
 if __name__ == "__main__":

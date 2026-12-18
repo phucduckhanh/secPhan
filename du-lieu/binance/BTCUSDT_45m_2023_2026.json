@@ -1,0 +1,21 @@
+{
+  "feed": "BINANCE_SPOT",
+  "symbol": "BTCUSDT",
+  "timeframe": "45m",
+  "source": "data.binance.vision spot monthly klines 15m (SHA256 CHECKSUM verified)",
+  "aggregation": "3 consecutive raw 15m candles",
+  "built_at": "2026-12-18T05:11:25+00:00",
+  "start": 1672531200000,
+  "end": 1797560100000,
+  "raw_rows": 137275,
+  "bars": 46306,
+  "source_gaps_15m": [
+    [
+      1679661000000,
+      1679666400000
+    ]
+  ],
+  "incomplete_45m_groups_dropped": 1,
+  "appended_from_gate_file": 548,
+  "lookahead": false
+}
