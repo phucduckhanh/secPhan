@@ -14,7 +14,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v2.1.1", shorttitle = "secPhan v2.1.1", overlay = true, scale = scale.none, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v2.1.1", shorttitle = "secPhan v2.1.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -515,7 +515,7 @@ m1Entry = (m1Buy or m1Sell) and not useMinute and chartSec > 60
 ltf = m1Entry or m1Exit ? "1" : ltfSel
 useLtf = not useMinute and (m1Exit or (not ltfOff and not m1Entry)) and timeframe.in_seconds(ltf) < chartSec
 m1Text = useMinute ? "1m · BUY/SELL/thoát" : m1Entry or m1Exit ? f_tf(timeframe.period) + " · 1m cho " + str.trim((m1Buy ? "BUY " : "") + (m1Sell ? "SELL " : "") + (m1Exit ? "thoát" : "")) : ""
-[lowerDir, lowerClose, lowerHigh, lowerLow, lowerTime] = request.security_lower_tf(syminfo.tickerid, useLtf or m1Entry ? ltf : timeframe.period, [f_dir(), close, high, low, time_close], ignore_invalid_timeframe = true, calc_bars_count = heavyBars)   // Pine v6 yêu cầu calc_bars_count là simple int; guard nạp dữ liệu vẫn do useLtf/m1Entry quyết định.
+[lowerDir, lowerClose, lowerHigh, lowerLow, lowerTime] = request.security_lower_tf(syminfo.tickerid, useLtf or m1Entry ? ltf : timeframe.period, [f_dir(), close, high, low, time_close], ignore_invalid_timeframe = true, calc_bars_count = useLtf or m1Entry ? heavyBars : 50)   // 1.5.0: tắt LTF thì không nạp 5000 nến thừa; 1.7.0: 5000 chỉ khi bật «Hiện lịch sử»
 ltfCoverage = useLtf and lowerTime.size() > 0
 bool exitEvent = false
 bool buyEvent = false
@@ -528,7 +528,6 @@ int oldPos = pos
 int oldEntryTime = entryTime
 float effectiveTP = target
 float tpEventPrice = na
-int tpEventTime = na
 bool canObserve = pos != 0 and bar_index > entryBar
 if canObserve and not minuteMode
     if useLtf and ltfCoverage
@@ -543,11 +542,9 @@ if canObserve and not minuteMode
                     reachedTime := tc
                     tpEvent := true
                     tpEventPrice := firstTarget
-                    tpEventTime := tc
                 if (best - effectiveTP) * pos >= 0 and (na(lastTouchedTP) or lastTouchedTP != effectiveTP)
                     tpEvent := true
                     tpEventPrice := effectiveTP
-                    tpEventTime := tc
                     lastTouchedTP := effectiveTP
                 maxPart := math.max(maxPart, f_part(pos, entry, best, firstTarget))
                 int ld = lowerDir.get(i)
@@ -568,11 +565,9 @@ if canObserve and not minuteMode
             reachedTime := time_close
             tpEvent := true
             tpEventPrice := firstTarget
-            tpEventTime := time_close
         if (best - effectiveTP) * pos >= 0 and (na(lastTouchedTP) or lastTouchedTP != effectiveTP)
             tpEvent := true
             tpEventPrice := effectiveTP
-            tpEventTime := time_close
             lastTouchedTP := effectiveTP
         maxPart := math.max(maxPart, f_part(pos, entry, best, firstTarget))
     if not exitEvent and barstate.isconfirmed and trend != 0 and trend != pos
@@ -853,7 +848,6 @@ if minuteMode
                     f_notify(str.tostring(mxt.get(j)) + ":EXIT:" + str.tostring(tc), prefix + "THOÁT " + (xs == 1 ? "BUY " : "SELL ") + f_fmt(mxp.get(j)) + " · " + f_time(tc))
                 if mthit.get(j)
                     tpEvent := true
-                    tpEventTime := tc
                     f_notify(str.tostring(mttrade.get(j)) + ":TP:" + f_fmt(mtprice.get(j)), prefix + "ĐÃ CHẠM TP " + f_fmt(mtprice.get(j)) + " · " + f_time(tc))
                 if men.get(j) != 0
                     int es = men.get(j)
@@ -903,14 +897,6 @@ alertcondition(buyEvent, "secPhan BUY", "secPhan {{ticker}}: BUY xác nhận; d�
 alertcondition(sellEvent, "secPhan SELL", "secPhan {{ticker}}: SELL xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
 alertcondition(exitEvent, "secPhan THOÁT", "secPhan {{ticker}}: THOÁT xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
 alertcondition(tpEvent, "secPhan CHẠM TP", "secPhan {{ticker}}: đã chạm TP có hiệu lực")
-
-// Xuất sự kiện thật của secPhan để đối soát bar-by-bar với forPhan.
-int secPhanExportCode = (buyEvent ? 1 : 0) + (sellEvent ? -1 : 0) + (exitEvent ? 2 : 0) + (tpEvent ? 4 : 0)
-float secPhanExportPrice = buyEvent or sellEvent ? entry : exitEvent ? exitPrice : tpEvent ? tpEventPrice : na
-int secPhanExportTime = buyEvent or sellEvent ? entryTime : exitEvent ? exitTime : tpEvent ? tpEventTime : na
-plot(secPhanExportCode != 0 ? secPhanExportCode : na, "secPhan export event code", display = display.none)
-plot(secPhanExportPrice, "secPhan export event price", display = display.none)
-plot(secPhanExportTime, "secPhan export event time", display = display.none)
 
 f_reflow(activeLabels, activeLines)
 f_reflow(oldLabels, oldLines)
