@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] kiểm tra holdout sau mốc đăng ký
+
+- Thu mới 7 cặp Pine Logs TradingView, xác minh nguồn, OHLC và đầu vào mặc định. Sau mốc 19:49 giờ Việt Nam, BTCUSDT và ETHUSDT 45m mỗi mã có 2 nến, XAUUSD 45m có 3 nến. AAPL và NVDA 4h/1D chưa có nến đóng hợp lệ sau mốc.
+- Cả 7 cặp chưa đủ điều kiện xét duyệt. Chưa có 30 lệnh đóng mỗi bên hay 3 cửa sổ OOS hợp lệ. Không thay mặc định Cân bằng, không mở release.
+- [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-settings-holdout-20261218.json) lưu mã băm và trạng thái. Log thô lưu cục bộ trong thư mục Git bỏ qua. Công cụ báo cáo hỗ trợ gộp nhiều lần thu và chặn xét duyệt nếu thiếu mã hoặc khung.
+- Học từ: secPhan chỉ làm đối chứng. Mã Pine của hai sản phẩm giữ nguyên.
+
 ### 18/12/2026 — [forPhan] đo độ trễ theo nến
 
 - Sửa bộ so sánh CSV để tính khoảng cách theo vị trí nến trong lịch chart. Timestamp mili giây cần lịch nến đầy đủ qua --bars. Dữ liệu dùng chỉ số nến phải chọn --bar-index.

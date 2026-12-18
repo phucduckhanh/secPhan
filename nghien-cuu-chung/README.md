@@ -51,3 +51,9 @@ Các báo cáo native ETHUSDT, XAUUSD, AAPL và NVDA trong danh mục dùng Pine
 ### Biên nhận đầu vào Pine
 
 [Báo cáo](doi-chieu/forphan-settings-native-20261218.json) xác nhận đầu vào mặc định trên BTCUSDT, ETHUSDT và XAUUSD 45m. Dữ liệu lịch sử chỉ dùng nghiên cứu. Cổng kiểm tra tương lai vẫn chờ log sau mốc đăng ký.
+
+### Kiểm tra holdout native
+
+[Báo cáo 18/12](doi-chieu/forphan-settings-holdout-20261218.json) bao phủ 7 cặp đã đăng ký. Log thô được lưu cục bộ trong `forPhan/kiem-thu/native-captures-local/`, tên tệp chứa SHA-256. Thư mục được Git bỏ qua. Kiểm tra điều khoản nhà cung cấp trước khi chia sẻ dữ liệu.
+
+Khi có thêm log, tạo báo cáo bằng `forPhan/scripts/native_settings_report.py`. Truyền `--plan forPhan/kiem-thu/native-holdout-plan-20261218.json`, lặp `--pair SEC_LOG FOR_LOG` cho từng lần thu, thêm `--captured-at` với múi giờ và `--out` với đường dẫn báo cáo. Các nến trùng được ghép một lần và OHLC xung đột bị từ chối. Báo cáo chỉ cho xét duyệt khi đủ cả 7 cặp và từng cặp đạt tiêu chí. Phát hành vẫn cần kiểm tra riêng.

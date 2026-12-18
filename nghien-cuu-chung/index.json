@@ -221,6 +221,14 @@
       "timeframe": "45",
       "scope": "Đối chiếu Pine với biên nhận đầu vào mặc định",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-settings-holdout-20261218.json",
+      "sha256": "941d732495890af31347ed3611deb446c85ffb5e26cba9578fb1b288f855d996",
+      "feed": "BINANCE/OANDA/BATS",
+      "timeframe": "45/240/1D",
+      "scope": "Kiểm tra holdout native sau mốc đăng ký",
+      "status": "research_only"
     }
   ]
 }
