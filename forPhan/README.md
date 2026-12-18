@@ -137,3 +137,9 @@ Tạo probe có biên nhận bằng `python3 forPhan/scripts/native_settings_pro
 [Báo cáo biên nhận](../nghien-cuu-chung/doi-chieu/forphan-settings-overlap-20261218.json) xác minh 17 cặp trên 598–599 nến trùng với báo cáo lịch sử. Chỉ 7 cặp còn lại có biên nhận toàn mẫu. Probe nhẹ tạo bằng `python3 forPhan/scripts/native_settings_fast_probe.py for /tmp/for.pine` và tương tự cho `sec`. Probe dùng 600 nến để giảm chi phí ghi log, giữ nguyên lịch sử tính tín hiệu.
 
 Dùng [kế hoạch hiện hành](kiem-thu/native-current-plan-20261218.json) cho dữ liệu sau mốc mới. Kế hoạch trước đã được thay thế vì có thêm dữ liệu được xem. Lệnh đánh giá là `python3 forPhan/scripts/native_review_current.py evaluate --plan forPhan/kiem-thu/native-current-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json`. Công cụ không tự phát hành.
+
+### Ma trận native đầy đủ
+
+[96 cặp](../nghien-cuu-chung/MA-TRAN.md) có đối chiếu lịch sử và biên nhận thông số. [Báo cáo tổng hợp](../nghien-cuu-chung/doi-chieu/forphan-paired-all-20261218.json) chưa chứng minh hiệu quả ngoài mẫu. Với log lệch vài nến ở hai đầu, `native_window_pairs.py` chỉ dùng đoạn chung liên tục và ghi số nến bỏ. Mọi OHLC trong đoạn chung phải khớp.
+
+Dùng [kế hoạch mới](kiem-thu/native-all-plan-20261218.json) và lệnh `python3 forPhan/scripts/native_review_all.py evaluate --plan forPhan/kiem-thu/native-all-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json` khi có dữ liệu mới sau mốc. Các kế hoạch trước chỉ lưu lịch sử.

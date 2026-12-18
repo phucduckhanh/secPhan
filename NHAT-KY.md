@@ -1841,3 +1841,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - TradingView từng báo vượt thời gian tính trên EURUSD 45m với probe đầy đủ. Thêm probe nghiên cứu ghi 600 nến và kiểm tra đầu vào ở nến lịch sử cuối, giữ nguyên lịch sử tính tín hiệu và Pine chính.
 - Đã xác minh thêm 17 cặp bằng biên nhận hai bản. [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-settings-overlap-20261218.json) đối chiếu chính xác OHLC và sự kiện trên 598–599 nến trùng mỗi cặp. Tổng cộng 7 cặp có biên nhận toàn bộ mẫu và 17 cặp có biên nhận phần trùng.
 - Mốc cũ đã có thêm dữ liệu được xem. [Kế hoạch hiện hành](forPhan/kiem-thu/native-current-plan-20261218.json) thay thế kế hoạch trước cho đánh giá tương lai, với mốc mới sau toàn bộ dữ liệu đã xem. Chưa đủ dữ liệu ngoài mẫu để chọn mặc định hoặc phát hành.
+
+### 18/12/2026 — forPhan, hoàn thành ma trận đối chiếu lịch sử
+
+- Thu thêm 72 cặp native cho 12 mã ở các khung 1m, 5m, 15m, 4h, 1D, 1W và hai cổ phiếu ở 45m/1h. [Ma trận](nghien-cuu-chung/MA-TRAN.md) hiện có 96/96 cặp với biên nhận thông số.
+- 39/72 cặp mới khớp toàn bộ cửa sổ thu; 33 cặp bỏ vài nến ở hai đầu do thời điểm tải khác nhau. Đoạn chung liên tục phải khớp OHLC, thời gian và nguồn. Không ghép qua khoảng trống bên trong.
+- [Tổng hợp 96 cặp](nghien-cuu-chung/doi-chieu/forphan-paired-all-20261218.json) dùng thiết lập cố định trên dữ liệu lịch sử. Các cửa sổ có nhãn OOS trong báo cáo là phân đoạn hồi cứu, chưa phải kiểm chứng ngoài mẫu độc lập.
+- [Kế hoạch hiện hành](forPhan/kiem-thu/native-all-plan-20261218.json) đặt mốc sau toàn bộ dữ liệu đã xem và thay thế kế hoạch trước. Chưa chọn mặc định hay mở cổng phát hành. Pine chính giữ nguyên.

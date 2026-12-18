@@ -1,0 +1,313 @@
+{
+  "scope": "RESEARCH_ONLY_chart_bar_Pine_logs_fixed_settings",
+  "symbol": "OANDA:USDJPY",
+  "timeframe": "1",
+  "bars": 597,
+  "first_time": 1797576840000,
+  "last_time": 1797612600000,
+  "source_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+  },
+  "cost_bps_assumed_round_trip": 10,
+  "comparison": {
+    "sec_entries": 9,
+    "for_entries": 9,
+    "same_bar_direction": 9,
+    "sec_only": 0,
+    "for_only": 0
+  },
+  "full_after_warmup": {
+    "sec": {
+      "trade": {
+        "trades": 8,
+        "expectancy_r": -2.543755368739081,
+        "pf": 0.0,
+        "drawdown_r": 20.35004294991265,
+        "mfe_r": 1.314243830330033,
+        "mae_r": 0.36556808310017364,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "strong_moves": {
+        "signals": 9,
+        "strong_moves": 20,
+        "matched": 0,
+        "missed": 20,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_latency_bars": null,
+        "scored_blocks": 36
+      }
+    },
+    "for": {
+      "trade": {
+        "trades": 8,
+        "expectancy_r": -2.543755368739081,
+        "pf": 0.0,
+        "drawdown_r": 20.35004294991265,
+        "mfe_r": 1.314243830330033,
+        "mae_r": 0.36556808310017364,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "strong_moves": {
+        "signals": 9,
+        "strong_moves": 20,
+        "matched": 0,
+        "missed": 20,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mean_latency_bars": null,
+        "scored_blocks": 36
+      }
+    }
+  },
+  "folds": [
+    {
+      "train": [
+        0,
+        358
+      ],
+      "validation": [
+        358,
+        417
+      ],
+      "oos": [
+        417,
+        477
+      ],
+      "comparison": {
+        "sec_entries": 2,
+        "for_entries": 2,
+        "same_bar_direction": 2,
+        "sec_only": 0,
+        "for_only": 0
+      },
+      "sec": {
+        "trades": 1,
+        "expectancy_r": -2.594217264537102,
+        "pf": 0.0,
+        "drawdown_r": 2.594217264537102,
+        "mfe_r": 0.6288954018509466,
+        "mae_r": 0.6763592057641175,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "forphan": {
+        "trades": 1,
+        "expectancy_r": -2.594217264537102,
+        "pf": 0.0,
+        "drawdown_r": 2.594217264537102,
+        "mfe_r": 0.6288954018509466,
+        "mae_r": 0.6763592057641175,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "strong_moves": {
+        "sec": {
+          "signals": 2,
+          "strong_moves": 3,
+          "matched": 0,
+          "missed": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        },
+        "for": {
+          "signals": 2,
+          "strong_moves": 3,
+          "matched": 0,
+          "missed": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    },
+    {
+      "train": [
+        0,
+        358
+      ],
+      "validation": [
+        358,
+        417
+      ],
+      "oos": [
+        477,
+        537
+      ],
+      "comparison": {
+        "sec_entries": 0,
+        "for_entries": 0,
+        "same_bar_direction": 0,
+        "sec_only": 0,
+        "for_only": 0
+      },
+      "sec": {
+        "trades": 0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0,
+        "mfe_r": null,
+        "mae_r": null,
+        "orphan_exits": 0,
+        "invalid_entries": 0,
+        "open_at_end": false
+      },
+      "forphan": {
+        "trades": 0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0,
+        "mfe_r": null,
+        "mae_r": null,
+        "orphan_exits": 0,
+        "invalid_entries": 0,
+        "open_at_end": false
+      },
+      "strong_moves": {
+        "sec": {
+          "signals": 0,
+          "strong_moves": 2,
+          "matched": 0,
+          "missed": 2,
+          "precision": null,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        },
+        "for": {
+          "signals": 0,
+          "strong_moves": 2,
+          "matched": 0,
+          "missed": 2,
+          "precision": null,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    },
+    {
+      "train": [
+        0,
+        358
+      ],
+      "validation": [
+        358,
+        417
+      ],
+      "oos": [
+        537,
+        597
+      ],
+      "comparison": {
+        "sec_entries": 1,
+        "for_entries": 1,
+        "same_bar_direction": 1,
+        "sec_only": 0,
+        "for_only": 0
+      },
+      "sec": {
+        "trades": 0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0,
+        "mfe_r": null,
+        "mae_r": null,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "forphan": {
+        "trades": 0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0,
+        "mfe_r": null,
+        "mae_r": null,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "strong_moves": {
+        "sec": {
+          "signals": 1,
+          "strong_moves": 3,
+          "matched": 0,
+          "missed": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        },
+        "for": {
+          "signals": 1,
+          "strong_moves": 3,
+          "matched": 0,
+          "missed": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Fixed settings; no parameter selection or rolling retraining",
+    "OOS starts flat and excludes boundary-crossing trades",
+    "MFE/MAE exclude boundary candle extremes",
+    "Strong moves use non-overlapping 10-bar blocks, 2 ATR target before 1 ATR adverse; ambiguous blocks excluded",
+    "Latency is measured from block anchor; alert delivery is not verified",
+    "Verify chart settings, session and source manually; no release receipt generated"
+  ],
+  "capture_sha256": {
+    "sec": "80a0bdcb1d35017b7b13eebf827f771195f187b436e8394b85aac0e53919cc03",
+    "for": "c0117ea0e784c22320e2054b4fd21ae2a1411b99772807a56be74d621238b98a"
+  },
+  "settings_receipt_verified": true,
+  "settings_receipts": {
+    "sec": {
+      "probe_prefix_sha256": "4daad6a51555a903464bf750956576bf9f4fabb971c362ab73ef35064ab2f3e7",
+      "checked_inputs": 69,
+      "capture_sha256": "80a0bdcb1d35017b7b13eebf827f771195f187b436e8394b85aac0e53919cc03",
+      "probe": "fast_600"
+    },
+    "for": {
+      "probe_prefix_sha256": "853e8b877145b5ecb02f08b28b63a2e58730dd87b0dccf8db678e4aba0f6780c",
+      "checked_inputs": 74,
+      "capture_sha256": "c0117ea0e784c22320e2054b4fd21ae2a1411b99772807a56be74d621238b98a",
+      "probe": "fast_600"
+    }
+  },
+  "alignment": {
+    "method": "contiguous_common_window",
+    "capture_edges": {
+      "sec": {
+        "total": 599,
+        "first_time": 1797576720000,
+        "last_time": 1797612600000,
+        "dropped_start": 2,
+        "dropped_end": 0
+      },
+      "for": {
+        "total": 599,
+        "first_time": 1797576840000,
+        "last_time": 1797612720000,
+        "dropped_start": 0,
+        "dropped_end": 2
+      }
+    },
+    "matched_bars": 597
+  },
+  "promotion": false
+}

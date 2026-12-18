@@ -1,0 +1,701 @@
+{
+  "scope": "future_native_review_all",
+  "cutoff_ms": 1797613311441,
+  "pine_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+  },
+  "previous_plan_sha256": "35d17c59d191eaad82f065204dfd6ce9c793801b7d684ad81e0464cd67c42019",
+  "settings_review_sha256": "6a536431186871c7f3ee6f5e4956c83674036f8408c39a721a21967c3a4bc087",
+  "scripts_sha256": {
+    "native_review_all.py": "7abea94609d16e9f80369eb9520eed4e19de978bc5acd6615bdc18a8246d9ad6",
+    "native_holdout_gate.py": "b5a0d5d7268e09f8b3ca73a653a683cbbb865367bdd8eec722cf23cba8b24198",
+    "native_entry_filter_research.py": "cf0bb30ab5215cb792f32dac8f7c838d06180ddfd9b1ced756ffde0cc55a1c20",
+    "native_settings_fast_probe.py": "a3fb848f7261939fba4c3f88851ab7af74e3cdeb22a719c368afb07c95aab8b4",
+    "native_settings_probe.py": "b966abdcf5cfc8152cd68ed7a35df75c4cbc69eb228f885f3b1f4c5fcd7879e5",
+    "tv_audit_capture.py": "0fdec42f563d3d1c550fd6b0826cf2e13c01d6e0383af055dd2f19841215dcb5",
+    "measure_priority_moves.py": "af3d6d26f076f04afef70ca9d43ea26dfd2e223928d0e3efb943e12022d54b3f"
+  },
+  "markets": [
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-bats-aapl-1-20261218.json",
+      "report_sha256": "9a4ed985cd9ddb5c04802a5f51c379ac8bd23e5319fa50386e40eaa7e37eb68a"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-bats-aapl-15-20261218.json",
+      "report_sha256": "410319bd8d29dc9be6b9789a0c3c83c52f3d9ebc66f8a4482c853c1b910763e6"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000,
+      "report": "tv-pine-expanded-bats-aapl-1d-20261218.json",
+      "report_sha256": "2d86172390deba760ab74bcde0a8ae1586bff6290a1e544ad1adf85e9cfa94c1"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1W",
+      "last_inspected_time": 1796653800000,
+      "report": "tv-pine-native-bats-aapl-1w-20261218.json",
+      "report_sha256": "8490b3518251dd09ff15ea2c9550c645034c27f9ecca6e271f3f8c9d1f035e6a"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000,
+      "report": "tv-pine-expanded-bats-aapl-240-20261218.json",
+      "report_sha256": "f27d7b13861d2c7e81055f83a2eaf955bbfb3dea955ccb2d63cf27798d8aadc0"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "45",
+      "last_inspected_time": 1797609600000,
+      "report": "tv-pine-native-bats-aapl-45-20261218.json",
+      "report_sha256": "ede961402304cf07c4e99b61d3a22a39de4eef7b1e1020561fd770c1f09b8202"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "5",
+      "last_inspected_time": 1797612600000,
+      "report": "tv-pine-native-bats-aapl-5-20261218.json",
+      "report_sha256": "aeca5e675a9f4f628147f6bd62b25b506598388e0d36eb979aaa64bb2bf05190"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "60",
+      "last_inspected_time": 1797607800000,
+      "report": "tv-pine-native-bats-aapl-60-20261218.json",
+      "report_sha256": "2aa7d83cc2b8204d652a9cc0ff61c801e52aa52d1f62e3d08edd94bf14bf64cf"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-bats-nvda-1-20261218.json",
+      "report_sha256": "a595b7ea02b1277ddb53b0480ee8eef1f1644e4ef3fd4341a87525b85d908903"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "15",
+      "last_inspected_time": 1797610500000,
+      "report": "tv-pine-native-bats-nvda-15-20261218.json",
+      "report_sha256": "18474a403c89033b76975d16295d42dfde4a74fc8de2c814d2690f100a6d95e7"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000,
+      "report": "tv-pine-expanded-bats-nvda-1d-20261218.json",
+      "report_sha256": "9add207c2fcb4148de6d983c17cd039e9c39df237317d7f91541981a123cd671"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1W",
+      "last_inspected_time": 1796653800000,
+      "report": "tv-pine-native-bats-nvda-1w-20261218.json",
+      "report_sha256": "f109d907d083edeb8a6412d159e1c094e5a9bf3e53d77dfb920665fe7e730955"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000,
+      "report": "tv-pine-expanded-bats-nvda-240-20261218.json",
+      "report_sha256": "39751ac3638835f08380737d6c018484ce35c5cc4c8bfa6788dac79c87eddec7"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "45",
+      "last_inspected_time": 1797609600000,
+      "report": "tv-pine-native-bats-nvda-45-20261218.json",
+      "report_sha256": "debe8cd1ece1778b90124d31e096d385af4b95582bd5de055a821bc5b33900f2"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "5",
+      "last_inspected_time": 1797612600000,
+      "report": "tv-pine-native-bats-nvda-5-20261218.json",
+      "report_sha256": "9a6b20bd12bbe19a90b380c1f3da3eed0d199d5a201daa1ca58946eff383f2be"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "60",
+      "last_inspected_time": 1797607800000,
+      "report": "tv-pine-native-bats-nvda-60-20261218.json",
+      "report_sha256": "a74db7cbbc73d8b8616a17a006cdd317d8f2db428c75b57b07df2614b4cae031"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "last_inspected_time": 1797612780000,
+      "report": "tv-pine-native-binance-btcusdt-1-20261218.json",
+      "report_sha256": "d3142bc28d9cff80ece0b6265349fd201a1c832ec8d94f4397718673d2de45ad"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-binance-btcusdt-15-20261218.json",
+      "report_sha256": "a12d5687149b63fec332fa118da3b483851c3af2d0533a5162d34af725430877"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "last_inspected_time": 1797465600000,
+      "report": "tv-pine-native-binance-btcusdt-1d-20261218.json",
+      "report_sha256": "2ec8271f8321cde8a93755fb06d6e35afaff8d5ddc19557e837053b9aa10788e"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1W",
+      "last_inspected_time": 1796601600000,
+      "report": "tv-pine-native-binance-btcusdt-1w-20261218.json",
+      "report_sha256": "001b041d95566b16462cd8c7d475b5e529ef594e68e895ab4075ea5a1219fd63"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "240",
+      "last_inspected_time": 1797595200000,
+      "report": "tv-pine-native-binance-btcusdt-240-20261218.json",
+      "report_sha256": "67e5e4380f62ce97721c980cdd68f4296bcd10aed8da50d6f806b0c338eccea8"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797603300000,
+      "report": "tv-pine-expanded-binance-btcusdt-45-20261218.json",
+      "report_sha256": "617ce661d46de5d7468131ae1da34112e64e62c52c75ccbe5ea77710ee18c553"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-binance-btcusdt-5-20261218.json",
+      "report_sha256": "a417fb0c481d5730bbfcabd9547d5f261894037bfe1e5b5ea6e5107a8240ea0d"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-binance-btcusdt-60-20261218.json",
+      "report_sha256": "24fc7f0f5def83c9c1bbc59c09feb7cb3b9647d4b08917f9fd031cae3080452c"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1",
+      "last_inspected_time": 1797612780000,
+      "report": "tv-pine-native-binance-ethusdt-1-20261218.json",
+      "report_sha256": "6940711b69c5b93297464f52ab6a44e31ec0100fbfe549ce155460838f5a6c39"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-binance-ethusdt-15-20261218.json",
+      "report_sha256": "e15d417845212e0f1f51295bd79af3780816a0742fe730b16a5996389aa3c64f"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1D",
+      "last_inspected_time": 1797465600000,
+      "report": "tv-pine-native-binance-ethusdt-1d-20261218.json",
+      "report_sha256": "2930e95001f0d566ef24d4cd6fd281f075093c84e4636789c0706e6c53a86c12"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1W",
+      "last_inspected_time": 1796601600000,
+      "report": "tv-pine-native-binance-ethusdt-1w-20261218.json",
+      "report_sha256": "5c4020ffdb1a2017cb58e3215607280c653256d4969fabc9aa6cce70a679aa2c"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "240",
+      "last_inspected_time": 1797595200000,
+      "report": "tv-pine-native-binance-ethusdt-240-20261218.json",
+      "report_sha256": "28dff8c2c409e335b9b8f04a286e752e54fce2994ffb21590337a9b6d7db156b"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797603300000,
+      "report": "tv-pine-expanded-binance-ethusdt-45-20261218.json",
+      "report_sha256": "06cc176c9574143c0ab1809addfc33351584b5d09f7683a7cc9cdde9a9b767a5"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-binance-ethusdt-5-20261218.json",
+      "report_sha256": "63baafabd69cea0ee031eb4dda398535e3d95d097d76ac024ced9d3329c337be"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-binance-ethusdt-60-20261218.json",
+      "report_sha256": "11db497550391ca942dec85d38ee71d2e827c36cfb05b69c32e138a868ec33a2"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-binance-solusdt-1-20261218.json",
+      "report_sha256": "54dc56195a7a7829302153e411abeb1a312e06a48d9d424dc17211ca7dd5b09a"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-binance-solusdt-15-20261218.json",
+      "report_sha256": "fd66ae25cc14446e9a7817c18da6ec062cb8b6ead8dd595df7aace92323ebf0e"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1D",
+      "last_inspected_time": 1797465600000,
+      "report": "tv-pine-native-binance-solusdt-1d-20261218.json",
+      "report_sha256": "d76687f8892a1778ecf0ae3a9bf3c7de2f02164ae3fba6f760e6e3d8352f4812"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1W",
+      "last_inspected_time": 1796601600000,
+      "report": "tv-pine-native-binance-solusdt-1w-20261218.json",
+      "report_sha256": "32b45b67b5b7cd2b746825902ab953b37ab67adfc38fa1451b8099370bd9d0b1"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "240",
+      "last_inspected_time": 1797595200000,
+      "report": "tv-pine-native-binance-solusdt-240-20261218.json",
+      "report_sha256": "86d9285513e87037331760245d9db6ad8c369f012b28f35394cd867636d29612"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797608700000,
+      "report": "tv-pine-expanded-binance-solusdt-45-20261218.json",
+      "report_sha256": "9ff0d55424ac8c5d4d4b1d09f336a314a6269cd21521f0990515edb8f5f7ba4f"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-binance-solusdt-5-20261218.json",
+      "report_sha256": "b8820eb6a8f59819ad84ea30a01985f45f6ce126ab1f63815c1d5d617d959e6f"
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-binance-solusdt-60-20261218.json",
+      "report_sha256": "134c206032a8f9c03ca0984e2ed3d2c084d7750b7bb14408aa66a2e736e8de8a"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-eurusd-1-20261218.json",
+      "report_sha256": "622c8352deadf2bf2ace1b99e20e3863a427c16575c3c1bcf1d02e70fbbb5f13"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-eurusd-15-20261218.json",
+      "report_sha256": "1307f7cdcc1bb1d7c621d30291811250d10b50b177219692fc0e7c48e8151328"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-eurusd-1d-20261218.json",
+      "report_sha256": "2e88612b8e61103a22e0c1fd450f8f922a43a7d0e385bb0b82ecce4594a44088"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-eurusd-1w-20261218.json",
+      "report_sha256": "5926e12c990f856e82f49783bb12e3d8ed5421200acca0a02f901d24d997b457"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-eurusd-240-20261218.json",
+      "report_sha256": "d05606f0d88b5e87d2527a0504f042ea7387395b2b8deb5d720a861ded501a69"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-eurusd-45-20261218.json",
+      "report_sha256": "bc6561074f6d8f3040fa61ae408e1b9b5463b36a88d4ca388837c9424188b1a5"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-oanda-eurusd-5-20261218.json",
+      "report_sha256": "99bd5aad243466378e4440f8c0756bae5bf871ad2fff032672eaf6ec07d284a1"
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-eurusd-60-20261218.json",
+      "report_sha256": "65eab93c4949e8cde6aff7222bcec6cca2791713b49031fb13e0df3c8439b0a5"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-gbpusd-1-20261218.json",
+      "report_sha256": "b27e9bc49a9b37a8e96dab84e6bc9d1f9b2949a2037a280448180524b8f8ecfb"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-gbpusd-15-20261218.json",
+      "report_sha256": "1f43e78c1bb96f1654d43b5406d57f3c12fe0d0b0b469411486c89cebe052ef0"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-gbpusd-1d-20261218.json",
+      "report_sha256": "eb90b120226d095a4211f473bd6a63744dd83a853014ce50dd418e461c97d5ac"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-gbpusd-1w-20261218.json",
+      "report_sha256": "99ae10980d2be0290455554b64bbabde7727d84ff347428882edcba19bc9347f"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-gbpusd-240-20261218.json",
+      "report_sha256": "f2829f740ce01df3817bfb979178d50ca3af3a1fe7192a7957e36365ddd0b5fc"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-gbpusd-45-20261218.json",
+      "report_sha256": "da194dc9baf5b971644e4065d00ddf3381bb408286349cfc216042e7652a149d"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-oanda-gbpusd-5-20261218.json",
+      "report_sha256": "a20ec22563e73b69c4aeed67f0fffe0e1d600c34d32022860e91e3affdd4ecb2"
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-gbpusd-60-20261218.json",
+      "report_sha256": "65a55dc6b2414d30746302e96ca6547f7e2d94b28e4a0f8113bdb06999221d99"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-nas100usd-1-20261218.json",
+      "report_sha256": "5d904028f8b472e0440f2aec3032b2f9b594ca21957ad0a687c068a00bcab279"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-nas100usd-15-20261218.json",
+      "report_sha256": "40f3c35c188f958ec8aa75bcf6c106ad30d385458069ea06f749bf403967ad06"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-nas100usd-1d-20261218.json",
+      "report_sha256": "c4df7cabd5b6e2418f53e739801242d9ecdebf1e42d1cecf18d7a1eab7aa67dd"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-nas100usd-1w-20261218.json",
+      "report_sha256": "1eb83e0e7eb96bc8005b1753ffdf6dcfb783e926b34af978915db9644386c3cc"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-nas100usd-240-20261218.json",
+      "report_sha256": "bf763bf9ae14430ec96ac83ba070b774d02fe601d8722e2965a6aefa839384e4"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-nas100usd-45-20261218.json",
+      "report_sha256": "04310eeecd135445127406252d021823d1ace4d0ab8226824708c487accb74ab"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612600000,
+      "report": "tv-pine-native-oanda-nas100usd-5-20261218.json",
+      "report_sha256": "a3ecdc66ea14b0131c929c3254447d6e9ff486d9c6b947a962aa951a413673d0"
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-nas100usd-60-20261218.json",
+      "report_sha256": "1ec1adbaf5605edf6c1541d01eb8e0bb0c24e3d7caf83a1b854aa9ae7fd4ab1a"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-spx500usd-1-20261218.json",
+      "report_sha256": "b85ddeecd7c3b4c35bb61bea124994dd649e3725b3daceac35e1c87ea5d8000d"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-spx500usd-15-20261218.json",
+      "report_sha256": "709a7315a084f12490b12e7c0616b02388993095c2e8a98c0e37af188daec064"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-spx500usd-1d-20261218.json",
+      "report_sha256": "28cf5128c8bd59b67a577d8adc22d0111d9cb55297b5b3a6f64192312b8c04ff"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-spx500usd-1w-20261218.json",
+      "report_sha256": "1d946a2a269ef11ff2c0f7d5425bce9a1a1aefcda7484fea915e9738f3571722"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-spx500usd-240-20261218.json",
+      "report_sha256": "3ff2cc14c01080221e9354a06e2f392b5db99d02601c960dd6d7dc2b14ddd96c"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-spx500usd-45-20261218.json",
+      "report_sha256": "621b471ada0a465346a794a6cfeb88dac0be61c61fa9e696504f18091e8de994"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612600000,
+      "report": "tv-pine-native-oanda-spx500usd-5-20261218.json",
+      "report_sha256": "c4d1be0f17d316ce08f0d0dafa6420c6c2c9cb5185b6d891f05e874c75399e93"
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-spx500usd-60-20261218.json",
+      "report_sha256": "fe0b7b239f114765ac1a73d470c360f4680944730be3ed79cfecb9967e0adab1"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-usdjpy-1-20261218.json",
+      "report_sha256": "b79522d857bd95a1c1a549e61278dccb017d829cab407c0aa1a8f481e030307b"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-usdjpy-15-20261218.json",
+      "report_sha256": "b3735f026312e439125d72511225140823192a639db28348196c2c741ace0cd3"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-usdjpy-1d-20261218.json",
+      "report_sha256": "b70c1661bd7b7bc30bc89151c9ce9f4326f6da5d6c03d3f1b89f44d2cabd9b36"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-usdjpy-1w-20261218.json",
+      "report_sha256": "e6b01790be2f5319dd2c8cbc0476c491e8de3c6edf50fdbc91d9dd05910d5db3"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-usdjpy-240-20261218.json",
+      "report_sha256": "38bfd72234f33289559e05474624813589e4024070c907a1678f68df68facbf3"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-usdjpy-45-20261218.json",
+      "report_sha256": "ea247763fe7c58260131e1086168ffd57454b07b234a0b440de909a3222a9601"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "5",
+      "last_inspected_time": 1797612600000,
+      "report": "tv-pine-native-oanda-usdjpy-5-20261218.json",
+      "report_sha256": "6f8e085cb93584405d8bffd454bd4b4abfd5ad2a00af915844b9fc257d9a76a1"
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-usdjpy-60-20261218.json",
+      "report_sha256": "4f9a4b2f157af0ec7d77ab02e7bd2650d89bb5b3013617103cec45eb8dc76c2d"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-xagusd-1-20261218.json",
+      "report_sha256": "9a22f147f011386dbbb9bcb1be64374509c984d4b306ef7090eadad901e68e21"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-xagusd-15-20261218.json",
+      "report_sha256": "bed47abf62d286b8522c8fcfce5b0eec03b2473491dcd4e8a8361d86a751c605"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-xagusd-1d-20261218.json",
+      "report_sha256": "6800ff5e2e9731e068bd593b90b467ebb26351ccd86b72839cdb7924dc774993"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-xagusd-1w-20261218.json",
+      "report_sha256": "daedc6d7c3e2dfc39df432ab3087062283c0018119626f056d4afccc839e6b7a"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-xagusd-240-20261218.json",
+      "report_sha256": "3c4c6870680beda063263f983824b46e2ebe588e1835adda6d31b9e927511472"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000,
+      "report": "tv-pine-expanded-oanda-xagusd-45-20261218.json",
+      "report_sha256": "5fbb73b0eb6420d83c9fc3356ae4b272876bead14024d6c1715965fbca8aae5c"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-oanda-xagusd-5-20261218.json",
+      "report_sha256": "ad32c435b9725821510f8c609fb840ead1b0f44d575972921904f24cda4d23ce"
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-xagusd-60-20261218.json",
+      "report_sha256": "f42a36c19ca5a738b3a71c916982c108ddf14aa79476d4d80aa43966a9f1e038"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "1",
+      "last_inspected_time": 1797612720000,
+      "report": "tv-pine-native-oanda-xauusd-1-20261218.json",
+      "report_sha256": "9e9f2f79d790c726f7e79f8989d9febaf1899933c9be57754980f6954424d90b"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "15",
+      "last_inspected_time": 1797611400000,
+      "report": "tv-pine-native-oanda-xauusd-15-20261218.json",
+      "report_sha256": "74dc9af6014652e2c953fee475d67b259a2d9eb9f8c4b6db6ae617da077dbfe6"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "1D",
+      "last_inspected_time": 1797458400000,
+      "report": "tv-pine-native-oanda-xauusd-1d-20261218.json",
+      "report_sha256": "2ac608d84484bfed167aa28866f6df9ff2c107b0eb195e68ee3b182278829c19"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "1W",
+      "last_inspected_time": 1796594400000,
+      "report": "tv-pine-native-oanda-xauusd-1w-20261218.json",
+      "report_sha256": "517f35289e4d086ad19233fede7cbb021229412962360e7956323769f6bc64fa"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "240",
+      "last_inspected_time": 1797588000000,
+      "report": "tv-pine-native-oanda-xauusd-240-20261218.json",
+      "report_sha256": "9dba3e8c78c86ed1cd748d38b8e100d2bd2ac4dba992668d41be7c714ea2a161"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797604200000,
+      "report": "tv-pine-expanded-oanda-xauusd-45-20261218.json",
+      "report_sha256": "a1664548d448fcdcf650d6de98ca35f5d28a4ec84248557d45bf3a4a676bad73"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "5",
+      "last_inspected_time": 1797612300000,
+      "report": "tv-pine-native-oanda-xauusd-5-20261218.json",
+      "report_sha256": "e5458496bd2ae46b3836903a1193c9a89bfb5bc006fbca1d9dfa9ecd8c30f17a"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000,
+      "report": "tv-pine-expanded-oanda-xauusd-60-20261218.json",
+      "report_sha256": "2c2d96220a5f61229433051bf0f1e84c28e89234728e35a222bde2af6a661cd4"
+    }
+  ],
+  "criteria": {
+    "min_closed_trades_each": 30,
+    "folds": 3,
+    "max_drawdown_ratio": 1.1,
+    "max_signal_drop": 0.05,
+    "cost_bps_round_trip": 10
+  },
+  "release_eligible": false
+}

@@ -65,3 +65,7 @@ Khi có thêm log, tạo báo cáo bằng `forPhan/scripts/native_settings_repor
 ### Biên nhận bổ sung 18/12/2026
 
 [Biên nhận phần trùng](doi-chieu/forphan-settings-overlap-20261218.json) xác minh 17 cặp trên cửa sổ trùng, không xác minh toàn bộ 1.199 nến của báo cáo cũ. [Kế hoạch mới](../forPhan/kiem-thu/native-current-plan-20261218.json) đặt lại mốc sau dữ liệu đã xem.
+
+### Ma trận đầy đủ 18/12/2026
+
+[Tổng hợp 96 cặp](doi-chieu/forphan-paired-all-20261218.json) và [ma trận](MA-TRAN.md) ghi đối chiếu lịch sử với biên nhận thông số. [Kế hoạch hiện hành](../forPhan/kiem-thu/native-all-plan-20261218.json) thay thế các mốc trước vì dữ liệu bổ sung đã được xem. Không dùng kết quả hồi cứu để tự chọn mặc định.
