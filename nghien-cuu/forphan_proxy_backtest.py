@@ -26,7 +26,7 @@ def load(path):
 
 def run(rows, length, require_activity):
     close = [r["close"] for r in rows]; high = [r["high"] for r in rows]; low = [r["low"] for r in rows]; vol = [r["volume"] for r in rows]
-    trades = []; position = 0; entry = stop = target = entry_i = None
+    trades = []; position = 0; entry = stop = target = entry_i = None; best = worst = None
     for i in range(55, len(rows)):
         atr_values = [max(high[j]-low[j], abs(high[j]-close[j-1]), abs(low[j]-close[j-1])) for j in range(i-13, i+1)]
         atr = mean(atr_values); vma = sma(vol, 20, i)
@@ -38,21 +38,41 @@ def run(rows, length, require_activity):
         short_signal = close[i] < min(low[i-length:i]) and mom < 0 and (activity or not require_activity)
         if position:
             hit = (position == 1 and (low[i] <= stop or high[i] >= target)) or (position == -1 and (high[i] >= stop or low[i] <= target))
+            best = max(best, high[i]) if position == 1 else min(best, low[i])
+            worst = min(worst, low[i]) if position == 1 else max(worst, high[i])
             if hit:
                 exit_px = stop if (position == 1 and low[i] <= stop) or (position == -1 and high[i] >= stop) else target
                 r = (exit_px - entry) * position / max(abs(entry - stop), 1e-12)
-                trades.append({"entry": rows[entry_i]["time"], "exit": rows[i]["time"], "r": r, "latency_bars": 0})
+                risk = max(abs(entry - stop), 1e-12)
+                trades.append({"entry": rows[entry_i]["time"], "exit": rows[i]["time"], "r": r,
+                               "mfe_r": abs(best-entry)/risk, "mae_r": abs(worst-entry)/risk,
+                               "strong_move": abs(best-entry) >= 2*risk})
                 position = 0
         if not position and (long_signal or short_signal):
-            position = 1 if long_signal else -1; entry = close[i]; entry_i = i
+            position = 1 if long_signal else -1; entry = close[i]; entry_i = i; best = worst = entry
             stop = entry - position * 1.8 * atr; target = entry + position * 3.0 * atr
     rs = [x["r"] for x in trades]; wins = [x for x in rs if x > 0]; losses = [-x for x in rs if x < 0]
     equity = peak = dd = 0.0
     for r in rs: equity += r; peak = max(peak, equity); dd = max(dd, peak-equity)
-    return {"label": "PROXY", "trades": len(rs), "win_rate": len(wins)/len(rs) if rs else 0, "expectancy_r": mean(rs) if rs else 0, "profit_factor": sum(wins)/sum(losses) if losses else (float("inf") if wins else 0), "max_drawdown_r": dd}
+    strong = [x for x in trades if x["strong_move"]]
+    return {"label": "PROXY", "trades": len(rs), "win_rate": len(wins)/len(rs) if rs else 0,
+            "expectancy_r": mean(rs) if rs else 0, "profit_factor": sum(wins)/sum(losses) if losses else (float("inf") if wins else 0),
+            "max_drawdown_r": dd, "avg_mfe_r": mean(x["mfe_r"] for x in trades) if trades else 0,
+            "avg_mae_r": mean(x["mae_r"] for x in trades) if trades else 0,
+            "strong_move_recall_proxy": len(strong)/len(trades) if trades else 0}
+
+def walk_forward(rows):
+    cut1, cut2 = len(rows) * 3 // 5, len(rows) * 4 // 5
+    train, valid, test = rows[:cut1], rows[cut1:cut2], rows[cut2:]
+    train_scores = {mode: run(train, *policy) for mode, policy in MODES.items()}
+    chosen = max(train_scores, key=lambda mode: train_scores[mode]["expectancy_r"] - 0.25 * train_scores[mode]["max_drawdown_r"])
+    validation = run(valid, *MODES[chosen]); out_of_sample = run(test, *MODES[chosen])
+    return {"label": "PROXY_WALK_FORWARD", "chosen_on_train": chosen,
+            "train": train_scores[chosen], "validation": validation, "out_of_sample": out_of_sample}
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("paths", nargs="+", type=Path); p.add_argument("--out", type=Path, default=Path("nghien-cuu/ket-qua/forphan-proxy.json")); a = p.parse_args()
-    result = {str(path): {mode: run(load(path), *policy) for mode, policy in MODES.items()} for path in a.paths}
+    result = {str(path): {"modes": {mode: run(load(path), *policy) for mode, policy in MODES.items()},
+                          "walk_forward": walk_forward(load(path))} for path in a.paths}
     a.out.parent.mkdir(parents=True, exist_ok=True); a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n"); print(json.dumps(result, indent=2, ensure_ascii=False))
 if __name__ == "__main__": main()
