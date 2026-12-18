@@ -45,7 +45,7 @@
 
 ## Trạng thái 3 sản phẩm (18/12/2026)
 
-- **secPhan:** bản hiện hành **v2.1.1** (Release `v2.1.1`). Script TV đã lưu «secPhan 2.1.1». Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: (1) ô Xu hướng tự co theo cỡ chữ; (2) đo lại 2 ô Supertrend theo loại so với quy tắc thoát đợt 7; (3) EMA200/ADX chỉ hiển thị bối cảnh.
+- **secPhan:** bản **v2.1.2** [hiển thị] (18/12 12:17–13:00, phát hành khi gộp PR): ô Xu hướng co theo cỡ chữ, ADX14 bối cảnh, đợt 10 giữ thoát theo khung xem cho 2 ô theo loại. Script TV đã lưu vẫn «secPhan 2.1.1» tới khi dán đè sau phát hành. Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: đo lại cuốn chiếu 2 ô theo loại khi có thêm vài tuần dữ liệu mới.
 - **forPhan:** v1.0.0 đang kiểm chứng trên [main](forPhan/README.md). Đã kiểm biên dịch và hai tập Binance. Chờ so sánh và walk-forward bằng tín hiệu Pine.
 - **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. 12:25: đã chốt đủ thiết kế (trần sụt vốn 30%, danh mục 5 mã + 3 chỉ số, vốn là ô nhập), kế hoạch ghi ở mục robPhan, chờ «làm»; đang tạm dừng để ưu tiên secPhan. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
@@ -54,6 +54,14 @@
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
+
+### 18/12/2026 12:00–13:00 — [secPhan] «Làm cả 3, gộp một bản» → đợt 10 và bản 2.1.2 [hiển thị]
+
+- 12:00 người dùng (project chat): «Nghiên cứu cấu trúc và mở threads» → Claude rà 3 việc chờ trong mã 2.1.1, ước lượng token. 12:17 người dùng chọn thẻ **«Làm cả 3, gộp một bản»**; 12:18 cho phép dùng Chrome «Browser 1» để đo TV.
+- **Đợt 10** (docs/KET-QUA-TV-DOT10.md; script `nghien-cuu/tao_dot10.py` sinh từ 2.1.1; Untitled, không Save/Publish, đã gỡ): 16 mã × 3 cách thoát = 48 lượt, 0 lỗi. Luật khoá trước khi xem số. Crypto 45m (10/2,5): khung xem +368% (nửa 1 +217 / nửa 2 +151), quy tắc đợt 7 +356% (+173 / +183) → không hơn ở cả hai nửa, giữ khung xem. Mỹ + Chỉ số 4h (20/5): khung xem +1.626% so với nhỏ hơn 1 bậc +507% (8/8 mã). Cả 2 ô hơn 2.0.0 (10/3 + đợt 7) ở cả hai nửa → hồ sơ 2.1.0 vẫn đứng. Không đổi cách thoát → bản là **2.1.2 [hiển thị]**, không phải 2.2.0.
+- **2.1.2** (nhánh `claude/secphan-viec-cho`): (1) ô Xu hướng tự co theo cỡ chữ khi độ rộng tự động (Nhỏ 0,75×, Lớn 1,4×); (3) ADX14 khung xem ở dòng EMA50/200 («Đầy đủ tiêu chí») và tooltip, chỉ bối cảnh. Tooltip Cá nhân hoá «đợt 10 xác nhận». Học từ: không.
+- Kiểm TV (Chrome người dùng, 12:34): mã theo commit (SHA256 945fb2c5… khớp) dán vào Untitled script, biên dịch trong trần token, chart ETHUSDT 45m chạy không lỗi; «Đã ưng» 1–7b, 8–11 đạt; chữ Nhỏ khung co (~280 so với ~375 px), Lớn giãn theo; ADX hiện «ADX 37.77». Gỡ khỏi chart, trả chart ETHUSDT 45m, không lưu bố cục. Biên bản `secPhan/kiem-thu/chi-bao/native-2.1.2.json`, docs/CHAT-LUONG-2.1.2.md.
+- Lưu ý: chart người dùng lúc kiểm đang ETHUSDT 45m, bảng chữ Vừa, độ rộng 0 (không phải Nhỏ/30% như ghi 12b).
 
 ### 18/12/2026 12:03–12:25 — [robPhan] chốt 4 điểm thiết kế; phân tích việc còn lại (CHƯA LÀM, tạm dừng để ưu tiên secPhan)
 
@@ -764,7 +772,7 @@ chỉ cho phép đề xuất mặc định khi cùng một mode đồng thời �
 
 ### ĐỌC TRƯỚC — trạng thái 18/12/2026 10:30 (thay các dòng trạng thái cũ bên dưới)
 
-- **Bản hiện hành: secPhan 2.1.1** (18/12/2026, [hiển thị]: tooltip/tài liệu; logic = 2.1.0: Supertrend theo loại × khung, Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; đợt 9; 2 ô này thoát theo khung xem — chờ đo so với quy tắc thoát đợt 7). Token ~97.890/100.256 (trống ~2.360). Đợt 8: bộ lọc vào lệnh không ổn định, giữ phần vào. Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`; bản lưu dạng tag `luu-tru-v1/v2/v3`.
+- **Bản hiện hành: secPhan 2.1.2** (18/12/2026, [hiển thị]: ô Xu hướng co theo cỡ chữ, ADX14 bối cảnh; logic = 2.1.0: Supertrend theo loại × khung, Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; đợt 9; 2 ô này thoát theo khung xem — đợt 10 xác nhận). Token ~97.890/100.256 (trống ~2.360). Đợt 8: bộ lọc vào lệnh không ổn định, giữ phần vào. Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`; bản lưu dạng tag `luu-tru-v1/v2/v3`.
 - Mã: `tradingview/secPhan.pine`; hướng dẫn đầy đủ docs/HUONG-DAN.md (sinh PDF: `python3 scripts/huong_dan_pdf.py X.Y.Z`, build hiện vẫn đòi PDF — chỉ sinh khi người dùng đồng ý làm hướng dẫn cho bản đó, 18/12 07:11; 2.1.0: người dùng chọn có (07:15)); lịch sử docs/LICH-SU.md; logic docs/LOGIC.md.
 - **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.1.1» (bản 231; 230 = 2.1.0, 229 = 2.0.0 trong lịch sử). Chart OANDA:XAUUSD 15m chạy v2.1.1, «Hiện lịch sử» bật, lề phải mặc định TV (10 nến), bảng thông tin chữ Nhỏ + rộng 30%; bố cục đã lưu. Bản mới: mở script qua nút Source code của chart (hoặc Pine Editor → Recently used) → dán đè → Save → Rename «secPhan X.Y.Z» → kiểm chart → lưu bố cục. Không Publish. **TV chỉ 1 phiên/tài khoản:** Claude dùng trình duyệt khác sẽ ngắt Chrome của người dùng (18/12: chart lệch, không chạy theo nến) → làm trên Chrome của người dùng, hoặc hỏi trước và đóng phiên khi xong.
 - **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.

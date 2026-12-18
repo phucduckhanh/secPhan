@@ -2,6 +2,14 @@
 
 Từ bản sau 2.1.1, mỗi bản có dòng `Học từ: <forPhan|robPhan> vX.Y.Z — <điều đã học>` hoặc `Học từ: không` (quy ước chung 18/12/2026, xem NHAT-KY.md ở gốc kho). Tag secPhan giữ dạng `vX.Y.Z`.
 
+## 2.1.2 — 18/12/2026
+
+- [hiển thị] Ô hàng **Xu hướng** tự co theo cỡ chữ khi «Độ rộng các bảng» = 0 (trước cố định 5,5%/ô nên chữ Nhỏ vẫn khung to): Nhỏ 0,75×, Vừa giữ nguyên, Lớn 1,4×.
+- [hiển thị] Dòng **EMA50/200** (Nội dung bảng «Đầy đủ tiêu chí») thêm **ADX14** khung xem; tooltip ghi ≥ 25 xu hướng rõ, < 20 đi ngang. Chỉ bối cảnh, không chặn tín hiệu (đợt 8: lọc ADX/EMA200 bỏ ~½ lệnh).
+- **Đợt 10** (docs/KET-QUA-TV-DOT10.md, 48 lượt TV): 2 ô Supertrend theo loại giữ thoát theo khung xem. Crypto 45m: khung xem +368% (nửa 1 +217 / nửa 2 +151) so với quy tắc đợt 7 +356% (+173 / +183), chưa hơn ở cả hai nửa; Mỹ + Chỉ số 4h: khung xem +1.626% so với nhỏ hơn 1 bậc +507%, 8/8 mã. Cả 2 ô vẫn hơn 2.0.0 (10/3 + đợt 7) ở cả hai nửa. Tooltip Cá nhân hoá ghi «đợt 10 xác nhận».
+- Không đổi BUY/SELL/SL/TP, tham số, cách thoát.
+- Học từ: không
+
 ## 2.1.1 — 18/12/2026
 
 - [hiển thị] Tooltip «Cá nhân hoá» nêu 2 ô Supertrend theo loại (Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5) và việc hai ô này thoát theo khung xem. README/HUONG-DAN cập nhật 2.1.x (tên script TV, đợt 8–9). Không đổi tín hiệu/SL/TP.
