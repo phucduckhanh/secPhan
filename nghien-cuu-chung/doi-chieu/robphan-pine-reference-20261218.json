@@ -1,0 +1,175 @@
+{
+  "scope": "research_only_offline_python_supertrend_vs_native_sec_entries",
+  "reference_sha256": "1f7ba799b7defefd829144b4bbc1647d97398b32503c42b0a2dd747911181943",
+  "mql_sha256": "be9465c7829d9e4ae622a263d7529c3abcadcff4d35461778b46a7b46a975101",
+  "limitations": [
+    "Python reference only, no MT5 execution or M15 aggregation parity",
+    "Raw flips do not implement secPhan position, exit, hold or lower-timeframe logic",
+    "Parameters match each recorded Pine profile for diagnosis only; no broker profile is promoted",
+    "Stock comparisons include BUY entries only; raw Pine logs kept locally",
+    "Historical Pine state may include earlier bars than the reference warmup"
+  ],
+  "results": [
+    {
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "length": 10,
+      "factor": 2.5,
+      "side": "both",
+      "bars": 1199,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "4c67631dbd096cdcb75f4265d2a704611a94a855664ce5196b10d83226c3849b",
+      "exact": {
+        "sec": 31,
+        "reference": 31,
+        "matched": 31,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 31,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "length": 14,
+      "factor": 2,
+      "side": "both",
+      "bars": 1199,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "d786dfc8a55704555e56e77c8e8f2ed4ae0e4123e48676c9fd3e5b67c5316b36",
+      "exact": {
+        "sec": 37,
+        "reference": 37,
+        "matched": 37,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 37,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "length": 14,
+      "factor": 2,
+      "side": "both",
+      "bars": 1199,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "f1bf21640fd08934cf6c0481a9b4e6b2fb321a09502476748972b16b587e8722",
+      "exact": {
+        "sec": 38,
+        "reference": 38,
+        "matched": 38,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 38,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "BATS:AAPL",
+      "timeframe": "240",
+      "length": 20,
+      "factor": 5,
+      "side": "buy",
+      "bars": 1200,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "41634a12fc94e18f971e03dceb08262ac0940fd68c6d6a2e376f2c41fa83e2fd",
+      "exact": {
+        "sec": 7,
+        "reference": 7,
+        "matched": 7,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 7,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "BATS:AAPL",
+      "timeframe": "1D",
+      "length": 10,
+      "factor": 3,
+      "side": "buy",
+      "bars": 1200,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "8b3464efddfdd31f9d704cc0106ccec8d0b3fc7fe2606d4456f0fffc99e6ff2a",
+      "exact": {
+        "sec": 16,
+        "reference": 16,
+        "matched": 16,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 16,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "BATS:NVDA",
+      "timeframe": "240",
+      "length": 20,
+      "factor": 5,
+      "side": "buy",
+      "bars": 1200,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "86c68e871eb428b42c1824f4dd288c1a03d17a03b3bc8749850dc571134f9ca5",
+      "exact": {
+        "sec": 9,
+        "reference": 9,
+        "matched": 9,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 9,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    },
+    {
+      "feed": "BATS:NVDA",
+      "timeframe": "1D",
+      "length": 10,
+      "factor": 3,
+      "side": "buy",
+      "bars": 1200,
+      "warmup": 200,
+      "source_sha256": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "log_sha256": "f4a9fccb66e059930753c2352abe1d497398e256522b8f531aac194b497d1cf9",
+      "exact": {
+        "sec": 15,
+        "reference": 15,
+        "matched": 15,
+        "sec_only": 0,
+        "reference_only": 0
+      },
+      "within_one_bar": {
+        "matched": 15,
+        "mean_lag_bars": 0.0
+      },
+      "status": "diagnostic_only"
+    }
+  ]
+}

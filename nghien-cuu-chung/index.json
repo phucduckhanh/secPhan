@@ -85,6 +85,14 @@
       "timeframe": "45",
       "scope": "Walk-forward cảnh báo ba chế độ",
       "status": "research_only"
+    },
+    {
+      "file": "robphan-pine-reference-20261218.json",
+      "sha256": "df685f3bbbc1a2c9ceb03b3ca73ca78a729c194d5076553a937e4cef277e214f",
+      "feed": "MULTI",
+      "timeframe": "45/240/1D",
+      "scope": "Tham chiếu Python so với secPhan",
+      "status": "research_only"
     }
   ]
 }

@@ -24,6 +24,8 @@ jobs:
         run: python forPhan/scripts/check.py
       - name: Toàn vẹn báo cáo dùng chung
         run: python nghien-cuu-chung/verify.py
+      - name: Ma trận nghiên cứu dùng chung
+        run: python forPhan/scripts/research_matrix_status.py
       - name: Ba chế độ trên dữ liệu Binance
         if: github.event_name == 'workflow_dispatch'
         run: python forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv

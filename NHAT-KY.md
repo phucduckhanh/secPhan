@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [chung] ma trận 12 mã và đối chiếu tham chiếu
+
+- Lưu [ma trận 96 tổ hợp](nghien-cuu-chung/MA-TRAN.md) từ 1m đến 1W, kèm tham số nghiên cứu và liên kết 7 mẫu đối chiếu Pine. Tạo lại bằng `python3 forPhan/scripts/research_matrix_status.py --write`. Các ô chưa có phê duyệt ngoài mẫu.
+- So đảo chiều Supertrend Python với secPhan trên 7 mẫu cùng OHLC Pine Logs, trùng 153/153 tín hiệu sau khởi động. Cổ phiếu chỉ xét BUY. [Báo cáo](nghien-cuu-chung/doi-chieu/robphan-pine-reference-20261218.json) ghi nguồn, mã băm và giới hạn.
+- Chưa kiểm chứng thực thi MQL trong Strategy Tester, ghép M15 thành 45m trên broker, quy tắc vị thế/thoát, alert hoặc walk-forward đủ 12 mã. Giữ trạng thái nghiên cứu.
+
 ### 18/12/2026 — [robPhan] xây bản thử nghiệm MT5 đầu tiên
 
 - Thêm EA MQL5 độc lập, danh mục 12 mã có thể ánh xạ tên broker, ghép M15 thành 45m UTC, Supertrend nến đóng và stop dời theo đường. Học từ secPhan 2.1.2 về Supertrend, từ forPhan 1.0.0 về quy trình nghiên cứu.

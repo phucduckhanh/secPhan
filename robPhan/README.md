@@ -19,3 +19,9 @@ Học từ secPhan v2.1.2 — Supertrend và nến đóng. Học từ forPhan v1
 `python3 -m unittest discover -s robPhan/kiem-thu` kiểm tra tham chiếu Python và hợp đồng nguồn. [Biên nhận MetaEditor](kiem-thu/native-1.0.0.json) gắn với SHA-256 của nguồn, biên dịch 0 lỗi và 0 cảnh báo. Chưa kiểm chứng khớp tín hiệu Python–MT5–TradingView, Strategy Tester, walk-forward, phí broker hoặc demo hai tuần. Chưa đủ điều kiện phát hành hay giao dịch thật. Tệp EX5 thử nghiệm không được phát hành.
 
 © 2026 @phucduckhanh. Bảo lưu mọi quyền. Thư viện chuẩn MQL5 thuộc chủ sở hữu tương ứng.
+
+### Đối chiếu tham chiếu Pine
+
+[Báo cáo chung](../nghien-cuu-chung/doi-chieu/robphan-pine-reference-20261218.json) so sánh đảo chiều Supertrend Python với BUY/SELL xác nhận của secPhan trên OHLC Pine Logs đã thu. Dữ liệu gốc giữ cục bộ. Có thể chạy lại từng mã bằng `python3 robPhan/scripts/audit_pine_reference.py <log> --feed <nguồn:mã> --timeframe <khung> --length <ATR> --factor <hệ số> --side both --out <báo-cáo>`. Dùng `--side buy` cho mẫu cổ phiếu chỉ BUY.
+
+Phép đo bỏ 200 nến đầu và dùng tham số đúng hồ sơ Pine của từng mẫu. Bộ tham chiếu chỉ đo đảo chiều thô. Chưa kiểm tra mã MQL chạy trong Strategy Tester, nến M15 ghép 45 phút hoặc quy tắc vị thế và thoát của secPhan.
