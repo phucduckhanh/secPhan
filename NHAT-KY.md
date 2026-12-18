@@ -1860,3 +1860,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Thêm bộ chấm sau mốc khóa cho 96 cặp, đối chiếu ba probe chế độ với cùng OHLC và luồng lệnh xác nhận. Báo cáo và biên bản duyệt phải khớp mã băm kế hoạch và công cụ.
 - Cổng comparison và walk-forward yêu cầu thêm báo cáo hàng loạt được rà soát. Chạy thử với log BTCUSDT 1m lịch sử xác nhận 0 nến sau mốc và cổng vẫn đóng.
 - Chưa có bộ ba probe mới được biên dịch trên TradingView hoặc dữ liệu ngoài mẫu đã duyệt. Không đổi Pine chính, mặc định hay phát hành.
+
+### 18/12/2026 — forPhan, nhận log tự động
+
+- Thêm công cụ kiểm kê log TradingView, xác minh nguồn và biên nhận rồi lập manifest cho bộ chấm hàng loạt khi đủ năm log khớp nhau.
+- Quét 226 log cục bộ. Có 192 log hợp lệ nhưng không có nến sau mốc khóa và 34 log không qua xác minh. Chưa có tổ hợp nào đủ điều kiện đưa vào bộ chấm.
+- Đã mở yêu cầu biểu đồ BTCUSDT 45m trong Codex, giao diện trả trạng thái chờ. Chưa xác nhận biên dịch native hoặc thu được log mới. Pine chính và mặc định giữ nguyên.

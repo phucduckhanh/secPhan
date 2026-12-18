@@ -161,3 +161,12 @@ python3 forPhan/scripts/native_review_batch.py --manifest /path/manifest.json --
 Công cụ chỉ chấm nến sau mốc trong `native-all-plan-20261218.json`, đối chiếu OHLC và lệnh xác nhận giữa các probe. Cần ít nhất 335 nến chung để tạo ba cửa sổ chế độ, cùng đủ lệnh và tín hiệu theo tiêu chí. Với khung tuần, thời gian thu thập có thể kéo dài nhiều năm. Thiếu dữ liệu, tín hiệu hoặc biên nhận sẽ chặn xét duyệt. Không truyền manifest sẽ hiển thị toàn bộ cặp chưa nộp. Kết quả không tự mở phát hành.
 
 Sau khi người có trách nhiệm đã rà soát bằng chứng, lưu báo cáo đầy đủ tại `kiem-thu/native-batch-review.json`. Biên bản duyệt riêng `kiem-thu/native-batch-approval.json` phải ghi `reviewed`, `reviewer`, `reviewed_at` có múi giờ, `plan_sha256` và `report_sha256` đúng mã băm. Không tạo biên bản duyệt khi chưa rà soát. Cổng cũ vẫn yêu cầu đủ native compile, OHLC, comparison và walk-forward. Bộ hàng loạt bổ sung kiểm tra phạm vi 96 cặp.
+
+### Nhận log TradingView tự động
+
+```sh
+python3 forPhan/scripts/native_inbox.py --inbox /path/logs --out /tmp/inventory.json --manifest-out /tmp/manifest.json
+python3 forPhan/scripts/native_review_batch.py --manifest /tmp/manifest.json --out /tmp/batch.json --require-complete
+```
+
+Thư mục đầu vào chứa log `.csv`, `.log` hoặc `.txt`. Công cụ kiểm tra biên nhận, nguồn, mã, khung và mốc thời gian. Mỗi tổ hợp cần log secPhan, forPhan và ba probe chế độ. Công cụ chọn bản mới nhất theo thời gian nến, chặn trường hợp cùng thời điểm nhưng khác nội dung và kiểm tra các log đã chọn khớp nhau. Manifest chỉ chứa tổ hợp đủ log khớp; báo cáo kiểm kê ghi các tổ hợp còn thiếu. Giữ log và manifest có đường dẫn cục bộ ngoài Git theo điều khoản nguồn dữ liệu.
