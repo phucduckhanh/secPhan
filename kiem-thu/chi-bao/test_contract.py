@@ -175,8 +175,8 @@ class Contract(unittest.TestCase):
         for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(m1Buy=True),dict(m1Exit=True),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
             self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
             self.assertEqual(profile('BINANCE','BTCUSDT','45',**changes),0)
-        self.assertIn('f_pN(int p) => p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : stN',PINE)
-        self.assertIn('f_pF(int p) => p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : stF',PINE)
+        self.assertIn('f_pN(p) => p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : stN',PINE)
+        self.assertIn('f_pF(p) => p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : stF',PINE)
         self.assertIn('personalOn = input.bool(true',PINE)
         self.assertEqual(PINE.count('ta.supertrend('),1)
         self.assertIn('simple int profile = f_profile(timeframe.period)',PINE)
