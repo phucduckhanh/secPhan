@@ -21,6 +21,7 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
 
 ### 18/12/2026 07:28 — «sửa luôn»: lề phải chart theo %
 
+- 07:29 «khung thông tin nhỏ hơn một chút»: cài đặt chỉ báo trên chart «Cỡ chữ các bảng» Vừa → **Nhỏ** (không sửa mã), đã lưu bố cục.
 - Chart TV (Chrome): lề phải đổi từ cố định 200 nến sang **50% bề rộng** → nến cuối luôn ở giữa ở mọi mức zoom (thay cách «margin 200 bars» 13/12). Đã lưu bố cục, tải lại vẫn giữ; secPhan v2.1.0 bám đúng nến.
 
 ### 18/12/2026 07:21–07:27 — chart Chrome «lệch nến»; «dán giúp» → script TV «secPhan 2.1.0»
