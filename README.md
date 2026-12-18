@@ -10,5 +10,6 @@ Kho của @phucduckhanh gồm 3 sản phẩm phát triển độc lập trên m�
 
 - **Nhật ký chung duy nhất:** [NHAT-KY.md](NHAT-KY.md). Mọi trao đổi, quyết định, việc chờ của cả 3 sản phẩm ghi ở đó.
 - **Dữ liệu dùng chung:** [du-lieu/](du-lieu/).
+- **Kết quả đối chiếu dùng chung cho cả 3 sản phẩm:** [nghien-cuu-chung/](nghien-cuu-chung/).
 - **Mỗi bản độc lập:** mỗi sản phẩm tự đánh số A.B.C và ghi `Học từ: <sản phẩm> vX.Y.Z — <điều đã học>` trong LICH-SU của mình.
 - **Bản cũ:** tag và Release cũ giữ nguyên (`secPhan-1.x`, `v1.0.0`…`v3.5.0`, `luu-tru-v1/v2/v3`…). Trạng thái kho ngay trước khi gộp thành 3 thư mục: commit `c9cc9ed`.

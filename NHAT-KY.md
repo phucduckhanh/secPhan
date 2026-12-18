@@ -53,12 +53,19 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [chung] lưu kết quả đối chiếu cho ba sản phẩm
+
+- Chuyển các báo cáo BTC, ETH và vàng lịch sử vào [nghiên cứu chung](nghien-cuu-chung/README.md). Danh mục máy đọc và mã SHA-256 kiểm tra báo cáo phục vụ cả secPhan, forPhan, robPhan. Giữ nhật ký trao đổi duy nhất ở tệp này.
+- Đo thêm trên TradingView Desktop bằng Pine Logs cùng OHLC và thời gian. Sau 200 nến khởi động, OANDA:XAUUSD 45m trùng 38/38 tín hiệu, BATS:AAPL 4h 7/7 và 1D 16/16, BATS:NVDA 4h 9/9 và 1D 15/15. Kết quả BTC và ETH ở mục kế tiếp.
+- Báo cáo chứa chỉ số, giả định chi phí, giới hạn và mã băm nguồn. Nhật ký thô giữ cục bộ. Chi phí khứ hồi 10 điểm cơ bản là giả định nghiên cứu. Tôn trọng quyền của nhà cung cấp dữ liệu và thông tin bản quyền trong mã nguồn.
+- Chưa có walk-forward cuốn cửa sổ với chọn tham số trên validation. Chưa xác minh gửi alert hoặc dữ liệu và khớp lệnh theo broker cho robPhan. Giữ trạng thái nghiên cứu, chưa mở cổng phát hành hay bật giao dịch tự động.
+
 ### 18/12/2026 — [forPhan] đối chiếu Pine Logs trên BTCUSDT và ETHUSDT
 
 - TradingView Desktop chạy các bản thăm dò tạm từ secPhan 2.1.2 và forPhan 1.0.0 trên BINANCE:BTCUSDT và BINANCE:ETHUSDT 45m. Mỗi cặp có 1.199 nến đóng khớp OHLC và thời gian. Sau bỏ 200 nến đầu, BTC có 31/31 và ETH có 37/37 BUY/SELL cùng nến và chiều.
 - Với phí khứ hồi giả định 10 điểm cơ bản, 30 lệnh BTC đóng đạt expectancy 0,235R, PF 1,636, sụt 2,975R. ETH có 36 lệnh đóng, 0,375R, PF 2,069, sụt 4,276R. Hai bản có cùng kết quả trong mẫu này. Lệnh biên bị loại. MFE/MAE bỏ biên độ nến vào và thoát.
 - Ba chế độ forPhan trên BTC có luồng lệnh xác nhận giống nhau. Bật cả ba loại cảnh báo để đo riêng, Bắt nhịp mạnh/Cân bằng/Bảo toàn có precision 12,7%/10,0%/10,4%, recall 13,5%/9,6%/9,6% theo khối 10 nến, mục tiêu 2 ATR trước 1 ATR. Chỉ có 52 nhịp theo định nghĩa này. Chưa đủ cơ sở đổi mặc định.
-- Báo cáo tổng hợp ở `forPhan/nghien-cuu/ket-qua/tv-pine-*-20261218.json` có mã băm nguồn và nhật ký tải về. Giữ nhật ký dữ liệu thô cục bộ. Đây là phép đo từ Pine Logs, phụ thuộc dữ liệu và chính sách thoát khung nhỏ của TradingView. Chưa xác minh gửi alert.
+- Báo cáo tổng hợp ở `nghien-cuu-chung/doi-chieu/tv-pine-*-20261218.json` có mã băm nguồn và nhật ký tải về. Giữ nhật ký dữ liệu thô cục bộ. Đây là phép đo từ Pine Logs, phụ thuộc dữ liệu và chính sách thoát khung nhỏ của TradingView. Chưa xác minh gửi alert.
 - Ba đoạn OOS dùng cấu hình cố định. Chưa có chọn tham số trên validation và cuốn cửa sổ đầy đủ. Chưa hoàn tất cặp đối chiếu OANDA:XAUUSD và mã Mỹ. Giữ comparison/walk_forward ở trạng thái chờ duyệt, chưa tag hoặc phát hành.
 - TradingView Basic giới hạn chỉ báo và bố cục. Đã dùng tab thử, không lưu thay đổi lên bố cục gốc. Cơ chế phê duyệt tự động chặn thao tác tải lại không lưu vì có nguy cơ mất thay đổi chưa lưu. Không thực hiện thao tác đó.
 
@@ -113,7 +120,7 @@ Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Ch�
 
 ### 18/12/2026 — [forPhan] Đối chiếu nhật ký tín hiệu TradingView
 
-- Đo hai bản thăm dò riêng trên cùng FX_IDC:XAUUSD 45m, nến chuẩn, thiết lập mặc định. Trong 500 nến gần nhất, nhật ký có 11 BUY/SELL xác nhận ở mỗi bản, trùng nến, thời điểm và chiều cả 11. Bằng chứng ở `forPhan/nghien-cuu/ket-qua/tv-pair-xauusd-45m-20261218.json`.
+- Đo hai bản thăm dò riêng trên cùng FX_IDC:XAUUSD 45m, nến chuẩn, thiết lập mặc định. Trong 500 nến gần nhất, nhật ký có 11 BUY/SELL xác nhận ở mỗi bản, trùng nến, thời điểm và chiều cả 11. Bằng chứng ở `nghien-cuu-chung/doi-chieu/tv-pair-xauusd-45m-20261218.json`.
 - Đo tổng hợp sơ bộ trên BINANCE:ETHUSDT 45m và BATS:AAPL 4h/1D. Các số tổng hợp quan sát được trùng nhau. Chưa đối chiếu từng sự kiện ở các chart này.
 - Thêm công cụ tạo bản thăm dò và đọc nhật ký khi không xuất được CSV. Bỏ bảng hướng dẫn khỏi bản thăm dò để đáp ứng giới hạn token Pine. Giữ bản quyền và mã sản phẩm nguyên vẹn.
 - 1m mặc định tắt cho BUY/SELL/thoát. Khi bật riêng BUY hoặc SELL, ST 1m đã đóng phải đảo cùng chiều ST khung xem đã xác nhận. Bật cả ba ô sẽ dùng bộ tính 1m; lựa chọn thoát khung nhỏ riêng có thể dùng khung khác 1m. Chưa có bằng chứng rằng bật 1m giảm nhiễu trên mọi mã.

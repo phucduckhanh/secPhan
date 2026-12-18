@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "consumers": [
+    "secPhan",
+    "forPhan",
+    "robPhan"
+  ],
+  "reports": [
+    {
+      "file": "tv-pair-xauusd-45m-20261218.json",
+      "sha256": "4ba5bb5acd9fb54575c606a454a821304ab80ce37cd4370eef5d4895caddda0e",
+      "feed": "FX_IDC:XAUUSD",
+      "timeframe": "45",
+      "scope": "Ghép thời điểm lịch sử",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-aapl-1d-20261218.json",
+      "sha256": "9405e4c9433983f4b005c2f9d40d1bcf49c3af96b3d3cca099d4a47bc1e78626",
+      "feed": "BATS:AAPL",
+      "timeframe": "1D",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-aapl-4h-20261218.json",
+      "sha256": "dbd2202c296e7e8ba120f64bc94b05db512992ca426ddeb1d3107a7b08e32be2",
+      "feed": "BATS:AAPL",
+      "timeframe": "240",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-btcusdt-20261218.json",
+      "sha256": "7edab3d256a9386ba59221bdbf3681700348681701e5138b3f9da54b81a92d8f",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-btcusdt-modes-20261218.json",
+      "sha256": "b569c282d68b3525fb2755ead7a5549890ce78944eb3c92b6e61b02ebfa2a210",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Ba chế độ",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-ethusdt-20261218.json",
+      "sha256": "0057d5d8e68acae0c5e2d8556095623a31ab2b8277bd2d1b57969a40662aeab6",
+      "feed": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-nvda-1d-20261218.json",
+      "sha256": "01a64ce9414fad135f5765e82d8d63eb28191243c9401f0fb59cd3c656ef8af8",
+      "feed": "BATS:NVDA",
+      "timeframe": "1D",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-nvda-4h-20261218.json",
+      "sha256": "41250c8b8c7175462cf82cfc086b6ab16a2bb8a334f9cbe3a61c3496aee60254",
+      "feed": "BATS:NVDA",
+      "timeframe": "240",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-xauusd-20261218.json",
+      "sha256": "38648faad02be5b230c08001dc61b9aaf92b89f2eb1e8a732e0761ca3fff6f40",
+      "feed": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "scope": "Tín hiệu Pine cùng nến",
+      "status": "research_only"
+    }
+  ]
+}

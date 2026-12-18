@@ -2,10 +2,10 @@ name: forPhan
 on:
   push:
     branches: [main]
-    paths: ['forPhan/**', 'du-lieu/binance/**', '.github/workflows/forphan-kiem-tra.yml', 'secPhan/tradingview/secPhan.pine']
+    paths: ['forPhan/**', 'du-lieu/binance/**', 'nghien-cuu-chung/**', '.github/workflows/forphan-kiem-tra.yml', 'secPhan/tradingview/secPhan.pine']
   pull_request:
     branches: [main]
-    paths: ['forPhan/**', 'du-lieu/binance/**', '.github/workflows/forphan-kiem-tra.yml', 'secPhan/tradingview/secPhan.pine']
+    paths: ['forPhan/**', 'du-lieu/binance/**', 'nghien-cuu-chung/**', '.github/workflows/forphan-kiem-tra.yml', 'secPhan/tradingview/secPhan.pine']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,8 @@ jobs:
         run: python -m unittest discover -s forPhan/kiem-thu/chi-bao
       - name: TradingView và dữ liệu nghiên cứu
         run: python forPhan/scripts/check.py
+      - name: Toàn vẹn báo cáo dùng chung
+        run: python nghien-cuu-chung/verify.py
       - name: Ba chế độ trên dữ liệu Binance
         if: github.event_name == 'workflow_dispatch'
         run: python forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv

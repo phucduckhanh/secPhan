@@ -1,0 +1,29 @@
+# Kết quả đối chiếu dùng chung
+
+[Danh mục máy đọc](index.json) và [báo cáo](doi-chieu/) phục vụ secPhan, forPhan và robPhan. Nhật ký quyết định duy nhất vẫn ở [NHAT-KY](../NHAT-KY.md).
+
+## Cách sử dụng
+
+- Mỗi báo cáo giữ nguồn, mã, khung, phạm vi, mã băm và giới hạn phép đo. Kiểm tra mã băm bằng `python3 nghien-cuu-chung/verify.py` từ gốc kho.
+- secPhan và forPhan dùng kết quả để đối chiếu phiên bản và nghiên cứu riêng. Ba chế độ forPhan chỉ đổi cảnh báo tham khảo.
+- robPhan có thể dùng số liệu tổng hợp để thiết kế thử nghiệm. Cần kiểm chứng riêng dữ liệu broker, quy cách hợp đồng, spread, phí, trượt giá và khớp lệnh MT5 trước khi giao dịch.
+- Các đoạn ngoài mẫu dùng cấu hình cố định. Chưa có chọn tham số và cuốn cửa sổ đầy đủ. Không dùng báo cáo để mở cổng phát hành hoặc bật robot tự giao dịch.
+- Báo cáo Pine Logs có thể gồm thoát khung nhỏ theo dữ liệu TradingView có sẵn. Chi phí 10 điểm cơ bản khứ hồi là giả định nghiên cứu. Sụt vốn tính theo R của lệnh đã đóng. MFE/MAE bỏ biên độ nến vào và thoát.
+
+## Quyền và nguồn
+
+© 2026 @phucduckhanh. Quyền đối với mã nguồn sản phẩm được giữ theo thông tin trong từng tệp. Dữ liệu và nhãn hiệu TradingView, sàn và nhà cung cấp thuộc chủ sở hữu tương ứng. Quyền sử dụng dữ liệu phụ thuộc điều khoản của từng nguồn. Báo cáo lưu số liệu tổng hợp và mã băm, không phân phối nhật ký OHLC thô. Báo cáo lịch sử ghép tín hiệu có thời điểm sự kiện, cần kiểm tra quyền phân phối trước khi chia sẻ ra ngoài kho.
+
+## Danh mục
+
+| Nguồn | Khung | Phạm vi | Báo cáo |
+|---|---|---|---|
+| FX_IDC:XAUUSD | 45 | Ghép thời điểm lịch sử | [tv-pair-xauusd-45m-20261218.json](doi-chieu/tv-pair-xauusd-45m-20261218.json) |
+| BATS:AAPL | 1D | Tín hiệu Pine cùng nến | [tv-pine-aapl-1d-20261218.json](doi-chieu/tv-pine-aapl-1d-20261218.json) |
+| BATS:AAPL | 240 | Tín hiệu Pine cùng nến | [tv-pine-aapl-4h-20261218.json](doi-chieu/tv-pine-aapl-4h-20261218.json) |
+| BINANCE:BTCUSDT | 45 | Tín hiệu Pine cùng nến | [tv-pine-btcusdt-20261218.json](doi-chieu/tv-pine-btcusdt-20261218.json) |
+| BINANCE:BTCUSDT | 45 | Ba chế độ | [tv-pine-btcusdt-modes-20261218.json](doi-chieu/tv-pine-btcusdt-modes-20261218.json) |
+| BINANCE:ETHUSDT | 45 | Tín hiệu Pine cùng nến | [tv-pine-ethusdt-20261218.json](doi-chieu/tv-pine-ethusdt-20261218.json) |
+| BATS:NVDA | 1D | Tín hiệu Pine cùng nến | [tv-pine-nvda-1d-20261218.json](doi-chieu/tv-pine-nvda-1d-20261218.json) |
+| BATS:NVDA | 240 | Tín hiệu Pine cùng nến | [tv-pine-nvda-4h-20261218.json](doi-chieu/tv-pine-nvda-4h-20261218.json) |
+| OANDA:XAUUSD | 45 | Tín hiệu Pine cùng nến | [tv-pine-xauusd-20261218.json](doi-chieu/tv-pine-xauusd-20261218.json) |

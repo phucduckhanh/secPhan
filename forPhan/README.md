@@ -1,5 +1,7 @@
 # forPhan
 
+[Kết quả đối chiếu chung](../nghien-cuu-chung/) dùng cho secPhan, forPhan và robPhan.
+
 [forPhan v1.0.0](tradingview/forPhan.pine) đang kiểm chứng trên main. [Nhật ký chung](../NHAT-KY.md#forphan) · [Lịch sử](docs/LICH-SU.md).
 
 ## TradingView
