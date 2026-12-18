@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] xác nhận thiết lập trong Pine Logs
+
+- TradingView web mở được Pine Editor trên Safari. Người dùng chuyển tab trong lúc nhập mã nên đã đóng tab thử, chưa biên dịch bản thăm dò mới.
+- Bổ sung bộ tạo và kiểm tra biên bản input mặc định cho cả secPhan và forPhan. Công cụ xét holdout qua biên bản sẽ từ chối log thiếu, trùng hoặc sai mã băm, thời điểm và thiết lập.
+- Kiểm thử Python đạt. Cần biên dịch và thu Pine Logs mới trên TradingView để xác minh phần native. Bản chính giữ nguyên.
+
 ### 18/12/2026 — [forPhan] khóa phép kiểm tra dữ liệu tương lai
 
 - Đã tạo [biên bản đăng ký](forPhan/kiem-thu/native-holdout-plan-20261218.json) cho 7 cặp mã/khung, khóa mốc UTC, mã băm nguồn và tiêu chí so với secPhan. Công cụ chỉ nhận nến mở sau mốc, ghép đúng nguồn và OHLC.
