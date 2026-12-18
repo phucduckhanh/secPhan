@@ -22,6 +22,10 @@
 
 Kiểm tra nhanh bằng `python3 scripts/forphan_gate_report.py`.
 
+Môi trường kiểm thử nghiên cứu dùng `python3 -m pip install -r
+requirements-research.txt`; các dependency này chỉ phục vụ kiểm thử/phân
+tích, không thay thế biên dịch Pine trên TradingView.
+
 ## Tiêu chí chọn mặc định
 
 Không có một mode “tối ưu nhất” chung chỉ từ BTC/ETH hoặc từ proxy. Bộ chọn
