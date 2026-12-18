@@ -105,6 +105,7 @@ class Contract(unittest.TestCase):
         self.assertIn('ltfIn = input.string("Theo nhóm (khuyến nghị)"',PINE)
         self.assertIn('ltfGroupOn = ltfByGroup and (forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))',PINE)
     def test_display_defaults_and_source(self):
+        self.assertIn('overlay = true, scale = scale.none', PINE)
         self.assertIn('showHistory = input.bool(false',PINE)
         self.assertIn('showScale = input.bool(false',PINE)
         self.assertIn('showSTScale = input.bool(true',PINE)

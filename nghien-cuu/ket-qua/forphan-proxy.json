@@ -3,36 +3,36 @@
     "modes": {
       "Bắt nhịp mạnh": {
         "label": "PROXY",
-        "trades": 263,
-        "win_rate": 0.4068441064638783,
-        "expectancy_r": 0.08491761723700826,
-        "profit_factor": 1.1431623931623913,
-        "max_drawdown_r": 17.000000000000025,
-        "avg_mfe_r": 1.2457106125474318,
-        "avg_mae_r": 0.9562941120681161,
-        "strong_move_recall_proxy": 0.19011406844106463
+        "trades": 256,
+        "win_rate": 0.4140625,
+        "expectancy_r": 0.1041666666666663,
+        "profit_factor": 1.1777777777777758,
+        "max_drawdown_r": 14.666666666666682,
+        "avg_mfe_r": 1.2369234484639506,
+        "avg_mae_r": 0.9675491916227081,
+        "strong_move_recall_proxy": 0.19140625
       },
       "Cân bằng": {
         "label": "PROXY",
-        "trades": 221,
-        "win_rate": 0.416289592760181,
-        "expectancy_r": 0.11010558069381521,
-        "profit_factor": 1.1886304909560705,
-        "max_drawdown_r": 12.999999999999957,
-        "avg_mfe_r": 1.266643140944494,
-        "avg_mae_r": 0.9314562739058154,
-        "strong_move_recall_proxy": 0.19909502262443438
+        "trades": 216,
+        "win_rate": 0.4166666666666667,
+        "expectancy_r": 0.11111111111111058,
+        "profit_factor": 1.1904761904761894,
+        "max_drawdown_r": 13.999999999999922,
+        "avg_mfe_r": 1.257503604694496,
+        "avg_mae_r": 0.9339902954935251,
+        "strong_move_recall_proxy": 0.19907407407407407
       },
       "Bảo toàn": {
         "label": "PROXY",
-        "trades": 194,
-        "win_rate": 0.4020618556701031,
-        "expectancy_r": 0.0721649484536074,
-        "profit_factor": 1.1206896551724121,
-        "max_drawdown_r": 10.666666666666671,
-        "avg_mfe_r": 1.276760429791563,
-        "avg_mae_r": 0.9531408127262669,
-        "strong_move_recall_proxy": 0.20103092783505155
+        "trades": 188,
+        "win_rate": 0.40425531914893614,
+        "expectancy_r": 0.07801418439716241,
+        "profit_factor": 1.1309523809523796,
+        "max_drawdown_r": 13.333333333333368,
+        "avg_mfe_r": 1.269208250610226,
+        "avg_mae_r": 0.9550147797701651,
+        "strong_move_recall_proxy": 0.2074468085106383
       }
     },
     "walk_forward": {
@@ -40,36 +40,36 @@
       "chosen_on_train": "Bảo toàn",
       "train": {
         "label": "PROXY",
-        "trades": 115,
-        "win_rate": 0.41739130434782606,
-        "expectancy_r": 0.11304347826086841,
-        "profit_factor": 1.1940298507462668,
-        "max_drawdown_r": 10.666666666666671,
-        "avg_mfe_r": 1.2783215203853395,
-        "avg_mae_r": 0.9107747536642645,
-        "strong_move_recall_proxy": 0.2
+        "trades": 114,
+        "win_rate": 0.42105263157894735,
+        "expectancy_r": 0.12280701754385859,
+        "profit_factor": 1.2121212121212104,
+        "max_drawdown_r": 13.333333333333368,
+        "avg_mfe_r": 1.284036439074576,
+        "avg_mae_r": 0.9184750723212914,
+        "strong_move_recall_proxy": 0.21052631578947367
       },
       "validation": {
         "label": "PROXY",
-        "trades": 32,
-        "win_rate": 0.3125,
-        "expectancy_r": -0.16666666666666602,
-        "profit_factor": 0.7575757575757585,
+        "trades": 31,
+        "win_rate": 0.3225806451612903,
+        "expectancy_r": -0.1397849462365585,
+        "profit_factor": 0.7936507936507946,
         "max_drawdown_r": 6.666666666666657,
-        "avg_mfe_r": 1.1029221481341605,
-        "avg_mae_r": 1.090481107112798,
-        "strong_move_recall_proxy": 0.15625
+        "avg_mfe_r": 1.103453056387257,
+        "avg_mae_r": 1.0872987001161691,
+        "strong_move_recall_proxy": 0.16129032258064516
       },
       "out_of_sample": {
         "label": "PROXY",
-        "trades": 39,
-        "win_rate": 0.358974358974359,
-        "expectancy_r": -0.042735042735042306,
-        "profit_factor": 0.9333333333333341,
-        "max_drawdown_r": 7.333333333333337,
-        "avg_mfe_r": 1.3571673741507093,
-        "avg_mae_r": 1.0230880980985215,
-        "strong_move_recall_proxy": 0.2564102564102564
+        "trades": 36,
+        "win_rate": 0.3611111111111111,
+        "expectancy_r": -0.03703703703703646,
+        "profit_factor": 0.9420289855072473,
+        "max_drawdown_r": 7.333333333333327,
+        "avg_mfe_r": 1.3141843254903474,
+        "avg_mae_r": 1.018948231150019,
+        "strong_move_recall_proxy": 0.25
       }
     }
   },
@@ -77,36 +77,36 @@
     "modes": {
       "Bắt nhịp mạnh": {
         "label": "PROXY",
-        "trades": 258,
-        "win_rate": 0.4069767441860465,
-        "expectancy_r": 0.08527131782945817,
-        "profit_factor": 1.143790849673203,
-        "max_drawdown_r": 13.999999999999961,
-        "avg_mfe_r": 1.288848330205266,
-        "avg_mae_r": 0.961623537947137,
-        "strong_move_recall_proxy": 0.23255813953488372
+        "trades": 250,
+        "win_rate": 0.384,
+        "expectancy_r": 0.024,
+        "profit_factor": 1.0389610389610382,
+        "max_drawdown_r": 14.666666666666595,
+        "avg_mfe_r": 1.2499688476501951,
+        "avg_mae_r": 0.9738778366493285,
+        "strong_move_recall_proxy": 0.212
       },
       "Cân bằng": {
         "label": "PROXY",
-        "trades": 224,
-        "win_rate": 0.38839285714285715,
-        "expectancy_r": 0.03571428571428626,
-        "profit_factor": 1.0583941605839422,
-        "max_drawdown_r": 22.99999999999997,
-        "avg_mfe_r": 1.3403941483313446,
-        "avg_mae_r": 0.9522324726211089,
-        "strong_move_recall_proxy": 0.24107142857142858
+        "trades": 215,
+        "win_rate": 0.3767441860465116,
+        "expectancy_r": 0.004651162790697568,
+        "profit_factor": 1.0074626865671639,
+        "max_drawdown_r": 22.333333333333332,
+        "avg_mfe_r": 1.340757297867982,
+        "avg_mae_r": 0.958811926158774,
+        "strong_move_recall_proxy": 0.23255813953488372
       },
       "Bảo toàn": {
         "label": "PROXY",
-        "trades": 190,
-        "win_rate": 0.4,
-        "expectancy_r": 0.06666666666666723,
-        "profit_factor": 1.1111111111111118,
-        "max_drawdown_r": 16.33333333333333,
-        "avg_mfe_r": 1.3981609234774606,
-        "avg_mae_r": 0.9335954731978952,
-        "strong_move_recall_proxy": 0.25263157894736843
+        "trades": 184,
+        "win_rate": 0.391304347826087,
+        "expectancy_r": 0.043478260869565445,
+        "profit_factor": 1.0714285714285714,
+        "max_drawdown_r": 15.333333333333352,
+        "avg_mfe_r": 1.3733128107601884,
+        "avg_mae_r": 0.9333918353638448,
+        "strong_move_recall_proxy": 0.25
       }
     },
     "walk_forward": {
@@ -114,36 +114,36 @@
       "chosen_on_train": "Bắt nhịp mạnh",
       "train": {
         "label": "PROXY",
-        "trades": 149,
-        "win_rate": 0.4161073825503356,
-        "expectancy_r": 0.10961968680089586,
-        "profit_factor": 1.187739463601534,
-        "max_drawdown_r": 9.333333333333272,
-        "avg_mfe_r": 1.3107716496554984,
-        "avg_mae_r": 0.9589038776812462,
-        "strong_move_recall_proxy": 0.2550335570469799
+        "trades": 144,
+        "win_rate": 0.3819444444444444,
+        "expectancy_r": 0.018518518518518677,
+        "profit_factor": 1.0299625468164797,
+        "max_drawdown_r": 9.999999999999902,
+        "avg_mfe_r": 1.2596177641021205,
+        "avg_mae_r": 0.9849988166199609,
+        "strong_move_recall_proxy": 0.2222222222222222
       },
       "validation": {
         "label": "PROXY",
-        "trades": 45,
-        "win_rate": 0.3333333333333333,
-        "expectancy_r": -0.11111111111110897,
-        "profit_factor": 0.8333333333333367,
-        "max_drawdown_r": 13.999999999999961,
-        "avg_mfe_r": 1.1553072516859035,
-        "avg_mae_r": 1.072488289602785,
-        "strong_move_recall_proxy": 0.15555555555555556
+        "trades": 44,
+        "win_rate": 0.3181818181818182,
+        "expectancy_r": -0.15151515151515105,
+        "profit_factor": 0.7777777777777786,
+        "max_drawdown_r": 13.0,
+        "avg_mfe_r": 1.1185608301208705,
+        "avg_mae_r": 1.0196483677971464,
+        "strong_move_recall_proxy": 0.18181818181818182
       },
       "out_of_sample": {
         "label": "PROXY",
-        "trades": 55,
-        "win_rate": 0.4,
-        "expectancy_r": 0.0666666666666665,
-        "profit_factor": 1.1111111111111107,
-        "max_drawdown_r": 9.333333333333332,
-        "avg_mfe_r": 1.2805840047760262,
-        "avg_mae_r": 0.9392367532125555,
-        "strong_move_recall_proxy": 0.23636363636363636
+        "trades": 53,
+        "win_rate": 0.39622641509433965,
+        "expectancy_r": 0.05660377358490536,
+        "profit_factor": 1.09375,
+        "max_drawdown_r": 8.0,
+        "avg_mfe_r": 1.2659175575619412,
+        "avg_mae_r": 0.9709981288479909,
+        "strong_move_recall_proxy": 0.20754716981132076
       }
     }
   }

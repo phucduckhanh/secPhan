@@ -11,7 +11,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("forPhan v1.0.0", shorttitle = "forPhan v1.0.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("forPhan v1.0.0", shorttitle = "forPhan v1.0.0", overlay = true, scale = scale.none, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 // Giữ một output ẩn để Pine luôn nhận diện đây là indicator hợp lệ.
 plot(close, "forPhan output", display = display.none)
 
