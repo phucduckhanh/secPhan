@@ -15,4 +15,4 @@ Mã Pine đã kiểm biên dịch gốc và đối chiếu đúng SHA256; phạm
 - Dòng bản quyền mặc định trên phải: **secPhan ver X.Y.Z** (theo bản), tím trần; rê chuột xem email, Telegram. Có lựa chọn vị trí, không dùng logo ảnh trên chart.
 - Kiểm tra và đóng gói: `python3 scripts/build.py --output out` (cần numpy, pandas). Đây là gói mã nguồn Pine, không phải tệp MT5. Biên dịch Pine phải thực hiện trong TradingView.
 
-Giữ nguyên mọi bản cũ: tag `secPhan-1.0.0`…`secPhan-1.10.0`, `v1.0.0`…`v3.5.0` (bản cũ trước khi xây lại); từ 2.0.0 tag `vX.Y.Z` theo SemVer; nhánh `luu-tru-v1` (toàn bộ kho bản 1.10.0 trước khi dọn cho 2.0.0) và `luu-tru-v3`; thư mục `docs/luu-tru/` (tài liệu 1.x ở `docs/luu-tru/1.x/`), `nghien-cuu/luu-tru/`, `kiem-thu/luu-tru/`, `tradingview/luu-tru/`, `backups/`. Robot MT5 ở nhánh `robPhan`; nhánh `forPhan` cho dự án forPhan (tách từ 2.0.0).
+Kho hiện phát triển trên một nhánh `main`, với ba trục: logic sản phẩm secPhan/forPhan; TradingView hiển thị–alert–native compile; và nghiên cứu dữ liệu–comparison–walk-forward. Các tag/thư mục lưu trữ chỉ dùng để đối chiếu; robot MT5 không còn thuộc cấu trúc đang phát triển.

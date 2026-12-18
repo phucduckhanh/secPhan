@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 — chốt xây lại nền mới: một main, một nhật ký, ba trục
+- Không hợp nhất nguyên trạng source cũ của `forPhan` vào `main`; merge thử đã được hủy an toàn, không làm thay đổi lịch sử hay source của `main`.
+- Mô hình mới dùng một nhánh phát triển chính `main`, một nhật ký chung và ba trục: (1) logic sản phẩm secPhan/forPhan, (2) TradingView hiển thị–alert–native compile, (3) nghiên cứu dữ liệu–comparison–walk-forward.
+- `robPhan` bị loại khỏi cấu trúc đang phát triển. Workflow MT5 active đã bỏ; lịch sử/tag lưu trữ không sửa.
+- Branch `forPhan-pre-main` chỉ là mốc rollback tạm trong quá trình di trú; không phải nhánh phát triển mới.
+
 ### 18/12/2026 10:41 — bỏ hẳn robPhan
 - Người dùng: «giờ bỏ hết robPhan», chọn «Xoá hẳn nhánh robPhan». Trước đó cùng sáng: làm lại nhánh robPhan thành robPhan 1.0.0 theo tín hiệu secPhan 2.1.0 (PR #53, #54); kho riêng phucduckhanh/robPhan trùng nhánh cũ 06cb91d, người dùng tự xoá.
 - Proxy không cho Claude xoá nhánh: người dùng tự xoá trên GitHub (Branches → robPhan → xoá). Đã bỏ các dòng nhắc robPhan trong CLAUDE.md. Dự án robot MT5 dừng; mã MT5 cũ còn ở tag luu-tru-v3 / luu-tru-v1.

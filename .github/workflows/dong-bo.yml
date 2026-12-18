@@ -1,5 +1,5 @@
 name: Kiểm tra và đóng gói secPhan
-# Chỉ cho secPhan (main + nhánh làm việc claude/**). forPhan, robPhan, luu-tru-* là dự án/bản lưu riêng, có kiểm tra riêng nếu cần.
+# CI chung cho main và ba trục của repo; tag/thư mục lưu trữ không phải luồng phát triển.
 on:
   push:
     branches: [main, 'claude/**']
