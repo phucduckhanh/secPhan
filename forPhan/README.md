@@ -104,3 +104,20 @@ Công cụ ghi mã băm, sai lệch tín hiệu và chỉ số nghiên cứu. Nh
 `python3 forPhan/scripts/multimarket_filter_walk_forward.py --pair /tmp/sec.csv /tmp/for.csv --out /tmp/wf.json`
 
 Lặp `--pair` cho từng mã và khung. Hai nhật ký phải cùng nguồn, thời điểm, OHLC và thiết lập mặc định. Công cụ dùng 250 nến khởi động, hai cửa sổ OOS 20% và chọn trên validation trước mỗi cửa sổ. Phí mặc định 10 bps khứ hồi. [Kết quả 7 cặp](../nghien-cuu-chung/doi-chieu/forphan-multimarket-filter-wf-20261218.json) là thăm dò trên mẫu đã xem. Bộ lọc mô phỏng giữ điểm thoát gốc, cần chạy Lab native riêng cho từng nguồn và khung trước khi cân nhắc thay mặc định.
+
+### Kiểm tra dữ liệu tương lai đã đăng ký trước
+
+[Biên bản đăng ký](kiem-thu/native-holdout-plan-20261218.json) khóa mã nguồn, tiêu chí và thời điểm UTC cho 7 cặp mã/khung đã khảo sát. Chỉ nến mở sau mốc này được tính. Không sửa biên bản sau khi xem kết quả.
+
+Sau khi thu các cặp Pine Logs mới từ cùng nguồn, khung, phiên, nến chuẩn và thiết lập mặc định của hai chỉ báo, chạy từ gốc kho
+
+```sh
+python3 forPhan/scripts/native_holdout_gate.py evaluate \
+  --plan forPhan/kiem-thu/native-holdout-plan-20261218.json \
+  --symbol BINANCE:BTCUSDT --timeframe 45 \
+  --pair /tmp/sec.csv /tmp/for.csv --out /tmp/holdout.json
+```
+
+Có thể lặp `--pair` để ghép các đợt thu. Công cụ từ chối nến không khớp OHLC hoặc bản ghi chồng nhau mâu thuẫn. Xác minh riêng thiết lập trên TradingView vì Pine Logs hiện chưa chứng minh toàn bộ thiết lập. Giữ file gốc và kiểm tra độ liên tục của phiên trước khi đánh giá.
+
+Tiêu chí nghiên cứu gồm 30 lệnh đóng mỗi bên, 3 cửa sổ có lệnh, expectancy cao hơn secPhan, drawdown tối đa 1,10 lần và precision/recall giảm không quá 0,05. Phí 10 bps là giả định. Kết quả đạt chỉ đủ đưa ra xem xét, chưa tự mở cổng phát hành. Bộ lọc Lab cần đăng ký và kiểm chứng riêng.

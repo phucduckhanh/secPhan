@@ -1,0 +1,62 @@
+{
+  "scope": "production_vs_sec_future_native_review",
+  "cutoff_ms": 1797598184519,
+  "reference_sha256": "6a745af88abead759a2fbf49fa3d7c888796724d550978d1229051cbb98c3139",
+  "fingerprints": {
+    "pine": {
+      "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+      "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+    },
+    "scripts": {
+      "native_holdout_gate.py": "b5a0d5d7268e09f8b3ca73a653a683cbbb865367bdd8eec722cf23cba8b24198",
+      "native_entry_filter_research.py": "cf0bb30ab5215cb792f32dac8f7c838d06180ddfd9b1ced756ffde0cc55a1c20",
+      "tv_audit_capture.py": "0fdec42f563d3d1c550fd6b0826cf2e13c01d6e0383af055dd2f19841215dcb5",
+      "measure_priority_moves.py": "af3d6d26f076f04afef70ca9d43ea26dfd2e223928d0e3efb943e12022d54b3f"
+    }
+  },
+  "markets": [
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797579000000
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797589800000
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797588000000
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000
+    }
+  ],
+  "criteria": {
+    "min_closed_trades_each": 30,
+    "folds": 3,
+    "max_drawdown_ratio": 1.1,
+    "max_signal_drop": 0.05,
+    "cost_bps_round_trip": 10
+  },
+  "release_eligible": false
+}

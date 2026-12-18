@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] khóa phép kiểm tra dữ liệu tương lai
+
+- Đã tạo [biên bản đăng ký](forPhan/kiem-thu/native-holdout-plan-20261218.json) cho 7 cặp mã/khung, khóa mốc UTC, mã băm nguồn và tiêu chí so với secPhan. Công cụ chỉ nhận nến mở sau mốc, ghép đúng nguồn và OHLC.
+- Kiểm tra bằng cặp BTCUSDT lịch sử cho 0 nến hợp lệ và bị chặn đúng dự kiến. Chưa có dữ liệu tương lai để kết luận. Cổng xét duyệt yêu cầu 30 lệnh mỗi bên, 3 cửa sổ và các giới hạn rủi ro, tín hiệu đã ghi trong biên bản.
+- Pine Editor trên TradingView Desktop hiện hộp nâng cấp khi mở. Chưa thu thêm log Lab native cho các mã khác. Bản chính và mặc định giữ nguyên. Không có tag hay release mới.
+
 ### 18/12/2026 — [forPhan] walk-forward đa mã từ cặp Pine
 
 - [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-multimarket-filter-wf-20261218.json) ghép OHLC và thời điểm của secPhan và forPhan trên BTCUSDT, ETHUSDT, XAUUSD 45m, AAPL và NVDA 4h/1D. Có 7 cặp, 14 cửa sổ OOS lịch sử không chồng lấn.
