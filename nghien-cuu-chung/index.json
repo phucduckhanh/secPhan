@@ -133,6 +133,62 @@
       "timeframe": "45",
       "scope": "Đối chiếu Pine và walk-forward cảnh báo trên cùng OHLC",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-native-aapl-1d-20261218.json",
+      "sha256": "487a84ec4b03a7cbf3bbde37595111d57d4c374ba7d2324500c1491169a51f6c",
+      "feed": "BATS:AAPL",
+      "timeframe": "1D",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-native-aapl-4h-20261218.json",
+      "sha256": "65150f646d82da38f5088c9ab0b093e86501652c86f43a4cb73f8e9ce37870f6",
+      "feed": "BATS:AAPL",
+      "timeframe": "240",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-native-ethusdt-45m-20261218.json",
+      "sha256": "48b13308bc55bf30193e97d2a0af9d10cd875467b976a153d8d17998a0d6c764",
+      "feed": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-native-nvda-1d-20261218.json",
+      "sha256": "eeedcb2bd4f22f84fe16ea95723290c5a1bada05677b7f64fcd3a556b21d8a29",
+      "feed": "BATS:NVDA",
+      "timeframe": "1D",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-native-nvda-4h-20261218.json",
+      "sha256": "d1d5c34d490a10f21761db3741aea30ef9990e8584513686c9078cd44021a78b",
+      "feed": "BATS:NVDA",
+      "timeframe": "240",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-native-xauusd-45m-20261218.json",
+      "sha256": "f94bcf73dc8f48184babf81233dc781e9fd76f32f796f14d18b6c8ee68fb1812",
+      "feed": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine cùng OHLC, cấu hình cố định",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-core-proxy-walk-forward-20261218.json",
+      "sha256": "e2ce4d0db382cfea49aaa5d4b416a905905418d599c62ee0f6259a75a8e2adf5",
+      "feed": "BINANCE_SPOT",
+      "timeframe": "15/45/60/240",
+      "scope": "Walk-forward mô phỏng lõi, không phải Pine",
+      "status": "research_only"
     }
   ]
 }

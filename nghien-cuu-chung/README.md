@@ -41,3 +41,9 @@
 ### Đối chiếu forPhan với secPhan
 
 [Báo cáo tổng hợp](doi-chieu/forphan-paired-oos-20261218.json) dùng các cặp Pine cùng nguồn đã lưu. Cửa sổ được xem trước, chỉ phục vụ nghiên cứu. Chưa chọn mặc định.
+
+### Mở rộng kiểm chứng forPhan 1.0.1
+
+Các báo cáo native ETHUSDT, XAUUSD, AAPL và NVDA trong danh mục dùng Pine Logs cùng OHLC với secPhan. Công cụ [ghép và chấm](../forPhan/scripts/audit_native_pair.py) yêu cầu nhật ký secPhan và forPhan Cân bằng, cùng nguồn và khung. Chỉ các số liệu tổng hợp và mã băm được đưa vào kho.
+
+[Walk-forward thử lõi](doi-chieu/forphan-core-proxy-walk-forward-20261218.json) là mô phỏng nghiên cứu trên Binance Spot. Công cụ [tái tạo](../forPhan/scripts/core_research_walk_forward.py) dùng các kho lưu trữ 1m đã xác minh theo manifest. Chưa có kiểm chứng Pine cho hai biến thể breakout, chưa có tập kiểm tra cuối chưa từng xem. Kết quả không mở cổng phát hành.

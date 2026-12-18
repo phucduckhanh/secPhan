@@ -53,6 +53,15 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] mở rộng đối chiếu và thử tín hiệu lõi
+
+- Học từ: secPhan v2.1.2 — đối chứng độc lập, không sửa secPhan. Giữ nguyên forPhan v1.0.1 và chế độ Cân bằng.
+- Pine Editor trên TradingView đã biên dịch bản thử từ nguồn hiện hành của hai chỉ báo. Đã ghép đúng nguồn, khung, thời điểm và OHLC cho ETHUSDT Binance 45m, XAUUSD OANDA 45m, AAPL và NVDA BATS 4h/1D. Sau khởi động, số tín hiệu xác nhận trùng nến và chiều lần lượt là 37/37, 38/38, 7/7, 16/16, 9/9 và 15/15. Kết quả lệnh và sụt vốn bằng nhau trong các mẫu này.
+- [Danh mục báo cáo chung](nghien-cuu-chung/index.json) chứa kết quả từng mã và khung. Nhật ký Pine gốc lưu cục bộ, báo cáo lưu mã băm. Phí 10 bps khứ hồi là giả định.
+- [Thử nghiệm lõi](nghien-cuu-chung/doi-chieu/forphan-core-proxy-walk-forward-20261218.json) so ST đảo chiều với phá đỉnh/đáy 10 và 20 nến có EMA20, trên BTC, ETH, SOL ở 15m, 45m, 1h, 4h. Dùng dữ liệu Binance Spot đã kiểm mã băm, vào/thoát ở mở nến kế tiếp, cùng quy tắc thoát và thử phí 5/10/20 bps.
+- Walk-forward mô phỏng có 45 cửa sổ OOS. Đối chứng được chọn 39 lần, breakout10 hai lần, breakout20 bốn lần. Hai biến thể chưa vượt ổn định về expectancy và drawdown. Đối chứng mô phỏng ST chưa phải toàn bộ cơ chế giao dịch của secPhan.
+- Chưa mở cổng phát hành. Lịch sử đã được xem khi nghiên cứu, chưa có tập OOS cuối độc lập và bằng chứng native vượt đối chứng. Không tag/release, không đổi lõi sản phẩm hoặc mở robPhan.
+
 ### 18/12/2026 — [forPhan] đối chiếu native BTCUSDT 45m và kiểm tra ba chế độ
 
 - Học từ: secPhan v2.1.2 — chỉ dùng làm đối chứng độc lập. Không sửa lõi secPhan hoặc robPhan.
