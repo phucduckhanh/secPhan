@@ -19,6 +19,12 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 — rà lỗi hiển thị và proxy nghiên cứu cho secPhan/forPhan
+
+- Đã đặt `scale = scale.none` trong khai báo indicator của `forPhan v1.0.0`, để plot và đối tượng bám thang giá chart khi kéo nến theo chiều dọc. TradingView cần xoá/thêm lại script sau thay đổi khai báo hiển thị.
+- Proxy nghiên cứu đã sửa: nền `sqBase` tính cuốn chiếu theo từng mẫu, `ta.linreg(..., 20, 0)` dùng giá trị hồi quy cuối thay vì slope, và đo nhịp mạnh theo đúng hướng. Thêm test proxy; kết quả vẫn gắn nhãn `PROXY`, không mở release gate.
+- Sau sửa, walk-forward proxy BTCUSDT/ETHUSDT 45m vẫn không cho một chế độ nhất quán và OOS còn âm ở context hiện có; không đổi mặc định.
+
 ### 18/12/2026 10:54 — CLAUDE.md của forPhan: quy tắc dữ liệu, bỏ robPhan
 - Người dùng (thread robPhan): bỏ hẳn robPhan (nhánh `robPhan` đã xoá 10:47); quy tắc dữ liệu «đủ 5 loại, Việt Nam sau cùng» như secPhan («secPhan đã có rồi mà»), sửa cả forPhan.
 - Sửa CLAUDE.md: thay «Chỉ lấy và lưu dữ liệu Việt Nam» bằng đủ 5 loại theo thứ tự Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng; bỏ robPhan; bản lưu luu-tru-v1/v2/v3 là tag (không còn nhánh). Không đổi mã forPhan.
