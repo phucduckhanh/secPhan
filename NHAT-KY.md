@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] thử đường gửi alert
+
+- Tạo công cụ sinh bản thử chỉ gửi thông báo TEST qua hàm f_notify của forPhan. Tín hiệu giao dịch trong bản thử không được gửi. Có kiểm thử tự động cho giới hạn này.
+- TradingView biên dịch bản TEST trên BINANCE:BTCUSDT 45m. Khi lưu alert Any alert() với App và Toasts, gói Basic báo giới hạn 0 technical alerts. Lưu thất bại, đã hủy và đóng tab thử. Không nâng cấp gói.
+- [Biên nhận native](forPhan/kiem-thu/native-1.0.1.json) ghi mã băm và trạng thái. Chưa xác minh việc nhận thông báo thực tế. Khi có gói cho phép technical alerts, cần thử lại, sau đó kiểm tra riêng sự kiện sản phẩm. Giữ nguyên mã và mặc định sản phẩm.
+
 ### 18/12/2026 — [forPhan] kiểm tra riêng bản sản phẩm trên TradingView
 
 - Học từ: không thay đổi mã secPhan. Bản thăm dò chạy đồng thời có thể tăng tải tính toán.

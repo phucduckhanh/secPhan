@@ -49,6 +49,17 @@
       "Chưa kiểm tra gửi alert thời gian thực. Kéo dọc chỉ kiểm tra trực quan trên một chart ETHUSDT 45m.",
       "Chưa đo thời gian chạy định lượng, không bảo đảm mọi gói hoặc mọi cấu hình.",
       "Không lưu script lên thư viện hay tạo alert."
-    ]
+    ],
+    "delivery_probe": {
+      "observed_vn": "2026-12-18T21:01:00+07:00",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "probe_sha256": "abe39c27a552515839dee731cbff206a5e43b5fceec1abdd20d65cbe5dd4d416",
+      "compile": "passed",
+      "creation": "blocked",
+      "reason": "TradingView Basic báo giới hạn 0 technical alerts; lưu alert thất bại.",
+      "delivery": "unverified",
+      "method": "Bản thử tạm dùng f_notify, chỉ cho phép thông báo TEST. Chọn Any alert() function call, App và Toasts, hết hạn cuối ngày. Không nâng cấp gói. Đã hủy và đóng tab."
+    }
   }
 }
