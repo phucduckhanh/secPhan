@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [chung] walk-forward Supertrend trên Binance
+
+- Chạy 24 tổ hợp BTCUSDT, ETHUSDT, SOLUSDT từ 1m đến 1W trên OHLC Spot 1m đã lưu. 18 tổ hợp 1m–4h có bốn cửa sổ nghiên cứu, 1D và 1W thiếu nến khởi động. [Bảng tổng hợp](nghien-cuu-chung/WALK-FORWARD-BINANCE.md) và [báo cáo](nghien-cuu-chung/doi-chieu/binance-chart-walk-forward-20261218.json) lưu lựa chọn và chỉ số từng cửa sổ.
+- Ở 45m, expectancy OOS mô phỏng ứng viên/đối chứng lần lượt BTC −0,030/−0,128R, ETH 0,134/0,214R, SOL 0,406/0,119R. SOL có 29 lệnh ứng viên. Phí khứ hồi giả định 10 điểm cơ bản. Đối chứng chỉ dùng tham số Supertrend của secPhan.
+- Cập nhật dấu ‡ trong ma trận cho các mẫu mô phỏng. Chưa mô phỏng đầy đủ Pine, khớp MT5, spread, swap hoặc trượt giá. Chưa chọn mặc định.
+- Thử TradingView qua trình duyệt cho XAGUSD 45m. TradingView báo ngắt phiên khi tài khoản được truy cập từ trình duyệt khác. Đã đóng các tab nghiên cứu tạm. Chưa thu đủ cặp Pine Logs của XAGUSD.
+
 ### 18/12/2026 — [chung] ma trận 12 mã và đối chiếu tham chiếu
 
 - Lưu [ma trận 96 tổ hợp](nghien-cuu-chung/MA-TRAN.md) từ 1m đến 1W, kèm tham số nghiên cứu và liên kết 7 mẫu đối chiếu Pine. Tạo lại bằng `python3 forPhan/scripts/research_matrix_status.py --write`. Các ô chưa có phê duyệt ngoài mẫu.

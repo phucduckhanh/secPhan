@@ -1,6 +1,6 @@
 # Ma trận tham số nghiên cứu
 
-Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu, chưa xác nhận tham số tối ưu. Mọi ô đều chưa được phê duyệt ngoài mẫu.
+Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.
 
 | Nguồn | 1m | 5m | 15m | 45m | 1h | 4h | 1D | 1W |
 |---|---|---|---|---|---|---|---|---|

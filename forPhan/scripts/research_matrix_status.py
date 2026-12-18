@@ -28,15 +28,26 @@ def build():
             continue
         key = (r["symbol"], r["timeframe"])
         evidence[key] = p.name
+    proxy = {}
+    proxy_file = SHARED / "doi-chieu/binance-chart-walk-forward-20261218.json"
+    manifest = ROOT / "forPhan/nghien-cuu/ket-qua/priority-binance-manifest.json"
+    if proxy_file.exists():
+        data = json.loads(proxy_file.read_text())
+        current = (data.get("manifest_sha256") == digest(manifest)
+                   and all((ROOT / path).is_file() and digest(ROOT / path) == value
+                           for path, value in data.get("source_sha256", {}).items()))
+        if current:
+            proxy = {(r["symbol"], r["frame"]): r["status"] for r in data["results"]}
     rows = []
     for item in matrix():
         feed = item["feed"] + ":" + item["ticker"]
         tf = {"D": "1D", "W": "1W"}.get(item["frame"], item["frame"])
         report = evidence.get((feed, tf))
+        proxy_status = proxy.get((item["ticker"], item["name"])) if item["feed"] == "BINANCE" else None
         rows.append(dict(feed=feed, timeframe=item["name"], frame=item["frame"],
                          atr_length=item["atr_length"], factor=item["factor"],
                          catalog_status=item["status"], direction=item["direction"],
-                         native_pair_report=report, oos_promoted=False))
+                         native_pair_report=report, proxy_walk_forward_status=proxy_status, oos_promoted=False))
     return dict(scope="research_candidates_not_trading_recommendations",
                 catalog_sha256=digest(ROOT / "forPhan/nghien-cuu/forphan_research_catalog.py"),
                 pine_sha256=hashes,
@@ -52,7 +63,7 @@ def markdown(report):
     feeds = list(dict.fromkeys(r["feed"] for r in report["rows"]))
     header = ["Nguồn"] + [v["name"] for v in FRAMES.values()]
     lines = ["# Ma trận tham số nghiên cứu", "",
-             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu, chưa xác nhận tham số tối ưu. Mọi ô đều chưa được phê duyệt ngoài mẫu.", "",
+             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
              "| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     for feed in feeds:
         cells = []

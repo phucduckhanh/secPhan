@@ -25,3 +25,9 @@ Học từ secPhan v2.1.2 — Supertrend và nến đóng. Học từ forPhan v1
 [Báo cáo chung](../nghien-cuu-chung/doi-chieu/robphan-pine-reference-20261218.json) so sánh đảo chiều Supertrend Python với BUY/SELL xác nhận của secPhan trên OHLC Pine Logs đã thu. Dữ liệu gốc giữ cục bộ. Có thể chạy lại từng mã bằng `python3 robPhan/scripts/audit_pine_reference.py <log> --feed <nguồn:mã> --timeframe <khung> --length <ATR> --factor <hệ số> --side both --out <báo-cáo>`. Dùng `--side buy` cho mẫu cổ phiếu chỉ BUY.
 
 Phép đo bỏ 200 nến đầu và dùng tham số đúng hồ sơ Pine của từng mẫu. Bộ tham chiếu chỉ đo đảo chiều thô. Chưa kiểm tra mã MQL chạy trong Strategy Tester, nến M15 ghép 45 phút hoặc quy tắc vị thế và thoát của secPhan.
+
+### Walk-forward Supertrend trên Binance
+
+Chạy `python3 robPhan/scripts/walk_forward_binance.py --out <tệp.json>` từ gốc kho. Báo cáo dùng nến Spot 1m đã kiểm mã băm, ghép theo UTC và chọn tham số trên validation trước mỗi cửa sổ ngoài mẫu. So sánh với Supertrend dùng tham số hồ sơ secPhan theo mã và khung. Phí khứ hồi giả định 10 điểm cơ bản.
+
+[Báo cáo chung](../nghien-cuu-chung/doi-chieu/binance-chart-walk-forward-20261218.json) có kết quả từng cửa sổ. Mô phỏng đảo chiều theo giá đóng nến, chưa mô phỏng stop tại broker, spread, swap, trượt giá hoặc danh mục. Lệnh bán trên Spot chỉ là mô phỏng. Khung 1D và 1W chưa đủ nến khởi động. Không dùng để chọn mặc định giao dịch.

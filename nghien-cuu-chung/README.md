@@ -2,7 +2,7 @@
 
 [Danh mục máy đọc](index.json) và [báo cáo](doi-chieu/) phục vụ secPhan, forPhan và robPhan. Nhật ký quyết định duy nhất vẫn ở [NHAT-KY](../NHAT-KY.md).
 
-[Ma trận 12 mã × 8 khung](MA-TRAN.md) ghi tham số nghiên cứu và mức bằng chứng từng ô.
+[Ma trận 12 mã × 8 khung](MA-TRAN.md) ghi tham số nghiên cứu và mức bằng chứng từng ô. [Walk-forward Binance](WALK-FORWARD-BINANCE.md) tóm tắt kết quả theo mã và khung.
 
 ## Cách sử dụng
 
@@ -31,3 +31,4 @@
 | OANDA:XAUUSD | 45 | Tín hiệu Pine cùng nến | [tv-pine-xauusd-20261218.json](doi-chieu/tv-pine-xauusd-20261218.json) |
 | BINANCE:BTCUSDT | 45 | Walk-forward cảnh báo ba chế độ | [tv-walk-forward-modes-btcusdt-20261218.json](doi-chieu/tv-walk-forward-modes-btcusdt-20261218.json) |
 | Nhiều nguồn | 45/240/1D | Đối chiếu Python tham chiếu | [robphan-pine-reference-20261218.json](doi-chieu/robphan-pine-reference-20261218.json) |
+| BINANCE_SPOT | 1m–1W | Walk-forward Supertrend nghiên cứu | [Báo cáo](doi-chieu/binance-chart-walk-forward-20261218.json) |

@@ -93,6 +93,14 @@
       "timeframe": "45/240/1D",
       "scope": "Tham chiếu Python so với secPhan",
       "status": "research_only"
+    },
+    {
+      "file": "binance-chart-walk-forward-20261218.json",
+      "sha256": "c14f42785ea9179f6726534b3e74d6b91912ee9af55c14f0b740833c7c9a1180",
+      "feed": "BINANCE_SPOT",
+      "timeframe": "1m–1W",
+      "scope": "Walk-forward Supertrend nghiên cứu",
+      "status": "research_only"
     }
   ]
 }

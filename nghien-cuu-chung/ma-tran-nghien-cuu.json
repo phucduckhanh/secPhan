@@ -21,6 +21,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -32,6 +33,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -43,6 +45,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -54,6 +57,7 @@
       "catalog_status": "surveyed_not_oos",
       "direction": "both",
       "native_pair_report": "tv-pine-xauusd-20261218.json",
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -65,6 +69,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -76,6 +81,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -87,6 +93,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -98,6 +105,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -109,6 +117,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -120,6 +129,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -131,6 +141,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -142,6 +153,7 @@
       "catalog_status": "surveyed_not_oos",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -153,6 +165,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -164,6 +177,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -175,6 +189,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -186,6 +201,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -197,6 +213,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -208,6 +225,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -219,6 +237,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -230,6 +249,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": "tv-pine-btcusdt-20261218.json",
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -241,6 +261,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -252,6 +273,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -263,6 +285,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -274,6 +297,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -285,6 +309,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -296,6 +321,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -307,6 +333,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -318,6 +345,7 @@
       "catalog_status": "surveyed_not_oos",
       "direction": "both",
       "native_pair_report": "tv-pine-ethusdt-20261218.json",
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -329,6 +357,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -340,6 +369,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -351,6 +381,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -362,6 +393,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -373,6 +405,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -384,6 +417,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -395,6 +429,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -406,6 +441,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -417,6 +453,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -428,6 +465,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "research_only",
       "oos_promoted": false
     },
     {
@@ -439,6 +477,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -450,6 +489,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": "insufficient_warmup",
       "oos_promoted": false
     },
     {
@@ -461,6 +501,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -472,6 +513,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -483,6 +525,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -494,6 +537,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -505,6 +549,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -516,6 +561,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -527,6 +573,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -538,6 +585,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -549,6 +597,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -560,6 +609,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -571,6 +621,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -582,6 +633,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -593,6 +645,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -604,6 +657,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -615,6 +669,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -626,6 +681,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -637,6 +693,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -648,6 +705,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -659,6 +717,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -670,6 +729,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -681,6 +741,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -692,6 +753,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -703,6 +765,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -714,6 +777,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -725,6 +789,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -736,6 +801,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -747,6 +813,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -758,6 +825,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -769,6 +837,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -780,6 +849,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -791,6 +861,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -802,6 +873,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -813,6 +885,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -824,6 +897,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -835,6 +909,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -846,6 +921,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -857,6 +933,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -868,6 +945,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -879,6 +957,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -890,6 +969,7 @@
       "catalog_status": "hypothesis",
       "direction": "both",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -901,6 +981,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -912,6 +993,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -923,6 +1005,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -934,6 +1017,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -945,6 +1029,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -956,6 +1041,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": "tv-pine-aapl-4h-20261218.json",
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -967,6 +1053,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": "tv-pine-aapl-1d-20261218.json",
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -978,6 +1065,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -989,6 +1077,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1000,6 +1089,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1011,6 +1101,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1022,6 +1113,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1033,6 +1125,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1044,6 +1137,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": "tv-pine-nvda-4h-20261218.json",
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1055,6 +1149,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": "tv-pine-nvda-1d-20261218.json",
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     },
     {
@@ -1066,6 +1161,7 @@
       "catalog_status": "hypothesis",
       "direction": "buy_exit",
       "native_pair_report": null,
+      "proxy_walk_forward_status": null,
       "oos_promoted": false
     }
   ]
