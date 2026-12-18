@@ -43,6 +43,21 @@ def build():
         key = (pair["symbol"], pair["timeframe"])
         if key not in evidence:
             evidence[key] = (p.name, False)
+    settings_evidence = {}
+    receipt_file = SHARED / "doi-chieu/forphan-settings-overlap-20261218.json"
+    if receipt_file.exists():
+        data = json.loads(receipt_file.read_text())
+        if registered.get(receipt_file.name) != digest(receipt_file):
+            raise ValueError("Unregistered settings review")
+        if data["source_sha256"] == hashes:
+            for result in data["results"]:
+                key = result["symbol"], result["timeframe"]
+                reference = SHARED / "doi-chieu" / result["reference_report"]
+                if (key in settings_evidence or registered.get(reference.name) != digest(reference)
+                        or result["reference_sha256"] != digest(reference)
+                        or result["overlap"]["bars"] < 250):
+                    raise ValueError("Invalid settings overlap reference")
+                settings_evidence[key] = (reference.name, receipt_file.name)
     proxy = {}
     proxy_file = SHARED / "doi-chieu/binance-chart-walk-forward-20261218.json"
     manifest = ROOT / "forPhan/nghien-cuu/ket-qua/priority-binance-manifest.json"
@@ -85,11 +100,14 @@ def build():
         tf = {"D": "1D", "W": "1W"}.get(item["frame"], item["frame"])
         pair = evidence.get((feed, tf))
         report = pair[0] if pair else None
+        receipt = settings_evidence.get((feed, tf))
+        overlap_receipt = receipt[1] if receipt and receipt[0] == report else None
         proxy_status = proxy.get((item["ticker"], item["name"])) if item["feed"] == "BINANCE" else None
         rows.append(dict(feed=feed, timeframe=item["name"], frame=item["frame"],
                          atr_length=item["atr_length"], factor=item["factor"],
                          catalog_status=item["status"], direction=item["direction"],
-                         native_pair_report=report, native_settings_receipt=bool(pair and pair[1]),
+                         native_pair_report=report, native_settings_receipt=bool(pair and pair[1] or overlap_receipt),
+                         native_settings_overlap_report=overlap_receipt,
                          proxy_walk_forward_status=proxy_status,
                          filter_walk_forward_report=filter_wf.get((feed, tf)),
                          filter_native_report=native_lab.get((feed, tf)), oos_promoted=False))
@@ -98,6 +116,7 @@ def build():
                 pine_sha256=hashes,
                 coverage=dict(expected=len(rows), native_pairs=sum(bool(r["native_pair_report"]) for r in rows),
                               verified_settings=sum(r["native_settings_receipt"] for r in rows),
+                              overlap_only=sum(bool(r["native_settings_overlap_report"]) for r in rows),
                               promoted=sum(r["oos_promoted"] for r in rows)),
                 limitations=["Candidate parameters come from the research catalog, not proven optimal",
                              "A native pair report confirms only the captured default signal stream",
@@ -112,8 +131,9 @@ def markdown(report):
     header = ["Nguồn"] + [v["name"] for v in FRAMES.values()]
     lines = ["# Ma trận tham số nghiên cứu", "",
              f'Đối chiếu Pine hiện hành {report["coverage"]["native_pairs"]}/{report["coverage"]["expected"]} cặp. '
-             f'Có biên nhận thông số {report["coverage"]["verified_settings"]} cặp. Chưa có cặp được duyệt ngoài mẫu.', "",
-             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Dấu § là walk-forward bộ lọc mô phỏng từ cặp Pine. Dấu ◇ là bộ lọc Lab chạy native. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
+             f'Có biên nhận thông số {report["coverage"]["verified_settings"]} cặp, trong đó '
+             f'{report["coverage"]["overlap_only"]} cặp chỉ xác minh trên nến trùng. Chưa có cặp được duyệt ngoài mẫu.', "",
+             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Dấu § là walk-forward bộ lọc mô phỏng từ cặp Pine. Dấu ◇ là bộ lọc Lab chạy native. Dấu ※ là biên nhận trên phần nến trùng. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
              "| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     for feed in feeds:
         cells = []
@@ -122,6 +142,8 @@ def markdown(report):
             value = f'{row["atr_length"]}/{row["factor"]:g}'
             if row["native_pair_report"]:
                 value += " [†](doi-chieu/" + row["native_pair_report"] + ")"
+            if row["native_settings_overlap_report"]:
+                value += " [※](doi-chieu/" + row["native_settings_overlap_report"] + ")"
             if row["proxy_walk_forward_status"]:
                 value += " [‡](doi-chieu/binance-chart-walk-forward-20261218.json)"
             if row["filter_walk_forward_report"]:

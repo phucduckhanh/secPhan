@@ -60,4 +60,8 @@ Khi có thêm log, tạo báo cáo bằng `forPhan/scripts/native_settings_repor
 
 ### Đối chiếu mở rộng 18/12/2026
 
-[Tổng hợp 24 cặp](doi-chieu/forphan-paired-expanded-20261218.json) dùng nguồn Pine hiện hành. [Ma trận](MA-TRAN.md) ghi 7 cặp có biên nhận thông số trong 24 cặp đã đối chiếu. Mẫu đã xem chỉ dùng nghiên cứu. [Kế hoạch tương lai](../forPhan/kiem-thu/native-expanded-plan-20261218.json) yêu cầu log mới sau mốc đăng ký và biên nhận thông số hai bản. Các bản dùng chung có thể đọc báo cáo theo danh mục và kiểm tra SHA-256 bằng `python3 nghien-cuu-chung/verify.py`.
+[Tổng hợp 24 cặp](doi-chieu/forphan-paired-expanded-20261218.json) dùng nguồn Pine hiện hành. [Ma trận](MA-TRAN.md) ghi 7 cặp có biên nhận toàn mẫu và 17 cặp có biên nhận phần trùng trong 24 cặp đã đối chiếu. Mẫu đã xem chỉ dùng nghiên cứu. [Kế hoạch trước](../forPhan/kiem-thu/native-expanded-plan-20261218.json) đã được thay thế bằng [kế hoạch hiện hành](../forPhan/kiem-thu/native-current-plan-20261218.json), yêu cầu log mới sau mốc đăng ký và biên nhận thông số hai bản. Các bản dùng chung có thể đọc báo cáo theo danh mục và kiểm tra SHA-256 bằng `python3 nghien-cuu-chung/verify.py`.
+
+### Biên nhận bổ sung 18/12/2026
+
+[Biên nhận phần trùng](doi-chieu/forphan-settings-overlap-20261218.json) xác minh 17 cặp trên cửa sổ trùng, không xác minh toàn bộ 1.199 nến của báo cáo cũ. [Kế hoạch mới](../forPhan/kiem-thu/native-current-plan-20261218.json) đặt lại mốc sau dữ liệu đã xem.

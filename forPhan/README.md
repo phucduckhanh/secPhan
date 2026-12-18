@@ -122,10 +122,18 @@ Có thể lặp `--pair` để ghép các đợt thu. Công cụ yêu cầu biê
 
 Tiêu chí nghiên cứu gồm 30 lệnh đóng mỗi bên, 3 cửa sổ có lệnh, expectancy cao hơn secPhan, drawdown tối đa 1,10 lần và precision/recall giảm không quá 0,05. Phí 10 bps là giả định. Kết quả đạt chỉ đủ đưa ra xem xét, chưa tự mở cổng phát hành. Bộ lọc Lab cần đăng ký và kiểm chứng riêng.
 
-## Đối chiếu native mở rộng
+## Đối chiếu native mở rộng (lịch sử)
+
+Kế hoạch và lệnh đánh giá trong mục này đã được thay thế. Dùng mục Biên nhận trên phần nến trùng ở cuối tài liệu cho kiểm tra mới.
 
 [Ma trận chung](../nghien-cuu-chung/MA-TRAN.md) phân biệt cặp có đối chiếu Pine và biên nhận thông số. Kết quả lịch sử chưa đủ để chọn mặc định. Bộ thu chỉ nhận sự kiện theo nến chart, với tùy chọn vào/thoát 1m tắt.
 
 Tạo probe có biên nhận bằng `python3 forPhan/scripts/native_settings_probe.py probe for /tmp/for.pine` và tương tự cho `sec`. Dán vào Pine Editor, chạy trên cùng nguồn, mã, khung và phiên, tải Pine Logs riêng cho từng bản. Khi có log mới sau mốc đăng ký, dùng `python3 forPhan/scripts/native_expanded_holdout.py evaluate --plan forPhan/kiem-thu/native-expanded-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json`. Có thể truyền nhiều `--pair`. Công cụ yêu cầu biên nhận hai bản và chỉ chấm nến sau mốc. Kết quả chỉ cho phép xem xét thủ công, không tự phát hành.
 
 Để lập báo cáo lịch sử từ log đã tải, dùng `expand_native_pairs.py` với manifest JSON gồm các phần tử có `symbol`, `timeframe`, `sec`, `for`. Truyền `--manifest`, `--out-dir`, `--archive-dir`, `--date YYYYMMDD`. Chỉ lưu báo cáo tổng hợp được phép chia sẻ vào kho chung.
+
+### Biên nhận trên phần nến trùng
+
+[Báo cáo biên nhận](../nghien-cuu-chung/doi-chieu/forphan-settings-overlap-20261218.json) xác minh 17 cặp trên 598–599 nến trùng với báo cáo lịch sử. Chỉ 7 cặp còn lại có biên nhận toàn mẫu. Probe nhẹ tạo bằng `python3 forPhan/scripts/native_settings_fast_probe.py for /tmp/for.pine` và tương tự cho `sec`. Probe dùng 600 nến để giảm chi phí ghi log, giữ nguyên lịch sử tính tín hiệu.
+
+Dùng [kế hoạch hiện hành](kiem-thu/native-current-plan-20261218.json) cho dữ liệu sau mốc mới. Kế hoạch trước đã được thay thế vì có thêm dữ liệu được xem. Lệnh đánh giá là `python3 forPhan/scripts/native_review_current.py evaluate --plan forPhan/kiem-thu/native-current-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json`. Công cụ không tự phát hành.

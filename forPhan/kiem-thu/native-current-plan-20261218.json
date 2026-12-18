@@ -1,0 +1,149 @@
+{
+  "scope": "future_native_review_v2",
+  "cutoff_ms": 1797611938256,
+  "pine_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+  },
+  "previous_plan_sha256": "28fe73900a6398542158840a1742a995624e8dfc9e5791b5c7c7410e4bcc5c1b",
+  "settings_review_sha256": "6a536431186871c7f3ee6f5e4956c83674036f8408c39a721a21967c3a4bc087",
+  "scripts_sha256": {
+    "native_review_current.py": "53784655e096000e52c19cd211db2930f4c0e8bb9c4094cd4c80ab18e2e3cfef",
+    "native_holdout_gate.py": "b5a0d5d7268e09f8b3ca73a653a683cbbb865367bdd8eec722cf23cba8b24198",
+    "native_entry_filter_research.py": "cf0bb30ab5215cb792f32dac8f7c838d06180ddfd9b1ced756ffde0cc55a1c20",
+    "native_settings_fast_probe.py": "a3fb848f7261939fba4c3f88851ab7af74e3cdeb22a719c368afb07c95aab8b4",
+    "native_settings_probe.py": "b966abdcf5cfc8152cd68ed7a35df75c4cbc69eb228f885f3b1f4c5fcd7879e5",
+    "tv_audit_capture.py": "0fdec42f563d3d1c550fd6b0826cf2e13c01d6e0383af055dd2f19841215dcb5",
+    "measure_priority_moves.py": "af3d6d26f076f04afef70ca9d43ea26dfd2e223928d0e3efb943e12022d54b3f"
+  },
+  "markets": [
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1D",
+      "last_inspected_time": 1797517800000
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "240",
+      "last_inspected_time": 1797532200000
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797603300000
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797603300000
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "45",
+      "last_inspected_time": 1797608700000
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797606900000
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "last_inspected_time": 1797604200000
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "60",
+      "last_inspected_time": 1797606000000
+    }
+  ],
+  "criteria": {
+    "min_closed_trades_each": 30,
+    "folds": 3,
+    "max_drawdown_ratio": 1.1,
+    "max_signal_drop": 0.05,
+    "cost_bps_round_trip": 10
+  },
+  "release_eligible": false
+}

@@ -72,7 +72,12 @@ class ExpandedNativeTests(unittest.TestCase):
             if row["native_settings_receipt"]:
                 self.assertTrue(row["native_pair_report"])
                 data = json.loads((ROOT / "nghien-cuu-chung/doi-chieu" / row["native_pair_report"]).read_text())
-                self.assertTrue(data["settings_receipt_verified"])
+                if row["native_settings_overlap_report"]:
+                    review = json.loads((ROOT / "nghien-cuu-chung/doi-chieu" / row["native_settings_overlap_report"]).read_text())
+                    self.assertTrue(any(r["reference_report"] == row["native_pair_report"] and r["overlap"]["bars"] >= 250
+                                        for r in review["results"]))
+                else:
+                    self.assertTrue(data["settings_receipt_verified"])
         self.assertEqual(report["coverage"]["promoted"], 0)
 
 

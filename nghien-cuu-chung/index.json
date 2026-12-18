@@ -429,6 +429,14 @@
       "timeframe": "45",
       "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-settings-overlap-20261218.json",
+      "sha256": "6a536431186871c7f3ee6f5e4956c83674036f8408c39a721a21967c3a4bc087",
+      "feed": "MULTI",
+      "timeframe": "45/60",
+      "scope": "Biên nhận thông số trên nến trùng với báo cáo lịch sử",
+      "status": "research_only"
     }
   ]
 }

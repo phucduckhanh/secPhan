@@ -1835,3 +1835,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Tổng hợp](nghien-cuu-chung/doi-chieu/forphan-paired-expanded-20261218.json) và [ma trận](nghien-cuu-chung/MA-TRAN.md) ghi phạm vi, expectancy, drawdown, precision và recall. Báo cáo từng cặp còn có PF, MFE, MAE, độ trễ và nhịp bỏ sót khi tính được.
 - Đăng ký [kế hoạch kiểm tra tương lai](forPhan/kiem-thu/native-expanded-plan-20261218.json) cho 24 cặp sau thời điểm đăng ký. Chưa chọn mặc định hoặc mở cổng phát hành. Các khung còn lại chưa có đối chiếu Pine hiện hành.
 - Giữ nguyên Pine chính và secPhan. Nhật ký thô của nguồn giá chỉ lưu cục bộ theo mã băm, không đưa lên kho.
+
+### 18/12/2026 — forPhan, xác minh biên nhận thông số
+
+- TradingView từng báo vượt thời gian tính trên EURUSD 45m với probe đầy đủ. Thêm probe nghiên cứu ghi 600 nến và kiểm tra đầu vào ở nến lịch sử cuối, giữ nguyên lịch sử tính tín hiệu và Pine chính.
+- Đã xác minh thêm 17 cặp bằng biên nhận hai bản. [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-settings-overlap-20261218.json) đối chiếu chính xác OHLC và sự kiện trên 598–599 nến trùng mỗi cặp. Tổng cộng 7 cặp có biên nhận toàn bộ mẫu và 17 cặp có biên nhận phần trùng.
+- Mốc cũ đã có thêm dữ liệu được xem. [Kế hoạch hiện hành](forPhan/kiem-thu/native-current-plan-20261218.json) thay thế kế hoạch trước cho đánh giá tương lai, với mốc mới sau toàn bộ dữ liệu đã xem. Chưa đủ dữ liệu ngoài mẫu để chọn mặc định hoặc phát hành.
