@@ -121,3 +121,11 @@ python3 forPhan/scripts/native_settings_probe.py evaluate \
 Có thể lặp `--pair` để ghép các đợt thu. Công cụ yêu cầu biên bản input mặc định, từ chối nến không khớp OHLC hoặc bản ghi chồng nhau mâu thuẫn. Giữ file gốc và kiểm tra độ liên tục của phiên trước khi đánh giá. Lệnh `native_holdout_gate.py evaluate` riêng chỉ dùng để khảo sát vì không kiểm tra biên bản input.
 
 Tiêu chí nghiên cứu gồm 30 lệnh đóng mỗi bên, 3 cửa sổ có lệnh, expectancy cao hơn secPhan, drawdown tối đa 1,10 lần và precision/recall giảm không quá 0,05. Phí 10 bps là giả định. Kết quả đạt chỉ đủ đưa ra xem xét, chưa tự mở cổng phát hành. Bộ lọc Lab cần đăng ký và kiểm chứng riêng.
+
+## Đối chiếu native mở rộng
+
+[Ma trận chung](../nghien-cuu-chung/MA-TRAN.md) phân biệt cặp có đối chiếu Pine và biên nhận thông số. Kết quả lịch sử chưa đủ để chọn mặc định. Bộ thu chỉ nhận sự kiện theo nến chart, với tùy chọn vào/thoát 1m tắt.
+
+Tạo probe có biên nhận bằng `python3 forPhan/scripts/native_settings_probe.py probe for /tmp/for.pine` và tương tự cho `sec`. Dán vào Pine Editor, chạy trên cùng nguồn, mã, khung và phiên, tải Pine Logs riêng cho từng bản. Khi có log mới sau mốc đăng ký, dùng `python3 forPhan/scripts/native_expanded_holdout.py evaluate --plan forPhan/kiem-thu/native-expanded-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json`. Có thể truyền nhiều `--pair`. Công cụ yêu cầu biên nhận hai bản và chỉ chấm nến sau mốc. Kết quả chỉ cho phép xem xét thủ công, không tự phát hành.
+
+Để lập báo cáo lịch sử từ log đã tải, dùng `expand_native_pairs.py` với manifest JSON gồm các phần tử có `symbol`, `timeframe`, `sec`, `for`. Truyền `--manifest`, `--out-dir`, `--archive-dir`, `--date YYYYMMDD`. Chỉ lưu báo cáo tổng hợp được phép chia sẻ vào kho chung.

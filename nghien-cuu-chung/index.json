@@ -229,6 +229,206 @@
       "timeframe": "45/240/1D",
       "scope": "Kiểm tra holdout native sau mốc đăng ký",
       "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-btcusdt-60-20261218.json",
+      "sha256": "24fc7f0f5def83c9c1bbc59c09feb7cb3b9647d4b08917f9fd031cae3080452c",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-ethusdt-60-20261218.json",
+      "sha256": "11db497550391ca942dec85d38ee71d2e827c36cfb05b69c32e138a868ec33a2",
+      "feed": "BINANCE:ETHUSDT",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-solusdt-45-20261218.json",
+      "sha256": "9ff0d55424ac8c5d4d4b1d09f336a314a6269cd21521f0990515edb8f5f7ba4f",
+      "feed": "BINANCE:SOLUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-solusdt-60-20261218.json",
+      "sha256": "134c206032a8f9c03ca0984e2ed3d2c084d7750b7bb14408aa66a2e736e8de8a",
+      "feed": "BINANCE:SOLUSDT",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-eurusd-45-20261218.json",
+      "sha256": "bc6561074f6d8f3040fa61ae408e1b9b5463b36a88d4ca388837c9424188b1a5",
+      "feed": "OANDA:EURUSD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-eurusd-60-20261218.json",
+      "sha256": "65eab93c4949e8cde6aff7222bcec6cca2791713b49031fb13e0df3c8439b0a5",
+      "feed": "OANDA:EURUSD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-gbpusd-45-20261218.json",
+      "sha256": "da194dc9baf5b971644e4065d00ddf3381bb408286349cfc216042e7652a149d",
+      "feed": "OANDA:GBPUSD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-gbpusd-60-20261218.json",
+      "sha256": "65a55dc6b2414d30746302e96ca6547f7e2d94b28e4a0f8113bdb06999221d99",
+      "feed": "OANDA:GBPUSD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-nas100usd-45-20261218.json",
+      "sha256": "04310eeecd135445127406252d021823d1ace4d0ab8226824708c487accb74ab",
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-nas100usd-60-20261218.json",
+      "sha256": "1ec1adbaf5605edf6c1541d01eb8e0bb0c24e3d7caf83a1b854aa9ae7fd4ab1a",
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-spx500usd-45-20261218.json",
+      "sha256": "621b471ada0a465346a794a6cfeb88dac0be61c61fa9e696504f18091e8de994",
+      "feed": "OANDA:SPX500USD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-spx500usd-60-20261218.json",
+      "sha256": "fe0b7b239f114765ac1a73d470c360f4680944730be3ed79cfecb9967e0adab1",
+      "feed": "OANDA:SPX500USD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-usdjpy-45-20261218.json",
+      "sha256": "ea247763fe7c58260131e1086168ffd57454b07b234a0b440de909a3222a9601",
+      "feed": "OANDA:USDJPY",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-usdjpy-60-20261218.json",
+      "sha256": "4f9a4b2f157af0ec7d77ab02e7bd2650d89bb5b3013617103cec45eb8dc76c2d",
+      "feed": "OANDA:USDJPY",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-xagusd-45-20261218.json",
+      "sha256": "5fbb73b0eb6420d83c9fc3356ae4b272876bead14024d6c1715965fbca8aae5c",
+      "feed": "OANDA:XAGUSD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-xagusd-60-20261218.json",
+      "sha256": "f42a36c19ca5a738b3a71c916982c108ddf14aa79476d4d80aa43966a9f1e038",
+      "feed": "OANDA:XAGUSD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-xauusd-60-20261218.json",
+      "sha256": "2c2d96220a5f61229433051bf0f1e84c28e89234728e35a222bde2af6a661cd4",
+      "feed": "OANDA:XAUUSD",
+      "timeframe": "60",
+      "scope": "Đối chiếu Pine native lịch sử mở rộng, thiết lập chưa có biên nhận tự động",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-paired-expanded-20261218.json",
+      "sha256": "7cc9f36870478c3ed391f161ac3c4d82672fd1ac21b49c83e93126765232515f",
+      "feed": "MULTI",
+      "timeframe": "45/60/240/1D",
+      "scope": "Tổng hợp cặp Pine lịch sử, không cấp phép phát hành",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-bats-aapl-1d-20261218.json",
+      "sha256": "2d86172390deba760ab74bcde0a8ae1586bff6290a1e544ad1adf85e9cfa94c1",
+      "feed": "BATS:AAPL",
+      "timeframe": "1D",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-bats-aapl-240-20261218.json",
+      "sha256": "f27d7b13861d2c7e81055f83a2eaf955bbfb3dea955ccb2d63cf27798d8aadc0",
+      "feed": "BATS:AAPL",
+      "timeframe": "240",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-bats-nvda-1d-20261218.json",
+      "sha256": "9add207c2fcb4148de6d983c17cd039e9c39df237317d7f91541981a123cd671",
+      "feed": "BATS:NVDA",
+      "timeframe": "1D",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-bats-nvda-240-20261218.json",
+      "sha256": "39751ac3638835f08380737d6c018484ce35c5cc4c8bfa6788dac79c87eddec7",
+      "feed": "BATS:NVDA",
+      "timeframe": "240",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-btcusdt-45-20261218.json",
+      "sha256": "617ce661d46de5d7468131ae1da34112e64e62c52c75ccbe5ea77710ee18c553",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-binance-ethusdt-45-20261218.json",
+      "sha256": "06cc176c9574143c0ab1809addfc33351584b5d09f7683a7cc9cdde9a9b767a5",
+      "feed": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
+    },
+    {
+      "file": "tv-pine-expanded-oanda-xauusd-45-20261218.json",
+      "sha256": "a1664548d448fcdcf650d6de98ca35f5d28a4ec84248557d45bf3a4a676bad73",
+      "feed": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine native lịch sử, có biên nhận thông số mặc định",
+      "status": "research_only"
     }
   ]
 }

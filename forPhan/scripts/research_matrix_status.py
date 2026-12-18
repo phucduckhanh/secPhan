@@ -22,18 +22,27 @@ def digest(path):
 def build():
     hashes = {key: digest(path) for key, path in SOURCES.items()}
     evidence = {}
+    index = json.loads((SHARED / "index.json").read_text())
+    registered = {r["file"]: r["sha256"] for r in index["reports"]}
     for p in sorted((SHARED / "doi-chieu").glob("tv-pine-*.json")):
         r = json.loads(p.read_text())
         if "comparison" not in r or r.get("source_sha256") != hashes:
             continue
+        if registered.get(p.name) != digest(p):
+            raise ValueError("Unregistered or modified report: " + p.name)
         key = (r["symbol"], r["timeframe"])
-        evidence[key] = p.name
+        candidate = (p.name, bool(r.get("settings_receipt_verified")))
+        previous = evidence.get(key)
+        if previous is None or (candidate[1], "expanded" in candidate[0]) > (previous[1], "expanded" in previous[0]):
+            evidence[key] = candidate
     for p in sorted((SHARED / "doi-chieu").glob("forphan-native-*.json")):
         r = json.loads(p.read_text())
         if r.get("source_sha256") != hashes or not r.get("comparison", {}).get("full_after_warmup"):
             continue
         pair = r["comparison"]
-        evidence[(pair["symbol"], pair["timeframe"])] = p.name
+        key = (pair["symbol"], pair["timeframe"])
+        if key not in evidence:
+            evidence[key] = (p.name, False)
     proxy = {}
     proxy_file = SHARED / "doi-chieu/binance-chart-walk-forward-20261218.json"
     manifest = ROOT / "forPhan/nghien-cuu/ket-qua/priority-binance-manifest.json"
@@ -74,17 +83,22 @@ def build():
     for item in matrix():
         feed = item["feed"] + ":" + item["ticker"]
         tf = {"D": "1D", "W": "1W"}.get(item["frame"], item["frame"])
-        report = evidence.get((feed, tf))
+        pair = evidence.get((feed, tf))
+        report = pair[0] if pair else None
         proxy_status = proxy.get((item["ticker"], item["name"])) if item["feed"] == "BINANCE" else None
         rows.append(dict(feed=feed, timeframe=item["name"], frame=item["frame"],
                          atr_length=item["atr_length"], factor=item["factor"],
                          catalog_status=item["status"], direction=item["direction"],
-                         native_pair_report=report, proxy_walk_forward_status=proxy_status,
+                         native_pair_report=report, native_settings_receipt=bool(pair and pair[1]),
+                         proxy_walk_forward_status=proxy_status,
                          filter_walk_forward_report=filter_wf.get((feed, tf)),
                          filter_native_report=native_lab.get((feed, tf)), oos_promoted=False))
     return dict(scope="research_candidates_not_trading_recommendations",
                 catalog_sha256=digest(ROOT / "forPhan/nghien-cuu/forphan_research_catalog.py"),
                 pine_sha256=hashes,
+                coverage=dict(expected=len(rows), native_pairs=sum(bool(r["native_pair_report"]) for r in rows),
+                              verified_settings=sum(r["native_settings_receipt"] for r in rows),
+                              promoted=sum(r["oos_promoted"] for r in rows)),
                 limitations=["Candidate parameters come from the research catalog, not proven optimal",
                              "A native pair report confirms only the captured default signal stream",
                              "No complete symbol/timeframe walk-forward has been approved",
@@ -97,6 +111,8 @@ def markdown(report):
     feeds = list(dict.fromkeys(r["feed"] for r in report["rows"]))
     header = ["Nguồn"] + [v["name"] for v in FRAMES.values()]
     lines = ["# Ma trận tham số nghiên cứu", "",
+             f'Đối chiếu Pine hiện hành {report["coverage"]["native_pairs"]}/{report["coverage"]["expected"]} cặp. '
+             f'Có biên nhận thông số {report["coverage"]["verified_settings"]} cặp. Chưa có cặp được duyệt ngoài mẫu.', "",
              "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Dấu § là walk-forward bộ lọc mô phỏng từ cặp Pine. Dấu ◇ là bộ lọc Lab chạy native. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
              "| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     for feed in feeds:

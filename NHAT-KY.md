@@ -1827,3 +1827,11 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Đoạn cuối với 10 bps, thoát theo chart cho kết quả giống cơ sở ở BTC/ETH/SOL. Với thoát 15m, ETH tăng expectancy 0,266R → 0,363R; SOL tăng 0,026R → 0,182R nhưng drawdown tăng 4,341R → 5,085R. BTC không đổi.
 - Kết quả là proxy lịch sử, chưa xác nhận từng sự kiện Pine hoặc holdout mới. Giữ phá biên ở Lab, chưa đưa vào mặc định. Báo cáo và cách chạy tại `forPhan/tradingview/thu-nghiem/README-breakout.md`.
 - 164 kiểm thử Python đạt.
+
+### 18/12/2026 — forPhan, mở rộng đối chiếu native
+
+- Đối chiếu Pine secPhan và forPhan trên 24 cặp mã/khung thuộc 12 mã đã thống nhất. Crypto, ngoại tệ, kim loại và chỉ số dùng 45m/1h; AAPL và NVDA dùng 4h/1D. Mỗi cặp có 1.199 nến khớp nguồn, thời gian và OHLC.
+- 7 cặp có biên nhận thông số mặc định tự kiểm tra; 17 cặp dùng thiết lập mặc định khi thu nhưng chưa có biên nhận tự động. Các số liệu chỉ là nghiên cứu lịch sử, có giả định phí khứ hồi 10 bps.
+- [Tổng hợp](nghien-cuu-chung/doi-chieu/forphan-paired-expanded-20261218.json) và [ma trận](nghien-cuu-chung/MA-TRAN.md) ghi phạm vi, expectancy, drawdown, precision và recall. Báo cáo từng cặp còn có PF, MFE, MAE, độ trễ và nhịp bỏ sót khi tính được.
+- Đăng ký [kế hoạch kiểm tra tương lai](forPhan/kiem-thu/native-expanded-plan-20261218.json) cho 24 cặp sau thời điểm đăng ký. Chưa chọn mặc định hoặc mở cổng phát hành. Các khung còn lại chưa có đối chiếu Pine hiện hành.
+- Giữ nguyên Pine chính và secPhan. Nhật ký thô của nguồn giá chỉ lưu cục bộ theo mã băm, không đưa lên kho.

@@ -57,3 +57,7 @@ Các báo cáo native ETHUSDT, XAUUSD, AAPL và NVDA trong danh mục dùng Pine
 [Báo cáo 18/12](doi-chieu/forphan-settings-holdout-20261218.json) bao phủ 7 cặp đã đăng ký. Log thô được lưu cục bộ trong `forPhan/kiem-thu/native-captures-local/`, tên tệp chứa SHA-256. Thư mục được Git bỏ qua. Kiểm tra điều khoản nhà cung cấp trước khi chia sẻ dữ liệu.
 
 Khi có thêm log, tạo báo cáo bằng `forPhan/scripts/native_settings_report.py`. Truyền `--plan forPhan/kiem-thu/native-holdout-plan-20261218.json`, lặp `--pair SEC_LOG FOR_LOG` cho từng lần thu, thêm `--captured-at` với múi giờ và `--out` với đường dẫn báo cáo. Có thể thêm `--archive-dir forPhan/kiem-thu/native-captures-local` để lưu bản đã xác minh theo mã băm. Các nến trùng được ghép một lần và OHLC xung đột bị từ chối. Báo cáo chỉ cho xét duyệt khi đủ cả 7 cặp và từng cặp đạt tiêu chí. Phát hành vẫn cần kiểm tra riêng.
+
+### Đối chiếu mở rộng 18/12/2026
+
+[Tổng hợp 24 cặp](doi-chieu/forphan-paired-expanded-20261218.json) dùng nguồn Pine hiện hành. [Ma trận](MA-TRAN.md) ghi 7 cặp có biên nhận thông số trong 24 cặp đã đối chiếu. Mẫu đã xem chỉ dùng nghiên cứu. [Kế hoạch tương lai](../forPhan/kiem-thu/native-expanded-plan-20261218.json) yêu cầu log mới sau mốc đăng ký và biên nhận thông số hai bản. Các bản dùng chung có thể đọc báo cáo theo danh mục và kiểm tra SHA-256 bằng `python3 nghien-cuu-chung/verify.py`.
