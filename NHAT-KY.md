@@ -1988,7 +1988,7 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 ### 18/12/2026 — ghi chú forPhan và Exness
 
-- Người dùng yêu cầu lưu ý Exness khi đánh giá forPhan, đặc biệt chi phí và lợi nhuận.
-- Khi kiểm chứng theo điều kiện Exness, ghi rõ mã giao dịch, loại tài khoản, tiền tệ tài khoản và thời điểm lấy biểu phí. Tính spread, commission, swap qua đêm, trượt giá và quy đổi tiền tệ nếu có. Dùng thông số đúng sản phẩm và tài khoản.
+- Người dùng chốt forPhan là nền tín hiệu cá nhân hoá để xây dựng robPhan. robPhan sẽ giao dịch trên sàn Exness. secPhan giữ vai trò tín hiệu khách quan, độc lập.
+- Khi kiểm chứng robPhan theo tín hiệu forPhan trên Exness, ghi rõ mã giao dịch, loại tài khoản, tiền tệ tài khoản và thời điểm lấy biểu phí. Tính spread, commission, swap qua đêm, trượt giá và quy đổi tiền tệ nếu có. Dùng thông số đúng sản phẩm và tài khoản.
 - Báo cáo lợi nhuận gộp và ròng sau chi phí, expectancy, profit factor và drawdown. Phân biệt giá tín hiệu với giá khớp và tránh tính spread hai lần.
-- Dữ liệu nghiên cứu Binance Spot hiện có không xác nhận chi phí hay lợi nhuận trên Exness. Chưa có biểu phí hoặc lịch sử khớp Exness của tài khoản để xác minh. Không ghi nhận con số giả định như phí thực.
+- Dữ liệu nghiên cứu Binance Spot hiện có không xác nhận chi phí hay lợi nhuận của robPhan trên Exness. Khi forPhan đổi logic hoặc tham số tín hiệu, đồng bộ robPhan theo phiên bản tương ứng. Chưa có biểu phí hoặc lịch sử khớp Exness của tài khoản để xác minh. Không ghi nhận con số giả định như phí thực.
