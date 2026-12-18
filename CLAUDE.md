@@ -8,5 +8,5 @@
 - Trước mỗi bản: so mã với bản trước và kiểm danh sách «Đã ưng — kiểm trước mỗi bản» (docs/NHAT-KY.md Phần A) trên chart TV; ghi kết quả kiểm vào Phần 0.
 - Thay đổi chỉ hiển thị: ghi "[hiển thị]" trong tên commit.
 - Không xuất bản script lên TradingView. Gói TradingView Basic chỉ lưu được 1 script, nay là «secPhan 2.1.1» (thay bitPhan từ 11/12/2026; đổi tên theo số bản mỗi lần dán): mỗi bản dán đè script này, không ghi đè script khác.
-- Không đưa thông tin tài khoản, mật khẩu, số dư thật vào kho. Chỉ lấy và lưu dữ liệu Việt Nam.
+- Không đưa thông tin tài khoản, mật khẩu, số dư thật vào kho. Dữ liệu nghiên cứu/kiểm thử: đủ 5 loại mã theo thứ tự đã thống nhất (Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng); quy tắc cũ «chỉ lấy và lưu dữ liệu Việt Nam» (11/12) bỏ từ 18/12/2026.
 - Một kho, nhiều dự án theo nhánh (17/12/2026): `main` = secPhan (tag `vX.Y.Z`); `forPhan` = dự án forPhan tách từ 2.0.0 (tag `forPhan-vX.Y.Z`); `robPhan` = robot MT5 (tag `robPhan-vX.Y.Z`); bản lưu là TAG (17/12 17:03, kho chỉ còn 3 nhánh main/forPhan/robPhan): `luu-tru-v1` (1.10.0), `luu-tru-v2` (2.0.0 sáng), `luu-tru-v3` (3.5.0 cũ). Bản lưu mới cũng tạo dạng tag, không thêm nhánh. Các nhánh chạy độc lập, không tự gộp; workflow của secPhan chỉ chạy trên main và claude/**. Làm forPhan/robPhan thì đọc ghi chú của chính nhánh đó.

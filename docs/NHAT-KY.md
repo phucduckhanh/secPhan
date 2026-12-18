@@ -19,6 +19,11 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 10:31–10:40 — bỏ quy tắc «chỉ dữ liệu Việt Nam»
+- Người dùng (thread robPhan) 10:31: «Sửa lại, việt nam là sau cùng, đủ 5 nhóm theo thứ tự đã thống nhất»; 10:40: «sửa lại quy tắc chỉ vn, xem lại secPhan».
+- Quy tắc dữ liệu từ nay: đủ 5 loại mã theo thứ tự đã thống nhất 16/12 22:11 — Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Bỏ quy tắc 11/12 «chỉ lấy và lưu dữ liệu Việt Nam» (mục 95 bảng ghi chú).
+- Rà main: sửa CLAUDE.md (dòng quy tắc dữ liệu), Phần 1 «Nguyên tắc làm việc» của nhật ký này, ghi chú trong KET-QUA-TV-DOT7.md. Các mục cũ (bảng ghi chú mục 95, ghi chú 16/12) giữ nguyên làm lịch sử. Pine không có quy tắc này, không đổi.
+
 ### 18/12/2026 10:16–10:30 — «Rà lại 1 lượt» → «triển khai làm tất cả»: bản 2.1.1 [hiển thị]
 
 - 10:16 rà: main sạch, test 51/51, build --require-native qua, CI xanh. Nêu 5 điểm: (1) tooltip Cá nhân hoá chưa nói 2 ô theo loại; (2) README/HUONG-DAN còn ghi 2.0.0, thiếu đợt 8–9; (3) 2 ô theo loại thoát lệnh theo khung xem, đè quy tắc thoát theo mã của đợt 7; (4) chỗ trống token chỉ ~2.360; (5) nhánh `claude/dot8` còn sót.
@@ -814,7 +819,7 @@ Giữ mặc định1m/5m/15m/45m và lựa chọn bật/tắt từng khung đã 
 - Thảo luận và ghi vào nhật ký trước; chỉ làm khi người dùng nói rõ "làm" hoặc "triển khai". "Đồng ý" chưa phải lệnh làm. Cả việc tải dữ liệu hay chạy nghiên cứu cũng chờ "làm".
 - Mọi trao đổi đều ghi vào nhật ký (người dùng 11/12 15:40).
 - Không đưa tài khoản, mật khẩu, số dư vào kho. Không xuất bản script lên TradingView.
-- Dữ liệu: chỉ tải và lưu dữ liệu Việt Nam.
+- Dữ liệu: ~~chỉ tải và lưu dữ liệu Việt Nam~~ (bỏ 18/12/2026) → đủ 5 loại theo thứ tự Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng.
 
 **Tách dự án (11/12 14:00)**
 - secPhan = chỉ báo TradingView độc lập, phân tích kỹ thuật thuần: không vốn, không phí sàn, không lợi nhuận tiền, kể cả khi nghiên cứu.
