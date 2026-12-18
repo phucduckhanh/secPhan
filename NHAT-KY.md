@@ -1935,3 +1935,20 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Thử chi phí 10 điểm cơ bản mỗi phía](forPhan/nghien-cuu/ket-qua/dynamic-tp-cost10-20261218.json) cho thoát động không chờ có tổng R lần lượt −3,058 / −3,273 / −4,537. Không có cơ sở chọn mặc định mới.
 - Mô phỏng giả định chạm SL trước TP khi cùng nến 1m, khớp TP tại mức đặt và SL khi gap tại giá mở bất lợi. Chưa mô phỏng sổ lệnh, spread riêng, trượt giá thực, bán khống hoặc trailing. Drawdown trong báo cáo tính theo lệnh đã đóng.
 - Hướng tiếp theo là đối chiếu thêm mốc 3R và cùng tỷ lệ chốt với/không thoát đảo chiều để tách tác động, thử trên dữ liệu mới và nguồn khác. Giữ nguyên Pine và mặc định.
+
+### 18/12/2026 — forPhan, xác nhận thích ứng và giá TP động
+
+- [Báo cáo](forPhan/nghien-cuu/ket-qua/adaptive-exits-20261218.json) thử tám phương án trên cùng cơ hội mua Spot BTCUSDT, ETHUSDT, SOLUSDT. Dùng lại OHLC 1m tháng 7–9/2026, điểm vào và SL của mô hình nghiên cứu trước.
+- Xác nhận thích ứng thoát phần còn lại ngay khi nến 5m đóng dưới đáy ba nến trước ít nhất 0,25 ATR5 và có thân giảm. Với phá vỡ yếu, chờ thêm một nến 5m đóng dưới mức ban đầu. Chỉ xét sau TP1.
+- Giá TP động được cập nhật sau mỗi nến 5m đã đóng, từ đỉnh 12 nến và 0,5 ATR5. Giới hạn mục tiêu cuối trong 2,6–3,4R, hai mục tiêu đầu tại 1/3 và 2/3 khoảng đó. Chỉ cập nhật mức chưa chạm.
+- Tổng R trên ba cửa sổ kiểm tra nối tiếp, phí giả định 5 điểm cơ bản mỗi phía
+
+| Mã | TP cố định 2R | Chờ thích ứng | Giá TP động + chờ thích ứng |
+|---|---:|---:|---:|
+| BTCUSDT (25 lệnh) | −1,316 | +0,258 | +0,135 |
+| ETHUSDT (23 lệnh) | −3,133 | −0,966 | −1,438 |
+| SOLUSDT (24 lệnh) | −0,930 | −2,653 | −1,112 |
+
+- [Kiểm tra phí 10 điểm cơ bản mỗi phía](forPhan/nghien-cuu/ket-qua/adaptive-exits-cost10-20261218.json) cho phương án giá TP động lần lượt −3,684 / −3,835 / −2,893R.
+- Đã đối chiếu các chính sách cũ với mô phỏng trước trên 110 cơ hội, không lệch quá 1e−9 R. Dữ liệu đã được dùng trong nghiên cứu trước nên các cửa sổ này chỉ có giá trị thăm dò. Chưa có khớp lệnh thực, phí thực, bán khống hoặc đối chiếu đầy đủ Pine.
+- Chưa chọn mặc định. Ưu tiên thu dữ liệu mới chưa xem, xác minh phí và mô phỏng đúng tín hiệu secPhan–forPhan. Giữ nguyên Pine và robPhan.

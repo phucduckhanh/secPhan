@@ -1,0 +1,2022 @@
+{
+  "scope": "exploratory_long_spot_proxy_previously_viewed",
+  "cost_bps_per_side": 10.0,
+  "script_sha256": "04dfb2ba60d042c71acdbdf3a0007b8a004ef8706082bec8f1f702f4b4aaf3fb",
+  "base_sha256": "0e610cb993b5c76c01dda143602bcec49f44ccf210f6cff446d6a683edf40db5",
+  "manifest_sha256": "53fa91f57f08183e4ca25ee24e58c1c2b4f0e4e53ddd62c79f88ab3e26c1147c",
+  "assumptions": {
+    "entry": "45m ST 10/2.5 flip, next 1m open; 200 bar warmup",
+    "stop": "2.4 x 45m ATR10, fixed; stop first on ambiguous minute",
+    "allocation": "20/40% at TP1 and 30/50% at TP2 of original size by completed 5m EMA5 strength",
+    "adaptive_delay": "0 extra bars if break exceeds 0.25 ATR5 with bearish body, else 1 extra 5m close below original break",
+    "adaptive_prices": "project 12-bar 5m high + 0.5 ATR5; clamp span 2.6-3.4R; reprice unfilled targets on 5m close only",
+    "execution": "target at level, scheduled exit next 1m open, gap stop at worse open; 12h window",
+    "limitations": "no live fills, shorts, order book or slippage; closed-trade drawdown; no selection of defaults"
+  },
+  "symbols": {
+    "BTCUSDT": {
+      "bars_1m": 132480,
+      "opportunities": 38,
+      "folds": [
+        {
+          "boundaries_percent": [
+            0,
+            20,
+            40,
+            60
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 4,
+              "net_r": 0.9199,
+              "expectancy_r": 0.22998,
+              "pf": 1.7134,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "fixed_ladder": {
+              "trades": 4,
+              "net_r": 1.0198,
+              "expectancy_r": 0.25496,
+              "pf": 1.7909,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "adaptive_allocation": {
+              "trades": 4,
+              "net_r": 1.2196,
+              "expectancy_r": 0.30491,
+              "pf": 1.9458,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "fixed_delay0": {
+              "trades": 4,
+              "net_r": 0.3222,
+              "expectancy_r": 0.08056,
+              "pf": 1.2499,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "fixed_delay1": {
+              "trades": 4,
+              "net_r": 1.2196,
+              "expectancy_r": 0.30491,
+              "pf": 1.9458,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "adaptive_delay": {
+              "trades": 4,
+              "net_r": 0.3222,
+              "expectancy_r": 0.08056,
+              "pf": 1.2499,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "adaptive_prices": {
+              "trades": 4,
+              "net_r": 0.2157,
+              "expectancy_r": 0.05392,
+              "pf": 1.1673,
+              "max_closed_trade_dd_r": 1.1238
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 4,
+              "net_r": 0.3019,
+              "expectancy_r": 0.07548,
+              "pf": 1.2341,
+              "max_closed_trade_dd_r": 1.1238
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -3.4151,
+              "expectancy_r": -0.37946,
+              "pf": 0.1776,
+              "max_closed_trade_dd_r": 3.8836
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -2.9613,
+              "expectancy_r": -0.32904,
+              "pf": 0.2735,
+              "max_closed_trade_dd_r": 3.5341
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -2.9658,
+              "expectancy_r": -0.32954,
+              "pf": 0.2724,
+              "max_closed_trade_dd_r": 3.5038
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -2.2861,
+              "expectancy_r": -0.25402,
+              "pf": 0.4392,
+              "max_closed_trade_dd_r": 2.9135
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -2.3002,
+              "expectancy_r": -0.25558,
+              "pf": 0.4357,
+              "max_closed_trade_dd_r": 2.9606
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -2.3519,
+              "expectancy_r": -0.26132,
+              "pf": 0.423,
+              "max_closed_trade_dd_r": 2.9793
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -2.6151,
+              "expectancy_r": -0.29056,
+              "pf": 0.3585,
+              "max_closed_trade_dd_r": 3.0592
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -2.2859,
+              "expectancy_r": -0.25399,
+              "pf": 0.4392,
+              "max_closed_trade_dd_r": 2.9368
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 10,
+              "net_r": -0.8055,
+              "expectancy_r": -0.08055,
+              "pf": 0.831,
+              "max_closed_trade_dd_r": 4.744
+            },
+            "fixed_ladder": {
+              "trades": 10,
+              "net_r": -2.4212,
+              "expectancy_r": -0.24212,
+              "pf": 0.5377,
+              "max_closed_trade_dd_r": 5.2147
+            },
+            "adaptive_allocation": {
+              "trades": 10,
+              "net_r": -2.5001,
+              "expectancy_r": -0.25001,
+              "pf": 0.5496,
+              "max_closed_trade_dd_r": 5.5285
+            },
+            "fixed_delay0": {
+              "trades": 10,
+              "net_r": -0.6762,
+              "expectancy_r": -0.06762,
+              "pf": 0.8436,
+              "max_closed_trade_dd_r": 3.6351
+            },
+            "fixed_delay1": {
+              "trades": 10,
+              "net_r": -0.9903,
+              "expectancy_r": -0.09903,
+              "pf": 0.7709,
+              "max_closed_trade_dd_r": 3.9838
+            },
+            "adaptive_delay": {
+              "trades": 10,
+              "net_r": -1.0249,
+              "expectancy_r": -0.10249,
+              "pf": 0.7629,
+              "max_closed_trade_dd_r": 3.9838
+            },
+            "adaptive_prices": {
+              "trades": 10,
+              "net_r": -0.8051,
+              "expectancy_r": -0.08051,
+              "pf": 0.8128,
+              "max_closed_trade_dd_r": 4.0104
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 10,
+              "net_r": -1.2607,
+              "expectancy_r": -0.12607,
+              "pf": 0.7084,
+              "max_closed_trade_dd_r": 3.9363
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            40,
+            60,
+            80
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 13,
+              "net_r": -2.4952,
+              "expectancy_r": -0.19194,
+              "pf": 0.5415,
+              "max_closed_trade_dd_r": 4.0493
+            },
+            "fixed_ladder": {
+              "trades": 13,
+              "net_r": -1.9415,
+              "expectancy_r": -0.14935,
+              "pf": 0.6382,
+              "max_closed_trade_dd_r": 3.6998
+            },
+            "adaptive_allocation": {
+              "trades": 13,
+              "net_r": -1.7462,
+              "expectancy_r": -0.13432,
+              "pf": 0.6746,
+              "max_closed_trade_dd_r": 3.6695
+            },
+            "fixed_delay0": {
+              "trades": 13,
+              "net_r": -1.9639,
+              "expectancy_r": -0.15107,
+              "pf": 0.634,
+              "max_closed_trade_dd_r": 3.0791
+            },
+            "fixed_delay1": {
+              "trades": 13,
+              "net_r": -1.0806,
+              "expectancy_r": -0.08312,
+              "pf": 0.7986,
+              "max_closed_trade_dd_r": 3.1262
+            },
+            "adaptive_delay": {
+              "trades": 13,
+              "net_r": -2.0297,
+              "expectancy_r": -0.15613,
+              "pf": 0.6217,
+              "max_closed_trade_dd_r": 3.1449
+            },
+            "adaptive_prices": {
+              "trades": 13,
+              "net_r": -2.3994,
+              "expectancy_r": -0.18457,
+              "pf": 0.5528,
+              "max_closed_trade_dd_r": 3.2248
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 13,
+              "net_r": -1.984,
+              "expectancy_r": -0.15262,
+              "pf": 0.6303,
+              "max_closed_trade_dd_r": 3.1025
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 10,
+              "net_r": -0.8055,
+              "expectancy_r": -0.08055,
+              "pf": 0.831,
+              "max_closed_trade_dd_r": 4.744
+            },
+            "fixed_ladder": {
+              "trades": 10,
+              "net_r": -2.4212,
+              "expectancy_r": -0.24212,
+              "pf": 0.5377,
+              "max_closed_trade_dd_r": 5.2147
+            },
+            "adaptive_allocation": {
+              "trades": 10,
+              "net_r": -2.5001,
+              "expectancy_r": -0.25001,
+              "pf": 0.5496,
+              "max_closed_trade_dd_r": 5.5285
+            },
+            "fixed_delay0": {
+              "trades": 10,
+              "net_r": -0.6762,
+              "expectancy_r": -0.06762,
+              "pf": 0.8436,
+              "max_closed_trade_dd_r": 3.6351
+            },
+            "fixed_delay1": {
+              "trades": 10,
+              "net_r": -0.9903,
+              "expectancy_r": -0.09903,
+              "pf": 0.7709,
+              "max_closed_trade_dd_r": 3.9838
+            },
+            "adaptive_delay": {
+              "trades": 10,
+              "net_r": -1.0249,
+              "expectancy_r": -0.10249,
+              "pf": 0.7629,
+              "max_closed_trade_dd_r": 3.9838
+            },
+            "adaptive_prices": {
+              "trades": 10,
+              "net_r": -0.8051,
+              "expectancy_r": -0.08051,
+              "pf": 0.8128,
+              "max_closed_trade_dd_r": 4.0104
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 10,
+              "net_r": -1.2607,
+              "expectancy_r": -0.12607,
+              "pf": 0.7084,
+              "max_closed_trade_dd_r": 3.9363
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 8,
+              "net_r": -2.1071,
+              "expectancy_r": -0.26338,
+              "pf": 0.5032,
+              "max_closed_trade_dd_r": 4.1327
+            },
+            "fixed_ladder": {
+              "trades": 8,
+              "net_r": -2.5329,
+              "expectancy_r": -0.31662,
+              "pf": 0.3045,
+              "max_closed_trade_dd_r": 3.5333
+            },
+            "adaptive_allocation": {
+              "trades": 8,
+              "net_r": -2.9263,
+              "expectancy_r": -0.36579,
+              "pf": 0.2382,
+              "max_closed_trade_dd_r": 3.7331
+            },
+            "fixed_delay0": {
+              "trades": 8,
+              "net_r": -0.2675,
+              "expectancy_r": -0.03344,
+              "pf": 0.9103,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "fixed_delay1": {
+              "trades": 8,
+              "net_r": -0.1858,
+              "expectancy_r": -0.02323,
+              "pf": 0.9377,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "adaptive_delay": {
+              "trades": 8,
+              "net_r": -0.3764,
+              "expectancy_r": -0.04705,
+              "pf": 0.8738,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "adaptive_prices": {
+              "trades": 8,
+              "net_r": -0.666,
+              "expectancy_r": -0.08325,
+              "pf": 0.7767,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 8,
+              "net_r": -0.3558,
+              "expectancy_r": -0.04447,
+              "pf": 0.8807,
+              "max_closed_trade_dd_r": 2.8746
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            60,
+            80,
+            100
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 23,
+              "net_r": -3.3007,
+              "expectancy_r": -0.14351,
+              "pf": 0.6767,
+              "max_closed_trade_dd_r": 7.0235
+            },
+            "fixed_ladder": {
+              "trades": 23,
+              "net_r": -4.3627,
+              "expectancy_r": -0.18968,
+              "pf": 0.5885,
+              "max_closed_trade_dd_r": 7.5994
+            },
+            "adaptive_allocation": {
+              "trades": 23,
+              "net_r": -4.2463,
+              "expectancy_r": -0.18462,
+              "pf": 0.611,
+              "max_closed_trade_dd_r": 7.8826
+            },
+            "fixed_delay0": {
+              "trades": 23,
+              "net_r": -2.6401,
+              "expectancy_r": -0.11479,
+              "pf": 0.7275,
+              "max_closed_trade_dd_r": 5.78
+            },
+            "fixed_delay1": {
+              "trades": 23,
+              "net_r": -2.0709,
+              "expectancy_r": -0.09004,
+              "pf": 0.7863,
+              "max_closed_trade_dd_r": 6.0561
+            },
+            "adaptive_delay": {
+              "trades": 23,
+              "net_r": -3.0546,
+              "expectancy_r": -0.13281,
+              "pf": 0.6847,
+              "max_closed_trade_dd_r": 6.1944
+            },
+            "adaptive_prices": {
+              "trades": 23,
+              "net_r": -3.2045,
+              "expectancy_r": -0.13933,
+              "pf": 0.6685,
+              "max_closed_trade_dd_r": 6.2875
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 23,
+              "net_r": -3.2447,
+              "expectancy_r": -0.14107,
+              "pf": 0.6651,
+              "max_closed_trade_dd_r": 6.0815
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 8,
+              "net_r": -2.1071,
+              "expectancy_r": -0.26338,
+              "pf": 0.5032,
+              "max_closed_trade_dd_r": 4.1327
+            },
+            "fixed_ladder": {
+              "trades": 8,
+              "net_r": -2.5329,
+              "expectancy_r": -0.31662,
+              "pf": 0.3045,
+              "max_closed_trade_dd_r": 3.5333
+            },
+            "adaptive_allocation": {
+              "trades": 8,
+              "net_r": -2.9263,
+              "expectancy_r": -0.36579,
+              "pf": 0.2382,
+              "max_closed_trade_dd_r": 3.7331
+            },
+            "fixed_delay0": {
+              "trades": 8,
+              "net_r": -0.2675,
+              "expectancy_r": -0.03344,
+              "pf": 0.9103,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "fixed_delay1": {
+              "trades": 8,
+              "net_r": -0.1858,
+              "expectancy_r": -0.02323,
+              "pf": 0.9377,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "adaptive_delay": {
+              "trades": 8,
+              "net_r": -0.3764,
+              "expectancy_r": -0.04705,
+              "pf": 0.8738,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "adaptive_prices": {
+              "trades": 8,
+              "net_r": -0.666,
+              "expectancy_r": -0.08325,
+              "pf": 0.7767,
+              "max_closed_trade_dd_r": 2.8746
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 8,
+              "net_r": -0.3558,
+              "expectancy_r": -0.04447,
+              "pf": 0.8807,
+              "max_closed_trade_dd_r": 2.8746
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 7,
+              "net_r": -2.2218,
+              "expectancy_r": -0.3174,
+              "pf": 0.3263,
+              "max_closed_trade_dd_r": 2.2218
+            },
+            "fixed_ladder": {
+              "trades": 7,
+              "net_r": -2.0836,
+              "expectancy_r": -0.29766,
+              "pf": 0.357,
+              "max_closed_trade_dd_r": 2.0836
+            },
+            "adaptive_allocation": {
+              "trades": 7,
+              "net_r": -2.1297,
+              "expectancy_r": -0.30424,
+              "pf": 0.3428,
+              "max_closed_trade_dd_r": 2.1297
+            },
+            "fixed_delay0": {
+              "trades": 7,
+              "net_r": -2.1148,
+              "expectancy_r": -0.30211,
+              "pf": 0.3474,
+              "max_closed_trade_dd_r": 2.1148
+            },
+            "fixed_delay1": {
+              "trades": 7,
+              "net_r": -2.4246,
+              "expectancy_r": -0.34637,
+              "pf": 0.2518,
+              "max_closed_trade_dd_r": 2.4246
+            },
+            "adaptive_delay": {
+              "trades": 7,
+              "net_r": -2.1599,
+              "expectancy_r": -0.30855,
+              "pf": 0.3335,
+              "max_closed_trade_dd_r": 2.1599
+            },
+            "adaptive_prices": {
+              "trades": 7,
+              "net_r": -2.2131,
+              "expectancy_r": -0.31616,
+              "pf": 0.3171,
+              "max_closed_trade_dd_r": 2.2131
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 7,
+              "net_r": -2.11,
+              "expectancy_r": -0.30143,
+              "pf": 0.3489,
+              "max_closed_trade_dd_r": 2.11
+            }
+          }
+        }
+      ],
+      "pooled_oos": {
+        "fixed_2R": {
+          "trades": 25,
+          "net_r": -5.1344,
+          "expectancy_r": -0.20537,
+          "pf": 0.5828,
+          "max_closed_trade_dd_r": 6.4357
+        },
+        "fixed_ladder": {
+          "trades": 25,
+          "net_r": -7.0377,
+          "expectancy_r": -0.28151,
+          "pf": 0.4193,
+          "max_closed_trade_dd_r": 7.78
+        },
+        "adaptive_allocation": {
+          "trades": 25,
+          "net_r": -7.5561,
+          "expectancy_r": -0.30225,
+          "pf": 0.4019,
+          "max_closed_trade_dd_r": 8.3334
+        },
+        "fixed_delay0": {
+          "trades": 25,
+          "net_r": -3.0585,
+          "expectancy_r": -0.12234,
+          "pf": 0.71,
+          "max_closed_trade_dd_r": 3.6351
+        },
+        "fixed_delay1": {
+          "trades": 25,
+          "net_r": -3.6008,
+          "expectancy_r": -0.14403,
+          "pf": 0.6586,
+          "max_closed_trade_dd_r": 3.9943
+        },
+        "adaptive_delay": {
+          "trades": 25,
+          "net_r": -3.5612,
+          "expectancy_r": -0.14245,
+          "pf": 0.6624,
+          "max_closed_trade_dd_r": 3.9838
+        },
+        "adaptive_prices": {
+          "trades": 25,
+          "net_r": -3.6842,
+          "expectancy_r": -0.14737,
+          "pf": 0.65,
+          "max_closed_trade_dd_r": 4.1879
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 25,
+          "net_r": -3.7265,
+          "expectancy_r": -0.14906,
+          "pf": 0.6467,
+          "max_closed_trade_dd_r": 4.0328
+        }
+      },
+      "all_period": {
+        "fixed_2R": {
+          "trades": 38,
+          "net_r": -7.6295,
+          "expectancy_r": -0.20078,
+          "pf": 0.5701,
+          "max_closed_trade_dd_r": 8.7151
+        },
+        "fixed_ladder": {
+          "trades": 38,
+          "net_r": -8.9792,
+          "expectancy_r": -0.2363,
+          "pf": 0.4865,
+          "max_closed_trade_dd_r": 10.1647
+        },
+        "adaptive_allocation": {
+          "trades": 38,
+          "net_r": -9.3023,
+          "expectancy_r": -0.2448,
+          "pf": 0.4832,
+          "max_closed_trade_dd_r": 10.6876
+        },
+        "fixed_delay0": {
+          "trades": 38,
+          "net_r": -5.0224,
+          "expectancy_r": -0.13217,
+          "pf": 0.6844,
+          "max_closed_trade_dd_r": 5.78
+        },
+        "fixed_delay1": {
+          "trades": 38,
+          "net_r": -4.6813,
+          "expectancy_r": -0.12319,
+          "pf": 0.7058,
+          "max_closed_trade_dd_r": 6.0666
+        },
+        "adaptive_delay": {
+          "trades": 38,
+          "net_r": -5.5908,
+          "expectancy_r": -0.14713,
+          "pf": 0.6487,
+          "max_closed_trade_dd_r": 6.1944
+        },
+        "adaptive_prices": {
+          "trades": 38,
+          "net_r": -6.0836,
+          "expectancy_r": -0.1601,
+          "pf": 0.6172,
+          "max_closed_trade_dd_r": 6.465
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 38,
+          "net_r": -5.7105,
+          "expectancy_r": -0.15028,
+          "pf": 0.6411,
+          "max_closed_trade_dd_r": 6.1781
+        }
+      }
+    },
+    "ETHUSDT": {
+      "bars_1m": 132480,
+      "opportunities": 37,
+      "folds": [
+        {
+          "boundaries_percent": [
+            0,
+            20,
+            40,
+            60
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 5,
+              "net_r": 0.3036,
+              "expectancy_r": 0.06073,
+              "pf": 1.1242,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "fixed_ladder": {
+              "trades": 5,
+              "net_r": 0.3614,
+              "expectancy_r": 0.07229,
+              "pf": 1.1479,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "adaptive_allocation": {
+              "trades": 5,
+              "net_r": 0.5753,
+              "expectancy_r": 0.11505,
+              "pf": 1.2353,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "fixed_delay0": {
+              "trades": 5,
+              "net_r": -0.1288,
+              "expectancy_r": -0.02575,
+              "pf": 0.9473,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "fixed_delay1": {
+              "trades": 5,
+              "net_r": -0.0998,
+              "expectancy_r": -0.01996,
+              "pf": 0.9592,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "adaptive_delay": {
+              "trades": 5,
+              "net_r": -0.0998,
+              "expectancy_r": -0.01996,
+              "pf": 0.9592,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "adaptive_prices": {
+              "trades": 5,
+              "net_r": -0.4328,
+              "expectancy_r": -0.08656,
+              "pf": 0.823,
+              "max_closed_trade_dd_r": 2.4446
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 5,
+              "net_r": -0.2292,
+              "expectancy_r": -0.04585,
+              "pf": 0.9062,
+              "max_closed_trade_dd_r": 2.4446
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -4.9758,
+              "expectancy_r": -0.55287,
+              "pf": 0.1213,
+              "max_closed_trade_dd_r": 4.9758
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -4.6939,
+              "expectancy_r": -0.52155,
+              "pf": 0.1518,
+              "max_closed_trade_dd_r": 4.6939
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -4.6021,
+              "expectancy_r": -0.51135,
+              "pf": 0.1684,
+              "max_closed_trade_dd_r": 4.6021
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -4.2443,
+              "expectancy_r": -0.47159,
+              "pf": 0.2331,
+              "max_closed_trade_dd_r": 4.2443
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -3.8715,
+              "expectancy_r": -0.43016,
+              "pf": 0.3004,
+              "max_closed_trade_dd_r": 3.8715
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.0613,
+              "expectancy_r": -0.45126,
+              "pf": 0.2661,
+              "max_closed_trade_dd_r": 4.0613
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -4.1412,
+              "expectancy_r": -0.46014,
+              "pf": 0.2517,
+              "max_closed_trade_dd_r": 4.1412
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.063,
+              "expectancy_r": -0.45144,
+              "pf": 0.2658,
+              "max_closed_trade_dd_r": 4.063
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -6.6912,
+              "expectancy_r": -0.74346,
+              "pf": 0.2093,
+              "max_closed_trade_dd_r": 6.6912
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -6.8508,
+              "expectancy_r": -0.7612,
+              "pf": 0.1288,
+              "max_closed_trade_dd_r": 6.8508
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -6.8358,
+              "expectancy_r": -0.75954,
+              "pf": 0.1522,
+              "max_closed_trade_dd_r": 6.8358
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -5.8251,
+              "expectancy_r": -0.64724,
+              "pf": 0.2077,
+              "max_closed_trade_dd_r": 6.2797
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -5.7695,
+              "expectancy_r": -0.64106,
+              "pf": 0.2153,
+              "max_closed_trade_dd_r": 6.2111
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -5.8381,
+              "expectancy_r": -0.64868,
+              "pf": 0.2059,
+              "max_closed_trade_dd_r": 6.2797
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -5.7841,
+              "expectancy_r": -0.64268,
+              "pf": 0.2133,
+              "max_closed_trade_dd_r": 6.199
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -5.8199,
+              "expectancy_r": -0.64666,
+              "pf": 0.2084,
+              "max_closed_trade_dd_r": 6.3172
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            40,
+            60,
+            80
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 14,
+              "net_r": -4.6721,
+              "expectancy_r": -0.33372,
+              "pf": 0.4237,
+              "max_closed_trade_dd_r": 4.9758
+            },
+            "fixed_ladder": {
+              "trades": 14,
+              "net_r": -4.3325,
+              "expectancy_r": -0.30946,
+              "pf": 0.457,
+              "max_closed_trade_dd_r": 4.6939
+            },
+            "adaptive_allocation": {
+              "trades": 14,
+              "net_r": -4.0269,
+              "expectancy_r": -0.28763,
+              "pf": 0.4953,
+              "max_closed_trade_dd_r": 4.6021
+            },
+            "fixed_delay0": {
+              "trades": 14,
+              "net_r": -4.373,
+              "expectancy_r": -0.31236,
+              "pf": 0.4519,
+              "max_closed_trade_dd_r": 4.373
+            },
+            "fixed_delay1": {
+              "trades": 14,
+              "net_r": -3.9713,
+              "expectancy_r": -0.28366,
+              "pf": 0.5023,
+              "max_closed_trade_dd_r": 3.9713
+            },
+            "adaptive_delay": {
+              "trades": 14,
+              "net_r": -4.1611,
+              "expectancy_r": -0.29722,
+              "pf": 0.4785,
+              "max_closed_trade_dd_r": 4.1611
+            },
+            "adaptive_prices": {
+              "trades": 14,
+              "net_r": -4.574,
+              "expectancy_r": -0.32671,
+              "pf": 0.4267,
+              "max_closed_trade_dd_r": 4.574
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 14,
+              "net_r": -4.2922,
+              "expectancy_r": -0.30659,
+              "pf": 0.462,
+              "max_closed_trade_dd_r": 4.2922
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -6.6912,
+              "expectancy_r": -0.74346,
+              "pf": 0.2093,
+              "max_closed_trade_dd_r": 6.6912
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -6.8508,
+              "expectancy_r": -0.7612,
+              "pf": 0.1288,
+              "max_closed_trade_dd_r": 6.8508
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -6.8358,
+              "expectancy_r": -0.75954,
+              "pf": 0.1522,
+              "max_closed_trade_dd_r": 6.8358
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -5.8251,
+              "expectancy_r": -0.64724,
+              "pf": 0.2077,
+              "max_closed_trade_dd_r": 6.2797
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -5.7695,
+              "expectancy_r": -0.64106,
+              "pf": 0.2153,
+              "max_closed_trade_dd_r": 6.2111
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -5.8381,
+              "expectancy_r": -0.64868,
+              "pf": 0.2059,
+              "max_closed_trade_dd_r": 6.2797
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -5.7841,
+              "expectancy_r": -0.64268,
+              "pf": 0.2133,
+              "max_closed_trade_dd_r": 6.199
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -5.8199,
+              "expectancy_r": -0.64666,
+              "pf": 0.2084,
+              "max_closed_trade_dd_r": 6.3172
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 8,
+              "net_r": 1.2845,
+              "expectancy_r": 0.16057,
+              "pf": 1.7509,
+              "max_closed_trade_dd_r": 1.5489
+            },
+            "fixed_ladder": {
+              "trades": 8,
+              "net_r": 1.8977,
+              "expectancy_r": 0.23721,
+              "pf": 2.7076,
+              "max_closed_trade_dd_r": 0.9495
+            },
+            "adaptive_allocation": {
+              "trades": 8,
+              "net_r": 1.9264,
+              "expectancy_r": 0.2408,
+              "pf": 2.4693,
+              "max_closed_trade_dd_r": 1.1493
+            },
+            "fixed_delay0": {
+              "trades": 8,
+              "net_r": 2.8303,
+              "expectancy_r": 0.35378,
+              "pf": 6.6007,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "fixed_delay1": {
+              "trades": 8,
+              "net_r": 2.9645,
+              "expectancy_r": 0.37056,
+              "pf": 6.8664,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "adaptive_delay": {
+              "trades": 8,
+              "net_r": 2.8382,
+              "expectancy_r": 0.35477,
+              "pf": 6.6164,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "adaptive_prices": {
+              "trades": 8,
+              "net_r": 2.6759,
+              "expectancy_r": 0.33448,
+              "pf": 6.2952,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 8,
+              "net_r": 2.6955,
+              "expectancy_r": 0.33694,
+              "pf": 6.3341,
+              "max_closed_trade_dd_r": 0.3435
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            60,
+            80,
+            100
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 23,
+              "net_r": -11.3633,
+              "expectancy_r": -0.49406,
+              "pf": 0.3142,
+              "max_closed_trade_dd_r": 11.667
+            },
+            "fixed_ladder": {
+              "trades": 23,
+              "net_r": -11.1833,
+              "expectancy_r": -0.48623,
+              "pf": 0.2941,
+              "max_closed_trade_dd_r": 11.5447
+            },
+            "adaptive_allocation": {
+              "trades": 23,
+              "net_r": -10.8627,
+              "expectancy_r": -0.47229,
+              "pf": 0.3229,
+              "max_closed_trade_dd_r": 11.438
+            },
+            "fixed_delay0": {
+              "trades": 23,
+              "net_r": -10.1982,
+              "expectancy_r": -0.4434,
+              "pf": 0.3348,
+              "max_closed_trade_dd_r": 10.6527
+            },
+            "fixed_delay1": {
+              "trades": 23,
+              "net_r": -9.7408,
+              "expectancy_r": -0.42351,
+              "pf": 0.3646,
+              "max_closed_trade_dd_r": 10.1824
+            },
+            "adaptive_delay": {
+              "trades": 23,
+              "net_r": -9.9992,
+              "expectancy_r": -0.43475,
+              "pf": 0.3478,
+              "max_closed_trade_dd_r": 10.4408
+            },
+            "adaptive_prices": {
+              "trades": 23,
+              "net_r": -10.3581,
+              "expectancy_r": -0.45035,
+              "pf": 0.3244,
+              "max_closed_trade_dd_r": 10.773
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 23,
+              "net_r": -10.1121,
+              "expectancy_r": -0.43966,
+              "pf": 0.3404,
+              "max_closed_trade_dd_r": 10.6094
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 8,
+              "net_r": 1.2845,
+              "expectancy_r": 0.16057,
+              "pf": 1.7509,
+              "max_closed_trade_dd_r": 1.5489
+            },
+            "fixed_ladder": {
+              "trades": 8,
+              "net_r": 1.8977,
+              "expectancy_r": 0.23721,
+              "pf": 2.7076,
+              "max_closed_trade_dd_r": 0.9495
+            },
+            "adaptive_allocation": {
+              "trades": 8,
+              "net_r": 1.9264,
+              "expectancy_r": 0.2408,
+              "pf": 2.4693,
+              "max_closed_trade_dd_r": 1.1493
+            },
+            "fixed_delay0": {
+              "trades": 8,
+              "net_r": 2.8303,
+              "expectancy_r": 0.35378,
+              "pf": 6.6007,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "fixed_delay1": {
+              "trades": 8,
+              "net_r": 2.9645,
+              "expectancy_r": 0.37056,
+              "pf": 6.8664,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "adaptive_delay": {
+              "trades": 8,
+              "net_r": 2.8382,
+              "expectancy_r": 0.35477,
+              "pf": 6.6164,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "adaptive_prices": {
+              "trades": 8,
+              "net_r": 2.6759,
+              "expectancy_r": 0.33448,
+              "pf": 6.2952,
+              "max_closed_trade_dd_r": 0.3435
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 8,
+              "net_r": 2.6955,
+              "expectancy_r": 0.33694,
+              "pf": 6.3341,
+              "max_closed_trade_dd_r": 0.3435
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 6,
+              "net_r": -0.1226,
+              "expectancy_r": -0.02043,
+              "pf": 0.955,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "fixed_ladder": {
+              "trades": 6,
+              "net_r": -0.7727,
+              "expectancy_r": -0.12878,
+              "pf": 0.7162,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "adaptive_allocation": {
+              "trades": 6,
+              "net_r": -0.7879,
+              "expectancy_r": -0.13132,
+              "pf": 0.7106,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "fixed_delay0": {
+              "trades": 6,
+              "net_r": -0.2779,
+              "expectancy_r": -0.04632,
+              "pf": 0.8979,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "fixed_delay1": {
+              "trades": 6,
+              "net_r": -0.6565,
+              "expectancy_r": -0.10942,
+              "pf": 0.7588,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "adaptive_delay": {
+              "trades": 6,
+              "net_r": -0.3633,
+              "expectancy_r": -0.06055,
+              "pf": 0.8665,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "adaptive_prices": {
+              "trades": 6,
+              "net_r": -0.7267,
+              "expectancy_r": -0.12112,
+              "pf": 0.7331,
+              "max_closed_trade_dd_r": 1.1766
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 6,
+              "net_r": -0.4248,
+              "expectancy_r": -0.0708,
+              "pf": 0.844,
+              "max_closed_trade_dd_r": 1.1766
+            }
+          }
+        }
+      ],
+      "pooled_oos": {
+        "fixed_2R": {
+          "trades": 23,
+          "net_r": -5.5292,
+          "expectancy_r": -0.2404,
+          "pf": 0.5712,
+          "max_closed_trade_dd_r": 6.719
+        },
+        "fixed_ladder": {
+          "trades": 23,
+          "net_r": -5.7257,
+          "expectancy_r": -0.24894,
+          "pf": 0.5105,
+          "max_closed_trade_dd_r": 6.8786
+        },
+        "adaptive_allocation": {
+          "trades": 23,
+          "net_r": -5.6973,
+          "expectancy_r": -0.24771,
+          "pf": 0.529,
+          "max_closed_trade_dd_r": 6.8637
+        },
+        "fixed_delay0": {
+          "trades": 23,
+          "net_r": -3.2728,
+          "expectancy_r": -0.1423,
+          "pf": 0.6907,
+          "max_closed_trade_dd_r": 6.2797
+        },
+        "fixed_delay1": {
+          "trades": 23,
+          "net_r": -3.4616,
+          "expectancy_r": -0.1505,
+          "pf": 0.6728,
+          "max_closed_trade_dd_r": 6.2111
+        },
+        "adaptive_delay": {
+          "trades": 23,
+          "net_r": -3.3633,
+          "expectancy_r": -0.14623,
+          "pf": 0.6821,
+          "max_closed_trade_dd_r": 6.2797
+        },
+        "adaptive_prices": {
+          "trades": 23,
+          "net_r": -3.835,
+          "expectancy_r": -0.16674,
+          "pf": 0.6375,
+          "max_closed_trade_dd_r": 6.199
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 23,
+          "net_r": -3.5492,
+          "expectancy_r": -0.15431,
+          "pf": 0.6645,
+          "max_closed_trade_dd_r": 6.3172
+        }
+      },
+      "all_period": {
+        "fixed_2R": {
+          "trades": 37,
+          "net_r": -10.2014,
+          "expectancy_r": -0.27571,
+          "pf": 0.5143,
+          "max_closed_trade_dd_r": 11.6948
+        },
+        "fixed_ladder": {
+          "trades": 37,
+          "net_r": -10.0582,
+          "expectancy_r": -0.27184,
+          "pf": 0.4888,
+          "max_closed_trade_dd_r": 11.5725
+        },
+        "adaptive_allocation": {
+          "trades": 37,
+          "net_r": -9.7242,
+          "expectancy_r": -0.26282,
+          "pf": 0.5156,
+          "max_closed_trade_dd_r": 11.4658
+        },
+        "fixed_delay0": {
+          "trades": 37,
+          "net_r": -7.6459,
+          "expectancy_r": -0.20665,
+          "pf": 0.588,
+          "max_closed_trade_dd_r": 10.6527
+        },
+        "fixed_delay1": {
+          "trades": 37,
+          "net_r": -7.4328,
+          "expectancy_r": -0.20089,
+          "pf": 0.5995,
+          "max_closed_trade_dd_r": 10.1824
+        },
+        "adaptive_delay": {
+          "trades": 37,
+          "net_r": -7.5244,
+          "expectancy_r": -0.20336,
+          "pf": 0.5946,
+          "max_closed_trade_dd_r": 10.4408
+        },
+        "adaptive_prices": {
+          "trades": 37,
+          "net_r": -8.409,
+          "expectancy_r": -0.22727,
+          "pf": 0.5469,
+          "max_closed_trade_dd_r": 10.773
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 37,
+          "net_r": -7.8414,
+          "expectancy_r": -0.21193,
+          "pf": 0.5775,
+          "max_closed_trade_dd_r": 10.6094
+        }
+      }
+    },
+    "SOLUSDT": {
+      "bars_1m": 132480,
+      "opportunities": 35,
+      "folds": [
+        {
+          "boundaries_percent": [
+            0,
+            20,
+            40,
+            60
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 5,
+              "net_r": -1.0312,
+              "expectancy_r": -0.20625,
+              "pf": 0.5185,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "fixed_ladder": {
+              "trades": 5,
+              "net_r": -1.1041,
+              "expectancy_r": -0.22081,
+              "pf": 0.4845,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "adaptive_allocation": {
+              "trades": 5,
+              "net_r": -1.0798,
+              "expectancy_r": -0.21596,
+              "pf": 0.4958,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "fixed_delay0": {
+              "trades": 5,
+              "net_r": -1.4454,
+              "expectancy_r": -0.28908,
+              "pf": 0.3251,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "fixed_delay1": {
+              "trades": 5,
+              "net_r": -1.5075,
+              "expectancy_r": -0.3015,
+              "pf": 0.2961,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "adaptive_delay": {
+              "trades": 5,
+              "net_r": -1.5075,
+              "expectancy_r": -0.3015,
+              "pf": 0.2961,
+              "max_closed_trade_dd_r": 1.8159
+            },
+            "adaptive_prices": {
+              "trades": 5,
+              "net_r": -0.948,
+              "expectancy_r": -0.18959,
+              "pf": 0.4582,
+              "max_closed_trade_dd_r": 1.424
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 5,
+              "net_r": -1.4783,
+              "expectancy_r": -0.29566,
+              "pf": 0.3097,
+              "max_closed_trade_dd_r": 1.8159
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 6,
+              "net_r": 1.1054,
+              "expectancy_r": 0.18423,
+              "pf": 1.5786,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "fixed_ladder": {
+              "trades": 6,
+              "net_r": 0.7064,
+              "expectancy_r": 0.11774,
+              "pf": 1.3698,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "adaptive_allocation": {
+              "trades": 6,
+              "net_r": 0.6214,
+              "expectancy_r": 0.10356,
+              "pf": 1.3252,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "fixed_delay0": {
+              "trades": 6,
+              "net_r": 0.5431,
+              "expectancy_r": 0.09052,
+              "pf": 1.2843,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "fixed_delay1": {
+              "trades": 6,
+              "net_r": 0.4188,
+              "expectancy_r": 0.06979,
+              "pf": 1.2192,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "adaptive_delay": {
+              "trades": 6,
+              "net_r": 0.5431,
+              "expectancy_r": 0.09052,
+              "pf": 1.2843,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "adaptive_prices": {
+              "trades": 6,
+              "net_r": 0.1194,
+              "expectancy_r": 0.0199,
+              "pf": 1.0625,
+              "max_closed_trade_dd_r": 1.3596
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 6,
+              "net_r": 0.5733,
+              "expectancy_r": 0.09556,
+              "pf": 1.3001,
+              "max_closed_trade_dd_r": 1.3596
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -3.6571,
+              "expectancy_r": -0.40634,
+              "pf": 0.4231,
+              "max_closed_trade_dd_r": 5.582
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -3.8393,
+              "expectancy_r": -0.42659,
+              "pf": 0.3943,
+              "max_closed_trade_dd_r": 5.5677
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -3.7184,
+              "expectancy_r": -0.41316,
+              "pf": 0.4134,
+              "max_closed_trade_dd_r": 5.5725
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -4.8454,
+              "expectancy_r": -0.53838,
+              "pf": 0.2356,
+              "max_closed_trade_dd_r": 5.4773
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -4.9319,
+              "expectancy_r": -0.54799,
+              "pf": 0.222,
+              "max_closed_trade_dd_r": 5.509
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.9002,
+              "expectancy_r": -0.54447,
+              "pf": 0.227,
+              "max_closed_trade_dd_r": 5.4773
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -4.6621,
+              "expectancy_r": -0.51801,
+              "pf": 0.2526,
+              "max_closed_trade_dd_r": 5.4094
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.8637,
+              "expectancy_r": -0.54041,
+              "pf": 0.2328,
+              "max_closed_trade_dd_r": 5.4845
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            40,
+            60,
+            80
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 11,
+              "net_r": 0.0741,
+              "expectancy_r": 0.00674,
+              "pf": 1.0183,
+              "max_closed_trade_dd_r": 2.2844
+            },
+            "fixed_ladder": {
+              "trades": 11,
+              "net_r": -0.3976,
+              "expectancy_r": -0.03615,
+              "pf": 0.9019,
+              "max_closed_trade_dd_r": 2.3281
+            },
+            "adaptive_allocation": {
+              "trades": 11,
+              "net_r": -0.4584,
+              "expectancy_r": -0.04167,
+              "pf": 0.8869,
+              "max_closed_trade_dd_r": 2.3135
+            },
+            "fixed_delay0": {
+              "trades": 11,
+              "net_r": -0.9023,
+              "expectancy_r": -0.08203,
+              "pf": 0.7773,
+              "max_closed_trade_dd_r": 2.6135
+            },
+            "fixed_delay1": {
+              "trades": 11,
+              "net_r": -1.0887,
+              "expectancy_r": -0.09898,
+              "pf": 0.7313,
+              "max_closed_trade_dd_r": 2.6756
+            },
+            "adaptive_delay": {
+              "trades": 11,
+              "net_r": -0.9644,
+              "expectancy_r": -0.08767,
+              "pf": 0.762,
+              "max_closed_trade_dd_r": 2.6756
+            },
+            "adaptive_prices": {
+              "trades": 11,
+              "net_r": -0.8285,
+              "expectancy_r": -0.07532,
+              "pf": 0.7736,
+              "max_closed_trade_dd_r": 2.1427
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 11,
+              "net_r": -0.905,
+              "expectancy_r": -0.08227,
+              "pf": 0.7767,
+              "max_closed_trade_dd_r": 2.6449
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 9,
+              "net_r": -3.6571,
+              "expectancy_r": -0.40634,
+              "pf": 0.4231,
+              "max_closed_trade_dd_r": 5.582
+            },
+            "fixed_ladder": {
+              "trades": 9,
+              "net_r": -3.8393,
+              "expectancy_r": -0.42659,
+              "pf": 0.3943,
+              "max_closed_trade_dd_r": 5.5677
+            },
+            "adaptive_allocation": {
+              "trades": 9,
+              "net_r": -3.7184,
+              "expectancy_r": -0.41316,
+              "pf": 0.4134,
+              "max_closed_trade_dd_r": 5.5725
+            },
+            "fixed_delay0": {
+              "trades": 9,
+              "net_r": -4.8454,
+              "expectancy_r": -0.53838,
+              "pf": 0.2356,
+              "max_closed_trade_dd_r": 5.4773
+            },
+            "fixed_delay1": {
+              "trades": 9,
+              "net_r": -4.9319,
+              "expectancy_r": -0.54799,
+              "pf": 0.222,
+              "max_closed_trade_dd_r": 5.509
+            },
+            "adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.9002,
+              "expectancy_r": -0.54447,
+              "pf": 0.227,
+              "max_closed_trade_dd_r": 5.4773
+            },
+            "adaptive_prices": {
+              "trades": 9,
+              "net_r": -4.6621,
+              "expectancy_r": -0.51801,
+              "pf": 0.2526,
+              "max_closed_trade_dd_r": 5.4094
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 9,
+              "net_r": -4.8637,
+              "expectancy_r": -0.54041,
+              "pf": 0.2328,
+              "max_closed_trade_dd_r": 5.4845
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 7,
+              "net_r": 2.4275,
+              "expectancy_r": 0.34679,
+              "pf": 2.2693,
+              "max_closed_trade_dd_r": 1.4058
+            },
+            "fixed_ladder": {
+              "trades": 7,
+              "net_r": 1.1646,
+              "expectancy_r": 0.16637,
+              "pf": 1.609,
+              "max_closed_trade_dd_r": 1.2647
+            },
+            "adaptive_allocation": {
+              "trades": 7,
+              "net_r": 1.1162,
+              "expectancy_r": 0.15946,
+              "pf": 1.5837,
+              "max_closed_trade_dd_r": 1.3117
+            },
+            "fixed_delay0": {
+              "trades": 7,
+              "net_r": 1.6506,
+              "expectancy_r": 0.2358,
+              "pf": 1.8631,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "fixed_delay1": {
+              "trades": 7,
+              "net_r": 1.4605,
+              "expectancy_r": 0.20864,
+              "pf": 1.7637,
+              "max_closed_trade_dd_r": 1.3117
+            },
+            "adaptive_delay": {
+              "trades": 7,
+              "net_r": 1.737,
+              "expectancy_r": 0.24815,
+              "pf": 1.9083,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "adaptive_prices": {
+              "trades": 7,
+              "net_r": 0.5086,
+              "expectancy_r": 0.07266,
+              "pf": 1.266,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 7,
+              "net_r": 1.682,
+              "expectancy_r": 0.24028,
+              "pf": 1.8795,
+              "max_closed_trade_dd_r": 1.1341
+            }
+          }
+        },
+        {
+          "boundaries_percent": [
+            0,
+            60,
+            80,
+            100
+          ],
+          "train": {
+            "fixed_2R": {
+              "trades": 20,
+              "net_r": -3.5829,
+              "expectancy_r": -0.17915,
+              "pf": 0.6552,
+              "max_closed_trade_dd_r": 5.582
+            },
+            "fixed_ladder": {
+              "trades": 20,
+              "net_r": -4.237,
+              "expectancy_r": -0.21185,
+              "pf": 0.5923,
+              "max_closed_trade_dd_r": 5.9653
+            },
+            "adaptive_allocation": {
+              "trades": 20,
+              "net_r": -4.1768,
+              "expectancy_r": -0.20884,
+              "pf": 0.5981,
+              "max_closed_trade_dd_r": 6.0309
+            },
+            "fixed_delay0": {
+              "trades": 20,
+              "net_r": -5.7477,
+              "expectancy_r": -0.28739,
+              "pf": 0.4469,
+              "max_closed_trade_dd_r": 6.3796
+            },
+            "fixed_delay1": {
+              "trades": 20,
+              "net_r": -6.0206,
+              "expectancy_r": -0.30103,
+              "pf": 0.4206,
+              "max_closed_trade_dd_r": 6.5978
+            },
+            "adaptive_delay": {
+              "trades": 20,
+              "net_r": -5.8646,
+              "expectancy_r": -0.29323,
+              "pf": 0.4356,
+              "max_closed_trade_dd_r": 6.4417
+            },
+            "adaptive_prices": {
+              "trades": 20,
+              "net_r": -5.4906,
+              "expectancy_r": -0.27453,
+              "pf": 0.4453,
+              "max_closed_trade_dd_r": 6.0411
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 20,
+              "net_r": -5.7687,
+              "expectancy_r": -0.28843,
+              "pf": 0.4449,
+              "max_closed_trade_dd_r": 6.3894
+            }
+          },
+          "validation": {
+            "fixed_2R": {
+              "trades": 7,
+              "net_r": 2.4275,
+              "expectancy_r": 0.34679,
+              "pf": 2.2693,
+              "max_closed_trade_dd_r": 1.4058
+            },
+            "fixed_ladder": {
+              "trades": 7,
+              "net_r": 1.1646,
+              "expectancy_r": 0.16637,
+              "pf": 1.609,
+              "max_closed_trade_dd_r": 1.2647
+            },
+            "adaptive_allocation": {
+              "trades": 7,
+              "net_r": 1.1162,
+              "expectancy_r": 0.15946,
+              "pf": 1.5837,
+              "max_closed_trade_dd_r": 1.3117
+            },
+            "fixed_delay0": {
+              "trades": 7,
+              "net_r": 1.6506,
+              "expectancy_r": 0.2358,
+              "pf": 1.8631,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "fixed_delay1": {
+              "trades": 7,
+              "net_r": 1.4605,
+              "expectancy_r": 0.20864,
+              "pf": 1.7637,
+              "max_closed_trade_dd_r": 1.3117
+            },
+            "adaptive_delay": {
+              "trades": 7,
+              "net_r": 1.737,
+              "expectancy_r": 0.24815,
+              "pf": 1.9083,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "adaptive_prices": {
+              "trades": 7,
+              "net_r": 0.5086,
+              "expectancy_r": 0.07266,
+              "pf": 1.266,
+              "max_closed_trade_dd_r": 1.1341
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 7,
+              "net_r": 1.682,
+              "expectancy_r": 0.24028,
+              "pf": 1.8795,
+              "max_closed_trade_dd_r": 1.1341
+            }
+          },
+          "oos": {
+            "fixed_2R": {
+              "trades": 8,
+              "net_r": -1.4812,
+              "expectancy_r": -0.18515,
+              "pf": 0.6192,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "fixed_ladder": {
+              "trades": 8,
+              "net_r": -1.4824,
+              "expectancy_r": -0.1853,
+              "pf": 0.6189,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "adaptive_allocation": {
+              "trades": 8,
+              "net_r": -1.5071,
+              "expectancy_r": -0.18838,
+              "pf": 0.6125,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "fixed_delay0": {
+              "trades": 8,
+              "net_r": -1.3425,
+              "expectancy_r": -0.16782,
+              "pf": 0.6548,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "fixed_delay1": {
+              "trades": 8,
+              "net_r": -1.3466,
+              "expectancy_r": -0.16832,
+              "pf": 0.6538,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "adaptive_delay": {
+              "trades": 8,
+              "net_r": -1.2703,
+              "expectancy_r": -0.15879,
+              "pf": 0.6734,
+              "max_closed_trade_dd_r": 2.6347
+            },
+            "adaptive_prices": {
+              "trades": 8,
+              "net_r": 1.2602,
+              "expectancy_r": 0.15752,
+              "pf": 1.577,
+              "max_closed_trade_dd_r": 2.1139
+            },
+            "fixed_allocation_adaptive_delay": {
+              "trades": 8,
+              "net_r": -1.2753,
+              "expectancy_r": -0.15941,
+              "pf": 0.6721,
+              "max_closed_trade_dd_r": 2.6347
+            }
+          }
+        }
+      ],
+      "pooled_oos": {
+        "fixed_2R": {
+          "trades": 24,
+          "net_r": -2.7107,
+          "expectancy_r": -0.11295,
+          "pf": 0.7767,
+          "max_closed_trade_dd_r": 5.582
+        },
+        "fixed_ladder": {
+          "trades": 24,
+          "net_r": -4.1571,
+          "expectancy_r": -0.17321,
+          "pf": 0.6576,
+          "max_closed_trade_dd_r": 5.5677
+        },
+        "adaptive_allocation": {
+          "trades": 24,
+          "net_r": -4.1092,
+          "expectancy_r": -0.17122,
+          "pf": 0.6615,
+          "max_closed_trade_dd_r": 5.5725
+        },
+        "fixed_delay0": {
+          "trades": 24,
+          "net_r": -4.5374,
+          "expectancy_r": -0.18906,
+          "pf": 0.6263,
+          "max_closed_trade_dd_r": 5.4773
+        },
+        "fixed_delay1": {
+          "trades": 24,
+          "net_r": -4.818,
+          "expectancy_r": -0.20075,
+          "pf": 0.6032,
+          "max_closed_trade_dd_r": 5.509
+        },
+        "adaptive_delay": {
+          "trades": 24,
+          "net_r": -4.4335,
+          "expectancy_r": -0.18473,
+          "pf": 0.6348,
+          "max_closed_trade_dd_r": 5.4773
+        },
+        "adaptive_prices": {
+          "trades": 24,
+          "net_r": -2.8933,
+          "expectancy_r": -0.12055,
+          "pf": 0.72,
+          "max_closed_trade_dd_r": 5.4827
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 24,
+          "net_r": -4.457,
+          "expectancy_r": -0.18571,
+          "pf": 0.6329,
+          "max_closed_trade_dd_r": 5.4845
+        }
+      },
+      "all_period": {
+        "fixed_2R": {
+          "trades": 35,
+          "net_r": -2.6366,
+          "expectancy_r": -0.07533,
+          "pf": 0.8372,
+          "max_closed_trade_dd_r": 5.582
+        },
+        "fixed_ladder": {
+          "trades": 35,
+          "net_r": -4.5548,
+          "expectancy_r": -0.13014,
+          "pf": 0.7187,
+          "max_closed_trade_dd_r": 5.9653
+        },
+        "adaptive_allocation": {
+          "trades": 35,
+          "net_r": -4.5676,
+          "expectancy_r": -0.1305,
+          "pf": 0.7179,
+          "max_closed_trade_dd_r": 6.0309
+        },
+        "fixed_delay0": {
+          "trades": 35,
+          "net_r": -5.4397,
+          "expectancy_r": -0.15542,
+          "pf": 0.6641,
+          "max_closed_trade_dd_r": 6.3796
+        },
+        "fixed_delay1": {
+          "trades": 35,
+          "net_r": -5.9067,
+          "expectancy_r": -0.16876,
+          "pf": 0.6352,
+          "max_closed_trade_dd_r": 6.5978
+        },
+        "adaptive_delay": {
+          "trades": 35,
+          "net_r": -5.3979,
+          "expectancy_r": -0.15423,
+          "pf": 0.6667,
+          "max_closed_trade_dd_r": 6.4417
+        },
+        "adaptive_prices": {
+          "trades": 35,
+          "net_r": -3.7218,
+          "expectancy_r": -0.10634,
+          "pf": 0.734,
+          "max_closed_trade_dd_r": 6.1144
+        },
+        "fixed_allocation_adaptive_delay": {
+          "trades": 35,
+          "net_r": -5.362,
+          "expectancy_r": -0.1532,
+          "pf": 0.6689,
+          "max_closed_trade_dd_r": 6.3894
+        }
+      }
+    }
+  }
+}
