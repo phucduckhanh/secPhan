@@ -1,0 +1,23 @@
+# Đợt 9 — lưới Supertrend (chu kỳ ATR / hệ số), đo TradingView 18/12/2026, 5000 nến, nghien-cuu/dot9/tradingview_dot9.pine
+# Loại: fx=Ngoại tệ, kl=Vàng/bạc, cr=Crypto, us=Mỹ+Chỉ số, vn=Cổ phiếu VN (1D). m = số mã ≥30 lệnh cơ sở 10/3.
+# Luật khoá trước: chọn bộ có hệ số lời/lỗ (pf) gộp cao nhất ở NỬA 1 (≥15 lệnh/mã); nhận nếu ở NỬA 2 hơn 10/3 cả pf gộp lẫn tổng % gộp và tổng % tốt hơn ở ≥2/3 số mã.
+15|cr m=8 | chọn 7/3 (pf1 1.46, base pf1 1.40) | nửa2: chọn pf 1.19 tot 69 n446 vs 10/3 pf 1.26 tot 95 n446 | mã tốt hơn 2/8 | hạng nửa2 16/28 (tốt nhất nửa2 10/5 pf 1.80) | không
+15|fx m=8 | chọn 10/5 (pf1 1.64, base pf1 1.39) | nửa2: chọn pf 0.61 tot -15 n248 vs 10/3 pf 0.95 tot -2 n491 | mã tốt hơn 1/8 | hạng nửa2 28/28 (tốt nhất nửa2 20/2 pf 1.05) | không
+15|kl m=4 | chọn 7/5 (pf1 1.62, base pf1 1.09) | nửa2: chọn pf 1.01 tot 1 n127 vs 10/3 pf 1.29 tot 38 n238 | mã tốt hơn 1/4 | hạng nửa2 26/28 (tốt nhất nửa2 20/3 pf 1.48) | không
+15|us m=8 | chọn 20/4 (pf1 2.34, base pf1 1.89) | nửa2: chọn pf 0.76 tot -52 n195 vs 10/3 pf 0.94 tot -12 n267 | mã tốt hơn 2/8 | hạng nửa2 24/28 (tốt nhất nửa2 14/2 pf 1.16) | không
+1D|cr m=8 | chọn 10/3.5 (pf1 8.91, base pf1 3.82) | nửa2: chọn pf 1.21 tot 417 n214 vs 10/3 pf 1.15 tot 334 n272 | mã tốt hơn 5/8 | hạng nửa2 10/26 (tốt nhất nửa2 10/2 pf 1.33) | không
+1D|fx m=8 | chọn 10/5 (pf1 1.33, base pf1 0.94) | nửa2: chọn pf 0.69 tot -118 n228 vs 10/3 pf 0.94 tot -30 n511 | mã tốt hơn 3/8 | hạng nửa2 27/28 (tốt nhất nửa2 20/2 pf 1.07) | không
+1D|kl m=4 | chọn 10/3 (pf1 1.36, base pf1 1.36) | nửa2: chọn pf 1.29 tot 187 n246 vs 10/3 pf 1.29 tot 187 n246 | mã tốt hơn 0/4 | hạng nửa2 11/28 (tốt nhất nửa2 14/2 pf 1.51) | không
+1D|us m=8 | chọn 20/5 (pf1 3.29, base pf1 2.16) | nửa2: chọn pf 3.84 tot 1490 n135 vs 10/3 pf 2.79 tot 1575 n288 | mã tốt hơn 4/8 | hạng nửa2 2/28 (tốt nhất nửa2 14/5 pf 3.84) | không
+1D|vn m=7 | chọn 7/4 (pf1 4.30, base pf1 3.11) | nửa2: chọn pf 3.21 tot 1178 n119 vs 10/3 pf 2.48 tot 849 n187 | mã tốt hơn 3/7 | hạng nửa2 2/24 (tốt nhất nửa2 10/4 pf 3.50) | không
+240|cr m=8 | chọn 7/3.5 (pf1 1.80, base pf1 1.52) | nửa2: chọn pf 0.90 tot -123 n360 vs 10/3 pf 0.84 tot -237 n484 | mã tốt hơn 5/8 | hạng nửa2 20/28 (tốt nhất nửa2 7/5 pf 1.38) | không
+240|fx m=8 | chọn 7/3 (pf1 1.15, base pf1 1.13) | nửa2: chọn pf 0.93 tot -14 n509 vs 10/3 pf 0.93 tot -13 n506 | mã tốt hơn 4/8 | hạng nửa2 13/28 (tốt nhất nửa2 10/2 pf 1.02) | không
+240|kl m=4 | chọn 7/3 (pf1 1.78, base pf1 1.55) | nửa2: chọn pf 1.80 tot 288 n218 vs 10/3 pf 1.92 tot 317 n216 | mã tốt hơn 0/4 | hạng nửa2 16/28 (tốt nhất nửa2 20/4 pf 2.51) | không
+240|us m=8 | chọn 20/5 (pf1 3.54, base pf1 2.27) | nửa2: chọn pf 2.16 tot 620 n149 vs 10/3 pf 1.47 tot 452 n344 | mã tốt hơn 6/8 | hạng nửa2 3/28 (tốt nhất nửa2 10/5 pf 2.29) | ĐẠT
+45|cr m=8 | chọn 10/2.5 (pf1 1.52, base pf1 1.31) | nửa2: chọn pf 1.32 tot 180 n585 vs 10/3 pf 1.16 tot 82 n450 | mã tốt hơn 6/8 | hạng nửa2 9/28 (tốt nhất nửa2 20/2 pf 1.47) | ĐẠT
+45|fx m=8 | chọn 10/2 (pf1 1.10, base pf1 0.97) | nửa2: chọn pf 1.13 tot 13 n875 vs 10/3 pf 0.98 tot -2 n520 | mã tốt hơn 4/8 | hạng nửa2 3/28 (tốt nhất nửa2 7/2 pf 1.21) | không
+45|kl m=4 | chọn 7/3 (pf1 1.51, base pf1 1.36) | nửa2: chọn pf 1.07 tot 14 n260 vs 10/3 pf 1.02 tot 5 n256 | mã tốt hơn 3/4 | hạng nửa2 13/28 (tốt nhất nửa2 7/2 pf 1.40) | ĐẠT
+45|us m=8 | chọn 7/5 (pf1 1.51, base pf1 1.38) | nửa2: chọn pf 0.98 tot -6 n176 vs 10/3 pf 0.90 tot -47 n332 | mã tốt hơn 6/8 | hạng nửa2 15/28 (tốt nhất nửa2 20/1.5 pf 1.17) | ĐẠT
+# Tham khảo (không dùng để chọn): số loại×khung mà bộ đó hơn 10/3 cả tổng % lẫn pf gộp ở CẢ HAI nửa
+# 7/3:6 (1D cr, 240 cr, 240 us, 45 fx, 45 kl, 15 us); 7/3.5:4; 10/3.5:4 (1D cr, 1D us, 240 cr, 240 us); 7/4,7/5,7/2.5,10/2.5,14/2.5,14/3,14/3.5,20/2,20/3.5:3; còn lại ≤2
+# Hệ số rộng (3,5–5) hơn cả hai nửa ở Mỹ 4h và VN 1D; hệ số hẹp (2–2,5) ở Ngoại tệ 45m và Crypto 45m.

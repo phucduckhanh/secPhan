@@ -1,5 +1,10 @@
 # Lịch sử phiên bản secPhan
 
+## 2.1.0 — 18/12/2026
+
+- **Supertrend theo loại × khung** (đợt 9, docs/KET-QUA-TV-DOT9.md; người dùng chọn 18/12 07:07 «Đổi 2 ô, giữ 10/3 còn lại»): khi bật Cá nhân hoá, Mỹ + Chỉ số 4h dùng 20/5, Crypto 45m dùng 10/2,5 (thắng 10/3 ở nửa sau dữ liệu, 6/8 mã). Hồ sơ theo mã (XAUUSD/ETH 45m 14/2, XAGUSD 45m 7/3, COST 1D 14/2) ưu tiên trước; mọi ô khác giữ 10/3. Ô Xu hướng 4h/45m dùng cùng tham số. Ô có Supertrend theo loại thoát theo khung xem (như hồ sơ riêng, đúng cách đo).
+- Đợt 8 (docs/KET-QUA-TV-DOT8.md): bộ lọc vào lệnh không ổn định → giữ phần vào như 2.0.0.
+
 ## 2.0.0 — 17/12/2026
 
 - **Cập nhật 17/12 chiều [hiển thị], giữ số 2.0.0** (người dùng 16:51 «sửa xong lưu ver 2.0.0»; bản 2.0.0 sáng còn nguyên ở nhánh `luu-tru-v2` và tag `v2.0.0`): bỏ dòng Nguồn (sàn:mã trong tooltip); «Supertrend» gọn «↑ TĂNG · giá»; Tín hiệu 2 dòng; Xu hướng 7 ô rộng đều, mặc định 1m/5m/15m/45m/4h/1D bật, 1W tắt; Giờ sàn và Lịch phiên theo giờ VN; Giờ biến động ghi «lúc này bằng x% mức trung bình ngày». Không đổi tín hiệu, SL, TP, thoát.
