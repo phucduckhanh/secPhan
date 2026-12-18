@@ -19,10 +19,15 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 07:37 — «Đồng ý, ghi vào nhật ký»: chốt 3 việc chờ (CHƯA LÀM)
+
+- Người dùng đồng ý cả 3 việc ở mục 07:35: (1) ô hàng Xu hướng tự co theo cỡ chữ khi độ rộng tự động [hiển thị]; (2) đo lại cuốn chiếu 2 ô Supertrend theo loại của 2.1.0 khi có dữ liệu mới; (3) nghiên cứu tiếp EMA200/ADX chỉ hiển thị bối cảnh (không chặn tín hiệu) và thoát/TP theo loại.
+- Thứ tự đề xuất: (1) → bản 2.1.1; (2) và (3) đo TV trên Chrome của người dùng (tránh trùng phiên). Làm khi người dùng nói «làm»; khi xây bản mới hỏi có làm hướng dẫn/PDF không.
+
 ### 18/12/2026 07:35 — «ghi chú lại»
 
 - Cập nhật Phần A: trạng thái 2.1.0, script TV «secPhan 2.1.0» bản 230, cảnh báo 1 phiên TV; «Đã ưng» thêm 12b (lề phải 50%, bảng chữ Nhỏ/rộng 30%).
-- **Chờ người dùng chốt (chưa làm):** (1) ô hàng Xu hướng tự co theo cỡ chữ khi «Độ rộng các bảng» = 0 (nay cố định 5,5%/ô nên khung không nhỏ theo chữ); (2) đo lại cuốn chiếu 2 ô Supertrend theo loại của 2.1.0 khi có dữ liệu mới; (3) hướng nghiên cứu tiếp: EMA200/ADX chỉ hiển thị bối cảnh, hoặc thoát/TP theo loại.
+- **Chờ (người dùng đồng ý 07:37, chưa làm):** (1) ô hàng Xu hướng tự co theo cỡ chữ khi «Độ rộng các bảng» = 0 (nay cố định 5,5%/ô nên khung không nhỏ theo chữ); (2) đo lại cuốn chiếu 2 ô Supertrend theo loại của 2.1.0 khi có dữ liệu mới; (3) hướng nghiên cứu tiếp: EMA200/ADX chỉ hiển thị bối cảnh, hoặc thoát/TP theo loại.
 - Luật đang giữ: hướng dẫn/PDF hỏi khi xây bản mới; PR của Claude tự gộp khi CI xanh.
 
 ### 18/12/2026 07:28 — «sửa luôn»: lề phải chart theo %
