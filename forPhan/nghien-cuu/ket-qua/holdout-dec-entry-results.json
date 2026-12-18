@@ -1,0 +1,169 @@
+{
+  "scope": "frozen_entry_proxy_not_native",
+  "protocol_sha256": "aed3b319d0682c5a0ec8dda824b7fb3f2a4f7d08adbd26fc19dcdc359310ecd9",
+  "manifest_sha256": "2a3021687209f926297ec71e94c9399397b937d142936b9a1e4af412f1fc5c46",
+  "warmup_manifest_sha256": "ab98a83b8ebe8e775d31603fb4099dcc384b4ffbeaecebdf6cae925edd10b9ff",
+  "script_sha256": "eeadb2287a5269d70d45d1c30727a6fdb4b9378d98d57edcb97167215aebad12",
+  "base_sha256": "0e610cb993b5c76c01dda143602bcec49f44ccf210f6cff446d6a683edf40db5",
+  "symbols": {
+    "BTCUSDT": {
+      "cost_bps_per_side": {
+        "5": {
+          "control": {
+            "trades": 7,
+            "net_r": -0.9023,
+            "expectancy_r": -0.1289,
+            "pf": 0.6229,
+            "max_closed_trade_dd_r": 1.7149
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": -0.9023,
+            "expectancy_r": -0.1289,
+            "pf": 0.6229,
+            "max_closed_trade_dd_r": 1.7149
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "control": {
+            "trades": 7,
+            "net_r": -1.1779,
+            "expectancy_r": -0.16828,
+            "pf": 0.534,
+            "max_closed_trade_dd_r": 1.9387
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": -1.1779,
+            "expectancy_r": -0.16828,
+            "pf": 0.534,
+            "max_closed_trade_dd_r": 1.9387
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_both_costs": false
+    },
+    "ETHUSDT": {
+      "cost_bps_per_side": {
+        "5": {
+          "control": {
+            "trades": 7,
+            "net_r": 1.7814,
+            "expectancy_r": 0.25449,
+            "pf": 1.7156,
+            "max_closed_trade_dd_r": 2.4894
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": 1.7814,
+            "expectancy_r": 0.25449,
+            "pf": 1.7156,
+            "max_closed_trade_dd_r": 2.4894
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "control": {
+            "trades": 7,
+            "net_r": 1.4474,
+            "expectancy_r": 0.20677,
+            "pf": 1.5363,
+            "max_closed_trade_dd_r": 2.6987
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": 1.4474,
+            "expectancy_r": 0.20677,
+            "pf": 1.5363,
+            "max_closed_trade_dd_r": 2.6987
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_both_costs": false
+    },
+    "SOLUSDT": {
+      "cost_bps_per_side": {
+        "5": {
+          "control": {
+            "trades": 7,
+            "net_r": -0.3114,
+            "expectancy_r": -0.04449,
+            "pf": 0.9008,
+            "max_closed_trade_dd_r": 2.8776
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": -0.3114,
+            "expectancy_r": -0.04449,
+            "pf": 0.9008,
+            "max_closed_trade_dd_r": 2.8776
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "control": {
+            "trades": 7,
+            "net_r": -0.5828,
+            "expectancy_r": -0.08326,
+            "pf": 0.8224,
+            "max_closed_trade_dd_r": 3.0654
+          },
+          "filtered": {
+            "trades": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "max_closed_trade_dd_r": 0.0
+          },
+          "skipped": {
+            "trades": 7,
+            "net_r": -0.5828,
+            "expectancy_r": -0.08326,
+            "pf": 0.8224,
+            "max_closed_trade_dd_r": 3.0654
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_both_costs": false
+    }
+  }
+}

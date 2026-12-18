@@ -1,0 +1,465 @@
+{
+  "protocol_sha256": "aed3b319d0682c5a0ec8dda824b7fb3f2a4f7d08adbd26fc19dcdc359310ecd9",
+  "scope": "research_holdout",
+  "archives": [
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-01",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-01.zip",
+      "sha256": "a5cfcc32116a9f642448b8de20f0862878810deddc610a8d7c9256bf5bbf031c",
+      "bytes": 72580
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-02",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-02.zip",
+      "sha256": "5a0313902909538c81d4076f4e921d5bba88f49c29ed6b4f3f733c1b172a522f",
+      "bytes": 71755
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-03",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-03.zip",
+      "sha256": "a416d6ba4543906f3d28f7ffb39884520388c2b0b9b86c913a24243e11c433b1",
+      "bytes": 76857
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-04",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-04.zip",
+      "sha256": "9d21946bc7945200dc60cb88c7515b6e70e79c56552eec0a479728a4761a943c",
+      "bytes": 77529
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-05",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-05.zip",
+      "sha256": "b3e9f3ceedb8cefe6af821515083921536014bb66ed6eb25ecbb7a81bf6e8ae1",
+      "bytes": 77697
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-06",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-06.zip",
+      "sha256": "6cb96707fcb6e46cacaa1e6b732b100bfd583b15883e158fbdf6edf16d2d4310",
+      "bytes": 74987
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-07",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-07.zip",
+      "sha256": "acdba39e4e7b37f181550450873cde681e418cf1cf518a46a1f46c720744d064",
+      "bytes": 75199
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-08",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-08.zip",
+      "sha256": "e9bd6229410c2a9927baa541bf1d529066169a74833b48cf04d5d882ae643b82",
+      "bytes": 73605
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-09",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-09.zip",
+      "sha256": "f01b39cc953e8227242edf7adb053904ab3f7a11a7dc2e2392131d5aab3b7cb0",
+      "bytes": 74436
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-10",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-10.zip",
+      "sha256": "eb2aa9cbdb0b97e0188879bf13270fb9a7a9e4597617314c705015e9f19a3ecb",
+      "bytes": 73790
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-11",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-11.zip",
+      "sha256": "851e56e4146009a825810601618d1fc372e53545a0c6709d715a380613fb4eca",
+      "bytes": 73344
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-12",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-12.zip",
+      "sha256": "cd8bf314ed54687012306535fe187f8563abe0234873ae2d0994ae10374b052d",
+      "bytes": 71180
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-13",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-13.zip",
+      "sha256": "84b17903a9098564010ef837d210651af613ead2cf15be447e3690dbee87eafe",
+      "bytes": 71062
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-14",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-14.zip",
+      "sha256": "11db84a4616cde4c2ebc3f2c26673b587466037e1d7e948f98fafbd449c6bda3",
+      "bytes": 72943
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-15",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-15.zip",
+      "sha256": "17835f62f2a03f6f40758ffe341c7c35ada6b8245eb8dc08feccd3e648336ce3",
+      "bytes": 74535
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-16",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-16.zip",
+      "sha256": "654729c5e4440ec967e8499631a456dc173f1242cf84df43ecfec8c5c6657f7a",
+      "bytes": 74079
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-12-17",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-17.zip",
+      "sha256": "dacea061611e82d5a10e4822a2f6043abbc5fe05dc26db61211b89847df35ede",
+      "bytes": 73695
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-01",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-01.zip",
+      "sha256": "d881d9c9b4a7457dfb8e749e8389125198b505b4e60caac5d47a554f4e9f362a",
+      "bytes": 67702
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-02",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-02.zip",
+      "sha256": "335bd76fb001582310f6ba9219846bfbd41f53b49888235ea3d8c25711eef484",
+      "bytes": 66702
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-03",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-03.zip",
+      "sha256": "2931dbd699fe71c16c5acdf38081d08906b9ec9ef54fe90bf93fdc241356942f",
+      "bytes": 70650
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-04",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-04.zip",
+      "sha256": "1969f1836c4a0b4ebeccda0864bd72beafaa720c662c10f0c966812d6583afd1",
+      "bytes": 70903
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-05",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-05.zip",
+      "sha256": "909fd7f442c3def2b97e098be7623797b7bab63c32b956938bcca1ff3b814415",
+      "bytes": 72020
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-06",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-06.zip",
+      "sha256": "32c3d857fe349f90c67b33b186aeaad4c39d321cb97ea07915171786bd145f2e",
+      "bytes": 69063
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-07",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-07.zip",
+      "sha256": "861ede55eeb38d855fa908168b9f7014c6cb15ee612f1866e27341840720e0f9",
+      "bytes": 68893
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-08",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-08.zip",
+      "sha256": "95decdcf7dc8fe2629602b47ac665fd2b1b4a2710f4cac3411b16b5bdf4a8801",
+      "bytes": 67445
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-09",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-09.zip",
+      "sha256": "909f22a7625e4cf89cae7a02ffae1d329ca959ffc572711b7c4968c3a3c1989d",
+      "bytes": 68361
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-10",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-10.zip",
+      "sha256": "28f998dc92c21f06d4159c447efcf3a0cf2b9f23cdc2b5e909ebd28c837950a4",
+      "bytes": 67161
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-11",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-11.zip",
+      "sha256": "46bef632adb3bfd5b1b1f5cf2bd1155c8a12edef8d7d20c28bfa43c38207e964",
+      "bytes": 66631
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-12",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-12.zip",
+      "sha256": "fa55b93d4e4d6d7879fdc88299325ceb4c83439bc7f31f61ed547f8a470de67e",
+      "bytes": 64041
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-13",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-13.zip",
+      "sha256": "7ca4fa3df61a73e8ee2dc9ec559d24a3cb46c9ee3858e6fb64138c37c2f56fb6",
+      "bytes": 65580
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-14",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-14.zip",
+      "sha256": "b9f9404072d4d3417e3c628ab8e09c0526530b4381b91b3e3e35164ec3491475",
+      "bytes": 67078
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-15",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-15.zip",
+      "sha256": "c5324b8ba7b7a884de51329294ee2daf0116b9b9faee69a55ddae367a5826a4c",
+      "bytes": 67641
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-16",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-16.zip",
+      "sha256": "2c2ce97112e1459355f3e55527289cfb659d5e57affb44e5476ef91e01375b36",
+      "bytes": 67756
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-12-17",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-12-17.zip",
+      "sha256": "6d62cd19b1be01dca5e6983f11685b502ef0cbaebd3fdaf973d957e5b2871912",
+      "bytes": 68024
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-01",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-01.zip",
+      "sha256": "e47fc80f6bc5387b584e91583ce6f9ccf525bb463bd239ab6f09186487bbb82a",
+      "bytes": 58956
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-02",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-02.zip",
+      "sha256": "3a0d8e86365395ddd2a7824a212bef31255abbffb2f7641473ac62520971a660",
+      "bytes": 58259
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-03",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-03.zip",
+      "sha256": "d3a33503596c4add7973fd1460d19af9efcdcb84164b63c59bd8e659c9fe50aa",
+      "bytes": 63192
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-04",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-04.zip",
+      "sha256": "ddeb35d6b404ad88e7dc6e0d12a6ecd759f79037d9e773832d9c5704e883c276",
+      "bytes": 63696
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-05",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-05.zip",
+      "sha256": "74016e61b8081c29fa710f0a0a3774fc3879ea12d3e3493670e6ed1b300e62f8",
+      "bytes": 63582
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-06",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-06.zip",
+      "sha256": "1842f54b4cce9f462f0d60a367918c2a94b5ff034b64ab4ac5ed478155727f27",
+      "bytes": 61419
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-07",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-07.zip",
+      "sha256": "dad5eddab5eb86b74d5250b267ba8bea2603ce704e4b9b48f5e92cf10c7aa131",
+      "bytes": 61173
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-08",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-08.zip",
+      "sha256": "4aa0671f456b4995aea8d0c01fa6e81ab5309662b9db3326fdfc6d29e8a54132",
+      "bytes": 59611
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-09",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-09.zip",
+      "sha256": "aa59238c77120c6734c445198a3985dc6730b9ab887ce5d1d78ad7b4e83ac1bb",
+      "bytes": 60283
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-10",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-10.zip",
+      "sha256": "c1b324d066733be97369868dec1f855eefa86f25e0bbdd0152e0d15b46b0591b",
+      "bytes": 59396
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-11",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-11.zip",
+      "sha256": "f316dfc5dc889f18d45ee5c6b4aaf355c3f0108b66e5c6a8394503748af95d26",
+      "bytes": 60075
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-12",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-12.zip",
+      "sha256": "98cf15b4ba91e422496c83a61a29ca2eae24bc3db106087bde45241f1524bea9",
+      "bytes": 57195
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-13",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-13.zip",
+      "sha256": "749be7d7e265c02bacfd8615052f600056a787dd900d82000708f35c485012be",
+      "bytes": 57241
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-14",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-14.zip",
+      "sha256": "3060ea39eac82bb8f4471cad43eb1fb98ada34c65865a4de5455d69fd865d0c9",
+      "bytes": 59120
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-15",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-15.zip",
+      "sha256": "1419ff8e66b278ab56d69219d67de8d8afb3783518bdeea484150ecec0ab81c9",
+      "bytes": 59552
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-16",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-16.zip",
+      "sha256": "1cc2163dbceac41009458019c3560fc3cc5743f0b658b9591935f483d5d12a86",
+      "bytes": 59086
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-12-17",
+      "url": "https://data.binance.vision/data/spot/daily/klines/SOLUSDT/1m/SOLUSDT-1m-2026-12-17.zip",
+      "sha256": "6c9d24295ddf96a70e0dce5682531a9e47822d349a264e1e1350b3f1074532e8",
+      "bytes": 58953
+    }
+  ]
+}

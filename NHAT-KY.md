@@ -1952,3 +1952,27 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Kiểm tra phí 10 điểm cơ bản mỗi phía](forPhan/nghien-cuu/ket-qua/adaptive-exits-cost10-20261218.json) cho phương án giá TP động lần lượt −3,684 / −3,835 / −2,893R.
 - Đã đối chiếu các chính sách cũ với mô phỏng trước trên 110 cơ hội, không lệch quá 1e−9 R. Dữ liệu đã được dùng trong nghiên cứu trước nên các cửa sổ này chỉ có giá trị thăm dò. Chưa có khớp lệnh thực, phí thực, bán khống hoặc đối chiếu đầy đủ Pine.
 - Chưa chọn mặc định. Ưu tiên thu dữ liệu mới chưa xem, xác minh phí và mô phỏng đúng tín hiệu secPhan–forPhan. Giữ nguyên Pine và robPhan.
+
+### 18/12/2026 — forPhan, kiểm tra ứng viên trên tháng 10–11 và điểm vào tháng 12
+
+- [Quy trình đã chốt](forPhan/nghien-cuu/holdout-202610-11-protocol.json) và [kết quả](forPhan/nghien-cuu/ket-qua/holdout-202610-11-results.json) dùng OHLC Binance Spot 1m tháng 10–11/2026, đã đối chiếu SHA-256 với nguồn công khai. Phí giả định 5 và 10 điểm cơ bản mỗi phía.
+- Với 5 điểm cơ bản, ứng viên BTC/ETH thoát đảo chiều ngay có tổng −8,544R (29 lệnh) / −8,256R (30 lệnh). SOL dùng giá TP động đạt −10,152R (33 lệnh). Không ứng viên nào qua tiêu chí nghiên cứu.
+- [Thử bộ lọc 4h](forPhan/nghien-cuu/ket-qua/holdout-dec-entry-results.json) trên 1–17/12, với tháng 11 làm khởi động, chỉ nhận BUY khi nến 4h đã đóng trên EMA50 và EMA50 tăng so với ba nến trước. Cả ba mã đều nhận 0/7 cơ hội. Đã sửa lỗi tra thời điểm 4h trong công cụ trước khi lưu kết quả cuối. Mẫu quá ít để kết luận về hiệu quả.
+- [Quy trình tháng 12](forPhan/nghien-cuu/holdout-dec-entry-protocol.json) và manifest ghi nguồn, mã băm. Các khoảng trên đã được xem, không dùng lại làm bằng chứng ngoài mẫu cho ý tưởng mới.
+- Giữ nguyên Pine và mặc định. Các kết quả là mô hình mua Spot xấp xỉ, chưa đối chiếu đầy đủ secPhan hoặc khớp lệnh thực.
+
+### 18/12/2026 — nguyên tắc định hướng secPhan, forPhan và robPhan
+
+- **secPhan** là nguồn tín hiệu khách quan, độc lập. Giữ secPhan độc lập với việc cá nhân hoá cho người dùng.
+- **forPhan** đã cá nhân hoá cho người dùng và là nền tảng chính để xây dựng **robPhan**.
+- Khi thay đổi logic hoặc tham số tín hiệu của forPhan, robPhan cần cập nhật theo forPhan. Ghi rõ phiên bản forPhan tương ứng để đối chiếu khi đồng bộ.
+- Có thể học hỏi và đối chiếu secPhan trong nghiên cứu forPhan. Luồng tín hiệu của robPhan theo forPhan, không phụ thuộc trực tiếp vào secPhan.
+- Đây là định hướng kiến trúc đã thống nhất. Chưa thay mã robPhan trong lần ghi chú này.
+
+### 18/12/2026 — forPhan, nghiên cứu dự báo đảo chiều và vào/ra từng phần
+
+- [Báo cáo](forPhan/nghien-cuu/ket-qua/staged-reversals-20261218.json) dùng OHLC Binance Spot 1m BTCUSDT, ETHUSDT, SOLUSDT từ 1/10 đến hết 17/12, có dữ liệu trước đó để khởi động. Thử xác nhận 45m, vào/ra khi chạm ST, vào từng phần, ra từng phần và kết hợp.
+- Trong các lần đảo ST tăng có tín hiệu 5m phù hợp trong nến 45m, tín hiệu đầu xuất hiện sớm trung vị 30 phút ở cả ba mã. Phần dịch chuyển từ giá tín hiệu 5m tới giá đóng xác nhận chiếm trung vị khoảng 18–19% biên thuận từ giá 5m tới cực trị trong 12 giờ sau xác nhận. Đây là phép đo hồi cứu, chọn các lần đã biết có đảo chiều, không đo được lợi nhuận có thể khớp.
+- Với phí giả định 5 điểm cơ bản mỗi phía, tổng R theo BTC/ETH/SOL của vào và ra từng phần lần lượt là −2,753 / −2,488 / −2,309. Mốc xác nhận 45m lần lượt −6,787 / −4,817 / −12,252. Phương án vào đủ khi chạm ST đạt −5,592 / +3,053 / −4,257. Ra từng phần đạt −4,651 / −2,525 / +0,803.
+- Mô phỏng chỉ mua Spot, một lần thử mỗi nhịp giảm 45m, giới hạn 12 giờ, ngân sách rủi ro dự kiến 1R gồm phí mô hình. Chạm ST dùng OHLC 1m và giả định thứ tự bất lợi khi cùng nến chạm SL. Gap có thể vượt 1R. Chưa mô phỏng sổ lệnh hoặc đối chiếu đầy đủ Pine.
+- Chưa có phương án sinh lợi nhất quán trên ba mã. Kết quả lịch sử đã được xem, chưa đủ cơ sở thay mặc định. Giữ nguyên Pine, tiếp tục kiểm chứng trên dữ liệu mới.

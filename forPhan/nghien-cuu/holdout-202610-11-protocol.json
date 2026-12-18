@@ -1,0 +1,17 @@
+{
+  "purpose": "Prospective-to-research holdout of candidates selected from July–September analysis",
+  "source": "BINANCE_SPOT public 1m monthly klines",
+  "months": ["2026-10", "2026-11"],
+  "candidates": {
+    "BTCUSDT": "fixed_delay0",
+    "ETHUSDT": "fixed_delay0",
+    "SOLUSDT": "adaptive_prices"
+  },
+  "primary_control": "fixed_2R",
+  "secondary_control": "fixed_ladder",
+  "entry": "Existing research proxy: long after 45m ST 10/2.5 flip, next 1m open; 200 bar warmup",
+  "risk": "2.4 x 45m ST ATR10, static; 12h non-overlapping opportunity windows",
+  "cost_bps_per_side": [5, 10],
+  "decision": "No default changes from this holdout alone. Require positive net expectancy at both costs, no worse closed-trade drawdown than 110% of fixed_2R, and at least 30 trades per symbol before further native validation.",
+  "limitations": "Proxy only; no real fills, short side, portfolio drawdown or native secPhan parity. Any changes after viewing results require a new holdout."
+}

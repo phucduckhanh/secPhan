@@ -1,0 +1,12 @@
+{
+  "scope": "One new entry hypothesis after reviewing October-November exit results",
+  "holdout_utc": ["2026-12-01", "2026-12-18"],
+  "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "warmup": "November monthly archive",
+  "control": "45m ST 10/2.5 long flip, next 1m open, fixed 2R exit, 2.4 ATR10 stop",
+  "candidate": "Same entries only when last fully closed 4h close > EMA50 and EMA50 > EMA50 three 4h bars ago",
+  "opportunities": "Same preselected non-overlapping 12h slots; skipped slots are not replaced",
+  "cost_bps_per_side": [5, 10],
+  "screen": "Positive expectancy at both costs, at least 30 accepted trades per symbol, closed-trade drawdown <= control; otherwise insufficient",
+  "limitations": "Exploratory proxy, long spot only, no native Pine parity or live fills. Do not tune on this holdout."
+}

@@ -1,0 +1,402 @@
+{
+  "scope": "exploratory_previously_viewed_long_spot_not_native",
+  "script_sha256": "b3ca21551a0367a0c132cc513a4023465e8dfbc0ecd3d8f29d284a4bc744c2fe",
+  "base_sha256": "0e610cb993b5c76c01dda143602bcec49f44ccf210f6cff446d6a683edf40db5",
+  "manifest_sha256": {
+    "priority-binance-manifest.json": "53fa91f57f08183e4ca25ee24e58c1c2b4f0e4e53ddd62c79f88ab3e26c1147c",
+    "holdout-202610-11-manifest.json": "ab98a83b8ebe8e775d31603fb4099dcc384b4ffbeaecebdf6cae925edd10b9ff",
+    "holdout-dec-entry-manifest.json": "2a3021687209f926297ec71e94c9399397b937d142936b9a1e4af412f1fc5c46"
+  },
+  "period_utc": [
+    "2026-10-01",
+    "2026-12-18"
+  ],
+  "assumptions": {
+    "entry": "45m ST10/2.5; 5m break of prior 3 bars + EMA5 for early 20% steps, cap 80% before ST touch",
+    "exit": "5m bearish break and subsequent falling closes reduce 20% steps; ST touch or confirmed down exits rest",
+    "touch": "last confirmed 45m ST level, 1m OHLC; stop before touch on ambiguous minute",
+    "risk": "fixed 1R budget including modelled fees; initial stop 2.4 ATR10 from first fill; gap may exceed budget",
+    "costs": "5 and 10 bp per side, no separate slippage or order book",
+    "limits": "long only, 12h timeout, one attempt per downtrend; no live fills, no native parity; history already viewed"
+  },
+  "symbols": {
+    "BTCUSDT": {
+      "latency": {
+        "up": {
+          "flips": 38,
+          "matching_5m_breaks": 37,
+          "median_lead_minutes": 30.0,
+          "median_price_advantage_atr": 0.4677968926196399,
+          "fraction_samples": 37,
+          "median_fraction_before_confirmation": 0.17901190938968312
+        },
+        "down": {
+          "flips": 38,
+          "matching_5m_breaks": 38,
+          "median_lead_minutes": 30.0,
+          "median_price_advantage_atr": 0.813838334870699,
+          "fraction_samples": 37,
+          "median_fraction_before_confirmation": 0.19259155656926683
+        }
+      },
+      "cost_bps_per_side": {
+        "5": {
+          "confirmed": {
+            "trades": 38,
+            "net_r": -6.7873,
+            "expectancy_r": -0.17861,
+            "pf": 0.6147,
+            "max_closed_trade_dd_r": 9.7909,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 38,
+            "net_r": -5.5921,
+            "expectancy_r": -0.14716,
+            "pf": 0.6962,
+            "max_closed_trade_dd_r": 7.6333,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 38,
+            "net_r": -2.9092,
+            "expectancy_r": -0.07656,
+            "pf": 0.3457,
+            "max_closed_trade_dd_r": 3.5049,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.342,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 38,
+            "net_r": -4.6506,
+            "expectancy_r": -0.12238,
+            "pf": 0.5226,
+            "max_closed_trade_dd_r": 5.0271,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 4.842
+          },
+          "stage_both": {
+            "trades": 38,
+            "net_r": -2.7533,
+            "expectancy_r": -0.07246,
+            "pf": 0.3808,
+            "max_closed_trade_dd_r": 3.349,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.342,
+            "mean_exits": 1.105
+          }
+        },
+        "10": {
+          "confirmed": {
+            "trades": 38,
+            "net_r": -8.5368,
+            "expectancy_r": -0.22465,
+            "pf": 0.5291,
+            "max_closed_trade_dd_r": 10.8441,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 38,
+            "net_r": -7.6927,
+            "expectancy_r": -0.20244,
+            "pf": 0.5938,
+            "max_closed_trade_dd_r": 9.1072,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 38,
+            "net_r": -4.4814,
+            "expectancy_r": -0.11793,
+            "pf": 0.1848,
+            "max_closed_trade_dd_r": 4.8977,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.342,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 38,
+            "net_r": -7.0046,
+            "expectancy_r": -0.18433,
+            "pf": 0.3584,
+            "max_closed_trade_dd_r": 7.169,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 4.842
+          },
+          "stage_both": {
+            "trades": 38,
+            "net_r": -4.3452,
+            "expectancy_r": -0.11435,
+            "pf": 0.2033,
+            "max_closed_trade_dd_r": 4.7615,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.342,
+            "mean_exits": 1.105
+          }
+        }
+      }
+    },
+    "ETHUSDT": {
+      "latency": {
+        "up": {
+          "flips": 38,
+          "matching_5m_breaks": 37,
+          "median_lead_minutes": 30.0,
+          "median_price_advantage_atr": 0.3944218946537134,
+          "fraction_samples": 37,
+          "median_fraction_before_confirmation": 0.19020471624773244
+        },
+        "down": {
+          "flips": 38,
+          "matching_5m_breaks": 38,
+          "median_lead_minutes": 30.0,
+          "median_price_advantage_atr": 0.6706583418800525,
+          "fraction_samples": 37,
+          "median_fraction_before_confirmation": 0.19539666993143726
+        }
+      },
+      "cost_bps_per_side": {
+        "5": {
+          "confirmed": {
+            "trades": 38,
+            "net_r": -4.8173,
+            "expectancy_r": -0.12677,
+            "pf": 0.697,
+            "max_closed_trade_dd_r": 6.874,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 38,
+            "net_r": 3.053,
+            "expectancy_r": 0.08034,
+            "pf": 1.2346,
+            "max_closed_trade_dd_r": 3.6504,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 38,
+            "net_r": -2.2304,
+            "expectancy_r": -0.05869,
+            "pf": 0.445,
+            "max_closed_trade_dd_r": 2.7158,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.421,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 38,
+            "net_r": -2.5251,
+            "expectancy_r": -0.06645,
+            "pf": 0.6591,
+            "max_closed_trade_dd_r": 2.7601,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 5.0
+          },
+          "stage_both": {
+            "trades": 38,
+            "net_r": -2.4876,
+            "expectancy_r": -0.06546,
+            "pf": 0.3809,
+            "max_closed_trade_dd_r": 2.973,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.421,
+            "mean_exits": 1.105
+          }
+        },
+        "10": {
+          "confirmed": {
+            "trades": 38,
+            "net_r": -6.3998,
+            "expectancy_r": -0.16841,
+            "pf": 0.61,
+            "max_closed_trade_dd_r": 8.0948,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 38,
+            "net_r": 0.7957,
+            "expectancy_r": 0.02094,
+            "pf": 1.0586,
+            "max_closed_trade_dd_r": 4.0331,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 38,
+            "net_r": -3.6359,
+            "expectancy_r": -0.09568,
+            "pf": 0.2356,
+            "max_closed_trade_dd_r": 3.6602,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.421,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 38,
+            "net_r": -4.579,
+            "expectancy_r": -0.1205,
+            "pf": 0.4693,
+            "max_closed_trade_dd_r": 4.7743,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 5.0
+          },
+          "stage_both": {
+            "trades": 38,
+            "net_r": -3.8716,
+            "expectancy_r": -0.10189,
+            "pf": 0.1861,
+            "max_closed_trade_dd_r": 3.8959,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 3.421,
+            "mean_exits": 1.105
+          }
+        }
+      }
+    },
+    "SOLUSDT": {
+      "latency": {
+        "up": {
+          "flips": 41,
+          "matching_5m_breaks": 40,
+          "median_lead_minutes": 30.0,
+          "median_price_advantage_atr": 0.38166883000514185,
+          "fraction_samples": 40,
+          "median_fraction_before_confirmation": 0.18872854178457096
+        },
+        "down": {
+          "flips": 41,
+          "matching_5m_breaks": 38,
+          "median_lead_minutes": 35.0,
+          "median_price_advantage_atr": 0.8726319597304305,
+          "fraction_samples": 37,
+          "median_fraction_before_confirmation": 0.27759197324414575
+        }
+      },
+      "cost_bps_per_side": {
+        "5": {
+          "confirmed": {
+            "trades": 41,
+            "net_r": -12.252,
+            "expectancy_r": -0.29883,
+            "pf": 0.4199,
+            "max_closed_trade_dd_r": 14.7884,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 41,
+            "net_r": -4.2572,
+            "expectancy_r": -0.10383,
+            "pf": 0.7586,
+            "max_closed_trade_dd_r": 8.806,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 41,
+            "net_r": -2.3092,
+            "expectancy_r": -0.05632,
+            "pf": 0.3084,
+            "max_closed_trade_dd_r": 2.3985,
+            "max_modelled_risk_r": 0.971074,
+            "mean_entries": 2.805,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 41,
+            "net_r": 0.8033,
+            "expectancy_r": 0.01959,
+            "pf": 1.1108,
+            "max_closed_trade_dd_r": 3.4817,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 4.878
+          },
+          "stage_both": {
+            "trades": 41,
+            "net_r": -2.3092,
+            "expectancy_r": -0.05632,
+            "pf": 0.3084,
+            "max_closed_trade_dd_r": 2.3985,
+            "max_modelled_risk_r": 0.971074,
+            "mean_entries": 2.805,
+            "mean_exits": 1.0
+          }
+        },
+        "10": {
+          "confirmed": {
+            "trades": 41,
+            "net_r": -13.4473,
+            "expectancy_r": -0.32798,
+            "pf": 0.3709,
+            "max_closed_trade_dd_r": 15.6684,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "touch_full": {
+            "trades": 41,
+            "net_r": -6.0085,
+            "expectancy_r": -0.14655,
+            "pf": 0.6656,
+            "max_closed_trade_dd_r": 9.9869,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 1.0
+          },
+          "stage_entry": {
+            "trades": 41,
+            "net_r": -3.3395,
+            "expectancy_r": -0.08145,
+            "pf": 0.1861,
+            "max_closed_trade_dd_r": 3.3395,
+            "max_modelled_risk_r": 0.964584,
+            "mean_entries": 2.805,
+            "mean_exits": 1.0
+          },
+          "stage_exit": {
+            "trades": 41,
+            "net_r": -1.3166,
+            "expectancy_r": -0.03211,
+            "pf": 0.8394,
+            "max_closed_trade_dd_r": 4.4935,
+            "max_modelled_risk_r": 1.0,
+            "mean_entries": 1.0,
+            "mean_exits": 4.878
+          },
+          "stage_both": {
+            "trades": 41,
+            "net_r": -3.3395,
+            "expectancy_r": -0.08145,
+            "pf": 0.1861,
+            "max_closed_trade_dd_r": 3.3395,
+            "max_modelled_risk_r": 0.964584,
+            "mean_entries": 2.805,
+            "mean_exits": 1.0
+          }
+        }
+      }
+    }
+  }
+}

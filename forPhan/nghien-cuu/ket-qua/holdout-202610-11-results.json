@@ -1,0 +1,478 @@
+{
+  "scope": "frozen_proxy_holdout_not_native_or_live",
+  "protocol_sha256": "8be7a92d3f0fa62af322e8ffe7639c5a6c00567de7393728f42da76892b86762",
+  "manifest_sha256": "ab98a83b8ebe8e775d31603fb4099dcc384b4ffbeaecebdf6cae925edd10b9ff",
+  "script_sha256": "0afb752e6ea40fc4f0225d5591c4dcf32f2ecdf61a37fa842380cbbd076a2770",
+  "base_sha256": "0e610cb993b5c76c01dda143602bcec49f44ccf210f6cff446d6a683edf40db5",
+  "lab_sha256": "04dfb2ba60d042c71acdbdf3a0007b8a004ef8706082bec8f1f702f4b4aaf3fb",
+  "symbols": {
+    "BTCUSDT": {
+      "candidate": "fixed_delay0",
+      "first_holdout_ms": 1790812800000,
+      "end_ms": 1796083200000,
+      "cost_bps_per_side": {
+        "5": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 29,
+              "net_r": -7.2416,
+              "expectancy_r": -0.24971,
+              "pf": 0.5729,
+              "max_closed_trade_dd_r": 10.7673
+            },
+            "fixed_ladder": {
+              "trades": 29,
+              "net_r": -7.6771,
+              "expectancy_r": -0.26473,
+              "pf": 0.5457,
+              "max_closed_trade_dd_r": 11.2063
+            },
+            "fixed_delay0": {
+              "trades": 29,
+              "net_r": -8.5439,
+              "expectancy_r": -0.29462,
+              "pf": 0.4944,
+              "max_closed_trade_dd_r": 11.9767
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 14,
+                "net_r": -3.1397,
+                "expectancy_r": -0.22426,
+                "pf": 0.6202,
+                "max_closed_trade_dd_r": 5.065
+              },
+              "fixed_ladder": {
+                "trades": 14,
+                "net_r": -3.9604,
+                "expectancy_r": -0.28288,
+                "pf": 0.521,
+                "max_closed_trade_dd_r": 5.5342
+              },
+              "fixed_delay0": {
+                "trades": 14,
+                "net_r": -4.2018,
+                "expectancy_r": -0.30013,
+                "pf": 0.4918,
+                "max_closed_trade_dd_r": 5.8626
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 15,
+                "net_r": -4.1019,
+                "expectancy_r": -0.27346,
+                "pf": 0.5279,
+                "max_closed_trade_dd_r": 5.7023
+              },
+              "fixed_ladder": {
+                "trades": 15,
+                "net_r": -3.7167,
+                "expectancy_r": -0.24778,
+                "pf": 0.5694,
+                "max_closed_trade_dd_r": 5.8607
+              },
+              "fixed_delay0": {
+                "trades": 15,
+                "net_r": -4.3422,
+                "expectancy_r": -0.28948,
+                "pf": 0.4969,
+                "max_closed_trade_dd_r": 6.7478
+              }
+            }
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 29,
+              "net_r": -10.0774,
+              "expectancy_r": -0.3475,
+              "pf": 0.474,
+              "max_closed_trade_dd_r": 13.3126
+            },
+            "fixed_ladder": {
+              "trades": 29,
+              "net_r": -10.5126,
+              "expectancy_r": -0.3625,
+              "pf": 0.4441,
+              "max_closed_trade_dd_r": 13.7514
+            },
+            "fixed_delay0": {
+              "trades": 29,
+              "net_r": -11.379,
+              "expectancy_r": -0.39238,
+              "pf": 0.3968,
+              "max_closed_trade_dd_r": 14.5214
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 14,
+                "net_r": -4.6764,
+                "expectancy_r": -0.33403,
+                "pf": 0.5024,
+                "max_closed_trade_dd_r": 6.527
+              },
+              "fixed_ladder": {
+                "trades": 14,
+                "net_r": -5.4967,
+                "expectancy_r": -0.39262,
+                "pf": 0.4151,
+                "max_closed_trade_dd_r": 6.996
+              },
+              "fixed_delay0": {
+                "trades": 14,
+                "net_r": -5.738,
+                "expectancy_r": -0.40986,
+                "pf": 0.3894,
+                "max_closed_trade_dd_r": 7.3242
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 15,
+                "net_r": -5.4009,
+                "expectancy_r": -0.36006,
+                "pf": 0.4466,
+                "max_closed_trade_dd_r": 6.7856
+              },
+              "fixed_ladder": {
+                "trades": 15,
+                "net_r": -5.0159,
+                "expectancy_r": -0.33439,
+                "pf": 0.4727,
+                "max_closed_trade_dd_r": 6.7554
+              },
+              "fixed_delay0": {
+                "trades": 15,
+                "net_r": -5.641,
+                "expectancy_r": -0.37607,
+                "pf": 0.4041,
+                "max_closed_trade_dd_r": 7.5959
+              }
+            }
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_research_screen_both_costs": false
+    },
+    "ETHUSDT": {
+      "candidate": "fixed_delay0",
+      "first_holdout_ms": 1790812800000,
+      "end_ms": 1796083200000,
+      "cost_bps_per_side": {
+        "5": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 30,
+              "net_r": -7.8487,
+              "expectancy_r": -0.26162,
+              "pf": 0.4418,
+              "max_closed_trade_dd_r": 8.6906
+            },
+            "fixed_ladder": {
+              "trades": 30,
+              "net_r": -7.3092,
+              "expectancy_r": -0.24364,
+              "pf": 0.4802,
+              "max_closed_trade_dd_r": 8.2366
+            },
+            "fixed_delay0": {
+              "trades": 30,
+              "net_r": -8.2559,
+              "expectancy_r": -0.2752,
+              "pf": 0.4128,
+              "max_closed_trade_dd_r": 8.9568
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 16,
+                "net_r": -6.611,
+                "expectancy_r": -0.41319,
+                "pf": 0.2305,
+                "max_closed_trade_dd_r": 6.611
+              },
+              "fixed_ladder": {
+                "trades": 16,
+                "net_r": -6.4081,
+                "expectancy_r": -0.40051,
+                "pf": 0.2541,
+                "max_closed_trade_dd_r": 6.4081
+              },
+              "fixed_delay0": {
+                "trades": 16,
+                "net_r": -6.068,
+                "expectancy_r": -0.37925,
+                "pf": 0.2937,
+                "max_closed_trade_dd_r": 6.068
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 14,
+                "net_r": -1.2376,
+                "expectancy_r": -0.0884,
+                "pf": 0.7737,
+                "max_closed_trade_dd_r": 3.6747
+              },
+              "fixed_ladder": {
+                "trades": 14,
+                "net_r": -0.9011,
+                "expectancy_r": -0.06436,
+                "pf": 0.8352,
+                "max_closed_trade_dd_r": 3.6747
+              },
+              "fixed_delay0": {
+                "trades": 14,
+                "net_r": -2.1879,
+                "expectancy_r": -0.15628,
+                "pf": 0.5999,
+                "max_closed_trade_dd_r": 3.6747
+              }
+            }
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 30,
+              "net_r": -9.9992,
+              "expectancy_r": -0.33331,
+              "pf": 0.3632,
+              "max_closed_trade_dd_r": 10.6489
+            },
+            "fixed_ladder": {
+              "trades": 30,
+              "net_r": -9.46,
+              "expectancy_r": -0.31533,
+              "pf": 0.3975,
+              "max_closed_trade_dd_r": 10.1952
+            },
+            "fixed_delay0": {
+              "trades": 30,
+              "net_r": -10.4062,
+              "expectancy_r": -0.34687,
+              "pf": 0.3373,
+              "max_closed_trade_dd_r": 10.915
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 16,
+                "net_r": -7.8661,
+                "expectancy_r": -0.49163,
+                "pf": 0.1801,
+                "max_closed_trade_dd_r": 7.8661
+              },
+              "fixed_ladder": {
+                "trades": 16,
+                "net_r": -7.6633,
+                "expectancy_r": -0.47896,
+                "pf": 0.2013,
+                "max_closed_trade_dd_r": 7.6633
+              },
+              "fixed_delay0": {
+                "trades": 16,
+                "net_r": -7.3234,
+                "expectancy_r": -0.45771,
+                "pf": 0.2367,
+                "max_closed_trade_dd_r": 7.3234
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 14,
+                "net_r": -2.1331,
+                "expectancy_r": -0.15236,
+                "pf": 0.6507,
+                "max_closed_trade_dd_r": 4.0211
+              },
+              "fixed_ladder": {
+                "trades": 14,
+                "net_r": -1.7967,
+                "expectancy_r": -0.12833,
+                "pf": 0.7058,
+                "max_closed_trade_dd_r": 4.0211
+              },
+              "fixed_delay0": {
+                "trades": 14,
+                "net_r": -3.0829,
+                "expectancy_r": -0.2202,
+                "pf": 0.4952,
+                "max_closed_trade_dd_r": 4.0211
+              }
+            }
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_research_screen_both_costs": false
+    },
+    "SOLUSDT": {
+      "candidate": "adaptive_prices",
+      "first_holdout_ms": 1790812800000,
+      "end_ms": 1796083200000,
+      "cost_bps_per_side": {
+        "5": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 33,
+              "net_r": -12.9399,
+              "expectancy_r": -0.39212,
+              "pf": 0.3576,
+              "max_closed_trade_dd_r": 14.336
+            },
+            "fixed_ladder": {
+              "trades": 33,
+              "net_r": -13.1714,
+              "expectancy_r": -0.39913,
+              "pf": 0.3461,
+              "max_closed_trade_dd_r": 14.6985
+            },
+            "adaptive_prices": {
+              "trades": 33,
+              "net_r": -10.1515,
+              "expectancy_r": -0.30762,
+              "pf": 0.4378,
+              "max_closed_trade_dd_r": 11.7401
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 20,
+                "net_r": -7.6437,
+                "expectancy_r": -0.38218,
+                "pf": 0.3407,
+                "max_closed_trade_dd_r": 9.0397
+              },
+              "fixed_ladder": {
+                "trades": 20,
+                "net_r": -7.4135,
+                "expectancy_r": -0.37068,
+                "pf": 0.3606,
+                "max_closed_trade_dd_r": 8.9406
+              },
+              "adaptive_prices": {
+                "trades": 20,
+                "net_r": -7.5593,
+                "expectancy_r": -0.37796,
+                "pf": 0.348,
+                "max_closed_trade_dd_r": 9.1479
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 13,
+                "net_r": -5.2963,
+                "expectancy_r": -0.4074,
+                "pf": 0.3805,
+                "max_closed_trade_dd_r": 5.4094
+              },
+              "fixed_ladder": {
+                "trades": 13,
+                "net_r": -5.7579,
+                "expectancy_r": -0.44291,
+                "pf": 0.3265,
+                "max_closed_trade_dd_r": 5.7579
+              },
+              "adaptive_prices": {
+                "trades": 13,
+                "net_r": -2.5922,
+                "expectancy_r": -0.1994,
+                "pf": 0.5989,
+                "max_closed_trade_dd_r": 2.5922
+              }
+            }
+          },
+          "passes_research_screen": false
+        },
+        "10": {
+          "pooled": {
+            "fixed_2R": {
+              "trades": 33,
+              "net_r": -14.6985,
+              "expectancy_r": -0.44541,
+              "pf": 0.3108,
+              "max_closed_trade_dd_r": 15.9276
+            },
+            "fixed_ladder": {
+              "trades": 33,
+              "net_r": -14.9298,
+              "expectancy_r": -0.45242,
+              "pf": 0.3,
+              "max_closed_trade_dd_r": 16.2899
+            },
+            "adaptive_prices": {
+              "trades": 33,
+              "net_r": -11.9114,
+              "expectancy_r": -0.36095,
+              "pf": 0.3781,
+              "max_closed_trade_dd_r": 13.3331
+            }
+          },
+          "by_entry_month": {
+            "2026-10": {
+              "fixed_2R": {
+                "trades": 20,
+                "net_r": -8.8538,
+                "expectancy_r": -0.44269,
+                "pf": 0.2836,
+                "max_closed_trade_dd_r": 10.0829
+              },
+              "fixed_ladder": {
+                "trades": 20,
+                "net_r": -8.6238,
+                "expectancy_r": -0.43119,
+                "pf": 0.3022,
+                "max_closed_trade_dd_r": 9.9839
+              },
+              "adaptive_prices": {
+                "trades": 20,
+                "net_r": -8.7695,
+                "expectancy_r": -0.43847,
+                "pf": 0.2904,
+                "max_closed_trade_dd_r": 10.1911
+              }
+            },
+            "2026-11": {
+              "fixed_2R": {
+                "trades": 13,
+                "net_r": -5.8447,
+                "expectancy_r": -0.44959,
+                "pf": 0.3483,
+                "max_closed_trade_dd_r": 5.8447
+              },
+              "fixed_ladder": {
+                "trades": 13,
+                "net_r": -6.306,
+                "expectancy_r": -0.48508,
+                "pf": 0.2969,
+                "max_closed_trade_dd_r": 6.306
+              },
+              "adaptive_prices": {
+                "trades": 13,
+                "net_r": -3.142,
+                "expectancy_r": -0.24169,
+                "pf": 0.5377,
+                "max_closed_trade_dd_r": 3.142
+              }
+            }
+          },
+          "passes_research_screen": false
+        }
+      },
+      "passes_research_screen_both_costs": false
+    }
+  }
+}
