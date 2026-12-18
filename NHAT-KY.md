@@ -55,6 +55,23 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 12:00–12:30 — [chung] nghiên cứu kho OHLC thô dùng chung trong `du-lieu/` (CHƯA LÀM, chờ «làm»)
+
+- Người dùng 12:00: «Nghiên cứu cấu trúc và mở threads». Việc của thread này: một kho OHLC thô dùng chung cho forPhan (biên nhận «OHLC thô đúng nguồn») và robPhan (kiểm thử sau phí), theo thứ tự Ngoại tệ/CFD → Vàng/bạc → Crypto → Mỹ + Chỉ số → VN sau cùng.
+- **Đã kiểm nguồn (12:10, từ máy Claude):**
+  - Dukascopy (`datafeed.dukascopy.com`): mọi yêu cầu bị từ chối 429/503 «Too Many Requests», giống lần 11/12. Trang hướng dẫn của Dukascopy nay chỉ đường tải qua kho AWS S3 «Requester Pays» (`cfg-public-proper-wallaby`, eu-west-1): cần khoá AWS của người dùng, Dukascopy ước tính EUR/USD đủ lịch sử ~2,6 GB tick, ~0,06 USD; cả kho ~16 USD. Trang chỉ nói rõ ngoại tệ; vàng/bạc, chỉ số, cổ phiếu Mỹ chưa xác nhận có trong kho S3.
+  - Binance (`data.binance.vision`): tải được, có file CHECKSUM (đã khớp BTCUSDT 1m 01/2024, 2,1 MB/tháng nén). Script `download_binance_ohlc.py` và CSV BTC/ETH 45m hiện chỉ ở nhánh `forPhan` (dùng API klines, không CHECKSUM).
+  - VN (`du-lieu/vn/`, 13 MB): nến ngày đủ 2010/2012 → 16/12/2026, giờ VN, không múi giờ. Nến 1 phút chỉ có **134 phiên** trong 31/12/2025 → 16/12/2026 (thiếu ~110 phiên), mỗi phiên đủ 223–226 nến; VN30F1M 1 phút tới 09/12. Lịch thu đã tắt.
+- **Dung lượng:** nến 1 phút ~20–30 MB/mã/năm (parquet). 20 mã × 5 năm là vài GB, quá giới hạn kho GitHub (file 100 MB, kho nên dưới 1 GB). Ghi chú robPhan cũ cũng chốt «không lưu nến vào kho».
+- **Đề xuất cấu trúc (chờ chốt):**
+  - Kho git giữ: `du-lieu/README.md` (nguồn, cách tải, giới hạn), `du-lieu/scripts/` (tải từng nguồn + một cổng kiểm tra chung), `du-lieu/danh-muc.json` (mỗi mã: nguồn, khung, khoảng, số nến, SHA256, kết quả cổng). Dữ liệu VN hiện có giữ nguyên chỗ cũ.
+  - Nến thô 1 phút để ngoài git: `du-lieu/tho/<loại>/<nguồn>/<MÃ>/<năm>.parquet` (trong `.gitignore`), bản dùng chung ở thư mục project; ai cũng tải lại được đúng như cũ nhờ script + SHA256. Khung lớn hơn (15m, 45m, 1h, 4h, 1D) dựng từ 1 phút khi cần, không tải riêng.
+  - Một dạng chung: `time` = giờ mở nến, UTC có múi giờ; `open, high, low, close, volume`; Dukascopy lưu giá BID và ASK riêng (để đo spread cho robPhan); ghi rõ ý nghĩa volume theo nguồn.
+  - **Cổng kiểm tra** (mỗi mã, mỗi lần tải; trượt thì không vào danh mục): (1) *khoảng trống*: so với lịch giao dịch từng loại (crypto 24/7; ngoại tệ CN 17:00 → T6 17:00 giờ New York; kim loại thêm giờ nghỉ hằng ngày; Mỹ 9:30–16:00 New York; VN 9:00–11:30, 13:00–14:45), báo % thiếu và khoảng thiếu dài nhất, không nội suy; (2) *múi giờ*: lưu UTC, kiểm giờ mở tuần khớp 17:00 New York cả mùa hè lẫn đông (bắt lỗi lệch giờ DST), nến VN nằm trong phiên; (3) *nhìn trước*: không có nến chưa đóng (giờ mở + khung > lúc tải), khung lớn chỉ dựng từ đủ nến con đã đóng, ghép đa khung chỉ dùng nến khung lớn đã đóng, có test mẫu; thêm OHLC hợp lệ, không trùng, tăng dần, và đối chiếu chéo (Binance CHECKSUM; Dukascopy 1D tự dựng so với 1D của nguồn).
+  - Danh mục đầu theo thứ tự: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD → XAUUSD, XAGUSD → BTCUSDT, ETHUSDT, SOLUSDT, ADAUSDT → chỉ số Mỹ (S&P 500, Nasdaq 100, Dow) + COST → VN 26 mã + VNINDEX, VN30, VN30F1M. Từ 2020 tới nay.
+- **Lưu ý đúng nguồn:** Dukascopy không phải OANDA (feed của secPhan/forPhan trên TV) cũng không phải Exness (sàn robPhan). Dùng tốt cho nghiên cứu chung; biên nhận «OHLC thô đúng feed» của forPhan vẫn cần xuất từ TV, còn robPhan nên đối chiếu thêm lịch sử MT5 của Exness trước khi tin kết quả sau phí.
+- **Chờ người dùng:** (1) cách lấy Dukascopy: chạy script tải trên máy Mac của người dùng (khuyên, không tốn tiền, IP nhà thường không bị chặn) / khoá AWS cho kho S3 / thay bằng lịch sử MT5 Exness; (2) đồng ý để nến 1 phút ngoài git; (3) nói «làm» để bắt đầu.
+
 ### 18/12/2026 11:20–11:25 — [secPhan] hoàn lại thay đổi Pine của commit c9cc9ed
 
 - Người dùng hỏi «cách nào tốt hơn» (làm 2.1.2 hay hoàn lại), Claude đề nghị hoàn lại; người dùng: «làm».
