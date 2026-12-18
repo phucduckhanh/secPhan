@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] sửa hợp đồng trạng thái nghiên cứu
+
+- Phát hiện mô hình Python mở vị thế khi nhận cảnh báo sớm hoặc vào lại, lệch với Pine. Sửa để chỉ CONFIRMED_ENTRY mở vị thế. Cảnh báo sớm, breakout và vào lại giữ trạng thái phẳng. Tiếp diễn, chạm TP và trailing yêu cầu vị thế cùng chiều.
+- Thêm kiểm thử cho cảnh báo không mở lệnh, chống trùng, sai chiều và sự kiện khi không có vị thế. 154 test đạt. Học từ secPhan chỉ để đối chiếu, không sửa nguồn secPhan.
+- Thay đổi thuộc mô hình nghiên cứu Python. Mã Pine và tiêu chí holdout giữ nguyên. Cổng phát hành vẫn đóng.
+
 ### 18/12/2026 — [forPhan] thử đường gửi alert
 
 - Tạo công cụ sinh bản thử chỉ gửi thông báo TEST qua hàm f_notify của forPhan. Tín hiệu giao dịch trong bản thử không được gửi. Có kiểm thử tự động cho giới hạn này.

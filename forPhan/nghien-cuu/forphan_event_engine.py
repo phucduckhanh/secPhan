@@ -1,3 +1,4 @@
+# © 2026 @phucduckhanh · Bảo lưu mọi quyền.
 """Reference event/state engine for forPhan.
 
 This module is deliberately independent from Pine.  It defines the event
@@ -63,27 +64,30 @@ class Engine:
         if event.event_id in self.emitted:
             return None
 
-        entering = event.event_type in {
-            EventType.EARLY_ENTRY,
-            EventType.BREAKOUT_ENTRY,
-            EventType.CONFIRMED_ENTRY,
-            EventType.RE_ENTRY,
-        }
-        exiting = event.event_type in {
-            EventType.EARLY_EXIT,
-            EventType.CONFIRMED_EXIT,
-        }
-
-        if entering:
-            if self.position is not Position.FLAT:
+        # Pine advisory events never open a position. Early and re-entry
+        # alerts require a flat engine, while continuation requires a position.
+        if event.event_type is EventType.CONFIRMED_ENTRY:
+            if self.position is not Position.FLAT or event.direction not in (-1, 1):
                 return None
             self.position = Position.LONG if event.direction == 1 else Position.SHORT
             self.entry_event_id = event.event_id
-        elif exiting:
+        elif event.event_type in {EventType.EARLY_ENTRY, EventType.BREAKOUT_ENTRY,
+                                  EventType.RE_ENTRY}:
+            if self.position is not Position.FLAT or event.direction not in (-1, 1):
+                return None
+        elif event.event_type in {EventType.EARLY_EXIT, EventType.CONFIRMED_EXIT}:
             if self.position is Position.FLAT:
                 return None
             self.position = Position.FLAT
             self.entry_event_id = None
+        elif event.event_type in {EventType.CONTINUATION, EventType.TP1_TOUCH,
+                                  EventType.TP2_TOUCH, EventType.TP3_TOUCH,
+                                  EventType.TRAIL_UPDATE}:
+            if self.position is Position.FLAT:
+                return None
+            side = 1 if self.position is Position.LONG else -1
+            if event.direction != side:
+                return None
 
         self.emitted.add(event.event_id)
         return event
