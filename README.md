@@ -1,15 +1,16 @@
-# robPhan — robot MT5 cho secPhan
+# robPhan — robot MT5 theo tín hiệu secPhan
 
-Tách từ kho `phucduckhanh/secPhan` ngày 11/12/2026 theo quyết định của chủ kho:
-- **secPhan** = chỉ báo TradingView độc lập, khuyến nghị chỉ dựa vào tín hiệu mua/bán của chỉ số, khối lượng và công cụ phân tích kỹ thuật (không vốn, rủi ro %, phí, kỳ vọng).
-- **robPhan** = robot MT5 tự giao dịch: phần vốn, rủi ro, phí, swap, phân bổ, kiểm thử có phí nằm ở đây. Khi secPhan hoàn thiện, robot sẽ build theo logic tín hiệu của secPhan (liên kết sang kho này).
+Nhánh `robPhan` của kho [phucduckhanh/secPhan](https://github.com/phucduckhanh/secPhan). secPhan (nhánh `main`) là chỉ báo TradingView, phân tích kỹ thuật thuần. robPhan là Expert Advisor MetaTrader 5 tự giao dịch theo tín hiệu đó, thêm phần vốn, rủi ro, phí và thông báo.
 
-## Nội dung
-- `mt5/secPhan.mq5`: robot hiện tại (bản 3.5.0, logic 45' có lọc quy chiếu; xem `docs/LOGIC.md`).
-- `.github/workflows/build-mt5.yml`: build .ex5 bằng GitHub Actions.
-- `kiem-thu/`: mã kiểm thử Python (cộng R sau phí + swap).
-- `docs/`: logic, hướng dẫn, nghiên cứu, lịch sử (bản chép lúc tách).
-- `docs/CHO-CHINH.md`: các vấn đề phân tích để chỉnh robot sau.
+## Bản hiện tại: robPhan 1.0.0 (18/12/2026)
+- Tín hiệu theo **secPhan 2.1.0**: Supertrend khung giao dịch (mặc định 45') đảo chiều ở nến đã đóng; tham số Supertrend theo mã/loại × khung như ô Cá nhân hoá của secPhan; khung tham chiếu mặc định chỉ xem.
+- SL bảo hiểm đặt trên sàn k×ATR14; thoát khi Supertrend đổi chiều ở nến đóng.
+- Tổng rủi ro 3% vốn chia BTC 50 / ETH 30 / vàng 20 (mã khác 20) cho các mã đang có lệnh.
+- Chi tiết: [docs/LOGIC.md](docs/LOGIC.md). Ghi chú, trạng thái, việc chờ: [docs/NHAT-KY.md](docs/NHAT-KY.md).
 
-## Phiên bản
-Bắt đầu từ **robPhan v1.0.0** (11/12/2026) = robot của secPhan 3.5.0 (logic 45' có lọc quy chiếu, rủi ro tổng 3% chia 50/30/20), đổi tên thành robPhan, đánh số độc lập với secPhan. Lịch sử bản cũ (secPhan 1.0.0–3.5.0) xem `docs/LICH-SU.md`.
+## Tệp
+- `mt5/robPhan.mq5`: mã nguồn robot.
+- `.github/workflows/build-mt5.yml`: dịch .ex5 bằng GitHub Actions (chạy tay), Release `robPhan-vX.Y.Z`.
+- `docs/`: logic, nhật ký, lịch sử phiên bản.
+
+Chưa chạy trên tài khoản demo. Chạy demo ít nhất 1–2 tuần trước khi dùng tiền thật.

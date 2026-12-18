@@ -1,41 +1,31 @@
 //+------------------------------------------------------------------+
-//| robPhan v1.0.0 - robot MT5 (logic tín hiệu theo secPhan)                                        |
+//| robPhan v1.0.0 - robot MT5 theo tín hiệu secPhan 2.1.0             |
 //| © 2026 phucduckhanh. Bảo lưu mọi quyền. Telegram: t.me/phucduckhanh|
-//| Logic theo docs/LOGIC.md (v3.x), khớp chỉ báo robPhan TradingView.|
-//| Công cụ hỗ trợ, KHÔNG phải lời khuyên đầu tư. Chạy demo trước.    |
+//| Logic: docs/LOGIC.md nhánh robPhan; tín hiệu theo secPhan 2.1.0    |
+//| (docs/LOGIC.md nhánh main). Công cụ hỗ trợ, KHÔNG phải lời khuyên  |
+//| đầu tư. Chạy demo trước.                                           |
 //+------------------------------------------------------------------+
 #property copyright "© 2026 phucduckhanh"
 #property link      "https://t.me/phucduckhanh"
-#define ROBPHAN_VER "1.0.0"   // số phiên bản robPhan (độc lập với secPhan)
+#define ROBPHAN_VER "1.0.0"   // số bản robPhan (A.B.C như secPhan); tín hiệu theo secPhan 2.1.0
 #property version   "1.00"
-#property description "Lướt trong phiên: Supertrend khung 45' (dựng từ nến M15 theo giờ UTC), lọc quy chiếu Supertrend(10,3) 3 giờ (crypto 4 giờ, ETH không lọc)."
-#property description "Thoát khi Supertrend đổi chiều hoặc chạm SL. Tổng rủi ro 3% vốn hiện có chia BTC 50 / ETH 30 / vàng 20 cho các mã đang có lệnh. Không giới hạn lỗ ngày."
+#property description "Tín hiệu như secPhan 2.1.0: Supertrend khung giao dịch đảo chiều ở nến đã đóng, tham số theo mã/loại × khung (Cá nhân hoá); khung tham chiếu mặc định chỉ xem."
+#property description "Thoát khi Supertrend đổi chiều ở nến đóng hoặc chạm SL bảo hiểm k×ATR. Tổng rủi ro 3% vốn chia theo tỷ trọng mã đang có lệnh."
 
 #include <Trade/Trade.mqh>
 
 enum ENUM_ASSET { ASSET_AUTO = 0,   // Tự nhận
                   ASSET_METAL = 1,  // Vàng/bạc
                   ASSET_CRYPTO = 2, // Crypto
-                  ASSET_STOCK = 3,  // Cổ phiếu
-                  ASSET_INDEX = 4,  // Chỉ số
-                  ASSET_OTHER = 5 };// Ngoại tệ/khác
-enum ENUM_MODE  { MODE_AUTO = 0,    // Tự động theo mã (vàng, crypto, ngoại tệ lướt; cổ phiếu, chỉ số nến ngày)
-                  MODE_INTRA = 1,   // Lướt trong phiên
-                  MODE_DAILY = 2,   // Nến ngày
-                  MODE_CHART = 3 }; // Theo khung biểu đồ (dưới Ngày thì lướt)
-enum ENUM_LOWTF { LOW_CHART = 0,    // Theo biểu đồ (M15/M30/H1 thì đúng khung đó, khác thì 45')
-                  LOW_15 = 15,      // 15 phút
-                  LOW_30 = 30,      // 30 phút
-                  LOW_45 = 45,      // 45 phút
-                  LOW_60 = 60 };    // 1 giờ
-enum ENUM_REF   { REF_AUTO = 0,     // Tự động theo mã (crypto 4 giờ, ETH không lọc, khác 3 giờ)
-                  REF_NONE = 1,     // Không lọc
-                  REF_60 = 60,      // 1 giờ
-                  REF_90 = 90,      // 90 phút
-                  REF_120 = 120,    // 2 giờ
-                  REF_180 = 180,    // 3 giờ
-                  REF_240 = 240 };  // 4 giờ
-enum ENUM_SIDE  { SIDE_AUTO = 0,    // Tự động (cổ phiếu, chỉ số: chỉ MUA)
+                  ASSET_USIDX = 3,  // Cổ phiếu Mỹ + Chỉ số
+                  ASSET_OTHER = 4 };// Ngoại tệ/CFD/khác
+enum ENUM_TF    { TF_15 = 15,       // 15 phút
+                  TF_30 = 30,       // 30 phút
+                  TF_45 = 45,       // 45 phút (mặc định)
+                  TF_60 = 60,       // 1 giờ
+                  TF_240 = 240,     // 4 giờ
+                  TF_D1 = 1440 };   // Ngày (nến D1 của sàn)
+enum ENUM_SIDE  { SIDE_AUTO = 0,    // Tự động (cổ phiếu: chỉ MUA; chỉ số, mã khác: hai chiều)
                   SIDE_BOTH = 1,    // Cả hai
                   SIDE_BUY = 2,     // Chỉ MUA
                   SIDE_SELL = 3 };  // Chỉ BÁN
@@ -43,19 +33,20 @@ enum ENUM_TZ    { TZ_AUTO = 0,      // Tự nhận (GMT+2/+3 theo giờ hè Mỹ
                   TZ_NY = 1,        // GMT+2, giờ hè Mỹ GMT+3 (Pepperstone, IC Markets)
                   TZ_FIXED = 2 };   // Cố định bằng độ lệch hiện tại
 
-input group "1. Khung"
-input ENUM_MODE  InpMode  = MODE_AUTO;   // Chế độ
-input ENUM_LOWTF InpLowTf = LOW_45;      // Khung lướt (mặc định 45', khung biểu đồ nào cũng được)
-input ENUM_REF   InpRef   = REF_AUTO;    // Khung quy chiếu
-input ENUM_TZ    InpTz    = TZ_AUTO;     // Giờ máy chủ (để dựng nến 45' theo mốc UTC như kiểm thử)
+input group "1. Tín hiệu (theo secPhan 2.1.0)"
+input ENUM_TF    InpTf       = TF_45;      // Khung giao dịch (dưới Ngày: dựng từ nến M15 theo mốc giờ UTC)
+input ENUM_ASSET InpAsset    = ASSET_AUTO; // Loại mã
+input bool   InpPersonal     = true;       // Cá nhân hoá: Supertrend theo mã/loại × khung như secPhan
+input bool   InpSymProfile   = true;       // Dùng hồ sơ theo mã (XAUUSD/ETH 45' 14/2, XAGUSD 45' 7/3; đo trên OANDA/Binance)
+input int    InpStLen        = 10;         // Supertrend: độ dài ATR (khi không có hồ sơ)
+input double InpStFactor     = 3.0;        // Supertrend: hệ số (khi không có hồ sơ)
+input bool   InpRefFilter    = false;      // Lọc vào theo khung tham chiếu (secPhan mặc định chỉ xem; bật thì Cá nhân hoá tắt như secPhan)
+input ENUM_SIDE InpSide      = SIDE_AUTO;  // Chiều lệnh
+input ENUM_TZ    InpTz       = TZ_AUTO;    // Giờ máy chủ (để dựng nến theo mốc UTC như TradingView)
 
-input group "2. Tín hiệu"
-input ENUM_ASSET InpAsset   = ASSET_AUTO; // Loại mã
-input bool   InpAutoPar  = true;   // Tham số theo dòng mã (như TradingView)
-input int    InpStLen    = 10;     // Supertrend: độ dài ATR
-input double InpStFactor = 3.0;    // Supertrend: hệ số (khi tắt tự động)
-input double InpSlAtr    = 3.0;    // SL x ATR 14 khung lướt (khi tắt tự động)
-input ENUM_SIDE InpSide  = SIDE_AUTO; // Chiều lệnh
+input group "2. SL bảo hiểm đặt trên sàn"
+input bool   InpSlAuto    = true;  // SL tự động: vàng/bạc, ngoại tệ 3 ATR; mã khác 2 ATR (như robot 1.0.0)
+input double InpSlAtr     = 2.5;   // SL × ATR14 khung giao dịch (khi tắt tự động)
 
 input group "3. Quản lý vốn (tổng rủi ro chia theo tỷ trọng)"
 input double InpTotalRisk = 3.0;   // Tổng rủi ro của rổ (% vốn hiện có)
@@ -75,23 +66,24 @@ input double InpStartCap  = 0;     // Vốn gốc để báo động (0 = vốn 
 input double InpAlertLowPct = 50;  // Báo khi vốn còn dưới (% vốn gốc)
 input double InpAlertDdPct  = 50;  // Báo khi vốn tụt từ đỉnh (%)
 input bool   InpHeartbeat = true;  // Báo "vẫn đang chạy" mỗi giờ
-input bool   InpCtrNotify = true;  // Báo tín hiệu ngược quy chiếu (để vào tay, robot không vào)
+input bool   InpCtrNotify = true;  // Khi bật lọc: báo tín hiệu ngược tham chiếu (để vào tay, robot không vào)
 
 input group "5. Khác"
 input long   InpMagic   = 289002;  // Mã nhận diện lệnh (giống nhau trên mọi biểu đồ để chia vốn chung)
 input bool   InpTrade   = true;    // Cho phép đặt lệnh (tắt = chỉ báo tín hiệu)
-input bool   InpJournal = true;    // Ghi nhật ký lệnh (MQL5/Files chung: robPhan-nhatky-<tài khoản>.csv) để đối chiếu với TradingView
+input bool   InpJournal = true;    // Ghi nhật ký lệnh (Common/Files: robPhan-nhatky-<tài khoản>.csv) để đối chiếu với TradingView
 
 //--- tham số thực dùng
 ENUM_ASSET gAsset;
-bool   gIntra, gIs15, gIsEth, gUseRef;
-int    gLowMin, gRefMin, gSide;     // gSide: 0 cả hai, 1 chỉ MUA, -1 chỉ BÁN
+bool   gIntra, gUseRef;
+int    gLowMin, gRefMin, gSide, gStLen, gProfile;   // gSide: 0 cả hai, 1 chỉ MUA, -1 chỉ BÁN
 double gFac, gSlX, gW;
+string gParWhy;
 bool   gTzNy; long gTzFixed;
 CTrade trade;
 datetime lastM15 = 0, lastDecKey = 0;
 string gvp, gva, lastMsg = "";
-// lệnh đóng chưa xong: thử lại mỗi phút; đảo chiều chờ đóng xong mới vào (trong cùng nến lướt)
+// lệnh đóng chưa xong: thử lại mỗi phút; đảo chiều chờ đóng xong mới vào (trong cùng nến giao dịch)
 bool   gPendClose = false; string gPendWhy = "";
 int    gPendOpen = 0; double gPendAtr = 0; datetime gPendKey = 0;
 
@@ -107,9 +99,15 @@ void   GASet(string k, double v) { GlobalVariableSet(gva + k, v); }
 void   GAEnsure(string k) { if(!GlobalVariableCheck(gva + k)) GlobalVariableSet(gva + k, 0); }
 
 //+------------------------------------------------------------------+
-//| Nhận loại mã, tham số                                             |
+//| Nhận loại mã (5 loại như secPhan, robot không có CP Việt Nam)     |
 //+------------------------------------------------------------------+
 bool Has(string s, string k) { return StringFind(s, k) >= 0; }
+bool IsStockSym(string sym)
+{
+   string n = sym, p = SymbolInfoString(sym, SYMBOL_PATH);
+   StringToUpper(n); StringToUpper(p);
+   return Has(p, "SHARE") || Has(p, "STOCK") || Has(p, "EQUIT") || Has(n, ".US") || Has(n, ".NAS") || Has(n, ".NYSE");
+}
 ENUM_ASSET DetectAsset(string sym)
 {
    if(InpAsset != ASSET_AUTO && sym == _Symbol) return InpAsset;
@@ -117,9 +115,9 @@ ENUM_ASSET DetectAsset(string sym)
    StringToUpper(n); StringToUpper(p);
    if(Has(n, "XAU") || Has(n, "XAG") || Has(n, "GOLD") || Has(n, "SILVER") || Has(p, "METAL")) return ASSET_METAL;
    if(Has(p, "CRYPTO") || StringFind(n, "BTC") == 0 || StringFind(n, "ETH") == 0 || StringFind(n, "SOL") == 0 ||
-      StringFind(n, "XRP") == 0 || StringFind(n, "LTC") == 0 || StringFind(n, "ADA") == 0 || StringFind(n, "DOGE") == 0) return ASSET_CRYPTO;
-   if(Has(p, "INDIC") || Has(p, "INDEX") || Has(n, "NAS100") || Has(n, "US500") || Has(n, "US30") || Has(n, "GER40") || Has(n, "UK100") || Has(n, "JPN225")) return ASSET_INDEX;
-   if(Has(p, "SHARE") || Has(p, "STOCK") || Has(p, "EQUIT") || Has(n, ".US") || Has(n, ".NAS") || Has(n, ".NYSE")) return ASSET_STOCK;
+      StringFind(n, "XRP") == 0 || StringFind(n, "LTC") == 0 || StringFind(n, "ADA") == 0 || StringFind(n, "DOGE") == 0 || StringFind(n, "BNB") == 0) return ASSET_CRYPTO;
+   if(Has(n, "NAS100") || Has(n, "US500") || Has(n, "US30") || Has(n, "US2000") || Has(n, "SPX") || Has(n, "NDX")) return ASSET_USIDX;
+   if(IsStockSym(sym) && SymbolInfoString(sym, SYMBOL_CURRENCY_PROFIT) == "USD") return ASSET_USIDX;
    return ASSET_OTHER;
 }
 // Tỷ trọng chia vốn của một mã
@@ -133,27 +131,48 @@ double WeightOf(string sym)
 }
 string AssetName(ENUM_ASSET a)
 {
-   return a == ASSET_METAL ? "Vàng/bạc" : a == ASSET_CRYPTO ? (gIsEth ? "ETH" : "Crypto") : a == ASSET_STOCK ? "Cổ phiếu" : a == ASSET_INDEX ? "Chỉ số" : "Ngoại tệ/khác";
+   return a == ASSET_METAL ? "Vàng/bạc" : a == ASSET_CRYPTO ? "Crypto" : a == ASSET_USIDX ? "Mỹ + Chỉ số" : "Ngoại tệ/CFD/khác";
 }
-string MinName(int m) { return m < 60 ? IntegerToString(m) + "'" : m % 60 == 0 ? IntegerToString(m / 60) + " giờ" : IntegerToString(m) + "'"; }
+string MinName(int m) { return m >= 1440 ? "Ngày" : m < 60 ? IntegerToString(m) + "'" : m % 60 == 0 ? IntegerToString(m / 60) + " giờ" : IntegerToString(m) + "'"; }
+
+//+------------------------------------------------------------------+
+//| Tham số Supertrend như secPhan 2.1.0 (f_profile, f_pN, f_pF)      |
+//| 1 = 14/2 (XAUUSD 45', ETH 45'), 2 = 7/3 (XAGUSD 45'),             |
+//| 3 = 20/5 (Mỹ + Chỉ số 4 giờ), 4 = 10/2,5 (Crypto 45'), 0 = tay    |
+//+------------------------------------------------------------------+
+int ProfileOf(string sym, ENUM_ASSET a, int tfMin)
+{
+   if(!InpPersonal || InpRefFilter) return 0;   // secPhan: bật lọc tham chiếu thì không dùng hồ sơ
+   // secPhan: cổ phiếu chỉ nhận hồ sơ khi chiều chỉ MUA, mã khác khi hai chiều
+   bool stock = IsStockSym(sym);
+   if(stock ? gSide != 1 : gSide != 0) return 0;
+   string n = sym; StringToUpper(n);
+   if(InpSymProfile && tfMin == 45)
+   {
+      if(StringFind(n, "XAUUSD") == 0 || StringFind(n, "ETHUSD") == 0) return 1;
+      if(StringFind(n, "XAGUSD") == 0) return 2;
+   }
+   if(a == ASSET_USIDX && tfMin == 240) return 3;
+   if(a == ASSET_CRYPTO && tfMin == 45) return 4;
+   return 0;
+}
+int    ProfLen(int p) { return p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : InpStLen; }
+double ProfFac(int p) { return p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : InpStFactor; }
 
 void SetParams()
 {
    gAsset = DetectAsset(_Symbol);
-   string n = _Symbol; StringToUpper(n);
-   gIsEth = gAsset == ASSET_CRYPTO && StringFind(n, "ETH") == 0;
-   bool stockLike = gAsset == ASSET_STOCK || gAsset == ASSET_INDEX;
-   bool crypto = gAsset == ASSET_CRYPTO;
-   int chartSec = PeriodSeconds(_Period);
-   gIntra = InpMode == MODE_INTRA || (InpMode == MODE_AUTO && !stockLike) || (InpMode == MODE_CHART && chartSec < 86400);
-   gLowMin = InpLowTf != LOW_CHART ? (int)InpLowTf : chartSec == 900 ? 15 : chartSec == 1800 ? 30 : chartSec == 3600 ? 60 : 45;
-   gIs15 = gIntra && gLowMin == 15;
-   bool noRef = InpRef == REF_NONE || (InpRef == REF_AUTO && gIsEth && !gIs15);
-   gRefMin = InpRef >= REF_60 ? (int)InpRef : gIs15 ? (crypto ? 60 : 90) : crypto ? 240 : 180;
-   gUseRef = gIntra && !noRef && gRefMin > gLowMin;
-   gFac = !InpAutoPar ? InpStFactor : gIs15 ? 4.0 : gIntra ? (crypto ? 2.0 : 3.0) : (stockLike ? 3.5 : crypto ? 2.5 : 3.0);
-   gSlX = !InpAutoPar ? InpSlAtr : gIs15 ? 2.0 : gIntra ? ((crypto || stockLike) ? 2.0 : 3.0) : ((gAsset == ASSET_METAL || gAsset == ASSET_OTHER) ? 3.0 : 2.0);
-   gSide = InpSide == SIDE_BUY ? 1 : InpSide == SIDE_SELL ? -1 : InpSide == SIDE_BOTH ? 0 : (stockLike ? 1 : 0);
+   bool stock = IsStockSym(_Symbol);
+   gLowMin = (int)InpTf;
+   gIntra = gLowMin < 1440;
+   gSide = InpSide == SIDE_BUY ? 1 : InpSide == SIDE_SELL ? -1 : InpSide == SIDE_BOTH ? 0 : (stock ? 1 : 0);
+   gProfile = ProfileOf(_Symbol, gAsset, gLowMin);
+   gStLen = ProfLen(gProfile); gFac = ProfFac(gProfile);
+   gParWhy = gProfile == 1 || gProfile == 2 ? "hồ sơ theo mã" : gProfile >= 3 ? "theo loại × khung (đợt 9)" : InpPersonal && !InpRefFilter ? "cơ sở, chưa có hồ sơ" : "tham số tay";
+   // khung tham chiếu như secPhan: khung > 1 giờ dùng Ngày; Crypto 4 giờ; Mỹ + Chỉ số Ngày; còn lại 3 giờ
+   gRefMin = gLowMin > 60 ? 1440 : gAsset == ASSET_CRYPTO ? 240 : gAsset == ASSET_USIDX ? 1440 : 180;
+   gUseRef = InpRefFilter && gIntra && gRefMin > gLowMin;
+   gSlX = !InpSlAuto ? InpSlAtr : (gAsset == ASSET_METAL || gAsset == ASSET_OTHER) ? 3.0 : 2.0;
    gW = WeightOf(_Symbol);
    // giờ máy chủ
    long cur = (long)MathRound((double)(TimeTradeServer() - TimeGMT()) / 900.0) * 900;
@@ -497,25 +516,33 @@ void Rebalance()
 }
 
 //+------------------------------------------------------------------+
-//| Nến khung lướt vừa đóng                                           |
+//| Nến khung giao dịch vừa đóng                                      |
 //+------------------------------------------------------------------+
+// Hướng Supertrend(10,3) của nến tham chiếu ĐÃ ĐÓNG trước nến tham chiếu chứa giờ mở nến giao dịch (như TradingView [1])
 int RefDirAt(const MqlRates &m[], int nm, datetime decOpenUtc)
 {
-   // hướng Supertrend(10,3) của nến quy chiếu ĐÃ ĐÓNG trước nến quy chiếu chứa giờ mở nến lướt (như TradingView d[1])
-   MqlRates rb[]; int nr = BuildBars(m, nm, gRefMin, rb);
+   MqlRates rb[]; int nr = 0;
+   if(gRefMin >= 1440)
+   {
+      ArraySetAsSeries(rb, false);
+      nr = CopyRates(_Symbol, PERIOD_D1, 1, 300, rb);   // nến ngày của sàn đã đóng
+      if(nr < 30) return 0;
+      int d[]; double l[]; CalcSupertrend(rb, nr, 3.0, 10, d, l);
+      return d[nr - 1];
+   }
+   nr = BuildBars(m, nm, gRefMin, rb);
    if(nr < 30) return 0;
    int d[]; double l[]; CalcSupertrend(rb, nr, 3.0, 10, d, l);
    long P = gRefMin * 60;
    datetime key = (datetime)((long)decOpenUtc - ((long)decOpenUtc % P));
    for(int i = nr - 1; i >= 1; i--) if(rb[i].time == key) return d[i - 1];
-   // nến quy chiếu chứa giờ mở nến lướt chưa đóng: lấy nến đã đóng cuối cùng có giờ mở < key
    for(int i = nr - 1; i >= 0; i--) if(rb[i].time < key) return d[i];
    return 0;
 }
 void OnDecisionBar(const MqlRates &b[], int n, const MqlRates &m[], int nm)
 {
    if(n < 60) { Print("robPhan: chưa đủ nến ", MinName(gLowMin)); return; }
-   int sd[]; double sline[]; CalcSupertrend(b, n, gFac, InpStLen, sd, sline);
+   int sd[]; double sline[]; CalcSupertrend(b, n, gFac, gStLen, sd, sline);
    double atr[]; CalcAtr(b, n, 14, atr);
    int k = n - 1;
    bool flipUp = sd[k] < 0 && sd[k - 1] > 0;
@@ -528,18 +555,19 @@ void OnDecisionBar(const MqlRates &b[], int n, const MqlRates &m[], int nm)
       // chỉ coi là hết lệnh khi đã đóng thật; chưa đóng được thì giữ trạng thái, thử lại mỗi phút
       if(CloseGroup("Supertrend " + MinName(gLowMin) + " đổi chiều")) pos = 0;
    }
+   // cổ phiếu chỉ MUA: Supertrend đảo xuống chỉ là THOÁT (đã xử lý ở trên)
    if(!(flipUp || flipDn)) return;
    int dRef = gUseRef ? RefDirAt(m, nm, b[k].time) : 0;
    bool refBuy = !gUseRef || dRef == -1, refSell = !gUseRef || dRef == 1;
    if(flipUp && gSide != -1)
    {
       if(refBuy) { if(pos == 0) OpenTrade(1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = 1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("robPhan [ngược quy chiếu, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
+      else if(InpCtrNotify) Say("robPhan [ngược tham chiếu, vào tay]: MUA " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close - gSlX * atr[k]));
    }
    if(flipDn && gSide != 1)
    {
       if(refSell) { if(pos == 0) OpenTrade(-1, atr[k], b[k].close); else if(gPendClose) { gPendOpen = -1; gPendAtr = atr[k]; gPendKey = b[k].time; } }
-      else if(InpCtrNotify) Say("robPhan [ngược quy chiếu, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
+      else if(InpCtrNotify) Say("robPhan [ngược tham chiếu, vào tay]: BÁN " + _Symbol + " " + Px(b[k].close) + " · SL " + Px(b[k].close + gSlX * atr[k]));
    }
 }
 
@@ -588,9 +616,10 @@ void ShowStatus()
 {
    double vol, sl, cur; int pos = GroupInfo(_Symbol, vol, sl, cur);
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
-   string s = "robPhan v" + ROBPHAN_VER + " · © @phucduckhanh\n" +
-              AssetName(gAsset) + " · " + (gIntra ? "lướt " + MinName(gLowMin) + (gUseRef ? " · quy chiếu " + MinName(gRefMin) : " · không lọc quy chiếu") : "nến ngày") +
-              " · ST " + IntegerToString(InpStLen) + "/" + DoubleToString(gFac, 1) + " · SL " + DoubleToString(gSlX, 1) + " ATR" + (gSide == 1 ? " · chỉ MUA" : gSide == -1 ? " · chỉ BÁN" : "") + "\n" +
+   string s = "robPhan v" + ROBPHAN_VER + " (theo secPhan 2.1.0) · © @phucduckhanh\n" +
+              AssetName(gAsset) + " · khung " + MinName(gLowMin) + " · Supertrend " + IntegerToString(gStLen) + "/" + DoubleToString(gFac, 1) + " (" + gParWhy + ")" +
+              (gUseRef ? " · lọc tham chiếu " + MinName(gRefMin) : " · không lọc tham chiếu") +
+              " · SL " + DoubleToString(gSlX, 1) + " ATR" + (gSide == 1 ? " · chỉ MUA" : gSide == -1 ? " · chỉ BÁN" : "") + "\n" +
               "Rủi ro mã này " + DoubleToString(SharePct(), 2) + "% (tổng " + DoubleToString(InpTotalRisk, 1) + "%)" + (InpTrade ? "" : " · CHỈ BÁO") + "\n" +
               "Lệnh: " + (pos == 0 ? "chưa có" : (pos == 1 ? "MUA " : "BÁN ") + DoubleToString(vol, 2) + " lot · SL " + Px(sl) + " · rủi ro " + DoubleToString(eq > 0 ? 100 * cur / eq : 0, 1) + "%") + "\n" + lastMsg;
    Comment(s);
@@ -615,9 +644,9 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(50);
    lastM15 = 0; lastDecKey = 0;
-   Print("robPhan v", ROBPHAN_VER, " ", _Symbol, " ", AssetName(gAsset), gIntra ? " lướt " + MinName(gLowMin) : " nến ngày",
-         gUseRef ? " quy chiếu " + MinName(gRefMin) : " không lọc quy chiếu", " hệ số ", gFac, " SL ", gSlX, " ATR, giờ máy chủ ",
-         gTzNy ? "GMT+2/+3 (giờ hè Mỹ)" : "GMT" + (gTzFixed >= 0 ? "+" : "") + DoubleToString(gTzFixed / 3600.0, 2));
+   Print("robPhan v", ROBPHAN_VER, " ", _Symbol, " ", AssetName(gAsset), " khung ", MinName(gLowMin),
+         " Supertrend ", gStLen, "/", gFac, " (", gParWhy, ")", gUseRef ? " lọc tham chiếu " + MinName(gRefMin) : " không lọc tham chiếu",
+         " SL ", gSlX, " ATR, giờ máy chủ ", gTzNy ? "GMT+2/+3 (giờ hè Mỹ)" : "GMT" + (gTzFixed >= 0 ? "+" : "") + DoubleToString(gTzFixed / 3600.0, 2));
    EventSetTimer(15);
    Check(true);
    ShowStatus();
