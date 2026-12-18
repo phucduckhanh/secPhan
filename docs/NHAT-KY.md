@@ -19,6 +19,15 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 07:11 — luật hướng dẫn: hỏi khi xây bản mới
+
+- Người dùng: «việc xây dựng hướng dẫn sẽ hỏi khi xây bản mới, không tự phải làm mặc định». Đã sửa «Đã ưng» 15c (Phần A) và dòng trạng thái Phần A. Luật cũ 17/12 13:33 (mỗi bản kèm PDF) không còn là mặc định.
+
+### 18/12/2026 07:07 — chọn «Đổi 2 ô, giữ 10/3 còn lại» → làm 2.1.0 (nhánh claude/v2.1.0-st)
+
+- Pine: Cá nhân hoá thêm Supertrend theo loại × khung (Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5) sau 4 hồ sơ theo mã; ô này thoát theo khung xem (đúng cách đo đợt 9). Số bản 2.1.0, LICH-SU, LOGIC, README, test 51/51.
+- Biên dịch TV (Untitled, đệm 400 dòng): ~97.890/100.256 token (chừa ~2.360).
+
 ### 18/12/2026 00:24–00:40 — ĐÃ ĐO đợt 9 (tham số Supertrend)
 
 - 17 lượt, 0 lỗi; chi tiết docs/KET-QUA-TV-DOT9.md, số liệu nghien-cuu/ket-qua/dot9/tong_hop.txt.
@@ -405,7 +414,7 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 ### ĐỌC TRƯỚC — trạng thái 17/12/2026 16:30 (thay các dòng trạng thái cũ bên dưới)
 
 - **Bản hiện hành: secPhan 2.0.0** (main, Release `v2.0.0` kèm secPhan-huong-dan-2.0.0.pdf). Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`, toàn bộ kho 1.10.0 ở nhánh `luu-tru-v1`.
-- Mã: `tradingview/secPhan.pine`; hướng dẫn đầy đủ docs/HUONG-DAN.md (sinh PDF: `python3 scripts/huong_dan_pdf.py X.Y.Z`, build bắt buộc có PDF); lịch sử docs/LICH-SU.md; logic docs/LOGIC.md.
+- Mã: `tradingview/secPhan.pine`; hướng dẫn đầy đủ docs/HUONG-DAN.md (sinh PDF: `python3 scripts/huong_dan_pdf.py X.Y.Z`, build hiện vẫn đòi PDF — chỉ sinh khi người dùng đồng ý làm hướng dẫn cho bản đó, 18/12 07:11); lịch sử docs/LICH-SU.md; logic docs/LOGIC.md.
 - **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.0.0» (bản 225); chart OANDA:XAUUSD 15m chạy v2.0.0, «Hiện lịch sử» bật; bố cục đã lưu. Bản mới: Pine Editor → menu tên script → Recently used → dán đè → Save script → Rename → kiểm chart → lưu bố cục. Không Publish. Lấy mã bằng trang raw theo SHA commit (raw theo nhánh bị cache).
 - **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.
 - **Nghiên cứu TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động; đợt 4 thoát khung nhỏ; đợt 5 mô hình; đợt 6 đo lại mọi lựa chọn; **đợt 7 thoát theo mã → loại** (KET-QUA-TV-DOT7.md).
@@ -439,7 +448,7 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
 14. Thoát khung nhỏ mặc định «Theo mã → loại» (2.0.0, đợt 7); «Khung nhỏ cùng đảo» Tắt; lọc tham chiếu tắt; Mô hình mặc định tắt, «Mô hình hiện» Theo nhóm; Cá nhân hoá bật (4 hồ sơ).
 15. Không vốn, phí, đòn bẩy, lợi nhuận tiền; 5 loại mã như 3.5.0; calc_bars_count 2500.
-15c. Mỗi bản phát hành kèm 1 file PDF hướng dẫn đầy đủ (tiếng Việt đủ dấu) trên Release, khớp bản đó (13:33).
+15c. Hướng dẫn đầy đủ (HUONG-DAN.md + PDF): **hỏi người dùng khi xây bản mới**, không tự làm mặc định (18/12 07:11; thay luật 17/12 13:33 «mỗi bản kèm PDF»). Bản không làm hướng dẫn thì Release không kèm PDF mới.
 15b. Phân loại mã chỉ 5 loại như 3.5.0, không chia nhóm/ngành con; mặc định riêng chỉ theo mã đã đo, còn lại theo loại (13:31).
 
 *Sau khi phát hành*
