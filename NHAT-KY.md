@@ -58,6 +58,11 @@ Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Ch�
 ### 18/12/2026 12:03–12:25 — [robPhan] chốt 4 điểm thiết kế; phân tích việc còn lại (CHƯA LÀM, tạm dừng để ưu tiên secPhan)
 
 - Người dùng chốt: (1) trần sụt vốn **30%** (thẻ chọn, 12:03); (2) danh mục 1.0.0: **EURUSD, GBPUSD, USDJPY, XAUUSD, BTCUSD** trên Exness + chỉ số **US500, US30, USTEC**; (3) vốn khởi điểm **cỡ nhỏ** (không ghi số vào kho), là **ô nhập của EA, đổi được khi vốn thay đổi**, lot tính lại theo số dư; (4) dữ liệu chỉ số lấy Dukascopy, cổ phiếu Mỹ lẻ để sau 1.0.0 (12:19 «Đồng ý»). 12:18 người dùng: tập trung secPhan, robPhan để sau. 12:20: «phân tích còn gì nữa, đưa vào nhật ký để triển khai khi nói làm» → chi tiết ở [mục robPhan](#robphan), «Kế hoạch triển khai 1.0.0».
+### 18/12/2026 — [forPhan] giảm tải khi bật lịch sử
+
+- Người dùng gửi ảnh TradingView báo vượt thời gian tính toán khi xem lịch sử. Đối chứng secPhan v2.1.1 trên FX_IDC:XAUUSD 45m cập nhật thành công. Học từ secPhan v2.1.1 — chỉ yêu cầu nến khung nhỏ khi cần. forPhan nay bỏ yêu cầu này khi không dùng.
+- Dời việc bố trí nhãn sang nến cuối, bỏ các điểm liên tiếp có cùng SL/TP khi dựng vùng bậc thang và tìm nến khung nhỏ đã đóng mới nhất từ cuối mảng. Kiểm lại hình dạng nhãn và vùng khi kéo chart còn chờ.
+- TradingView Desktop biên dịch và cập nhật bản cuối trên FX_IDC:XAUUSD 45m lúc 12:34:28. Khi kiểm cài đặt, Hiện lịch sử đang bật và danh sách chỉ báo không hiện cảnh báo thời gian. Các lần thử trước có lỗi kiểu và vượt thời gian. Đã ghi SHA256 biên bản native. Chưa kiểm đầy đủ hình vẽ, kéo dọc, alert hoặc thời gian trên mã khác. 87 kiểm thử Python đạt. So sánh và walk-forward vẫn chờ, chưa phát hành.
 
 ### 18/12/2026 — [forPhan] triển khai trên main
 

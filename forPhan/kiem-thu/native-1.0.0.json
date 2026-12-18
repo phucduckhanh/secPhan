@@ -1,10 +1,10 @@
 {
   "indicator": "forPhan v1.0.0",
   "status": "passed",
-  "pine_sha256": "c07a283a80bdaa77857b0ed09531c70f6a54958d79600b8c84820573c3d90c3b",
+  "pine_sha256": "025c91c76b3f170517bd81db875d8997bea3fbbd2f9fbab8702f488ce7204887",
   "chart": "FX_IDC:XAUUSD",
   "timeframe": "45m",
-  "observed_vn": "2026-12-18T11:44:22+07:00",
-  "method": "TextEdit forPhan.pine → TradingView Desktop unnamed editor, line 1663. Pine console completed and updated chart. No runtime error displayed.",
-  "limits": "Local source hash. No editor readback, vertical pan, full table inspection, alert delivery or performance certification."
+  "observed_vn": "2026-12-18T12:34:28+07:00",
+  "method": "TextEdit local Pine → TradingView Desktop unnamed editor. Console completed and updated FX_IDC:XAUUSD 45m. Hiện lịch sử checked on; no time-limit warning in the indicator list at final inspection.",
+  "limits": "Local source hash. Earlier attempts hit a type error and runtime timeout. Final compile confirmed; no full visual, vertical-pan, alert delivery or performance certification. No editor readback."
 }

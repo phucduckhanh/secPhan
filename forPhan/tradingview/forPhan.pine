@@ -223,10 +223,11 @@ f_frame(string tf, bool on) =>
     else
         [ds, ts] = request.security_lower_tf(syminfo.tickerid, tf, [f_dir(), time_close], ignore_invalid_timeframe = true, calc_bars_count = frameBars)   // 1.5.0: chỉ xem cần 600 nến; 1.7.0: «khung nhỏ cùng đảo» cần lịch sử dài hơn, bật «Hiện lịch sử» mới nạp tối đa
         if ts.size() > 0
-            for j = 0 to ts.size() - 1
+            for j = ts.size() - 1 to 0
                 if ts.get(j) <= timenow
                     direction := ds.get(j)
                     stamp := ts.get(j)
+                    break
     [direction, stamp]
 [dA, tA] = f_frame(fTf1, fOn1)
 [dB, tB] = f_frame(fTf2, fOn2 and fTf2 != fTf1)
@@ -495,17 +496,24 @@ f_reflow(array<label> labels, array<line> links) =>
 // Vùng bậc thang: mỗi bước đặt tại giờ MỞ của nến tạo ra mức đó (cùng nến với đường ST), người dùng 16/12/2026.
 f_zones(float e, int s, int endTime, bool old) =>
     if zoneTime.size() > 0
+        // Preserve every change in SL/TP while omitting redundant flat steps.
+        indices = array.new<int>()
+        for j = 0 to zoneTime.size() - 1
+            if j == 0 or na(zoneSL.get(j)) or na(zoneSL.get(j - 1)) or na(zoneTP.get(j)) or na(zoneTP.get(j - 1)) or zoneSL.get(j) != zoneSL.get(j - 1) or zoneTP.get(j) != zoneTP.get(j - 1)
+                indices.push(j)
         for band = -1 to 4
             pts = array.new<chart.point>()
-            for j = 0 to zoneTime.size() - 1
+            for k = 0 to indices.size() - 1
+                int j = indices.get(k)
                 float top = band < 0 ? e : e + (zoneTP.get(j) - e) * (band + 1) / 5
-                int nextTime = j + 1 < zoneTime.size() ? zoneTime.get(j + 1) : endTime
+                int nextTime = k + 1 < indices.size() ? zoneTime.get(indices.get(k + 1)) : endTime
                 pts.push(chart.point.from_time(zoneTime.get(j), top))
                 pts.push(chart.point.from_time(nextTime, top))
-            for j = zoneTime.size() - 1 to 0
+            for k = indices.size() - 1 to 0
+                int j = indices.get(k)
                 float risk = e + s * math.min(0, (zoneSL.get(j) - e) * s)
                 float bot = band < 0 ? risk : e + (zoneTP.get(j) - e) * band / 5
-                int nextTime = j + 1 < zoneTime.size() ? zoneTime.get(j + 1) : endTime
+                int nextTime = k + 1 < indices.size() ? zoneTime.get(indices.get(k + 1)) : endTime
                 pts.push(chart.point.from_time(nextTime, bot))
                 pts.push(chart.point.from_time(zoneTime.get(j), bot))
             color tint = color.new(band < 0 ? cSL : cTP, math.min(96, (band < 0 ? 80 : 76 + band * 4) + (old ? 5 : 0)))
@@ -550,7 +558,10 @@ m1Entry = (m1Buy or m1Sell) and not useMinute and chartSec > 60
 ltf = m1Entry or m1Exit ? "1" : ltfSel
 useLtf = not useMinute and (m1Exit or (not ltfOff and not m1Entry)) and timeframe.in_seconds(ltf) < chartSec
 m1Text = useMinute ? "1m · BUY/SELL/thoát" : m1Entry or m1Exit ? f_tf(timeframe.period) + " · 1m cho " + str.trim((m1Buy ? "BUY " : "") + (m1Sell ? "SELL " : "") + (m1Exit ? "thoát" : "")) : ""
-[lowerDir, lowerClose, lowerHigh, lowerLow, lowerTime] = request.security_lower_tf(syminfo.tickerid, useLtf or m1Entry ? ltf : timeframe.period, [f_dir(), close, high, low, time_close], ignore_invalid_timeframe = true, calc_bars_count = heavyBars)   // calc_bars_count phải là simple int trong Pine v6
+[lowerDir, lowerClose, lowerHigh, lowerLow, lowerTime] = if useLtf or m1Entry
+    request.security_lower_tf(syminfo.tickerid, ltf, [f_dir(), close, high, low, time_close], ignore_invalid_timeframe = true, calc_bars_count = heavyBars)
+else
+    [array.new<int>(), array.new<float>(), array.new<float>(), array.new<float>(), array.new<int>()]  // Học từ secPhan: bỏ yêu cầu khung nhỏ khi không dùng.
 ltfCoverage = useLtf and lowerTime.size() > 0
 bool exitEvent = false
 bool buyEvent = false
@@ -986,8 +997,9 @@ alertcondition(sellEvent, "forPhan SELL", "forPhan {{ticker}}: SELL xác nhận;
 alertcondition(exitEvent, "forPhan THOÁT", "forPhan {{ticker}}: THOÁT xác nhận; dùng Any alert() function call để nhận giá và giờ chính xác")
 alertcondition(tpEvent, "forPhan CHẠM TP", "forPhan {{ticker}}: đã chạm TP có hiệu lực")
 
-f_reflow(activeLabels, activeLines)
-f_reflow(oldLabels, oldLines)
+if barstate.islast
+    f_reflow(activeLabels, activeLines)
+    f_reflow(oldLabels, oldLines)
 
 // 5. TRỤC GIÁ VÀ VÙNG HIỆN TẠI
 // Chỉ bố cục: vùng giá gần nhất; không buộc toàn chỉ báo tính lại khi kéo chart.
