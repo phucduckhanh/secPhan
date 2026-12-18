@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Compare exported secPhan/forPhan events on one canonical dataset.
+
+The command intentionally refuses to infer signals from prices. Signal CSVs
+must come from the corresponding Pine runs or a bar-for-bar equivalent engine.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "nghien-cuu"))
+from forphan_dataset import DatasetSpec, SignalRecord, compare_signals  # noqa: E402
+
+
+REQUIRED = {"event_id", "event_type", "direction", "bar_time", "price", "version", "engine"}
+
+
+def read_events(path: Path, spec: DatasetSpec) -> list[SignalRecord]:
+    with path.open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        missing = REQUIRED - set(reader.fieldnames or ())
+        if missing:
+            raise ValueError(f"{path}: missing columns: {', '.join(sorted(missing))}")
+        rows = []
+        for row in reader:
+            direction = int(row["direction"])
+            if direction not in (-1, 1):
+                raise ValueError(f"{path}: direction must be -1 or 1")
+            rows.append(SignalRecord(row["version"], row["engine"], spec, row["event_id"], row["event_type"], direction, int(row["bar_time"]), float(row["price"])))
+    return rows
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--baseline", type=Path, required=True)
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--feed", required=True)
+    parser.add_argument("--symbol", required=True)
+    parser.add_argument("--timeframe", required=True)
+    parser.add_argument("--start", required=True)
+    parser.add_argument("--end", required=True)
+    parser.add_argument("--tolerance-bars", type=int, default=1)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    spec = DatasetSpec(args.feed, args.symbol, args.timeframe, args.start, args.end)
+    baseline = read_events(args.baseline, spec)
+    candidate = read_events(args.candidate, spec)
+    result = {"status": "MEASURED", "spec": spec.__dict__, "metrics": compare_signals(baseline, candidate, args.tolerance_bars)}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
