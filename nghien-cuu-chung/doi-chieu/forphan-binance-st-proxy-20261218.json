@@ -1,0 +1,704 @@
+{
+  "scope": "chart_only_st_proxy_not_native_pine",
+  "parameters": [
+    10,
+    3.0
+  ],
+  "warmup_bars": 200,
+  "snapshot_manifest_sha256": "612e7b4317f6a091ee0e858fc94bf0f1eda69f9504835b914c55a501f1b97ba9",
+  "source_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+  },
+  "script_sha256": "1684f6ace637a5cb42f8e83a9d2c467188c85697bd1f3e53c1372db5c8982a25",
+  "summary": {
+    "common_bars": 11073,
+    "proxy_entries": 265,
+    "native_entries": 265,
+    "exact_matches": 265,
+    "proxy_only": 0,
+    "native_only": 0
+  },
+  "results": [
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "ed67682de42098c57e2d2b285dac098018f574bf09eb01006207ffbf7df58607",
+      "native_reference_sha256": "d3142bc28d9cff80ece0b6265349fd201a1c832ec8d94f4397718673d2de45ad",
+      "historical_parity": {
+        "common_bars": 475,
+        "proxy_entries": 12,
+        "native_entries": 12,
+        "exact_matches": 12,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 312,
+        "entries": 13,
+        "strong_moves": {
+          "signals": 13,
+          "strong_moves": 12,
+          "matched": 1,
+          "missed": 11,
+          "precision": 0.07692307692307693,
+          "recall": 0.08333333333333333,
+          "mean_latency_bars": 2.0,
+          "scored_blocks": 28
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "5",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "22265f9604170094af7622bf90550be061f924f8e411d11ac7b8eb7c489283b3",
+      "native_reference_sha256": "a417fb0c481d5730bbfcabd9547d5f261894037bfe1e5b5ea6e5107a8240ea0d",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 17,
+        "native_entries": 17,
+        "exact_matches": 17,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 61,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 2,
+          "matched": 0,
+          "missed": 2,
+          "precision": null,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "15",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "e9abadb30696eccbb18304dc9c20d5a84435ba61cb2d233b292ab9e0f833d395",
+      "native_reference_sha256": "a12d5687149b63fec332fa118da3b483851c3af2d0533a5162d34af725430877",
+      "historical_parity": {
+        "common_bars": 598,
+        "proxy_entries": 8,
+        "native_entries": 8,
+        "exact_matches": 8,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 19,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 1
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "60",
+      "settings_provenance": "receipt_overlap_only",
+      "payload_sha256": "d3b44d52c0703d4cd09ada5d7c2a7e01b4e1d4053c1ff041ce0df27a6e1206f0",
+      "native_reference_sha256": "24fc7f0f5def83c9c1bbc59c09feb7cb3b9647d4b08917f9fd031cae3080452c",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 17,
+        "native_entries": 17,
+        "exact_matches": 17,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 4,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "240",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "18dc319a42c2f21b01615fac517399f098f04efca6c540cf28735dca4891a084",
+      "native_reference_sha256": "67e5e4380f62ce97721c980cdd68f4296bcd10aed8da50d6f806b0c338eccea8",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 17,
+        "native_entries": 17,
+        "exact_matches": 17,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1D",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "7a2b993ab662e5a46f2c61a35721fa8ccfd13b0ce7a5dfd8864f59db7e069787",
+      "native_reference_sha256": "2ec8271f8321cde8a93755fb06d6e35afaff8d5ddc19557e837053b9aa10788e",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 13,
+        "native_entries": 13,
+        "exact_matches": 13,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "1W",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "a54e6d20786ff597dd45fe75e708396ad49bae0c29a29e1e7b4ff9a45c816759",
+      "native_reference_sha256": "001b041d95566b16462cd8c7d475b5e529ef594e68e895ab4075ea5a1219fd63",
+      "historical_parity": {
+        "common_bars": 268,
+        "proxy_entries": 5,
+        "native_entries": 5,
+        "exact_matches": 5,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "0977b96edad3c9ca5144584b9f0dfaedc065b374a4f67447cd9317de9f77d9b4",
+      "native_reference_sha256": "6940711b69c5b93297464f52ab6a44e31ec0100fbfe549ce155460838f5a6c39",
+      "historical_parity": {
+        "common_bars": 475,
+        "proxy_entries": 12,
+        "native_entries": 12,
+        "exact_matches": 12,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 312,
+        "entries": 12,
+        "strong_moves": {
+          "signals": 12,
+          "strong_moves": 15,
+          "matched": 1,
+          "missed": 14,
+          "precision": 0.08333333333333333,
+          "recall": 0.06666666666666667,
+          "mean_latency_bars": 0.0,
+          "scored_blocks": 28
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "5",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "8146998f888c4e017a59cda64cb7d6c7a919a7daf500988f3728da945565f7da",
+      "native_reference_sha256": "63baafabd69cea0ee031eb4dda398535e3d95d097d76ac024ced9d3329c337be",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 9,
+        "native_entries": 9,
+        "exact_matches": 9,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 61,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 1,
+          "matched": 0,
+          "missed": 1,
+          "precision": null,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "15",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "933c196a2cd0833f4bd6b95314767ad4638e83a94c455dd7d22bcd713035e83e",
+      "native_reference_sha256": "e15d417845212e0f1f51295bd79af3780816a0742fe730b16a5996389aa3c64f",
+      "historical_parity": {
+        "common_bars": 598,
+        "proxy_entries": 16,
+        "native_entries": 16,
+        "exact_matches": 16,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 19,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 1
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "60",
+      "settings_provenance": "receipt_overlap_only",
+      "payload_sha256": "e7f2045cb3091811aae8d08278c895a9e6511c3be9627c7517b4b0bad89752d6",
+      "native_reference_sha256": "11db497550391ca942dec85d38ee71d2e827c36cfb05b69c32e138a868ec33a2",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 18,
+        "native_entries": 18,
+        "exact_matches": 18,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 4,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "240",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "db7d43f0c3917a892cdf94f49d8647e9b16002a15c0d489aa0c2265e3f3dcd4f",
+      "native_reference_sha256": "28dff8c2c409e335b9b8f04a286e752e54fce2994ffb21590337a9b6d7db156b",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 16,
+        "native_entries": 16,
+        "exact_matches": 16,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1D",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "07073efd5cf33db44938e0261711d078cad86303dc3d621d659731dea36a5389",
+      "native_reference_sha256": "2930e95001f0d566ef24d4cd6fd281f075093c84e4636789c0706e6c53a86c12",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 12,
+        "native_entries": 12,
+        "exact_matches": 12,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "1W",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "3c5a1afcc5498d3bcfecce41f4db382202feca86fea2d35223612434c6a3a800",
+      "native_reference_sha256": "5c4020ffdb1a2017cb58e3215607280c653256d4969fabc9aa6cce70a679aa2c",
+      "historical_parity": {
+        "common_bars": 268,
+        "proxy_entries": 9,
+        "native_entries": 9,
+        "exact_matches": 9,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "f93ebde0f4c0cc006da4a4261e2412ede677b8c3997f74eba85db417b5e5be4b",
+      "native_reference_sha256": "54dc56195a7a7829302153e411abeb1a312e06a48d9d424dc17211ca7dd5b09a",
+      "historical_parity": {
+        "common_bars": 475,
+        "proxy_entries": 10,
+        "native_entries": 10,
+        "exact_matches": 10,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 312,
+        "entries": 6,
+        "strong_moves": {
+          "signals": 6,
+          "strong_moves": 14,
+          "matched": 2,
+          "missed": 12,
+          "precision": 0.3333333333333333,
+          "recall": 0.14285714285714285,
+          "mean_latency_bars": 5.0,
+          "scored_blocks": 28
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "5",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "6ab047bbfb863af5d024561341089c8f110cf691a0ee04799b12e0b0adc81a27",
+      "native_reference_sha256": "b8820eb6a8f59819ad84ea30a01985f45f6ce126ab1f63815c1d5d617d959e6f",
+      "historical_parity": {
+        "common_bars": 598,
+        "proxy_entries": 13,
+        "native_entries": 13,
+        "exact_matches": 13,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 61,
+        "entries": 2,
+        "strong_moves": {
+          "signals": 1,
+          "strong_moves": 2,
+          "matched": 0,
+          "missed": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 5
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "15",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "1c2bea4dfb85087ae31b73e768237d4cd1e584b0c6500c51d6480849ae3b01de",
+      "native_reference_sha256": "fd66ae25cc14446e9a7817c18da6ec062cb8b6ead8dd595df7aace92323ebf0e",
+      "historical_parity": {
+        "common_bars": 598,
+        "proxy_entries": 14,
+        "native_entries": 14,
+        "exact_matches": 14,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 19,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 1,
+          "matched": 0,
+          "missed": 1,
+          "precision": null,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 1
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "60",
+      "settings_provenance": "receipt_overlap_only",
+      "payload_sha256": "996ec21fe7ed44d2204e397e6a53ae396a9c61c6e0722d1a72b5e80e3c5b76ce",
+      "native_reference_sha256": "134c206032a8f9c03ca0984e2ed3d2c084d7750b7bb14408aa66a2e736e8de8a",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 17,
+        "native_entries": 17,
+        "exact_matches": 17,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 4,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "240",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "840938da21dda1cef29dafd6deae90123b94554c77a429dff0801bed3003a9f8",
+      "native_reference_sha256": "86d9285513e87037331760245d9db6ad8c369f012b28f35394cd867636d29612",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 12,
+        "native_entries": 12,
+        "exact_matches": 12,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1D",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "216b3ee2b0329aac1e4c7013a2662cab20577ada848bf217d0214aaa15b2dffd",
+      "native_reference_sha256": "d76687f8892a1778ecf0ae3a9bf3c7de2f02164ae3fba6f760e6e3d8352f4812",
+      "historical_parity": {
+        "common_bars": 599,
+        "proxy_entries": 13,
+        "native_entries": 13,
+        "exact_matches": 13,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "timeframe": "1W",
+      "settings_provenance": "full_receipt",
+      "payload_sha256": "951df6003ce0269cf6687971f8539eff96855763b5582da39ebd02131219f521",
+      "native_reference_sha256": "32b45b67b5b7cd2b746825902ab953b37ab67adfc38fa1451b8099370bd9d0b1",
+      "historical_parity": {
+        "common_bars": 131,
+        "proxy_entries": 5,
+        "native_entries": 5,
+        "exact_matches": 5,
+        "proxy_only": 0,
+        "native_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "differences": []
+      },
+      "post_cutoff_proxy": {
+        "bars": 0,
+        "entries": 0,
+        "strong_moves": {
+          "signals": 0,
+          "strong_moves": 0,
+          "matched": 0,
+          "missed": 0,
+          "precision": null,
+          "recall": null,
+          "mean_latency_bars": null,
+          "scored_blocks": 0
+        }
+      }
+    }
+  ],
+  "release_eligible": false,
+  "limitations": [
+    "10/3 applies to these default Binance chart contexts",
+    "Proxy omits lower-timeframe exits, alerts and advisory events",
+    "Historical entry agreement does not verify Pine parity or execution",
+    "Post-cutoff results are proxy signals, not TradingView signals",
+    "Price mismatches and the following warmup are excluded from parity"
+  ]
+}

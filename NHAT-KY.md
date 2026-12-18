@@ -1901,3 +1901,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Báo cáo đối chiếu](nghien-cuu-chung/doi-chieu/forphan-binance-tv-overlap-20261218.json) kiểm 12.072 nến lịch sử trùng thời gian trên 21 tổ hợp Binance. Có 12.063 nến khớp OHLC và giờ đóng theo sai số ghi trong báo cáo.
 - 9 nến lệch đều ở khung tuần năm 2017, gồm BTC một nến và ETH tám nến. Báo cáo lưu từng giá trị hai nguồn. Chưa xác định nguyên nhân; không dùng các nến lệch làm bằng chứng khớp giá.
 - Đối chiếu chỉ áp dụng đoạn lịch sử trùng. Chưa kiểm tín hiệu Pine mới, 45m hoặc các nguồn khác.
+
+### 18/12/2026 — forPhan, kiểm tra mô hình Supertrend trên OHLC
+
+- [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-binance-st-proxy-20261218.json) đối chiếu mô hình ST 10/3 với điểm vào Pine lịch sử trên 21 tổ hợp Binance. Sau khởi động 200 nến và loại ảnh hưởng các nến lệch giá, 265/265 điểm vào trùng thời gian và chiều trên 11.073 nến.
+- Sau mốc khóa, 312 nến 1m mỗi mã cho mô hình 13 điểm vào BTC, 12 ETH, 6 SOL. Đây là tín hiệu mô hình, chưa có log Pine mới xác nhận. Với nhãn nhịp mạnh 10 nến, số khớp lần lượt là 1/12, 1/15 và 2/14 nhịp.
+- Mô hình chưa tái hiện thoát khung nhỏ, cảnh báo hoặc thực thi. Giữ nguyên Pine và mặc định.
