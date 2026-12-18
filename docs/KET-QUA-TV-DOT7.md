@@ -8,7 +8,7 @@ Người dùng 13:33 «Làm» (điểm A, D trong NHAT-KY 13:26–13:33). Đo tr
 - 40 mã theo 5 loại như 3.5.0: Ngoại tệ (OANDA EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY), Vàng/bạc (OANDA XAUUSD, XAGUSD, TVC GOLD, SILVER), Crypto (BINANCE BTC/ETH/SOL/BNB/XRP/DOGE/ADA/LINK USDT), Mỹ + Chỉ số (BATS SPY, QQQ, NVDA, AAPL, MSFT, AMZN, META, TSLA), Cổ phiếu VN (HOSE FPT, VCB, HPG, VNM, MWG, TCB, SSI, VIC; TV Basic chỉ có 1D).
 - Khung 15m, 45m, 4h, 1D; 2.500 nến. Biến thể: K = thoát theo khung xem, L = nhỏ hơn 1 bậc, X = 1m cho thoát (Vàng/bạc, Mỹ ở 15m/45m), E = khung nhỏ cùng đảo → thoát sớm (VN 1D). **272 lượt, 0 lỗi.**
 - Chỉ số: số lệnh, % lệnh dương, tổng % thay đổi giá theo chiều lệnh, hệ số lời/lỗ. Không vốn/phí. Hai nửa thời gian chia theo trung vị giờ vào; «L−K nửa 1/2» là chênh tổng %.
-- Số liệu tổng hợp: `nghien-cuu/ket-qua/dot7/tom_tat.jsonl` → `tong_hop.md/json` (sinh bởi `nghien-cuu/dot7/tong_hop.py`). Số liệu từng lệnh không lưu kho (chỉ lưu dữ liệu Việt Nam).
+- Số liệu tổng hợp: `nghien-cuu/ket-qua/dot7/tom_tat.jsonl` → `tong_hop.md/json` (sinh bởi `nghien-cuu/dot7/tong_hop.py`). Số liệu từng lệnh không lưu kho (theo quy tắc lúc đó «chỉ lưu dữ liệu Việt Nam», đã bỏ 18/12/2026).
 
 ## Quy tắc chọn
 
