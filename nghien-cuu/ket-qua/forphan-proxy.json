@@ -1,0 +1,54 @@
+{
+  "du-lieu-forphan/binance/BTCUSDT_45m.csv": {
+    "Bắt nhịp mạnh": {
+      "label": "PROXY",
+      "trades": 263,
+      "win_rate": 0.4068441064638783,
+      "expectancy_r": 0.08491761723700826,
+      "profit_factor": 1.1431623931623913,
+      "max_drawdown_r": 17.000000000000025
+    },
+    "Cân bằng": {
+      "label": "PROXY",
+      "trades": 221,
+      "win_rate": 0.416289592760181,
+      "expectancy_r": 0.11010558069381521,
+      "profit_factor": 1.1886304909560705,
+      "max_drawdown_r": 12.999999999999957
+    },
+    "Bảo toàn": {
+      "label": "PROXY",
+      "trades": 194,
+      "win_rate": 0.4020618556701031,
+      "expectancy_r": 0.0721649484536074,
+      "profit_factor": 1.1206896551724121,
+      "max_drawdown_r": 10.666666666666671
+    }
+  },
+  "du-lieu-forphan/binance/ETHUSDT_45m.csv": {
+    "Bắt nhịp mạnh": {
+      "label": "PROXY",
+      "trades": 258,
+      "win_rate": 0.4069767441860465,
+      "expectancy_r": 0.08527131782945817,
+      "profit_factor": 1.143790849673203,
+      "max_drawdown_r": 13.999999999999961
+    },
+    "Cân bằng": {
+      "label": "PROXY",
+      "trades": 224,
+      "win_rate": 0.38839285714285715,
+      "expectancy_r": 0.03571428571428626,
+      "profit_factor": 1.0583941605839422,
+      "max_drawdown_r": 22.99999999999997
+    },
+    "Bảo toàn": {
+      "label": "PROXY",
+      "trades": 190,
+      "win_rate": 0.4,
+      "expectancy_r": 0.06666666666666723,
+      "profit_factor": 1.1111111111111118,
+      "max_drawdown_r": 16.33333333333333
+    }
+  }
+}

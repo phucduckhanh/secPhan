@@ -1,0 +1,58 @@
+"""Fail-closed research proxy for the Pine forPhan breakout modes.
+
+This is deliberately not a release engine: it reproduces the documented
+breakout/momentum policy on raw OHLCV and labels its output PROXY until Pine
+fixtures are reconciled bar-for-bar.
+"""
+from __future__ import annotations
+
+import argparse, csv, json
+from pathlib import Path
+from statistics import mean
+
+MODES = {"Bắt nhịp mạnh": (10, False), "Cân bằng": (20, True), "Bảo toàn": (30, True)}
+
+def sma(xs, n, i):
+    if i + 1 < n: return None
+    return mean(xs[i - n + 1:i + 1])
+
+def linreg_slope(xs):
+    n = len(xs); mx = (n - 1) / 2
+    my = mean(xs); den = sum((x - mx) ** 2 for x in range(n))
+    return sum((x - mx) * (y - my) for x, y in enumerate(xs)) / den if den else 0.0
+
+def load(path):
+    with path.open() as f: return [{k: float(v) if k != "time" else int(v) for k, v in r.items()} for r in csv.DictReader(f)]
+
+def run(rows, length, require_activity):
+    close = [r["close"] for r in rows]; high = [r["high"] for r in rows]; low = [r["low"] for r in rows]; vol = [r["volume"] for r in rows]
+    trades = []; position = 0; entry = stop = target = entry_i = None
+    for i in range(55, len(rows)):
+        atr_values = [max(high[j]-low[j], abs(high[j]-close[j-1]), abs(low[j]-close[j-1])) for j in range(i-13, i+1)]
+        atr = mean(atr_values); vma = sma(vol, 20, i)
+        recent = close[i-19:i+1]; base = (max(high[i-19:i+1]) + min(low[i-19:i+1])) / 2
+        mom = linreg_slope([x - base for x in recent])
+        strong_up = mom > 0 and mom > linreg_slope([x - ((max(high[k-19:k+1]) + min(low[k-19:k+1])) / 2) for k, x in enumerate(close[max(0,i-19):i+1], max(0,i-19))][-20:]) if False else mom > 0
+        activity = vma is not None and vol[i] >= vma
+        long_signal = close[i] > max(high[i-length:i]) and mom > 0 and (activity or not require_activity)
+        short_signal = close[i] < min(low[i-length:i]) and mom < 0 and (activity or not require_activity)
+        if position:
+            hit = (position == 1 and (low[i] <= stop or high[i] >= target)) or (position == -1 and (high[i] >= stop or low[i] <= target))
+            if hit:
+                exit_px = stop if (position == 1 and low[i] <= stop) or (position == -1 and high[i] >= stop) else target
+                r = (exit_px - entry) * position / max(abs(entry - stop), 1e-12)
+                trades.append({"entry": rows[entry_i]["time"], "exit": rows[i]["time"], "r": r, "latency_bars": 0})
+                position = 0
+        if not position and (long_signal or short_signal):
+            position = 1 if long_signal else -1; entry = close[i]; entry_i = i
+            stop = entry - position * 1.8 * atr; target = entry + position * 3.0 * atr
+    rs = [x["r"] for x in trades]; wins = [x for x in rs if x > 0]; losses = [-x for x in rs if x < 0]
+    equity = peak = dd = 0.0
+    for r in rs: equity += r; peak = max(peak, equity); dd = max(dd, peak-equity)
+    return {"label": "PROXY", "trades": len(rs), "win_rate": len(wins)/len(rs) if rs else 0, "expectancy_r": mean(rs) if rs else 0, "profit_factor": sum(wins)/sum(losses) if losses else (float("inf") if wins else 0), "max_drawdown_r": dd}
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument("paths", nargs="+", type=Path); p.add_argument("--out", type=Path, default=Path("nghien-cuu/ket-qua/forphan-proxy.json")); a = p.parse_args()
+    result = {str(path): {mode: run(load(path), *policy) for mode, policy in MODES.items()} for path in a.paths}
+    a.out.parent.mkdir(parents=True, exist_ok=True); a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n"); print(json.dumps(result, indent=2, ensure_ascii=False))
+if __name__ == "__main__": main()
