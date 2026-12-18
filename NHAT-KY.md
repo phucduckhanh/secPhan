@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] học hiển thị secPhan 2.1.2
+
+- Áp dụng ô Xu hướng tự co theo cỡ chữ ở chế độ độ rộng tự động. Giữ độ rộng/chiều cao người dùng chọn khi nhập tay. ADX14 đã có ở dòng EMA50/200 của forPhan, giữ vai trò bối cảnh.
+- Trục giá hiện dùng `overlay = true` không khai báo `scale` riêng. Theo tài liệu Pine, mặc định dùng trục của vùng biểu đồ. Khi kéo dọc vẫn lệch, kiểm tra Pin to Scale của từng chỉ báo với trục mã giá. Ghi hướng dẫn trong LOGIC và thêm kiểm thử khai báo. Chưa xác nhận thao tác kéo trên TradingView.
+- Nhật ký cũ ghi `scale.none` sẽ sửa lệch trong mọi trường hợp. Nhận định đó chưa đủ căn cứ, cần xác nhận trên chart. Giữ logic BUY/SELL, SL/TP và bản quyền.
+- Sau build cần biên dịch và kiểm tra hiển thị thực, đối chiếu sự kiện trên cùng dữ liệu, chạy walk-forward ngoài mẫu, đánh giá mặc định rồi xét phát hành. OHLC có sẵn cho phạm vi BTCUSDT/ETHUSDT đang kiểm, chưa đủ mọi mã. Không mở cổng bằng kết quả proxy.
+
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
 ### [forPhan] Danh sách theo dõi chính và đợt dữ liệu ưu tiên

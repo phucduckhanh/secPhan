@@ -64,6 +64,18 @@ def classify(kind,ticker,prefix,currency,root=''):
     return env['clsAuto']
 
 class Contract(unittest.TestCase):
+    def test_overlay_uses_chart_price_scale_by_default(self):
+        # A separate scale can detach drawings from the symbol when panning.
+        # This source check cannot verify TradingView's saved Pin to Scale state.
+        declaration = next(line for line in PINE.splitlines() if line.startswith('indicator('))
+        self.assertRegex(declaration, r'\boverlay\s*=\s*true\b')
+        self.assertNotRegex(declaration, r'\bscale\s*=')
+
+    def test_frame_cells_follow_table_text_size(self):
+        self.assertIn('float cellWidth = tblWidth > 0 ? tblWidth * 0.74 / n : 5.5 * tScale', PINE)
+        self.assertIn('tblWidth == 0 ? 6.4 * tScale : cellWidth * paneAspect', PINE)
+        self.assertIn('tScale = tblSz == "Nhỏ" ? 0.75 : tblSz == "Lớn" ? 1.4 : 1.0', PINE)
+
     def test_five_groups_from_actual_expressions(self):
         cases=[('forex','EURUSD','OANDA','USD','',4),('forex','XAUUSD','OANDA','USD','',0),('forex','XAGUSD','OANDA','USD','',0),('futures','GC1!','COMEX','USD','GC',0),('crypto','BTCUSDT','BINANCE','USDT','',1),('cfd','ETHUSD','BROKER','USD','',1),('stock','SOL','NYSE','USD','',2),('stock','XAU','NYSE','USD','',2),('index','SPX','SP','USD','',2),('stock','FPT','HOSE','VND','',3),('index','VNINDEX','HOSE','VND','',3),('futures','VN30F1M','HNX','VND','',3),('forex','GBPJPY','OANDA','JPY','',4)]
         for *args,expected in cases:
@@ -385,7 +397,7 @@ class Contract(unittest.TestCase):
         self.assertIn('Thiếu nến 1m · không tạo tín hiệu',PINE)
         self.assertIn('1m · BUY/SELL/thoát',PINE)
     def test_square_cells_and_copyright(self):
-        self.assertIn('width = tblWidth * 0.74 / n, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : tblWidth * 0.74 / n * paneAspect',PINE)
+        self.assertIn('width = cellWidth, height = cellHeight',PINE)
         self.assertIn('panel.merge_cells(1, row, 7, row)',PINE)
         self.assertIn('panel.cell(0, 1, "Xu hướng"',PINE)
         self.assertIn('bgcolor = main ? color.new(cBuy',PINE)

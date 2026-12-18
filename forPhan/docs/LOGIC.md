@@ -16,6 +16,10 @@ forPhan dùng nền tín hiệu của secPhan 2.0.0: BUY/SELL khi Supertrend n�
 5. **Hồ sơ rủi ro 5 loại:** SL cấu trúc + ATR, TP tối đa theo dư địa kỹ thuật, TP bậc thang và trailing. Hiện chỉ là cấu hình mô phỏng, chưa nối vào thoát lõi.
 6. **Xuất sự kiện:** ba plot ẩn ghi mã bit sự kiện, giá và thời điểm trên nến phát sinh, để Export chart data → `scripts/compare_signal_exports.py`.
 
+### Hiển thị học từ secPhan 2.1.2
+
+Ô Xu hướng tự điều chỉnh chiều rộng và chiều cao theo cỡ chữ khi độ rộng tự động. Kích thước nhập tay vẫn được tôn trọng. ADX14 ở dòng EMA50/200 chỉ cung cấp bối cảnh, không lọc BUY/SELL.
+
 ### Nhóm chung và hồ sơ riêng
 
 Nhóm dùng quy tắc chung của forPhan. Hồ sơ riêng đã có trong forPhan được ưu tiên đúng nguồn, mã, khung, phiên và chiều. Bảng thông tin ghi «ST riêng mã» hoặc «ST theo nhóm» ở dòng Nhóm khi phù hợp.
@@ -27,6 +31,14 @@ Mã Pine sau thay đổi hiển thị cần được biên dịch lại trên Tr
 ## Cổng phát hành
 
 `scripts/forphan_gate_report.py` chỉ báo `ready` khi có đủ: biên bản biên dịch TV (`kiem-thu/chi-bao/native-forphan-*.json`), OHLC thô đúng nguồn trong `du-lieu/binance/`, biên bản so sánh (`*comparison*.json`) và walk-forward (`*walk-forward*.json`) trong `kiem-thu/`. Kết quả proxy trong `nghien-cuu/ket-qua/` mang nhãn PROXY, không mở cổng.
+
+## Kiểm tra trục giá trên TradingView
+
+forPhan dùng `overlay = true` và không khai báo `scale` riêng. Theo [tài liệu Pine](https://www.tradingview.com/pine-script-docs/language/declaration-statements/), mặc định dùng trục giá chính của vùng biểu đồ.
+
+Nếu kéo dọc mà đường chỉ báo không đi cùng nến, mở menu của forPhan → **Pin to Scale** và chọn đúng trục của mã giá. Kiểm tra cả secPhan nếu đang mở đồng thời. Sau đó kéo dọc và phóng to/thu nhỏ, đối chiếu đường Supertrend với mức giá trên trục. Nếu đang dùng bản script cũ, gỡ và thêm lại đúng bản trước khi kiểm. Bảng được neo theo vùng biểu đồ nên giữ nguyên vị trí trên màn hình.
+
+Kiểm thử nguồn chỉ xác nhận khai báo. Việc ghim trục và kéo trên chart cần kiểm tra trực tiếp trong TradingView.
 
 ## Giới hạn
 
