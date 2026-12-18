@@ -22,6 +22,8 @@ Chạy `python3 forPhan/scripts/build_filter_lab.py --check` từ gốc kho đ�
 
 ## Kiểm tra từ gốc kho
 
+Đóng gói ứng viên bằng `python3 forPhan/scripts/build.py --output out/forphan-1.0.1-candidate`. Manifest ghi `candidate_only` khi cổng còn đóng. Thêm `--require-release` để từ chối đóng gói nếu chưa đủ bằng chứng phát hành. Bản đóng gói dùng biên bản compile đúng phiên bản Pine.
+
 - `python3 -m unittest discover -s forPhan/kiem-thu/chi-bao`
 - `python3 forPhan/scripts/check.py` kiểm mã băm Pine, metadata, nến đóng và đối chiếu từng nhóm 3 nến 15m. Thêm `--require-release` để trả mã lỗi khi còn thiếu bằng chứng.
 - `python3 forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv` chạy mô phỏng ba chế độ và bốn cửa sổ cuốn chiếu. Mỗi cửa sổ chia 60/20/20. Mô phỏng dùng SL/TP giả định, chưa trừ phí, chưa tái hiện đầy đủ Pine.

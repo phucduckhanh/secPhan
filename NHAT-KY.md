@@ -1920,3 +1920,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Ma trận 96 tổ hợp](nghien-cuu-chung/doi-chieu/forphan-secphan-native-events-matrix-20261218.json) có 1.006/1.006 điểm vào cùng nến và chiều. 57/96 tổ hợp trùng toàn bộ sự kiện đã ghi. Trong 926 lệnh đóng ghép được, 810 trùng giá và giờ, 116 khác. Giá thoát forPhan tốt hơn ở 40 và kém hơn ở 76 lệnh.
 - Expectancy lịch sử cao hơn ở forPhan trên 21 tổ hợp, secPhan trên 16, bằng nhau trên 59. Chi phí giả định 10 điểm cơ bản mỗi vòng. Hai bên mỗi bên có 4 lệnh đóng chưa ghép được. 17 tổ hợp chỉ xác minh thiết lập trên đoạn chồng lấp.
 - Đối chiếu dùng sự kiện chart đã lưu. Trường giờ sự kiện trên nến đảo chiều có thể là giờ thoát. Chưa xác nhận gửi alert, khớp lệnh thực tế hoặc dữ liệu ngoài mẫu mới. Không thay Pine.
+
+### 18/12/2026 — forPhan, chuẩn bị gói 1.0.1
+
+- Đóng gói ứng viên 1.0.1 cục bộ, kiểm mã băm từng tệp trong ZIP. Sửa công cụ để gói chứa đúng biên bản native 1.0.1.
+- Bổ sung `--require-release` để chặn đóng gói phát hành khi thiếu comparison và walk-forward đã duyệt. Kiểm thử xác nhận lệnh trả lỗi và không tạo gói phát hành khi cổng đóng. Chưa tạo tag hoặc GitHub Release.

@@ -21,6 +21,8 @@ def sha(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, default=ROOT / "out")
+    ap.add_argument("--require-release", action="store_true",
+                    help="Refuse to package unless all release gates pass")
     args = ap.parse_args()
     source = ROOT / "tradingview/forPhan.pine"
     pine = source.read_text()
@@ -38,15 +40,18 @@ def main():
         raise SystemExit("Thiếu dòng «Học từ» cho bản " + version + " trong docs/LICH-SU.md")
     subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "forPhan/kiem-thu/chi-bao", "-v"], cwd=ROOT.parent, check=True)
     gate = report()
+    if args.require_release and not gate["ready"]:
+        raise SystemExit("Release blocked: " + ", ".join(gate["blocked_by"]))
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     stem = "forPhan-" + version
     files = [source, ROOT / "README.md", ROOT / "docs/LOGIC.md", ROOT / "docs/LICH-SU.md"]
-    files.append(ROOT / "kiem-thu/native-1.0.0.json")
+    files.append(ROOT / "kiem-thu" / ("native-" + version + ".json"))
     manifest = {
         "version": version,
         "kind": "Pine v6 source bundle; compile in TradingView",
         "python_tests": "passed",
+        "distribution_status": "release_eligible" if gate["ready"] else "candidate_only",
         "release_gate": gate,
         "sha256": {str(p.relative_to(ROOT)): sha(p) for p in files},
     }
