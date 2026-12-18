@@ -55,6 +55,14 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### [forPhan] Danh sách theo dõi chính và đợt dữ liệu ưu tiên
+
+- **Danh sách chính** gồm vàng/bạc OANDA:XAUUSD, OANDA:XAGUSD; crypto BINANCE:BTCUSDT, ETHUSDT, SOLUSDT; forex OANDA:EURUSD, GBPUSD, USDJPY; CFD chỉ số OANDA:SPX500USD, NAS100USD; cổ phiếu BATS:AAPL, NVDA. Ưu tiên vàng, BTC, ETH, EURUSD, AAPL và NVDA trước. Các mã còn lại vẫn thuộc danh sách chính.
+- Đã tải và xác minh checksum 9 ZIP Binance Spot 1m của BTC/ETH/SOL, tháng 7–9/2026. Tổng 397.440 nến. Ghép đủ 8 khung UTC, giữ số nến và giới hạn khởi động trong `forPhan/nghien-cuu/ket-qua/priority-binance-coverage.json`.
+- AAPL/NVDA có 1.254 nến ngày mỗi mã từ Yahoo, lưu cục bộ và ghi manifest riêng. Chưa có OHLC đúng BATS. OANDA cần xác thực API; thử nguồn Dukascopy trả 429, không dùng thay OANDA. Các mã còn lại chưa có dữ liệu đúng nguồn cho đợt này.
+- Chạy mô phỏng Supertrend độc lập thăm dò cho 12 cặp crypto/khung 15m, 45m, 1h, 4h, bốn cửa sổ theo thời gian. Kết quả `priority-st-pilot.json` giả định 5 bps khứ hồi, thiếu thoát khung nhỏ và chưa đối soát Pine. Mẫu 4h ít lệnh, chưa chọn mặc định. Chưa đo precision/recall hoặc hoàn thành cổng phát hành.
+- Các ô màu Xu hướng biểu diễn Supertrend từng khung đã đóng. Khác màu có thể hợp lệ. Cần kiểm thời điểm đóng khi dữ liệu khung nhỏ thiếu vì bảng có thể giữ giá trị gần nhất. Chưa xác minh trực tiếp chart người dùng. Giữ nguyên tín hiệu và nguyên tắc forPhan độc lập với secPhan.
+
 ### 18/12/2026 — [chung] secPhan và forPhan phát triển độc lập
 
 - Người dùng xác nhận secPhan chỉ để đối chiếu, tham khảo và học hỏi. Mỗi sản phẩm tự quyết định logic và kiểm thử.

@@ -1,0 +1,115 @@
+{
+  "scope": "research_only",
+  "timestamp_unit": "microseconds_in_archive",
+  "source": "Binance public monthly spot klines",
+  "archives": [
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-07.zip",
+      "sha256": "3ef15c84353da48e1c7c5fd99b9751cb036bf8986ed47f7cd1be63359c0d4f6b",
+      "bytes": 2112275,
+      "bars": 44640,
+      "first_ms": 1782864000000,
+      "last_ms": 1785542340000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-08.zip",
+      "sha256": "acab442e02745177063031d402929703ae983715010064b40cf811c4beb843d4",
+      "bytes": 2084946,
+      "bars": 44640,
+      "first_ms": 1785542400000,
+      "last_ms": 1788220740000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "month": "2026-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-09.zip",
+      "sha256": "7a021fb5981cfdb1a56457d68fa81360ab27350c981ddfe63112b2322df44b56",
+      "bytes": 2054117,
+      "bars": 43200,
+      "first_ms": 1788220800000,
+      "last_ms": 1790812740000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-07.zip",
+      "sha256": "1ad273218d6c33fd62515198276f00c0656ae002c0d1d9ab10cca0f5d0f7adc2",
+      "bytes": 2027161,
+      "bars": 44640,
+      "first_ms": 1782864000000,
+      "last_ms": 1785542340000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-08.zip",
+      "sha256": "f2f2fe8da85467fb8ec8185e07f16f3af9f4ebcb266633ba494e76ac73c40c0c",
+      "bytes": 2005311,
+      "bars": 44640,
+      "first_ms": 1785542400000,
+      "last_ms": 1788220740000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "month": "2026-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-09.zip",
+      "sha256": "827b46043bdc877d542edf8ff178dc0411cfa166a56fa73f2f850ad06c951b50",
+      "bytes": 1988611,
+      "bars": 43200,
+      "first_ms": 1788220800000,
+      "last_ms": 1790812740000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-07",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-07.zip",
+      "sha256": "7980195ca8f511ca8e11d7903c0031f19cd274c034fae7f54768bf235ef64470",
+      "bytes": 1775533,
+      "bars": 44640,
+      "first_ms": 1782864000000,
+      "last_ms": 1785542340000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-08",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-08.zip",
+      "sha256": "138412edb2c86df6109e0800b7b7399c6f7d2b4483d0e35ddf5921e70c0d08b6",
+      "bytes": 1784491,
+      "bars": 44640,
+      "first_ms": 1785542400000,
+      "last_ms": 1788220740000
+    },
+    {
+      "source": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "month": "2026-09",
+      "url": "https://data.binance.vision/data/spot/monthly/klines/SOLUSDT/1m/SOLUSDT-1m-2026-09.zip",
+      "sha256": "c18c258e478a84c3d87e88e2e16f17e5675bf087cb11bf789c0ae717c875ee0a",
+      "bytes": 1789221,
+      "bars": 43200,
+      "first_ms": 1788220800000,
+      "last_ms": 1790812740000
+    }
+  ]
+}

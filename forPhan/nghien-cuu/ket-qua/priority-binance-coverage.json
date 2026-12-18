@@ -1,0 +1,221 @@
+{
+  "scope": "coverage_only_not_performance",
+  "rows": [
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812740000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812500000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "first_ms": 1782864000000,
+      "last_ms": 1790811900000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "first_ms": 1782864000000,
+      "last_ms": 1790810100000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "first_ms": 1782864000000,
+      "last_ms": 1790809200000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "first_ms": 1782864000000,
+      "last_ms": 1790798400000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "first_ms": 1782864000000,
+      "last_ms": 1790726400000,
+      "warmup_200": false
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "first_ms": 1783296000000,
+      "last_ms": 1789948800000,
+      "warmup_200": false
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812740000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812500000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "first_ms": 1782864000000,
+      "last_ms": 1790811900000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "first_ms": 1782864000000,
+      "last_ms": 1790810100000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "first_ms": 1782864000000,
+      "last_ms": 1790809200000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "first_ms": 1782864000000,
+      "last_ms": 1790798400000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "first_ms": 1782864000000,
+      "last_ms": 1790726400000,
+      "warmup_200": false
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "ETHUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "first_ms": 1783296000000,
+      "last_ms": 1789948800000,
+      "warmup_200": false
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812740000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "first_ms": 1782864000000,
+      "last_ms": 1790812500000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "first_ms": 1782864000000,
+      "last_ms": 1790811900000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "first_ms": 1782864000000,
+      "last_ms": 1790810100000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "first_ms": 1782864000000,
+      "last_ms": 1790809200000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "first_ms": 1782864000000,
+      "last_ms": 1790798400000,
+      "warmup_200": true
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "first_ms": 1782864000000,
+      "last_ms": 1790726400000,
+      "warmup_200": false
+    },
+    {
+      "feed": "BINANCE_SPOT",
+      "symbol": "SOLUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "first_ms": 1783296000000,
+      "last_ms": 1789948800000,
+      "warmup_200": false
+    }
+  ]
+}

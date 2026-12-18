@@ -93,3 +93,19 @@ Các số là **tham số khởi đầu nghiên cứu** theo độ dài ATR/hệ
 Ma trận chỉ ghi độ phủ dữ liệu và tham số đề xuất. Nguồn Binance 15m cho phép ghép nến UTC đủ thành 45m, 1h, 4h, 1D và 1W khi đủ nhóm. Không chia nến 15m thành 1m/5m. Dữ liệu hiện tại chưa đủ 200 nến khởi động cho 1D/1W. Các nguồn khác chưa có OHLC thô khớp trong kho. Chưa chạy walk-forward cho ma trận này và chưa thay mặc định Pine.
 
 Tham khảo [Supertrend](https://www.tradingview.com/support/solutions/43000634738-supertrend/), [dữ liệu đa khung](https://www.tradingview.com/pine-script-docs/faq/other-data-and-timeframes/) và [đặc điểm volume](https://www.tradingview.com/support/solutions/43000481397-the-volume-indicator-on-my-chart-looks-odd-or-displays-zero-or-n-a-values/).
+
+### Dữ liệu ưu tiên và phép đo thử
+
+Kho `du-lieu/binance/forphan-priority/` giữ nến 1m Binance Spot nguyên bản dạng ZIP. Manifest ghi SHA-256, nguồn và thời gian. Các khung lớn ghép từ đủ nến 1m UTC, bỏ nhóm thiếu. Có thể tái tạo báo cáo từ gốc kho
+
+```sh
+python3 forPhan/scripts/collect_priority_binance.py
+python3 forPhan/scripts/priority_coverage.py --out /tmp/coverage.json
+python3 forPhan/scripts/pilot_priority_st.py --out /tmp/pilot.json
+```
+
+Phép đo thử dùng Supertrend tính bằng Python trên nến đóng, đảo chiều theo khung xem, chi phí giả định 5 điểm cơ bản khứ hồi. Có bốn cửa sổ kiểm tra nối tiếp với tập xác nhận đứng trước. Đây là mô phỏng thăm dò, chưa đối soát Pine, không có thoát khung nhỏ, chưa đo cảnh báo sớm, precision/recall hay chi phí thực. Giao dịch hai chiều trong mô phỏng Spot không xác nhận khả năng bán khống. Không chọn mặc định từ kết quả này.
+
+Yahoo AAPL/NVDA 1D được lưu cục bộ bằng `collect_priority_yahoo.py --output <thư-mục-ngoài-kho> --manifest <tệp>` và có manifest riêng. Nguồn này không phải BATS. Kiểm tra điều chỉnh doanh nghiệp và điều khoản nguồn trước khi dùng hoặc phân phối. OANDA và BATS cần dữ liệu đúng nguồn trước khi kiểm chứng hồ sơ tương ứng.
+
+Các ô màu trên bảng Xu hướng là hướng Supertrend theo từng khung. Khác màu giữa các khung có thể xuất hiện khi giá điều chỉnh. Rê ô để xem thời điểm đóng và tham số. Nếu khung nhỏ thiếu dữ liệu, mã hiện có thể giữ giá trị gần nhất, vì vậy cần kiểm thời điểm trước khi diễn giải màu. Các ô không tự bỏ phiếu BUY/SELL khi bộ lọc tham chiếu tắt.

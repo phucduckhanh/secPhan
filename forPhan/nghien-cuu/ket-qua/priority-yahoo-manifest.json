@@ -1,0 +1,30 @@
+{
+  "scope": "separate_research_only_not_BATS",
+  "notes": "Quote OHLC, not adjusted-close series; verify corporate actions and Yahoo terms before use or redistribution.",
+  "snapshots": [
+    {
+      "source": "YAHOO_CHART",
+      "symbol": "AAPL",
+      "interval": "1d",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1633046400&period2=1790812800&interval=1d&events=splits",
+      "sha256": "e1787fa1f798d6d74be5c08f015b28a78f799a7ffed6323f18f9b61ced750e24",
+      "bars": 1254,
+      "first_s": 1633095000,
+      "last_s": 1790775000,
+      "exchange": "NMS",
+      "timezone": "America/New_York"
+    },
+    {
+      "source": "YAHOO_CHART",
+      "symbol": "NVDA",
+      "interval": "1d",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1633046400&period2=1790812800&interval=1d&events=splits",
+      "sha256": "102d72c2ecacdfe5d4beec9719770bcb0c1bdbb4d2c3c36229c5b20d68c88338",
+      "bars": 1254,
+      "first_s": 1633095000,
+      "last_s": 1790775000,
+      "exchange": "NMS",
+      "timezone": "America/New_York"
+    }
+  ]
+}
