@@ -43,3 +43,7 @@ Kiểm thử nguồn chỉ xác nhận khai báo. Việc ghim trục và kéo tr
 ## Giới hạn
 
 Không tính vốn, phí, đòn bẩy hay lợi nhuận tiền (phần đó thuộc robPhan). Không gọi chế độ nào là tối ưu khi chưa có kiểm thử ngoài mẫu.
+
+### Hiển thị tham chiếu và ADX
+
+Ô Tham chiếu được vẽ sau các dòng trong hàng đợi để tránh bị ghi đè. Dòng EMA50/200 ở chế độ Đầy đủ tiêu chí hiển thị ADX14 của khung xem đã đóng. ADX không tham gia điều kiện BUY/SELL. Sau thay đổi nguồn, cần xác nhận biên dịch TradingView và đối chiếu theo mã băm mới.

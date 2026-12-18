@@ -1976,3 +1976,12 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Với phí giả định 5 điểm cơ bản mỗi phía, tổng R theo BTC/ETH/SOL của vào và ra từng phần lần lượt là −2,753 / −2,488 / −2,309. Mốc xác nhận 45m lần lượt −6,787 / −4,817 / −12,252. Phương án vào đủ khi chạm ST đạt −5,592 / +3,053 / −4,257. Ra từng phần đạt −4,651 / −2,525 / +0,803.
 - Mô phỏng chỉ mua Spot, một lần thử mỗi nhịp giảm 45m, giới hạn 12 giờ, ngân sách rủi ro dự kiến 1R gồm phí mô hình. Chạm ST dùng OHLC 1m và giả định thứ tự bất lợi khi cùng nến chạm SL. Gap có thể vượt 1R. Chưa mô phỏng sổ lệnh hoặc đối chiếu đầy đủ Pine.
 - Chưa có phương án sinh lợi nhất quán trên ba mã. Kết quả lịch sử đã được xem, chưa đủ cơ sở thay mặc định. Giữ nguyên Pine, tiếp tục kiểm chứng trên dữ liệu mới.
+
+### 18/12/2026 — forPhan, sửa hiển thị theo secPhan
+
+- Sửa ô Tham chiếu bị hàng đợi bảng ghi đè. Vẽ khung và mũi tên sau khi vẽ các dòng, theo cách secPhan đã sửa.
+- Bổ sung ADX14 vào dòng EMA50/200 ở chế độ Đầy đủ tiêu chí. ADX dùng nến khung xem đã đóng và chỉ cung cấp bối cảnh.
+- Tín hiệu BUY/SELL, SL/TP, tham số và mặc định giữ nguyên. Tạo lại hai bản Lab từ nguồn mới.
+- Lưu nguồn Pine cũ tại `forPhan/kiem-thu/fixtures/forPhan-v1.0.1-historical.pine` để kiểm lại báo cáo lịch sử. Các bài kiểm thử báo cáo cũ dùng bản này. Cổng phát hành vẫn so mã nguồn hiện tại, nên biên bản cũ không xác nhận bản mới.
+- 225 kiểm thử đạt. Chưa biên dịch hoặc xác nhận hiển thị bản sửa trên TradingView. Cổng native_compile, comparison và walk_forward còn đóng.
+- Hướng tiếp theo là xác nhận hiển thị TradingView và đo trên dữ liệu mới. forPhan tiếp tục là nền cá nhân hoá cho robPhan; secPhan giữ độc lập.

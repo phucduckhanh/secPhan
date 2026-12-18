@@ -1,4 +1,4 @@
-// Bản thử nghiệm tạo từ forPhan v1.0.1 · SHA-256 a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a
+// Bản thử nghiệm tạo từ forPhan v1.0.1 · SHA-256 52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4
 // © 2026 @phucduckhanh · forPhan · Bảo lưu mọi quyền.
 //@version=6
 indicator("forPhan Lab", shorttitle = "FP Lab", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
@@ -273,6 +273,7 @@ f_fpLabGate(int direction) =>
     bool dmiOk = not na(fpAdx) and fpAdx >= 20 and (fpPlus - fpMinus) * direction > 0
     bool efficiencyOk = not na(fpEfficiency) and fpEfficiency * direction >= 0.30
     fpLabFilter == "Tắt" or (fpLabFilter == "ADX14 + DI" and dmiOk) or (fpLabFilter == "Hiệu quả 10 nến" and efficiencyOk) or (fpLabFilter == "Cả hai" and dmiOk and efficiencyOk)
+[_, _, adx] = ta.dmi(14, 14)
 ema50 = ta.ema(close, 50)
 ema200 = ta.ema(close, 200)
 volMA = ta.sma(volume, 20)
@@ -1167,6 +1168,7 @@ if barstate.islast
 // 6. BẢNG 5 Ô KHUNG + THÔNG TIN NGUỒN; KHÔNG MARGIN.
 float srcClose = minuteMode ? minutePrice : barstate.isconfirmed ? close : close[1]
 float srcATR = minuteMode ? minuteATR : barstate.isconfirmed ? atr : atr[1]
+float srcAdx = barstate.isconfirmed ? adx : adx[1]
 float srcFast = minuteMode ? minuteEma50 : barstate.isconfirmed ? ema50 : ema50[1]
 float srcSlow = minuteMode ? minuteEma200 : barstate.isconfirmed ? ema200 : ema200[1]
 float srcGap3 = minuteMode ? minuteGap3 : barstate.isconfirmed ? ema50[3] - ema200[3] : ema50[4] - ema200[4]
@@ -1509,7 +1511,7 @@ f_eval(string key) =>
         "ST nguồn" => priceST + "\nATR14=" + f_stfmt(srcATR) + "; ST dùng ATR" + str.tostring(activeStN) + ", hệ số" + str.tostring(activeStF) + "."
         "SL" => priceST + "\n" + (pos == 1 ? "BUY: đóng dưới ST → thoát; chỉ SELL mới nếu sản phẩm/chiều cho phép." : pos == -1 ? "SELL: đóng trên ST → thoát; BUY mới khi đủ điều kiện." : "Chưa có vị thế kỹ thuật đang theo dõi.")
         "TP" => "TP hiện tại=" + f_fmt(target) + "; TP gốc=" + f_fmt(firstTarget) + ".\nDư địa theo Close nguồn=" + f_num(srcATR > 0 ? tpRemain / srcATR : na) + "ATR. Đạt " + str.tostring(maxPart) + "/5 là tiến độ giá, không phải dự báo xác suất."
-        "EMA50/200" => "EMA50=" + f_stfmt(srcFast) + "; EMA200=" + f_stfmt(srcSlow) + ".\n|ΔEMA|/ATR=" + f_num(gapATR) + "; " + (emaContract ? "nhỏ hơn" : "không nhỏ hơn") + "3 nến trước. EMA50 " + (srcFast > srcFast3 ? "cao hơn" : "không cao hơn") + "3 nến trước. Chỉ bối cảnh, không chặn tín hiệu."
+        "EMA50/200" => "EMA50=" + f_stfmt(srcFast) + "; EMA200=" + f_stfmt(srcSlow) + ".\n|ΔEMA|/ATR=" + f_num(gapATR) + "; " + (emaContract ? "nhỏ hơn" : "không nhỏ hơn") + "3 nến trước. EMA50 " + (srcFast > srcFast3 ? "cao hơn" : "không cao hơn") + "3 nến trước.\nADX14 khung xem=" + f_num(srcAdx) + (na(srcAdx) ? ": thiếu dữ liệu" : srcAdx >= 25 ? ": xu hướng rõ" : srcAdx < 20 ? ": đi ngang" : ": trung tính") + ". Chỉ bối cảnh, không chặn tín hiệu."
         "Động lượng" => "M=" + f_num(srcMom) + "; M trước=" + f_num(srcMomPrev) + ".\nV/MA20=" + f_num(srcVolRatio) + (na(srcVolRatio) ? " · thiếu dữ liệu" : srcVolRatio >= 1 ? " ≥1" : " <1") + ". Tiêu chí khoẻ là cùng hướng và tăng lực, V≥1, lọc tham chiếu nếu bật."
         "Biên còn" => "TP còn=" + f_num(srcATR > 0 ? tpRemain / srcATR : na) + "ATR; SL còn=" + f_num(srcATR > 0 ? slRemain / srcATR : na) + "ATR.\nTP/SL=" + f_num(tpRemain > 0 and slRemain > 0 ? tpRemain / slRemain : na) + ". Số này biến đổi theo giá, không phải cam kết thu được."
         "Kịch bản" => priceST + "\n" + (confirmedTrend == 1 ? "Nếu tiếp tục đóng trên ST: giữ thiên hướng tăng. Đóng dưới ST: kịch bản tăng vô hiệu." : "Nếu tiếp tục đóng dưới ST: giữ thiên hướng giảm. Đóng trên ST: kịch bản giảm vô hiệu.") + "\nMốc kỹ thuật kế tiếp " + (pos != 0 ? "TP " + f_fmt(target) : "chờ tín hiệu mới") + "; có thể không tới."
@@ -1578,8 +1580,6 @@ if barstate.islast
     f_rq(8, "Trạng thái", status, "«đang âm x%» = giá hiện tại ngược điểm vào (lệnh đang lỗ dù ST còn giữ). «khung nhỏ ngược» = ≥2 khung nhỏ đang bật cùng ngược lệnh (chỉ báo, không thoát khi «Khung nhỏ cùng đảo» Tắt).\nTiếp cận khác đã chạm. Chạm không tự động thoát. Dấu mốc TP gốc được giữ sau khi TP mới dời.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
     f_rq(9, "Tín hiệu", m1Text != "" ? m1Text : useLtf ? f_tf(timeframe.period) + " · thoát " + f_tf(ltf) + (ltfCoverage ? (ltfGroupOn ? " · theo nhóm" : "") : " · thiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem" + (ltfByGroup ? " (nhóm)" : ""), "Bật nguồn 1m: cả BUY/SELL/thoát theo ST 1m đóng; không cần đợi nến cha đóng. Tắt: theo khung xem. LTF riêng khi tắt 1m: hai nến đã đóng đảo chiều, nến xác nhận còn lời; hoãn khi khoẻ nếu đã bật. Theo nhóm (mặc định): Ngoại tệ/CFD và Crypto thoát nhỏ hơn 1 bậc, nhóm khác theo khung xem (đo TV đợt 4, 17/12/2026).", useLtf ? cSL : cText)
     f_rq(10, "Tham chiếu", "", "", cMuted)
-    f_frameCell(1, 10, refTf, dRef, tRef, true, 5)
-    panel.cell(2, 10, filterRef ? (refValid ? "Lọc" : "Lọc · không lớn hơn khung chính") : "Chỉ xem", width = 0, height = tblRowH, text_size = tSz, text_halign = text.align_left, text_color = filterRef and not refValid ? cSL : filterRef ? cText : cMuted, bgcolor = cInfo, tooltip = "Theo mã: crypto 4h; vàng/Forex 3h; cổ phiếu/chỉ số 1D (khung nhỏ). Chỉnh tay được. Chưa kiểm chứng tối ưu. Chỉ bộ lọc được bật mới tác động tín hiệu.")
     string history = showHistory ? str.tostring(histPct.size()) + " lệnh · TB " + f_pct(histPct.size() > 0 ? histPct.avg() : 0) : "Ẩn · bật ở Hiển thị"
     string historyTip = "Phần trăm thay đổi giá, không phải lợi nhuận tài khoản.\n"
     if showHistory and histText.size() > 0
@@ -1601,7 +1601,7 @@ if barstate.islast
         panel.clear(0, 15, 7, 15)
     // Chừa chỗ cho watermark/logo nền tảng ở đáy chart.
     if infoDetail == "Đầy đủ tiêu chí"
-        f_rq(16, "EMA50/200", (srcFast > srcSlow ? "50>200" : "50≤200") + " · " + (emaContract ? "co " : "giãn ") + f_num(gapATR) + "ATR", "Khoảng cách và độ dốc theo cùng nguồn đã đóng. MA co không tự tạo lệnh.", cText)
+        f_rq(16, "EMA50/200", (srcFast > srcSlow ? "50>200" : "50≤200") + " · " + (emaContract ? "co " : "giãn ") + f_num(gapATR) + "ATR · ADX " + f_num(srcAdx), "Khoảng cách và độ dốc theo nguồn đã đóng. ADX14 khung xem: ≥25 xu hướng rõ, <20 đi ngang, còn lại trung tính. ADX chỉ cung cấp bối cảnh, không chặn tín hiệu.", cText)
         f_rq(17, "Động lượng", (srcMom > 0 ? "↑ " : srcMom < 0 ? "↓ " : "→ ") + (srcMom * (srcMom - srcMomPrev) > 0 ? "tăng lực" : "giảm lực") + " · V" + f_num(srcVolRatio) + "×", "M là Squeeze; V là hoạt động/MA20. Thiếu V không tự kết luận yếu.", cText)
         f_rq(18, "Biên còn", "TP " + f_num(srcATR > 0 ? tpRemain / srcATR : na) + " / SL " + f_num(srcATR > 0 ? slRemain / srcATR : na) + " ATR", "Biên giá còn từ Close nguồn, không phải lợi nhuận tài khoản.", cText)
         f_rq(19, "Kịch bản", (confirmedTrend == 1 ? "Giữ > " : "Giữ < ") + f_stfmt(confirmedST), "Đóng qua ngưỡng ngược hướng làm kịch bản hiện tại vô hiệu; không bảo đảm đi tới TP.", confirmedTrend == 1 ? bullColor : bearColor)
@@ -1615,6 +1615,9 @@ if barstate.islast
     while ri < rR.size()
         f_row(rR.get(ri), rK.get(ri), rV.get(ri), rT.get(ri), rC.get(ri))
         ri += 1
+    // Vẽ ô tham chiếu sau hàng đợi để ô trống của f_row không ghi đè.
+    f_frameCell(1, 10, refTf, dRef, tRef, true, 5)
+    panel.cell(2, 10, filterRef ? (refValid ? "Lọc" : "Lọc · không lớn hơn khung chính") : "Chỉ xem", width = 0, height = tblRowH, text_size = tSz, text_halign = text.align_left, text_color = filterRef and not refValid ? cSL : filterRef ? cText : cMuted, bgcolor = cInfo, tooltip = "Theo mã: crypto 4h; vàng/Forex 3h; cổ phiếu/chỉ số 1D (khung nhỏ). Chỉnh tay được. Chưa kiểm chứng tối ưu. Chỉ bộ lọc được bật mới tác động tín hiệu.")
     panel.cell(0, 21, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
 
 // Bảng hướng dẫn độc lập, mặc định tắt; đặt phía đối diện bảng trạng thái.
