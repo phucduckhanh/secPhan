@@ -1820,3 +1820,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Thêm FP Break Lab riêng, cho phép vào khi trống vị thế và nến đóng phá biên cùng xu hướng, động lượng và bộ lọc khung. Dùng SL/TP và luồng thoát hiện có.
 - Tùy chọn mặc định tắt, tách namespace alert. Không thay bản chính hay secPhan. Chưa đủ dữ liệu ngoài mẫu để chọn mặc định.
 - Kiểm tra bản sinh và 161 kiểm thử Python đạt. TradingView đã biên dịch và thêm vào chart BINANCE:ETHUSDT 45m với tùy chọn phá biên tắt. Biên bản tại `forPhan/kiem-thu/native-breakout-lab.json`. Đã bật và mở lại hộp thoại xác nhận công tắc giữ giá trị, chart vẫn hiển thị. Chưa đối chiếu sự kiện khi bật hoặc hiệu quả ngoài mẫu.
+
+### 18/12/2026 — forPhan, đối chiếu Breakout Lab
+
+- Thêm mô phỏng nhân quả trên OHLCV Binance 1m đã xác minh, gộp 45m/15m. So sánh cơ sở và phá biên theo ba chế độ, phí giả định 5/10/20 bps, chia 60/20/20.
+- Đoạn cuối với 10 bps, thoát theo chart cho kết quả giống cơ sở ở BTC/ETH/SOL. Với thoát 15m, ETH tăng expectancy 0,266R → 0,363R; SOL tăng 0,026R → 0,182R nhưng drawdown tăng 4,341R → 5,085R. BTC không đổi.
+- Kết quả là proxy lịch sử, chưa xác nhận từng sự kiện Pine hoặc holdout mới. Giữ phá biên ở Lab, chưa đưa vào mặc định. Báo cáo và cách chạy tại `forPhan/tradingview/thu-nghiem/README-breakout.md`.
+- 164 kiểm thử Python đạt.
