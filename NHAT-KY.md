@@ -53,6 +53,11 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] đo độ trễ theo nến
+
+- Sửa bộ so sánh CSV để tính khoảng cách theo vị trí nến trong lịch chart. Timestamp mili giây cần lịch nến đầy đủ qua --bars. Dữ liệu dùng chỉ số nến phải chọn --bar-index.
+- Bổ sung kiểm thử khoảng nghỉ phiên, thiếu thời điểm và lịch trùng. Phép đo này chỉ so thời điểm tín hiệu. Mã Pine và mặc định giữ nguyên.
+
 ### 18/12/2026 — [forPhan] sửa hợp đồng trạng thái nghiên cứu
 
 - Phát hiện mô hình Python mở vị thế khi nhận cảnh báo sớm hoặc vào lại, lệch với Pine. Sửa để chỉ CONFIRMED_ENTRY mở vị thế. Cảnh báo sớm, breakout và vào lại giữ trạng thái phẳng. Tiếp diễn, chạm TP và trailing yêu cầu vị thế cùng chiều.

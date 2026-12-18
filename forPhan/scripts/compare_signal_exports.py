@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 @phucduckhanh · Bảo lưu mọi quyền.
 """Compare exported secPhan/forPhan events on one canonical dataset.
 
 The command intentionally refuses to infer signals from prices. Signal CSVs
@@ -35,6 +36,14 @@ def read_events(path: Path, spec: DatasetSpec) -> list[SignalRecord]:
     return rows
 
 
+def read_bar_times(path: Path) -> list[int]:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        if "time" not in (reader.fieldnames or []):
+            raise ValueError("chart calendar requires a time column in milliseconds")
+        return [int(row["time"]) for row in reader]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", type=Path, required=True)
@@ -44,6 +53,9 @@ def main() -> None:
     parser.add_argument("--timeframe", required=True)
     parser.add_argument("--start", required=True)
     parser.add_argument("--end", required=True)
+    calendar = parser.add_mutually_exclusive_group(required=True)
+    calendar.add_argument("--bars", type=Path, help="CSV of all chart bar opening times in milliseconds")
+    calendar.add_argument("--bar-index", action="store_true", help="bar_time contains zero-based chart bar indices")
     parser.add_argument("--tolerance-bars", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -55,7 +67,11 @@ def main() -> None:
             raise ValueError(f"missing or incorrect engine: {engine}")
         if len({r.event_id for r in rows}) != len(rows):
             raise ValueError("duplicate event_id")
-    result = {"status": "TIMING_ONLY", "spec": spec.__dict__, "metrics": compare_signals(baseline, candidate, args.tolerance_bars)}
+    times = read_bar_times(args.bars) if args.bars else None
+    result = {"status": "TIMING_ONLY", "spec": spec.__dict__,
+              "time_basis": "chart_calendar_ms" if times is not None else "bar_index",
+              "tolerance_bars": args.tolerance_bars,
+              "metrics": compare_signals(baseline, candidate, args.tolerance_bars, bar_times=times)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))

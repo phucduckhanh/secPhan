@@ -1,4 +1,6 @@
+# © 2026 @phucduckhanh · Bảo lưu mọi quyền.
 """Canonical records for fair secPhan/forPhan evaluation."""
+from typing import Optional
 
 from dataclasses import dataclass
 
@@ -35,29 +37,43 @@ def event_group(row):
     return "ENTRY" if row.event_type in {"CONFIRMED_ENTRY", "EARLY_ENTRY", "RE_ENTRY"} else row.event_type
 
 
-def compare_signals(baseline: list[SignalRecord], candidate: list[SignalRecord], tolerance_bars: int = 1) -> dict[str, float]:
+def compare_signals(baseline: list[SignalRecord], candidate: list[SignalRecord], tolerance_bars: int = 1, *, bar_times: Optional[list[int]] = None) -> dict[str, float]:
     """Compare candidate timing against baseline under one canonical dataset.
 
-    Records are matched once by direction and nearest bar time. This measures
-    timing/coverage only; profitability still requires the trade evaluator.
+    With bar_times, bar_time is a timestamp in the supplied chart calendar.
+    Without it, bar_time must be a zero-based chart bar index. Matching uses
+    chart bars, including across session gaps. Profitability needs trade evaluation.
     """
     rows = baseline + candidate
     if tolerance_bars < 0 or any(not compatible(rows[0], r) for r in rows):
         raise ValueError("signals must use the same dataset spec")
+    if any(type(r.bar_time) is not int or r.bar_time < 0 for r in rows):
+        raise ValueError("signal times must be nonnegative integers")
+    if bar_times is not None:
+        if (not bar_times or any(type(t) is not int or t < 0 for t in bar_times)
+                or any(a >= b for a, b in zip(bar_times, bar_times[1:]))):
+            raise ValueError("bar calendar must be strictly increasing")
+        indices = {t: i for i, t in enumerate(bar_times)}
+        if any(r.bar_time not in indices for r in rows):
+            raise ValueError("signal time missing from chart calendar")
+    else:
+        if any(r.bar_time >= 100_000_000_000 for r in rows):
+            raise ValueError("timestamp-like values require a chart calendar")
+        indices = {r.bar_time: r.bar_time for r in rows}
     used = set()
     matched = 0
     earlier = 0
     added = 0
-    for row in candidate:
+    for row in sorted(candidate, key=lambda r: (r.bar_time, r.event_id)):
         options = [
-            (abs(row.bar_time - base.bar_time), i, base)
+            (abs(indices[row.bar_time] - indices[base.bar_time]), indices[base.bar_time], i, base)
             for i, base in enumerate(baseline)
             if i not in used and row.direction == base.direction and event_group(row) == event_group(base)
         ]
         if not options:
             added += 1
             continue
-        distance, index, base = min(options)
+        distance, _, index, base = min(options)
         if distance <= tolerance_bars:
             used.add(index)
             matched += 1
