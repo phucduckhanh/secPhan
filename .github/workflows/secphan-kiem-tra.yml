@@ -1,0 +1,28 @@
+name: Kiểm tra và đóng gói secPhan
+# Chỉ cho secPhan: chạy khi secPhan/, dữ liệu VN dùng chung hoặc nhật ký chung đổi. forPhan/ và robPhan/ có workflow riêng.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['secPhan/**', 'du-lieu/vn/scripts/**', 'NHAT-KY.md', '.github/workflows/secphan-*.yml']
+  pull_request:
+    branches: [main]
+    paths: ['secPhan/**', 'du-lieu/vn/scripts/**', 'NHAT-KY.md', '.github/workflows/secphan-*.yml']
+permissions:
+  contents: read
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas
+      - run: python secPhan/scripts/build.py --output out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secPhan-TradingView
+          path: |
+            out/*.zip
+            out/*.txt
+            out/*manifest.json
