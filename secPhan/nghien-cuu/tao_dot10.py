@@ -20,12 +20,12 @@ def build():
     s = rep(s, 'heavyBars = showHistory ? 5000 : 2000', 'heavyBars = 20000')
     s = rep(s, '(ltfIn == "Tắt — theo khung xem" or ltfIn == "Theo mã → loại (khuyến nghị)")', '(ltfIn == "Tắt — theo khung xem" or ltfIn == "Theo mã → loại (khuyến nghị)" or ltfIn == "Tự động: nhỏ hơn 1 bậc")')
     hook = '    histPct.push(pct), histPart.push(maxPart), histText.push(detail)\n    if histPct.size() > keepN'
-    s = rep(s, hook, '    f_rec(pct, entryTime, exitWhy, pos)\n' + hook)
+    s = rep(s, hook, '    f_rec10(pct, entryTime, exitWhy, pos)\n' + hook)
     decl = '''// ==== NGHIÊN CỨU ĐỢT 10 (chỉ đo) ====
 var array<string> rLog = array.new<string>()
 var int covStart = na
 var int rFirst = time
-f_rec(float pct, int et, string why, int p) =>
+f_rec10(float pct, int et, string why, int p) =>
     int kind = str.contains(why, "Supertrend khung xem") ? 0 : str.contains(why, "xác nhận 2 nến") ? 1 : str.contains(why, "Khung nhỏ cùng đảo") ? 2 : 3
     rLog.push(str.tostring(math.round(et / 60000)) + ":" + str.tostring(pct, "0.0000") + ":" + str.tostring(kind) + ":" + str.tostring(p))
 if lowerTime.size() > 0 and na(covStart)

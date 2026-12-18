@@ -586,7 +586,7 @@ if canObserve and not minuteMode
 var array<string> rLog = array.new<string>()
 var int covStart = na
 var int rFirst = time
-f_rec(float pct, int et, string why, int p) =>
+f_rec10(float pct, int et, string why, int p) =>
     int kind = str.contains(why, "Supertrend khung xem") ? 0 : str.contains(why, "xác nhận 2 nến") ? 1 : str.contains(why, "Khung nhỏ cùng đảo") ? 2 : 3
     rLog.push(str.tostring(math.round(et / 60000)) + ":" + str.tostring(pct, "0.0000") + ":" + str.tostring(kind) + ":" + str.tostring(p))
 if lowerTime.size() > 0 and na(covStart)
@@ -596,7 +596,7 @@ if lowerTime.size() > 0 and na(covStart)
 if exitEvent and not minuteMode
     float pct = (exitPrice - entry) / entry * 100 * pos
     string detail = (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " → " + f_fmt(exitPrice) + " · " + f_pct(pct) + " · đạt " + str.tostring(maxPart) + "/5 TP gốc · " + exitWhy + " · " + f_time(exitTime)
-    f_rec(pct, entryTime, exitWhy, pos)
+    f_rec10(pct, entryTime, exitWhy, pos)
     histPct.push(pct), histPart.push(maxPart), histText.push(detail)
     if histPct.size() > keepN
         histPct.shift(), histPart.shift(), histText.shift()
