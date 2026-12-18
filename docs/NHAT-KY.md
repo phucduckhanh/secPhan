@@ -23,6 +23,12 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
 - Người dùng: «giờ bỏ hết robPhan», chọn «Xoá hẳn nhánh robPhan». Trước đó cùng sáng: làm lại nhánh robPhan thành robPhan 1.0.0 theo tín hiệu secPhan 2.1.0 (PR #53, #54); kho riêng phucduckhanh/robPhan trùng nhánh cũ 06cb91d, người dùng tự xoá.
 - Proxy không cho Claude xoá nhánh: người dùng tự xoá trên GitHub (Branches → robPhan → xoá). Đã bỏ các dòng nhắc robPhan trong CLAUDE.md. Dự án robot MT5 dừng; mã MT5 cũ còn ở tag luu-tru-v3 / luu-tru-v1.
 
+### 18/12/2026 — xác nhận native compile secPhan 2.1.1 sau sửa scale
+- Nạp source từ `main` commit `c9cc9ed` vào Pine Editor TradingView, áp dụng trên chart `FX_IDC:XAUUSD` khung 45m.
+- Chart hiển thị đúng `secPhan v2.1.1`, không xuất hiện lỗi compile/runtime; nút cập nhật bị vô hiệu sau khi áp dụng. Đây là biên nhận native compile/render, không phải bằng chứng hiệu quả giao dịch.
+- Xác nhận nguyên nhân lỗi kéo nến không kèm chỉ báo đã được xử lý bằng `scale = scale.none`; khi đổi khai báo này phải xoá và thêm lại instance cũ.
+- Release gate vẫn chưa mở vì còn thiếu signal export thật của cả secPhan và forPhan trên cùng feed/mã/khung để đo comparison và walk-forward ngoài mẫu.
+
 ### 18/12/2026 10:31–10:40 — bỏ quy tắc «chỉ dữ liệu Việt Nam»
 - Người dùng (thread robPhan) 10:31: «Sửa lại, việt nam là sau cùng, đủ 5 nhóm theo thứ tự đã thống nhất»; 10:40: «sửa lại quy tắc chỉ vn, xem lại secPhan».
 - Quy tắc dữ liệu từ nay: đủ 5 loại mã theo thứ tự đã thống nhất 16/12 22:11 — Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Bỏ quy tắc 11/12 «chỉ lấy và lưu dữ liệu Việt Nam» (mục 95 bảng ghi chú).
