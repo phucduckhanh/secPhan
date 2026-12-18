@@ -1,0 +1,15 @@
+{
+  "scope": "experimental_native_compile_only",
+  "date": "2026-12-18",
+  "artifact": "forPhan/tradingview/thu-nghiem/forPhan-breakout-lab.pine",
+  "artifact_sha256": "f15664c7e2b99e41b6c357269e1b377e3cfead43d18ab3277c60216944e6a90f",
+  "base_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+  "generator_sha256": "a2700972327591aeea165d7fbe805e67d16048c662711b81b7e9e96ed607c52d",
+  "platform": "TradingView Pine Editor web",
+  "symbol": "BINANCE:ETHUSDT",
+  "timeframe": "45",
+  "result": "compiled_and_added_to_chart",
+  "breakout_setting": false,
+  "enabled_runtime_verified": false,
+  "release_eligible": false
+}
