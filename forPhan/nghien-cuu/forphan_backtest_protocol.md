@@ -115,3 +115,9 @@ Các ô màu trên bảng Xu hướng là hướng Supertrend theo từng khung.
 Chạy `python3 forPhan/scripts/measure_priority_moves.py --out /tmp/priority-moves.json` từ gốc kho. Báo cáo dùng nến đóng, các khối không chồng nhau và nhãn 2 ATR thuận trước 1 ATR ngược. Khối có thứ tự chạm trong nến không xác định được sẽ bị loại. Độ trễ tính từ đầu khối. Mỗi khối ghép tối đa một tín hiệu trước nến chạm mục tiêu.
 
 Đây là phép đo PROXY Supertrend trên khung biểu đồ, có thiên lệch do điểm neo cố định. Bốn cửa sổ dùng tập xác nhận để chọn tham số. Chi phí khứ hồi giả định 5 điểm cơ bản. Chưa tái hiện đầy đủ hai mã Pine, cảnh báo, thoát khung nhỏ hay chi phí thực. Khung thiếu 250 nến hoặc không đủ dữ liệu tạo cửa sổ không có kết quả OOS. Không dùng báo cáo để mở cổng phát hành.
+
+### Kiểm tra chọn mặc định
+
+`forphan_promotion.py` kiểm tra chế độ đang đặt trong Pine, bằng chứng cùng nguồn, chi phí, dữ liệu thô, đối chiếu native và OOS đã rà soát. Các cửa sổ OOS phải theo thứ tự, không chồng nhau và tổng số lệnh, expectancy phải khớp kết quả gộp. Áp dụng ngưỡng đã ghi trong danh mục nghiên cứu cho từng mã trong phạm vi cổng hiện tại (BTCUSDT và ETHUSDT 45m). Cổng này chưa xác nhận cho toàn bộ 12 mã × 8 khung.
+
+Chạy `python3 forPhan/scripts/audit_paired_reports.py --out <báo-cáo.json>` để tổng hợp các cặp Pine đã lưu. Kết quả dùng cho nghiên cứu, không tạo biên nhận phát hành. OOS trong báo cáo cố định đã được xem trước, cần dữ liệu ngoài mẫu chưa sử dụng và xác nhận độc lập. Ba chế độ hiện chỉ đổi cảnh báo sớm, các lệnh xác nhận giữ nguyên.

@@ -5,6 +5,7 @@ from datetime import datetime
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -13,6 +14,7 @@ from download_binance_ohlc import aggregate_45m, validate
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "nghien-cuu"))
 from forphan_release_gate import release_status
+from forphan_promotion import promotion_status
 
 PINE = ROOT / "tradingview/forPhan.pine"
 BASE = ROOT.parent / "secPhan/tradingview/secPhan.pine"
@@ -67,6 +69,7 @@ def report():
     # receipts tied to both sources and the exact input bars.
     scope = dict(candidate=sha(PINE), baseline=sha(BASE), datasets=data)
     receipts = dict(native_compile=matched, raw_ohlc=bool(data))
+    promotion = None
     for kind in ("comparison", "walk_forward"):
         path = PROOF / (kind + ".json")
         proof = json.loads(path.read_text()) if path.exists() else {}
@@ -74,7 +77,12 @@ def report():
                           and proof.get("source") == "PINE" and proof.get("passed") is True
                           and proof.get("reviewed") is True and proof.get("proxy") is False
                           and all(valid_result(proof, d["symbol"], kind) for d in data))
-    return dict(scope=scope, **release_status(receipts))
+        if kind == "walk_forward":
+            match = re.search(r'forphanMode\s*=\s*input\.string\("([^"]+)"', PINE.read_text())
+            default_mode = match.group(1) if match else None
+            promotion = promotion_status(proof, [d["symbol"] for d in data], default_mode)
+            receipts[kind] = receipts[kind] and promotion["eligible"]
+    return dict(scope=scope, promotion=promotion, **release_status(receipts))
 
 
 def valid_result(proof, symbol, kind):

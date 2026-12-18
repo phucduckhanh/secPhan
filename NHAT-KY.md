@@ -53,6 +53,18 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] đối chiếu trước khi chọn cấu hình
+
+- Tổng hợp 7 cặp Pine đã lưu trên cùng nguồn và khung. Trong các cửa sổ đã xem, lệnh xác nhận và expectancy của forPhan bằng secPhan. [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-paired-oos-20261218.json) ghi số lệnh, nhịp mạnh, độ chuẩn, độ bao phủ và sụt vốn lớn nhất trong một cửa sổ.
+- Bổ sung cổng chọn mặc định theo ngưỡng nghiên cứu, kiểm tra OOS không chồng lấn, expectancy gộp, số lệnh và sụt vốn so với đối chứng. Chưa có biên nhận đủ điều kiện. Phạm vi cổng hiện tại là BTCUSDT và ETHUSDT 45m.
+- Ba chế độ chỉ thay đổi cảnh báo. Cần thu thêm dữ liệu đúng provider, kiểm tra ngoài mẫu chưa sử dụng và so riêng cảnh báo. Giữ nguyên mặc định, chưa mở phát hành. robPhan chỉ phát triển tiếp sau khi forPhan được xác nhận.
+
+### 18/12/2026 — [chung] thống nhất thứ tự phát triển
+
+- Hoàn thiện forPhan trước, đối chiếu với secPhan trên cùng nguồn, mã, khung và điều kiện. secPhan giữ độc lập làm đối chứng.
+- Chỉ chọn cấu hình forPhan khi có bằng chứng ngoài mẫu, vượt đối chứng và kiểm soát sụt vốn. Sau đó mới dùng kết quả đã xác nhận để xây tiếp robPhan độc lập.
+- Tạm dừng mở rộng robPhan. Các kết quả đã lưu giữ làm tài liệu nghiên cứu. Không dùng chúng để quyết định mặc định forPhan.
+
 ### 18/12/2026 — [chung] kiểm thử lõi MQL và ghép nến
 
 - Đối chiếu BTCUSDT và ETHUSDT Binance Spot từ nến 1m đã lưu với nến 15m và 45m tải riêng. Mỗi mã có 8.832 nến 15m và 2.944 nến 45m giao nhau, không lệch OHLC. Thử bốn độ lệch giờ máy chủ cố định, tham chiếu Python khớp hướng và đường Supertrend sau khởi động. [Báo cáo ghép nến](nghien-cuu-chung/doi-chieu/binance-aggregation-20261218.json).

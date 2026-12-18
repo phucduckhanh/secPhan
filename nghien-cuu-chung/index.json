@@ -117,6 +117,14 @@
       "timeframe": "45m",
       "scope": "Đối chiếu nến Binance 1m, 15m và 45m",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-paired-oos-20261218.json",
+      "sha256": "8f6aef4a4a09727bab0b11c90f6c5e707265631589c3a4a18e910a1178bfa7d7",
+      "feed": "MULTI",
+      "timeframe": "45/240/1D",
+      "scope": "Đối chiếu forPhan–secPhan theo cửa sổ Pine cố định",
+      "status": "research_only"
     }
   ]
 }

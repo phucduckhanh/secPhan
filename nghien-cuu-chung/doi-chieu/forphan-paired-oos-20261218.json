@@ -1,0 +1,234 @@
+{
+  "scope": "research_only_paired_fixed_settings",
+  "source_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "e0ef9dd663db4bb0104e377b7c6e08c70edb0fbeeee98089535a6fb88c6cac40"
+  },
+  "results": [
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "1D",
+      "report": "tv-pine-aapl-1d-20261218.json",
+      "report_sha256": "9405e4c9433983f4b005c2f9d40d1bcf49c3af96b3d3cca099d4a47bc1e78626",
+      "folds": 3,
+      "secPhan": {
+        "trades": 5,
+        "expectancy_r": 0.6778141340601571,
+        "max_fold_drawdown_r": 0.6010870743566458,
+        "signals": 5,
+        "strong_moves": 19,
+        "matched": 1,
+        "missed": 18,
+        "precision": 0.2,
+        "recall": 0.05263157894736842
+      },
+      "forPhan": {
+        "trades": 5,
+        "expectancy_r": 0.6778141340601571,
+        "max_fold_drawdown_r": 0.6010870743566458,
+        "signals": 5,
+        "strong_moves": 19,
+        "matched": 1,
+        "missed": 18,
+        "precision": 0.2,
+        "recall": 0.05263157894736842
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "timeframe": "240",
+      "report": "tv-pine-aapl-4h-20261218.json",
+      "report_sha256": "dbd2202c296e7e8ba120f64bc94b05db512992ca426ddeb1d3107a7b08e32be2",
+      "folds": 3,
+      "secPhan": {
+        "trades": 2,
+        "expectancy_r": 0.46676285749655244,
+        "max_fold_drawdown_r": 0.18560487375103762,
+        "signals": 3,
+        "strong_moves": 17,
+        "matched": 1,
+        "missed": 16,
+        "precision": 0.3333333333333333,
+        "recall": 0.058823529411764705
+      },
+      "forPhan": {
+        "trades": 2,
+        "expectancy_r": 0.46676285749655244,
+        "max_fold_drawdown_r": 0.18560487375103762,
+        "signals": 3,
+        "strong_moves": 17,
+        "matched": 1,
+        "missed": 16,
+        "precision": 0.3333333333333333,
+        "recall": 0.058823529411764705
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "report": "tv-pine-btcusdt-20261218.json",
+      "report_sha256": "7edab3d256a9386ba59221bdbf3681700348681701e5138b3f9da54b81a92d8f",
+      "folds": 3,
+      "secPhan": {
+        "trades": 8,
+        "expectancy_r": -0.22465394949020528,
+        "max_fold_drawdown_r": 2.0216379979271055,
+        "signals": 11,
+        "strong_moves": 18,
+        "matched": 0,
+        "missed": 18,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "forPhan": {
+        "trades": 8,
+        "expectancy_r": -0.22465394949020528,
+        "max_fold_drawdown_r": 2.0216379979271055,
+        "signals": 11,
+        "strong_moves": 18,
+        "matched": 0,
+        "missed": 18,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "timeframe": "45",
+      "report": "tv-pine-ethusdt-20261218.json",
+      "report_sha256": "0057d5d8e68acae0c5e2d8556095623a31ab2b8277bd2d1b57969a40662aeab6",
+      "folds": 3,
+      "secPhan": {
+        "trades": 10,
+        "expectancy_r": 0.23563501995445962,
+        "max_fold_drawdown_r": 2.0582531385010143,
+        "signals": 11,
+        "strong_moves": 19,
+        "matched": 3,
+        "missed": 16,
+        "precision": 0.2727272727272727,
+        "recall": 0.15789473684210525
+      },
+      "forPhan": {
+        "trades": 10,
+        "expectancy_r": 0.23563501995445962,
+        "max_fold_drawdown_r": 2.0582531385010143,
+        "signals": 11,
+        "strong_moves": 19,
+        "matched": 3,
+        "missed": 16,
+        "precision": 0.2727272727272727,
+        "recall": 0.15789473684210525
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "1D",
+      "report": "tv-pine-nvda-1d-20261218.json",
+      "report_sha256": "01a64ce9414fad135f5765e82d8d63eb28191243c9401f0fb59cd3c656ef8af8",
+      "folds": 3,
+      "secPhan": {
+        "trades": 5,
+        "expectancy_r": -0.09934581720820831,
+        "max_fold_drawdown_r": 2.015857288150089,
+        "signals": 5,
+        "strong_moves": 16,
+        "matched": 0,
+        "missed": 16,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "forPhan": {
+        "trades": 5,
+        "expectancy_r": -0.09934581720820831,
+        "max_fold_drawdown_r": 2.015857288150089,
+        "signals": 5,
+        "strong_moves": 16,
+        "matched": 0,
+        "missed": 16,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "timeframe": "240",
+      "report": "tv-pine-nvda-4h-20261218.json",
+      "report_sha256": "41250c8b8c7175462cf82cfc086b6ab16a2bb8a334f9cbe3a61c3496aee60254",
+      "folds": 3,
+      "secPhan": {
+        "trades": 3,
+        "expectancy_r": -0.22760351830344513,
+        "max_fold_drawdown_r": 0.9924457545721299,
+        "signals": 4,
+        "strong_moves": 20,
+        "matched": 0,
+        "missed": 20,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "forPhan": {
+        "trades": 3,
+        "expectancy_r": -0.22760351830344513,
+        "max_fold_drawdown_r": 0.9924457545721299,
+        "signals": 4,
+        "strong_moves": 20,
+        "matched": 0,
+        "missed": 20,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "timeframe": "45",
+      "report": "tv-pine-xauusd-20261218.json",
+      "report_sha256": "38648faad02be5b230c08001dc61b9aaf92b89f2eb1e8a732e0761ca3fff6f40",
+      "folds": 3,
+      "secPhan": {
+        "trades": 12,
+        "expectancy_r": -0.19613207072798766,
+        "max_fold_drawdown_r": 3.506760811830298,
+        "signals": 13,
+        "strong_moves": 15,
+        "matched": 1,
+        "missed": 14,
+        "precision": 0.07692307692307693,
+        "recall": 0.06666666666666667
+      },
+      "forPhan": {
+        "trades": 12,
+        "expectancy_r": -0.19613207072798766,
+        "max_fold_drawdown_r": 3.506760811830298,
+        "signals": 13,
+        "strong_moves": 15,
+        "matched": 1,
+        "missed": 14,
+        "precision": 0.07692307692307693,
+        "recall": 0.06666666666666667
+      },
+      "default_eligible": false,
+      "reason": "Fixed settings on previously inspected chart samples; no untouched promotion evidence"
+    }
+  ],
+  "stale_reports": [],
+  "default": null,
+  "limits": [
+    "OOS windows are retrospective and settings were fixed",
+    "Drawdown is the maximum within a fold, not pooled drawdown",
+    "Mode changes advisories; confirmed trades remain independent of mode",
+    "No broker execution or verified costs; no release receipt"
+  ]
+}

@@ -36,3 +36,7 @@
 ### Kiểm tra ghép nến và lõi MT5
 
 [Đối chiếu OHLC Binance](doi-chieu/binance-aggregation-20261218.json) và [kết quả lõi MQL](doi-chieu/robphan-native-core-20261218.json) phục vụ cả ba sản phẩm. Phép thử MQL chỉ bao gồm ghép nến và Supertrend. Chưa đủ bằng chứng cho thực thi lệnh hoặc chọn mặc định giao dịch.
+
+### Đối chiếu forPhan với secPhan
+
+[Báo cáo tổng hợp](doi-chieu/forphan-paired-oos-20261218.json) dùng các cặp Pine cùng nguồn đã lưu. Cửa sổ được xem trước, chỉ phục vụ nghiên cứu. Chưa chọn mặc định.

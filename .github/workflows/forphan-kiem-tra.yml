@@ -24,6 +24,8 @@ jobs:
         run: python forPhan/scripts/check.py
       - name: Toàn vẹn báo cáo dùng chung
         run: python nghien-cuu-chung/verify.py
+      - name: Tổng hợp đối chiếu Pine hiện hành
+        run: python forPhan/scripts/audit_paired_reports.py --out /tmp/forphan-paired.json
       - name: Ma trận nghiên cứu dùng chung
         run: python forPhan/scripts/research_matrix_status.py
       - name: Ba chế độ trên dữ liệu Binance
