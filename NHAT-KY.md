@@ -55,6 +55,13 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+
+### 18/12/2026 — [forPhan] Kiểm chứng tín hiệu trên cùng chart
+
+- Đồng bộ main tới a70c265. secPhan 2.1.2 cập nhật hiển thị; giữ làm đường cơ sở mới. Không đổi logic, tham số, bản quyền của hai chỉ báo.
+- Thêm công cụ tạo Pine thăm dò secPhan tạm và đọc CSV TradingView chứa plot của cả hai bản. Chỉ ghép thời điểm BUY/SELL xác nhận cùng chiều. Hướng dẫn ở forPhan/README.md. Chưa biên dịch bản thăm dò trên TV hoặc có CSV thực để xác nhận kết quả.
+- 91 test đạt. Cổng comparison và walk_forward vẫn đóng. Chưa có bằng chứng forPhan vượt secPhan. Bản quyền © 2026 @phucduckhanh và thông tin liên hệ giữ nguyên. Tooltip bản quyền secPhan 2.1.2 còn ghi 2.1.1 ở dòng cuối; chỉ ghi nhận, chưa sửa.
+
 ### 18/12/2026 12:00–13:00 — [secPhan] «Làm cả 3, gộp một bản» → đợt 10 và bản 2.1.2 [hiển thị]
 
 - 12:00 người dùng (project chat): «Nghiên cứu cấu trúc và mở threads» → Claude rà 3 việc chờ trong mã 2.1.1, ước lượng token. 12:17 người dùng chọn thẻ **«Làm cả 3, gộp một bản»**; 12:18 cho phép dùng Chrome «Browser 1» để đo TV.

@@ -17,3 +17,19 @@ Mã sự kiện cộng các cờ BUY 1, SELL 2, thoát 4, TP 8, sớm 16/32, ti�
 - `python3 forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv` chạy mô phỏng ba chế độ và bốn cửa sổ cuốn chiếu. Mỗi cửa sổ chia 60/20/20. Mô phỏng dùng SL/TP giả định, chưa trừ phí, chưa tái hiện đầy đủ Pine.
 - `scripts/compare_signal_exports.py` nhận hai CSV đã chuẩn hóa, bar_time là số thứ tự nến trên trục thời gian chung. Chỉ đo độ lệch tín hiệu. [Giao thức](nghien-cuu/forphan_backtest_protocol.md) quy định bộ đo đầy đủ.
 - Biên bản comparison.json và walk_forward.json trong kiem-thu/ cần kết quả Pine đã duyệt, cùng scope do check.py in ra. Phạm vi hiện có chỉ gồm Binance Spot BTCUSDT và ETHUSDT. Phải mở rộng phạm vi trước khi kết luận về BTCUSD, vàng và mã Mỹ. CI chỉ đọc, không tạo tag.
+
+## Đối chiếu BUY/SELL từ TradingView
+
+Tạo bản thăm dò tạm từ secPhan 2.1.2, không sửa Pine gốc:
+
+```sh
+python3 forPhan/scripts/tv_signal_audit.py probe secPhan/tradingview/secPhan.pine /tmp/secPhan-audit.pine
+```
+
+Dán bản thăm dò vào một chỉ báo chưa lưu trong Pine Editor. Thêm forPhan từ `tradingview/forPhan.pine` lên cùng chart. Dùng nến chuẩn, cùng nguồn, mã, khung và phiên. Ghi lại thiết lập của cả hai; khi đo mặc định, tắt các tùy chọn tín hiệu/thoát 1m và dùng cấu hình mặc định. Xuất dữ liệu chart CSV nếu tài khoản có quyền, gồm cả các plot nghiên cứu của hai chỉ báo.
+
+```sh
+python3 forPhan/scripts/tv_signal_audit.py compare chart.csv --feed FX_IDC:XAUUSD --timeframe 45
+```
+
+Kết quả ghép một lần các BUY/SELL xác nhận cùng chiều trong phạm vi mặc định 1 nến. `lag_bars` dương nghĩa là forPhan muộn hơn. Công cụ từ chối cột thiếu, thời gian không rõ múi giờ và nến có cả BUY lẫn SELL. Nguồn và thiết lập cần kiểm tra riêng. Đây là phép đo thời điểm, chưa đo lợi nhuận hoặc mở cổng phát hành. Khi dùng chế độ 1m, nhiều sự kiện trong một nến có thể bị gộp, cần đối chiếu riêng.
