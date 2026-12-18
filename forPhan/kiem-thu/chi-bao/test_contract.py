@@ -71,6 +71,33 @@ class Contract(unittest.TestCase):
         self.assertRegex(declaration, r'\boverlay\s*=\s*true\b')
         self.assertNotRegex(declaration, r'\bscale\s*=')
 
+    def test_only_price_series_are_visible_on_chart_scale(self):
+        # Export codes and timestamps must never stretch the candle price scale.
+        expected = {
+            "forPhan output": "display.none",
+            "forPhan export event code": "display.none",
+            "forPhan export event price": "display.none",
+            "forPhan export event time": "display.none",
+            "Supertrend": "display.pane",
+            "Supertrend đã đóng": "display.price_scale",
+            "BUY / SELL": "display.price_scale",
+            "SL": "display.price_scale",
+            "TP": "display.price_scale",
+            "EMA 50": "showEmaScale ? display.pane + display.price_scale : display.pane",
+            "EMA 200": "showEmaScale ? display.pane + display.price_scale : display.pane",
+        }
+        found = {}
+        for line in PINE.splitlines():
+            if not line.startswith("plot("):
+                continue
+            args = split_top(line[5:-1], ",")
+            title = args[1].strip().strip('"')
+            display = next(a.strip()[len("display = "):] for a in args
+                           if a.strip().startswith("display = "))
+            self.assertNotIn(title, found)
+            found[title] = display
+        self.assertEqual(found, expected)
+
     def test_frame_cells_follow_table_text_size(self):
         self.assertIn('float cellWidth = tblWidth > 0 ? tblWidth * 0.74 / n : 5.5 * tScale', PINE)
         self.assertIn('tblWidth == 0 ? 6.4 * tScale : cellWidth * paneAspect', PINE)

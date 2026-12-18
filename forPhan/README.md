@@ -8,6 +8,8 @@
 
 Dán toàn bộ Pine vào chỉ báo mới trên chart nến chuẩn. Kiểm tra đúng nguồn, mã, khung và phiên. Bảng mặc định có 1m, 5m, 15m, 45m, 4h, 1D, 1W. Dùng cùng thang giá với nến. Khi thay khai báo hiển thị, thêm lại chỉ báo.
 
+Nếu kéo dọc mà đường Supertrend hoặc EMA không đi cùng nến, mở menu của forPhan trên chart, chọn **Pin to Scale** rồi chọn đúng thang của mã giá, thường là **Scale A**. Kiểm tra lại bằng cách kéo thang giá. [Hướng dẫn TradingView](https://www.tradingview.com/support/solutions/43000775579-indicator-moves-separately-or-is-not-attached-to-the-price/). Nguồn Pine hiện dùng thang mặc định của pane theo [tài liệu Pine](https://www.tradingview.com/pine-script-docs/language/declaration-statements/#overlay-scale-and-behind_chart). Thiết lập đã lưu trên chart có thể khác mặc định của nguồn.
+
 Chọn Bắt nhịp mạnh (10 nến), Cân bằng (20) hoặc Bảo toàn (30). Bật riêng cảnh báo sớm, tiếp diễn và vào lại khi cần. Ba chế độ chỉ thay đổi cảnh báo tham khảo, giữ nguyên BUY/SELL xác nhận. Chọn Any alert() function call để nhận nội dung động. Tạo lại cảnh báo khi đổi thông số.
 
 Mã sự kiện cộng các cờ BUY 1, SELL 2, thoát 4, TP 8, sớm 16/32, tiếp diễn 64/128, vào lại 256/512 (BUY/SELL). Cột giá và giờ ưu tiên vào → thoát → TP → cảnh báo. Một nến có nhiều cờ hoặc nhiều sự kiện 1m cần đối chiếu chi tiết trước khi so sánh. Không dùng bộ giải mã của nhánh cũ.

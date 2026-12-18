@@ -1866,3 +1866,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Thêm công cụ kiểm kê log TradingView, xác minh nguồn và biên nhận rồi lập manifest cho bộ chấm hàng loạt khi đủ năm log khớp nhau.
 - Quét 226 log cục bộ. Có 192 log hợp lệ nhưng không có nến sau mốc khóa và 34 log không qua xác minh. Chưa có tổ hợp nào đủ điều kiện đưa vào bộ chấm.
 - Đã mở yêu cầu biểu đồ BTCUSDT 45m trong Codex, giao diện trả trạng thái chờ. Chưa xác nhận biên dịch native hoặc thu được log mới. Pine chính và mặc định giữ nguyên.
+
+### 18/12/2026 — forPhan, rà thang giá
+
+- Đối chiếu khai báo hiện hành với [tài liệu Pine](https://www.tradingview.com/pine-script-docs/language/declaration-statements/#overlay-scale-and-behind_chart). Nguồn dùng `overlay=true` và không khai báo thang riêng. Thêm kiểm thử các plot xuất mã và thời gian phải luôn ẩn khỏi thang giá.
+- [TradingView hướng dẫn](https://www.tradingview.com/support/solutions/43000775579-indicator-moves-separately-or-is-not-attached-to-the-price/) ghim chỉ báo vào cùng thang của mã giá qua Pin to Scale. Trạng thái ghim trên bố cục chưa được xác minh trực tiếp. Đã bổ sung cách kiểm tra trong README và giữ nguyên Pine để bảo toàn mã băm bằng chứng.
