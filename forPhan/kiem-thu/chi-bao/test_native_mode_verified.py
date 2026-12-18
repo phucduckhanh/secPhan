@@ -49,6 +49,17 @@ class NativeModeVerifiedTests(unittest.TestCase):
             self.assertFalse(result["promotion"])
             self.assertTrue(all(f["fallback"] for f in result["folds"]))
 
+    def test_cutoff_excludes_previously_seen_bars(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = {name: Path(d)/name for name in mode.MODES}
+            for name, path in paths.items():
+                synthetic(path, name)
+            result = mode.evaluate(paths, 10, after_ms=20*60)
+            self.assertGreater(result["first_time"], 20*60)
+            self.assertEqual(result["bars"], 578)
+            with self.assertRaises(ValueError):
+                mode.evaluate(paths, 10, after_ms=590*60)
+
     def test_rejects_conflicting_directions_and_changed_ohlc(self):
         with tempfile.TemporaryDirectory() as d:
             paths = {name: Path(d)/name for name in mode.MODES}

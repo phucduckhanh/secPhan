@@ -149,3 +149,15 @@ Dùng [kế hoạch mới](kiem-thu/native-all-plan-20261218.json) và lệnh `p
 [Kiểm kê](../nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json) cho thấy báo cáo ba chế độ BTCUSDT 45m dùng mã băm Pine cũ. Chưa có bộ ba có biên nhận cho nguồn hiện hành.
 
 Tạo ba probe tạm bằng `python3 forPhan/scripts/native_mode_verified.py probe strong --out /tmp/strong.pine`, lặp với `balanced` và `protect`. Chạy từng probe trên cùng nguồn, mã, khung và phiên rồi tải Pine Logs. Probe bật ba loại cảnh báo và kiểm tra thông số. Đánh giá bằng `python3 forPhan/scripts/native_mode_verified.py evaluate --strong /tmp/strong.csv --balanced /tmp/balanced.csv --protect /tmp/protect.csv --cost-bps 10 --out /tmp/forphan-mode-verified.json`. Công cụ chỉ dùng nến chung liên tục, kiểm tra lệnh xác nhận giống nhau, chọn chế độ trên validation và chấm cửa sổ kế tiếp. Các cảnh báo không tạo lợi nhuận lệnh riêng. Probe mới chưa được biên dịch trên TradingView.
+
+### Chấm hàng loạt sau mốc đăng ký
+
+`native_review_batch.py` tổng hợp 96 cặp đã đăng ký. Manifest là danh sách JSON, mỗi phần tử có `symbol`, `timeframe`, `pairs` và `modes`. Mỗi phần tử `pairs` chứa đường dẫn `sec`, `for`. `modes` chứa đường dẫn `strong`, `balanced`, `protect` từ probe có biên nhận. Giữ log thô cục bộ theo điều khoản nguồn giá.
+
+```sh
+python3 forPhan/scripts/native_review_batch.py --manifest /path/manifest.json --out /tmp/batch.json --require-complete
+```
+
+Công cụ chỉ chấm nến sau mốc trong `native-all-plan-20261218.json`, đối chiếu OHLC và lệnh xác nhận giữa các probe. Cần ít nhất 335 nến chung để tạo ba cửa sổ chế độ, cùng đủ lệnh và tín hiệu theo tiêu chí. Với khung tuần, thời gian thu thập có thể kéo dài nhiều năm. Thiếu dữ liệu, tín hiệu hoặc biên nhận sẽ chặn xét duyệt. Không truyền manifest sẽ hiển thị toàn bộ cặp chưa nộp. Kết quả không tự mở phát hành.
+
+Sau khi người có trách nhiệm đã rà soát bằng chứng, lưu báo cáo đầy đủ tại `kiem-thu/native-batch-review.json`. Biên bản duyệt riêng `kiem-thu/native-batch-approval.json` phải ghi `reviewed`, `reviewer`, `reviewed_at` có múi giờ, `plan_sha256` và `report_sha256` đúng mã băm. Không tạo biên bản duyệt khi chưa rà soát. Cổng cũ vẫn yêu cầu đủ native compile, OHLC, comparison và walk-forward. Bộ hàng loạt bổ sung kiểm tra phạm vi 96 cặp.

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "nghien-cuu"))
 from forphan_release_gate import release_status
 from forphan_promotion import promotion_status
+from native_review_batch import review_status
 
 PINE = ROOT / "tradingview/forPhan.pine"
 BASE = ROOT.parent / "secPhan/tradingview/secPhan.pine"
@@ -82,7 +83,11 @@ def report():
             default_mode = match.group(1) if match else None
             promotion = promotion_status(proof, [d["symbol"] for d in data], default_mode)
             receipts[kind] = receipts[kind] and promotion["eligible"]
-    return dict(scope=scope, promotion=promotion, **release_status(receipts))
+    # The older two-symbol receipts cannot establish the agreed 96-context scope.
+    batch = review_status()
+    for kind in ("comparison", "walk_forward"):
+        receipts[kind] = receipts[kind] and batch["passed"]
+    return dict(scope=scope, promotion=promotion, native_batch_review=batch, **release_status(receipts))
 
 
 def valid_result(proof, symbol, kind):

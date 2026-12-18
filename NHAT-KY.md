@@ -1854,3 +1854,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Hai báo cáo BTCUSDT 45m về ba chế độ dùng mã băm Pine cũ. [Kiểm kê](nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json) ghi 0/96 cặp có bộ ba biên nhận theo Pine hiện hành.
 - Thêm bộ sinh probe ba chế độ có kiểm tra thông số và bộ chấm cửa sổ tuần tự. Kiểm thử bằng dữ liệu giả lập chỉ xác minh bộ đọc và quy tắc chấm. Probe mới chưa được biên dịch native trên TradingView.
 - Giữ nguyên Pine chính và mặc định. Kế hoạch kiểm chứng 96 cặp vẫn áp dụng cho dữ liệu mới sau mốc đã khóa.
+
+### 18/12/2026 — forPhan, cổng kiểm tra hàng loạt
+
+- Thêm bộ chấm sau mốc khóa cho 96 cặp, đối chiếu ba probe chế độ với cùng OHLC và luồng lệnh xác nhận. Báo cáo và biên bản duyệt phải khớp mã băm kế hoạch và công cụ.
+- Cổng comparison và walk-forward yêu cầu thêm báo cáo hàng loạt được rà soát. Chạy thử với log BTCUSDT 1m lịch sử xác nhận 0 nến sau mốc và cổng vẫn đóng.
+- Chưa có bộ ba probe mới được biên dịch trên TradingView hoặc dữ liệu ngoài mẫu đã duyệt. Không đổi Pine chính, mặc định hay phát hành.

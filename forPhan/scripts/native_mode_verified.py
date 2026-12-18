@@ -65,11 +65,16 @@ def capture(path, mode):
     return rows, read_advisory(path, mode, rows), dict(probe_prefix_sha256=digest, capture_sha256=sha(path))
 
 
-def evaluate(paths, cost):
+def evaluate(paths, cost, after_ms=None, allowed_times=None):
     if set(paths) != set(MODES) or not math.isfinite(cost) or cost < 0:
         raise ValueError("Three modes and finite nonnegative cost required")
     captures = {m: capture(p, m) for m, p in paths.items()}
-    times = sorted(set.intersection(*({r["time"] for r in data[0]} for data in captures.values())))
+    common = set.intersection(*({r["time"] for r in data[0]} for data in captures.values()))
+    if after_ms is not None:
+        common = {t for t in common if t > after_ms}
+    if allowed_times is not None:
+        common &= set(allowed_times)
+    times = sorted(common)
     if len(times) < 250:
         raise ValueError("Insufficient common bars")
     rows = {}
@@ -115,7 +120,7 @@ def evaluate(paths, cost):
                           confirmed_trades=trade_metrics(base, *oos, cost)))
     return dict(scope="research_only_attested_native_advisory", symbol=base[0]["symbol"],
                 timeframe=base[0]["tf"], bars=len(base), first_time=times[0], last_time=times[-1],
-                last_capture_time=max(d[0][-1]["time"] for d in captures.values()),
+                last_capture_time=max(d[0][-1]["time"] for d in captures.values()), cutoff_ms=after_ms,
                 source_sha256=sha(SOURCES["for"]), receipts={m: d[2] for m, d in captures.items()},
                 capture_bars={m: len(d[0]) for m, d in captures.items()},
                 category_counts=categories, folds=folds, cost_bps_assumed_round_trip=cost,
@@ -168,6 +173,7 @@ def main():
     for mode in MODES:
         run.add_argument("--" + mode, type=Path, required=True)
     run.add_argument("--cost-bps", type=float, required=True)
+    run.add_argument("--after-ms", type=int, help="Score only bars opened after this UTC cutoff")
     run.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     if args.command == "probe":
@@ -176,7 +182,7 @@ def main():
         with args.out.open("x") as f:
             f.write(generate(args.mode)[0])
     else:
-        result = status() if args.command == "status" else evaluate({m: getattr(args, m) for m in MODES}, args.cost_bps)
+        result = status() if args.command == "status" else evaluate({m: getattr(args, m) for m in MODES}, args.cost_bps, args.after_ms)
         with args.out.open("x") as f:
             f.write(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
