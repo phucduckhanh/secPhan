@@ -1,0 +1,18 @@
+{
+  "version": "2.1.1",
+  "status": "passed",
+  "scope": "2.1.1 [display only]: Cá nhân hoá tooltip names the 2 class×timeframe Supertrend cells and that they exit on the chart timeframe; version strings; README/HUONG-DAN. Signal logic identical to 2.1.0",
+  "pine_sha256": "c7f83354f01b5730d10f1496972034fe587187c2009bb9a9b6b27c32541a4439",
+  "source_commit": "32228e884314cb33f8ce7a0cf6d46c4e5f9c1c71",
+  "compiled_observed_by_vn": "2026-12-18T10:24:16+07:00",
+  "last_observed_vn": "2026-12-18T10:26:00+07:00",
+  "method": "Raw source by commit SHA (SHA256 checked in page) pasted over the user's saved script in the Pine Editor (user's Chrome), saved as revision 231 and renamed «secPhan 2.1.1»; chart layout saved. Not published.",
+  "final_exact_source": [
+    "OANDA:XAUUSD 15m: compiled and saved (revision 231), legend and table title 'secPhan v2.1.1', credit 'secPhan ver 2.1.1'",
+    "Diff vs 2.1.0: only comment line, tooltip string and version strings; tokens ≈ 2.1.0 (~97,890 of 100,256)"
+  ],
+  "limits": [
+    "No TradingView script published",
+    "Exit rule of the 2 class cells vs round-7 per-symbol exits not yet measured"
+  ]
+}
