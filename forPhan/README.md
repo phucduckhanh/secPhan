@@ -150,6 +150,12 @@ Dùng [kế hoạch mới](kiem-thu/native-all-plan-20261218.json) và lệnh `p
 
 [Đối chiếu sơ bộ BTCUSDT 45m](../nghien-cuu-chung/doi-chieu/forphan-btc45-modes-unattested-20261218.json) dùng ba log lịch sử ghi mã băm Pine hiện hành. Các log thiếu biên nhận thiết lập nên chỉ dùng tham khảo. Công cụ `review_unattested_modes.py` ghi mã băm từng log, điểm ba chế độ và cửa sổ tuần tự. Log không đủ mở cổng phát hành.
 
+### So sánh secPhan và forPhan
+
+[BTCUSDT 45m](../nghien-cuu-chung/doi-chieu/forphan-secphan-btc45-paired-events-20261218.json) và [ma trận 96 tổ hợp](../nghien-cuu-chung/doi-chieu/forphan-secphan-native-events-matrix-20261218.json) đối chiếu điểm vào, thoát, giá và thời gian đã ghi trên OHLC khớp nhau. Mã lệnh đảo chiều có thể ghi giờ thoát trong trường thời gian sự kiện. Độ lệch thời gian trường này không luôn là độ trễ vào lệnh.
+
+Chạy lại bằng `python3 forPhan/scripts/compare_native_matrix.py --out /tmp/paired-events.json` khi có log gốc cục bộ. Đoạn khởi động 200 nến được bỏ. 17 tổ hợp chỉ có biên nhận thiết lập trên đoạn chồng lấp. Kết quả lịch sử chưa xác nhận hiệu quả ngoài mẫu.
+
 [Kiểm kê](../nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json) cho thấy báo cáo ba chế độ BTCUSDT 45m dùng mã băm Pine cũ. Chưa có bộ ba có biên nhận cho nguồn hiện hành.
 
 Tạo ba probe tạm bằng `python3 forPhan/scripts/native_mode_verified.py probe strong --out /tmp/strong.pine`, lặp với `balanced` và `protect`. Chạy từng probe trên cùng nguồn, mã, khung và phiên rồi tải Pine Logs. Probe bật ba loại cảnh báo và kiểm tra thông số. Đánh giá bằng `python3 forPhan/scripts/native_mode_verified.py evaluate --strong /tmp/strong.csv --balanced /tmp/balanced.csv --protect /tmp/protect.csv --cost-bps 10 --out /tmp/forphan-mode-verified.json`. Công cụ chỉ dùng nến chung liên tục, kiểm tra lệnh xác nhận giống nhau, chọn chế độ trên validation và chấm cửa sổ kế tiếp. Các cảnh báo không tạo lợi nhuận lệnh riêng. Probe mới chưa được biên dịch trên TradingView.

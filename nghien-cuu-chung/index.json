@@ -1077,6 +1077,22 @@
       "timeframe": "45",
       "scope": "So sánh ba chế độ lịch sử thiếu biên nhận thiết lập",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-secphan-btc45-paired-events-20261218.json",
+      "sha256": "5fe82deb00f957a1d781707e9a73528e18f50f2cb987fac83f7f805c3a6afdc1",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "So sánh sự kiện và lệnh BTCUSDT 45m",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-secphan-native-events-matrix-20261218.json",
+      "sha256": "80764cb2eff23d19c6f4fb9e2fe9f69109984aa4c7d9312c5d086ae6efd59b49",
+      "feed": "MULTI",
+      "timeframe": "1/5/15/45/60/240/1D/1W",
+      "scope": "So sánh sự kiện và lệnh trên 96 tổ hợp",
+      "status": "research_only"
     }
   ]
 }

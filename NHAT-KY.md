@@ -1913,3 +1913,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Tìm được ba log TradingView lịch sử ghi mã băm Pine hiện hành. [Báo cáo sơ bộ](nghien-cuu-chung/doi-chieu/forphan-btc45-modes-unattested-20261218.json) ghi mã băm log, so sánh luồng lệnh xác nhận và chấm cửa sổ tuần tự.
 - Sau khởi động, Bắt nhịp mạnh có 51 tín hiệu, khớp 10/47 nhịp mạnh; Cân bằng 46, khớp 8/47; Bảo toàn 44, khớp 7/47. Ba luồng lệnh xác nhận giống nhau trong log.
 - Log thiếu biên nhận thiết lập nên chưa xác minh được toàn bộ đầu vào. Dữ liệu kết thúc trước mốc khóa, chưa kiểm được alert hoặc ngoài mẫu mới. Giữ nguyên mặc định và Pine.
+
+### 18/12/2026 — so sánh sự kiện secPhan và forPhan
+
+- [BTCUSDT 45m](nghien-cuu-chung/doi-chieu/forphan-secphan-btc45-paired-events-20261218.json) có 31/31 điểm vào cùng nến, cùng chiều; 30/30 lệnh đóng ghép được có giá và giờ giống nhau sau khởi động.
+- [Ma trận 96 tổ hợp](nghien-cuu-chung/doi-chieu/forphan-secphan-native-events-matrix-20261218.json) có 1.006/1.006 điểm vào cùng nến và chiều. 57/96 tổ hợp trùng toàn bộ sự kiện đã ghi. Trong 926 lệnh đóng ghép được, 810 trùng giá và giờ, 116 khác. Giá thoát forPhan tốt hơn ở 40 và kém hơn ở 76 lệnh.
+- Expectancy lịch sử cao hơn ở forPhan trên 21 tổ hợp, secPhan trên 16, bằng nhau trên 59. Chi phí giả định 10 điểm cơ bản mỗi vòng. Hai bên mỗi bên có 4 lệnh đóng chưa ghép được. 17 tổ hợp chỉ xác minh thiết lập trên đoạn chồng lấp.
+- Đối chiếu dùng sự kiện chart đã lưu. Trường giờ sự kiện trên nến đảo chiều có thể là giờ thoát. Chưa xác nhận gửi alert, khớp lệnh thực tế hoặc dữ liệu ngoài mẫu mới. Không thay Pine.

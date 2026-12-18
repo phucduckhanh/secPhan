@@ -1,0 +1,158 @@
+{
+  "scope": "historical_native_paired_chart_events",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "45",
+  "source_sha256": {
+    "sec": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "for": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
+  },
+  "script_sha256": "0619b598cb3a6fe42f4d5fbddacbba0a651498337b5752bb61ff1f930c487330",
+  "capture_receipts": {
+    "sec": {
+      "probe_prefix_sha256": "abe3f9c0082c4b9a2cb8c5e5fe61cff86bd18133227cddc452748e7309aff58a",
+      "checked_inputs": 69,
+      "capture_sha256": "6374168db5f7f3d6f570bb73cac4033587ccf03ab9b7713c65ce9cf29553626a"
+    },
+    "for": {
+      "probe_prefix_sha256": "7cac8552ef7d3e34d7ad14f695d4ab09549a95ac195d942c3c348c602b2c72ca",
+      "checked_inputs": 74,
+      "capture_sha256": "1f915c3a37a0ae6e9e857a97c2f4dfe31f7ddcc1f29b3c8c0b370a7803ee12bd"
+    }
+  },
+  "alignment": {
+    "sec": {
+      "total": 1199,
+      "first_time": 1794368700000,
+      "last_time": 1797603300000,
+      "dropped_start": 0,
+      "dropped_end": 0
+    },
+    "for": {
+      "total": 1199,
+      "first_time": 1794368700000,
+      "last_time": 1797603300000,
+      "dropped_start": 0,
+      "dropped_end": 0
+    }
+  },
+  "bars": 1199,
+  "warmup": 200,
+  "first_scored_time": 1794908700000,
+  "last_time": 1797603300000,
+  "events": {
+    "sec_entries": 31,
+    "for_entries": 31,
+    "sec_exits": 31,
+    "for_exits": 31,
+    "same_bar_direction": 31,
+    "differing_event_bars": [],
+    "matched_recorded_time_delta_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "closed_trades": {
+    "sec_closed": 30,
+    "for_closed": 30,
+    "paired_closed": 30,
+    "identical_closed": 30,
+    "sec_only_closed": 0,
+    "for_only_closed": 0,
+    "candidate_exit_timing": {
+      "earlier": 0,
+      "later": 0,
+      "same": 30
+    },
+    "candidate_exit_price": {
+      "better": 0,
+      "worse": 0,
+      "same": 30
+    },
+    "differing_closed": []
+  },
+  "cost_bps_assumed_round_trip": 10,
+  "metrics": {
+    "sec": {
+      "trade": {
+        "trades": 30,
+        "expectancy_r": 0.23485640319283677,
+        "pf": 1.6363505488140955,
+        "drawdown_r": 2.9748678888332507,
+        "mfe_r": 1.5681476264575906,
+        "mae_r": 0.5574664601039566,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "signals": {
+        "signals": 31,
+        "strong_moves": 41,
+        "matched": 1,
+        "missed": 40,
+        "precision": 0.03225806451612903,
+        "recall": 0.024390243902439025,
+        "mean_latency_bars": 2.0,
+        "scored_blocks": 90
+      }
+    },
+    "for": {
+      "trade": {
+        "trades": 30,
+        "expectancy_r": 0.23485640319283677,
+        "pf": 1.6363505488140955,
+        "drawdown_r": 2.9748678888332507,
+        "mfe_r": 1.5681476264575906,
+        "mae_r": 0.5574664601039566,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "signals": {
+        "signals": 31,
+        "strong_moves": 41,
+        "matched": 1,
+        "missed": 40,
+        "precision": 0.03225806451612903,
+        "recall": 0.024390243902439025,
+        "mean_latency_bars": 2.0,
+        "scored_blocks": 90
+      }
+    }
+  },
+  "release_eligible": false,
+  "limitations": [
+    "Historical chart-bar events only; no fresh out-of-sample confirmation",
+    "On reversal bars, recorded event_time can refer to the exit, not the entry",
+    "MFE and MAE exclude boundary candle extremes",
+    "Costs are assumed; alert delivery and execution are unverified"
+  ]
+}
