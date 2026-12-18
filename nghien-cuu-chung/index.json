@@ -101,6 +101,22 @@
       "timeframe": "1m–1W",
       "scope": "Walk-forward Supertrend nghiên cứu",
       "status": "research_only"
+    },
+    {
+      "file": "robphan-native-core-20261218.json",
+      "sha256": "d6ded3214b13b8796e6b180ec3067edb8072026247531e0c9a376ab1fd7888a4",
+      "feed": "BINANCE_SPOT",
+      "timeframe": "45m",
+      "scope": "MQL lõi ghép nến và Supertrend so với Python",
+      "status": "research_only"
+    },
+    {
+      "file": "binance-aggregation-20261218.json",
+      "sha256": "7925008985d0971f0b3eea70c2bc5b677947310648ecabeb2565f6462e2a27b0",
+      "feed": "BINANCE_SPOT",
+      "timeframe": "45m",
+      "scope": "Đối chiếu nến Binance 1m, 15m và 45m",
+      "status": "research_only"
     }
   ]
 }

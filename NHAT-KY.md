@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [chung] kiểm thử lõi MQL và ghép nến
+
+- Đối chiếu BTCUSDT và ETHUSDT Binance Spot từ nến 1m đã lưu với nến 15m và 45m tải riêng. Mỗi mã có 8.832 nến 15m và 2.944 nến 45m giao nhau, không lệch OHLC. Thử bốn độ lệch giờ máy chủ cố định, tham chiếu Python khớp hướng và đường Supertrend sau khởi động. [Báo cáo ghép nến](nghien-cuu-chung/doi-chieu/binance-aggregation-20261218.json).
+- Biên dịch script MQL lấy nguyên hàm ghép nến và Supertrend của robPhan bằng MetaEditor, 0 lỗi và 0 cảnh báo. Chạy script chỉ đọc trong MT5 tách riêng, chặn kết nối IP và tắt giao dịch. So với Python trên 4.312 kết quả nến, gồm bốn độ lệch giờ cố định, không thiếu và không lệch OHLC, hướng hay đường Supertrend. [Báo cáo lõi MQL](nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json).
+- Học từ secPhan về cách kiểm nến đóng và Supertrend. Kết quả dùng chung cho ba sản phẩm. Chưa kiểm thử toàn bộ EA trong Strategy Tester, giờ mùa hè, lệnh, chi phí hoặc demo broker. Chưa mở cổng phát hành và chưa đổi mặc định giao dịch.
+
 ### 18/12/2026 — [chung] walk-forward Supertrend trên Binance
 
 - Chạy 24 tổ hợp BTCUSDT, ETHUSDT, SOLUSDT từ 1m đến 1W trên OHLC Spot 1m đã lưu. 18 tổ hợp 1m–4h có bốn cửa sổ nghiên cứu, 1D và 1W thiếu nến khởi động. [Bảng tổng hợp](nghien-cuu-chung/WALK-FORWARD-BINANCE.md) và [báo cáo](nghien-cuu-chung/doi-chieu/binance-chart-walk-forward-20261218.json) lưu lựa chọn và chỉ số từng cửa sổ.

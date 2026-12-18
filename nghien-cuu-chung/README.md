@@ -32,3 +32,7 @@
 | BINANCE:BTCUSDT | 45 | Walk-forward cảnh báo ba chế độ | [tv-walk-forward-modes-btcusdt-20261218.json](doi-chieu/tv-walk-forward-modes-btcusdt-20261218.json) |
 | Nhiều nguồn | 45/240/1D | Đối chiếu Python tham chiếu | [robphan-pine-reference-20261218.json](doi-chieu/robphan-pine-reference-20261218.json) |
 | BINANCE_SPOT | 1m–1W | Walk-forward Supertrend nghiên cứu | [Báo cáo](doi-chieu/binance-chart-walk-forward-20261218.json) |
+
+### Kiểm tra ghép nến và lõi MT5
+
+[Đối chiếu OHLC Binance](doi-chieu/binance-aggregation-20261218.json) và [kết quả lõi MQL](doi-chieu/robphan-native-core-20261218.json) phục vụ cả ba sản phẩm. Phép thử MQL chỉ bao gồm ghép nến và Supertrend. Chưa đủ bằng chứng cho thực thi lệnh hoặc chọn mặc định giao dịch.

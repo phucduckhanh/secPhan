@@ -1,0 +1,173 @@
+{
+  "scope": "offline_reference_aggregation_only",
+  "tolerance": 1e-08,
+  "manifest_sha256": "53fa91f57f08183e4ca25ee24e58c1c2b4f0e4e53ddd62c79f88ab3e26c1147c",
+  "reference_sha256": "1f7ba799b7defefd829144b4bbc1647d97398b32503c42b0a2dd747911181943",
+  "mql_sha256": "be9465c7829d9e4ae622a263d7529c3abcadcff4d35461778b46a7b46a975101",
+  "limitations": [
+    "Independent Binance Spot downloads cover the same provider only",
+    "Server offsets are fixed timestamp translations",
+    "Python reference is exercised; MQL runtime and broker sessions remain unverified",
+    "OHLC and Supertrend are compared; volume and execution costs are excluded"
+  ],
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "source_sha256": {
+        "BTCUSDT_45m_source_15m.csv": "06e4c3d38be6e36e99fe632b3635462f5097be8ba9e134650d5d7111a02437a3",
+        "BTCUSDT_45m.csv": "af4023f2f7c454319e4b2a93339f88192e22684dd0658f01d61dbc0b4c118992",
+        "BTCUSDT_45m.json": "bcaab050acaf80836e2fd3ee6d22c8bbfb32ca5c50fdd114a83e1ffe96266612"
+      },
+      "archive_sha256": [
+        "3ef15c84353da48e1c7c5fd99b9751cb036bf8986ed47f7cd1be63359c0d4f6b",
+        "acab442e02745177063031d402929703ae983715010064b40cf811c4beb843d4",
+        "7a021fb5981cfdb1a56457d68fa81360ab27350c981ddfe63112b2322df44b56"
+      ],
+      "one_minute_vs_fifteen": {
+        "overlap": 8832,
+        "mismatches": 0,
+        "first_ms": 1782864000000,
+        "last_ms": 1790811900000
+      },
+      "one_minute_vs_forty_five": {
+        "overlap": 2944,
+        "mismatches": 0,
+        "first_ms": 1782864000000,
+        "last_ms": 1790810100000
+      },
+      "profile": [
+        10,
+        2.5
+      ],
+      "server_offsets": [
+        {
+          "server_offset_minutes": 0,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": 120,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": 180,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": -300,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "source_sha256": {
+        "ETHUSDT_45m_source_15m.csv": "04b41960bd9fb54746efb905a367973521fdb31c6f787e88087898caaccb7768",
+        "ETHUSDT_45m.csv": "d9d802ad8daa364bf7b7e4164332ca379873a23dd56e8d85b1444ec415a43fe7",
+        "ETHUSDT_45m.json": "a3a4c5c1fdc12533a92f01b634cd8024f134143ced4614a200250b29217f32e2"
+      },
+      "archive_sha256": [
+        "1ad273218d6c33fd62515198276f00c0656ae002c0d1d9ab10cca0f5d0f7adc2",
+        "f2f2fe8da85467fb8ec8185e07f16f3af9f4ebcb266633ba494e76ac73c40c0c",
+        "827b46043bdc877d542edf8ff178dc0411cfa166a56fa73f2f850ad06c951b50"
+      ],
+      "one_minute_vs_fifteen": {
+        "overlap": 8832,
+        "mismatches": 0,
+        "first_ms": 1782864000000,
+        "last_ms": 1790811900000
+      },
+      "one_minute_vs_forty_five": {
+        "overlap": 2944,
+        "mismatches": 0,
+        "first_ms": 1782864000000,
+        "last_ms": 1790810100000
+      },
+      "profile": [
+        14,
+        2.0
+      ],
+      "server_offsets": [
+        {
+          "server_offset_minutes": 0,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": 120,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": 180,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        },
+        {
+          "server_offset_minutes": -300,
+          "bars": {
+            "overlap": 2944,
+            "mismatches": 0,
+            "first_ms": 1782864000000,
+            "last_ms": 1790810100000
+          },
+          "supertrend_checked": 2744,
+          "direction_mismatches": 0,
+          "line_mismatches": 0
+        }
+      ]
+    }
+  ]
+}

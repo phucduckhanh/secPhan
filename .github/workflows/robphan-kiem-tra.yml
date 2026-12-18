@@ -2,10 +2,10 @@ name: robPhan
 on:
   push:
     branches: [main]
-    paths: ['robPhan/**', '.github/workflows/robphan-kiem-tra.yml']
+    paths: ['robPhan/**', 'nghien-cuu-chung/**', 'du-lieu/binance/**', 'forPhan/scripts/priority_coverage.py', '.github/workflows/robphan-kiem-tra.yml']
   pull_request:
     branches: [main]
-    paths: ['robPhan/**', '.github/workflows/robphan-kiem-tra.yml']
+    paths: ['robPhan/**', 'nghien-cuu-chung/**', 'du-lieu/binance/**', 'forPhan/scripts/priority_coverage.py', '.github/workflows/robphan-kiem-tra.yml']
 permissions:
   contents: read
 jobs:
@@ -18,3 +18,8 @@ jobs:
           python-version: '3.11'
       - name: Kiểm thử tham chiếu và biên nhận nguồn
         run: python -m unittest discover -s robPhan/kiem-thu
+      - name: Kiểm tra báo cáo chung và ghép nến Binance
+        run: |
+          python nghien-cuu-chung/verify.py
+          python robPhan/scripts/audit_bar_aggregation.py --out /tmp/aggregation.json
+          cmp /tmp/aggregation.json nghien-cuu-chung/doi-chieu/binance-aggregation-20261218.json

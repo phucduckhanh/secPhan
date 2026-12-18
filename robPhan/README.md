@@ -16,7 +16,7 @@ Học từ secPhan v2.1.2 — Supertrend và nến đóng. Học từ forPhan v1
 
 ## Kiểm chứng
 
-`python3 -m unittest discover -s robPhan/kiem-thu` kiểm tra tham chiếu Python và hợp đồng nguồn. [Biên nhận MetaEditor](kiem-thu/native-1.0.0.json) gắn với SHA-256 của nguồn, biên dịch 0 lỗi và 0 cảnh báo. Chưa kiểm chứng khớp tín hiệu Python–MT5–TradingView, Strategy Tester, walk-forward, phí broker hoặc demo hai tuần. Chưa đủ điều kiện phát hành hay giao dịch thật. Tệp EX5 thử nghiệm không được phát hành.
+`python3 -m unittest discover -s robPhan/kiem-thu` kiểm tra tham chiếu Python và hợp đồng nguồn. [Biên nhận MetaEditor](kiem-thu/native-1.0.0.json) gắn với SHA-256 của nguồn, biên dịch 0 lỗi và 0 cảnh báo. Kết quả lõi MQL và Python được kiểm riêng như bên dưới. Strategy Tester, phí broker và demo hai tuần vẫn chưa được xác minh. Chưa đủ điều kiện phát hành hay giao dịch thật. Tệp EX5 thử nghiệm không được phát hành.
 
 © 2026 @phucduckhanh. Bảo lưu mọi quyền. Thư viện chuẩn MQL5 thuộc chủ sở hữu tương ứng.
 
@@ -31,3 +31,16 @@ Phép đo bỏ 200 nến đầu và dùng tham số đúng hồ sơ Pine của t
 Chạy `python3 robPhan/scripts/walk_forward_binance.py --out <tệp.json>` từ gốc kho. Báo cáo dùng nến Spot 1m đã kiểm mã băm, ghép theo UTC và chọn tham số trên validation trước mỗi cửa sổ ngoài mẫu. So sánh với Supertrend dùng tham số hồ sơ secPhan theo mã và khung. Phí khứ hồi giả định 10 điểm cơ bản.
 
 [Báo cáo chung](../nghien-cuu-chung/doi-chieu/binance-chart-walk-forward-20261218.json) có kết quả từng cửa sổ. Mô phỏng đảo chiều theo giá đóng nến, chưa mô phỏng stop tại broker, spread, swap, trượt giá hoặc danh mục. Lệnh bán trên Spot chỉ là mô phỏng. Khung 1D và 1W chưa đủ nến khởi động. Không dùng để chọn mặc định giao dịch.
+
+### Kiểm thử lõi MQL
+
+[Báo cáo ghép nến](../nghien-cuu-chung/doi-chieu/binance-aggregation-20261218.json) đối chiếu OHLC Binance 1m, 15m và 45m. Tái tạo bằng \`python3 robPhan/scripts/audit_bar_aggregation.py --out <báo-cáo.json>\`.
+
+[Báo cáo lõi MQL](../nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json) ghi kết quả chạy script chỉ đọc trên MT5 và so sánh với Python. Để tái lập từ gốc kho
+
+1. Chạy \`python3 robPhan/scripts/native_parity.py prepare <thư-mục-tạm>\`.
+2. Biên dịch \`PhanParity.mq5\` trong MetaEditor. Chép EX5 vào MQL5/Scripts và hai tệp CSV đầu vào vào MQL5/Files của MT5 thử nghiệm tách riêng. Tắt giao dịch và kết nối mạng khi chạy script.
+3. Chép hai tệp \`*_result.csv\` từ MQL5/Files về thư mục tạm, giữ nguyên các tệp đã tạo.
+4. Chạy \`python3 robPhan/scripts/native_parity.py compare <thư-mục-tạm> --out <báo-cáo.json>\`.
+
+Script chỉ gọi hàm ghép nến và Supertrend trích từ EA, không gửi lệnh. Phép đo dùng tối đa 1.800 nến M15 đã đóng mỗi mã và bốn độ lệch giờ cố định. Chưa kiểm tra vòng đời lệnh, phiên broker, chuyển giờ mùa hè hoặc toàn bộ Strategy Tester.
