@@ -1217,6 +1217,13 @@ Mỗi lần tiếp tục phải làm phần đầu tiên còn thiếu trong bả
 - Nhánh local khớp `origin/forPhan`, không có thay đổi chưa commit.
 - Không đánh dấu hoàn tất bốn mục trên khi chưa có bằng chứng TradingView/OHLC; đây là blocker dữ liệu/thực thi, không phải bỏ qua việc.
 
+### Xác nhận TradingView — 18/12/2026
+
+- Người dùng xác nhận `forPhan v1.0.0` hiển thị đúng trên TradingView với `BTCUSD`, khung `45 phút`.
+- Đã ghi biên bản `kiem-thu/chi-bao/native-forphan-1.0.0.json`, đối chiếu source commit `1a93c2e`.
+- Phạm vi xác nhận chỉ là indicator render trên chart; chưa coi là bằng chứng hiệu quả, lợi nhuận, walk-forward hoặc an toàn giao dịch.
+- Workspace mới không phải Git root; repo chính nằm tại thư mục con `forPhan`, nhánh `forPhan`, remote đúng GitHub.
+
 ### 11/12/2026 — chờ "làm" một lượt (chi tiết: bảng ghi chú mục 68–74, docs/NGHIEN-CUU.md)
 - 69: đổi tên danh sách theo dõi TV thành "secPhan" (bỏ số phiên bản), chia 2 phần mã đang có / secPhan chọn.
 - 71, 73: TV độc lập: bỏ nhóm Khối lượng (vốn, rủi ro %, lô, đòn bẩy) và dòng Cỡ lệnh; SL = đường Supertrend lúc vào; mức thoát theo đường mỗi nến. Chốt: dòng Tổng R / thắng % giữ hay bỏ.
