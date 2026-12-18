@@ -21,3 +21,11 @@
 - Thiếu comparison hoặc walk-forward: không tag/release `forPhan v1.0.0`.
 
 Kiểm tra nhanh bằng `python3 scripts/forphan_gate_report.py`.
+
+## Tiêu chí chọn mặc định
+
+Không có một mode “tối ưu nhất” chung chỉ từ BTC/ETH hoặc từ proxy. Bộ chọn
+chỉ cho phép đề xuất mặc định khi cùng một mode đồng thời đạt OOS expectancy
+ dương, PF > 1, drawdown dưới ngưỡng, có comparison đo được và vượt secPhan ở
+ mọi context đã đăng ký. Nếu các mã chọn mode khác nhau, giữ mặc định an toàn
+ và báo `NO_DEFAULT`; cấu hình theo mã được ưu tiên.
