@@ -1,0 +1,27 @@
+name: Kiểm tra và đóng gói forPhan
+# Chỉ cho forPhan: chạy khi forPhan/, dữ liệu Binance dùng chung hoặc workflow này đổi. Chưa có workflow phát hành: forPhan-v1.0.0 chờ cổng phát hành đủ 4 biên nhận.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['forPhan/**', 'du-lieu/binance/**', '.github/workflows/forphan-*.yml']
+  pull_request:
+    branches: [main]
+    paths: ['forPhan/**', 'du-lieu/binance/**', '.github/workflows/forphan-*.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r forPhan/requirements-research.txt
+      - run: python forPhan/scripts/build.py --output out-forphan
+      - run: python forPhan/scripts/forphan_gate_report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forPhan-TradingView
+          path: out-forphan/*

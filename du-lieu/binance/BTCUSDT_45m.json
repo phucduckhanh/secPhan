@@ -1,0 +1,22 @@
+{
+  "feed": "BINANCE_SPOT",
+  "symbol": "BTCUSDT",
+  "timeframe": "45m",
+  "source_interval": "15m",
+  "aggregation": "3 consecutive raw 15m candles",
+  "downloaded_at": "2026-12-18T03:00:43.345095+00:00",
+  "start": 1782011700000,
+  "end": 1797562800000,
+  "raw_rows": 17280,
+  "bars": 5759,
+  "incomplete_45m_groups_dropped": 1,
+  "lookahead": false,
+  "columns": [
+    "time",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ]
+}
