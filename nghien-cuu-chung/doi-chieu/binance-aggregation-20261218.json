@@ -1,6 +1,7 @@
 {
   "scope": "offline_reference_aggregation_only",
   "tolerance": 1e-08,
+  "csv_hash_encoding": "Git LF normalized",
   "manifest_sha256": "53fa91f57f08183e4ca25ee24e58c1c2b4f0e4e53ddd62c79f88ab3e26c1147c",
   "reference_sha256": "1f7ba799b7defefd829144b4bbc1647d97398b32503c42b0a2dd747911181943",
   "mql_sha256": "be9465c7829d9e4ae622a263d7529c3abcadcff4d35461778b46a7b46a975101",
@@ -14,8 +15,8 @@
     {
       "symbol": "BTCUSDT",
       "source_sha256": {
-        "BTCUSDT_45m_source_15m.csv": "06e4c3d38be6e36e99fe632b3635462f5097be8ba9e134650d5d7111a02437a3",
-        "BTCUSDT_45m.csv": "af4023f2f7c454319e4b2a93339f88192e22684dd0658f01d61dbc0b4c118992",
+        "BTCUSDT_45m_source_15m.csv": "e1d143748cbf138ad951fccf0c5dd1ad9a44595854a6a41b5c01dd111f4609b7",
+        "BTCUSDT_45m.csv": "e57fcc6b930f3cab90af6895a03702ed18bfe15d3dfa6c395817ea4a65c1a2fb",
         "BTCUSDT_45m.json": "bcaab050acaf80836e2fd3ee6d22c8bbfb32ca5c50fdd114a83e1ffe96266612"
       },
       "archive_sha256": [
@@ -93,8 +94,8 @@
     {
       "symbol": "ETHUSDT",
       "source_sha256": {
-        "ETHUSDT_45m_source_15m.csv": "04b41960bd9fb54746efb905a367973521fdb31c6f787e88087898caaccb7768",
-        "ETHUSDT_45m.csv": "d9d802ad8daa364bf7b7e4164332ca379873a23dd56e8d85b1444ec415a43fe7",
+        "ETHUSDT_45m_source_15m.csv": "bf6014d8a325fcce42e966cb6f08202c5aee12ab9e3f9f17794b7dbb43baeb65",
+        "ETHUSDT_45m.csv": "e1012e17332e19f3e56900e2119cd342691dd71af8c0a831efcc52b8fd6a83cb",
         "ETHUSDT_45m.json": "a3a4c5c1fdc12533a92f01b634cd8024f134143ced4614a200250b29217f32e2"
       },
       "archive_sha256": [

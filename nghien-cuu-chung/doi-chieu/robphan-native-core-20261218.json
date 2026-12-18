@@ -1,9 +1,10 @@
 {
   "scope": "native_mql_core_vs_python_reference",
   "ea_sha256": "be9465c7829d9e4ae622a263d7529c3abcadcff4d35461778b46a7b46a975101",
-  "script_sha256": "94043e8973f20515a98b9d3bc03e68b69577804e92a4b165e9ea715914750e64",
+  "script_sha256": "e9928400c1b1480554822dd55f838e0f530f2bae523b172fba1663de9ee13591",
   "generated_mql_sha256": "a75942570def27d9f6a409135fc9a56c4c0bc714d3bd2b2d10b1c90dd3438795",
   "input_rows_limit": 1800,
+  "csv_hash_encoding": "Git LF normalized",
   "input_sha256": {
     "BTCUSDT": "1b59dc9533a3a9989e362cfc6a1c5e1d409a069e1d96d2bb6efc22647bdaf1e1",
     "ETHUSDT": "913dc93aa2039e9abe5ca9cab1ec9d7113a684764af75e17e893a8aa9e418201"
@@ -15,7 +16,7 @@
       "observed": 2164,
       "missing": 0,
       "mismatches": 0,
-      "output_sha256": "72435c19b0309b6aa6026a02780d89c909cc603c281093ef8f8058ac81a9768a"
+      "output_sha256": "9b6c6d8eecb672e76ccecfa8dddb5ba012b5ace6e3dab194fb1b25d63db8f82e"
     },
     {
       "symbol": "ETHUSDT",
@@ -23,7 +24,7 @@
       "observed": 2148,
       "missing": 0,
       "mismatches": 0,
-      "output_sha256": "f27e704ee40d04c2af47a7af9d2c74535897d04bbdd8b69b6a7f4832f95ad231"
+      "output_sha256": "d8fe514da5f2096f8566e0d0b1c6084ad0ee90e641aa4fedb4d7a08b02f75ef2"
     }
   ],
   "passed": true,

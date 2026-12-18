@@ -20,7 +20,11 @@ TOLERANCE = 1e-8
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = path.read_bytes()
+    # CSV files are tracked with Git's text eol=lf attribute.
+    if path.suffix.lower() == ".csv":
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def read_prices(path):
@@ -94,6 +98,7 @@ def main():
     args = p.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     report = dict(scope="offline_reference_aggregation_only", tolerance=TOLERANCE,
+                  csv_hash_encoding="Git LF normalized",
                   manifest_sha256=sha(MANIFEST),
                   reference_sha256=sha(ROOT / "robPhan/nghien-cuu/reference.py"),
                   mql_sha256=sha(ROOT / "robPhan/mt5/robPhan.mq5"),

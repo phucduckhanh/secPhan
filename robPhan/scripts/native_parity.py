@@ -159,7 +159,7 @@ def compare(directory):
                             output_sha256=sha(path)))
     return dict(scope="native_mql_core_vs_python_reference", ea_sha256=sha(EA),
                 script_sha256=sha(Path(__file__)), generated_mql_sha256=sha(directory / "PhanParity.mq5"),
-                input_rows_limit=1800,
+                input_rows_limit=1800, csv_hash_encoding="Git LF normalized",
                 input_sha256={s: sha(directory / f"phan_parity_{s}.csv") for s in PROFILES},
                 results=results, passed=all(r["expected"]>0 and r["missing"]==0
                                             and r["mismatches"]==0 for r in results),
