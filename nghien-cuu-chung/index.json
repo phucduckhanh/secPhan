@@ -1021,6 +1021,14 @@
       "timeframe": "1/5/15/45/60/240/1D/1W",
       "scope": "Tổng hợp 96 cặp Pine lịch sử",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-native-mode-status-20261218.json",
+      "sha256": "0a8802d72bf285f52b97929950a99442a371d83879223612de6120b10ab8b0ed",
+      "feed": "MULTI",
+      "timeframe": "1m–1W",
+      "scope": "Kiểm kê bằng chứng ba chế độ theo mã băm Pine",
+      "status": "research_only"
     }
   ]
 }

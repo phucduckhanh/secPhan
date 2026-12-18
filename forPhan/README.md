@@ -143,3 +143,9 @@ Dùng [kế hoạch hiện hành](kiem-thu/native-current-plan-20261218.json) ch
 [96 cặp](../nghien-cuu-chung/MA-TRAN.md) có đối chiếu lịch sử và biên nhận thông số. [Báo cáo tổng hợp](../nghien-cuu-chung/doi-chieu/forphan-paired-all-20261218.json) chưa chứng minh hiệu quả ngoài mẫu. Với log lệch vài nến ở hai đầu, `native_window_pairs.py` chỉ dùng đoạn chung liên tục và ghi số nến bỏ. Mọi OHLC trong đoạn chung phải khớp.
 
 Dùng [kế hoạch mới](kiem-thu/native-all-plan-20261218.json) và lệnh `python3 forPhan/scripts/native_review_all.py evaluate --plan forPhan/kiem-thu/native-all-plan-20261218.json --symbol BINANCE:BTCUSDT --timeframe 45 --pair /path/sec.csv /path/for.csv --out /tmp/review.json` khi có dữ liệu mới sau mốc. Các kế hoạch trước chỉ lưu lịch sử.
+
+### Xác minh ba chế độ trên Pine hiện hành
+
+[Kiểm kê](../nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json) cho thấy báo cáo ba chế độ BTCUSDT 45m dùng mã băm Pine cũ. Chưa có bộ ba có biên nhận cho nguồn hiện hành.
+
+Tạo ba probe tạm bằng `python3 forPhan/scripts/native_mode_verified.py probe strong --out /tmp/strong.pine`, lặp với `balanced` và `protect`. Chạy từng probe trên cùng nguồn, mã, khung và phiên rồi tải Pine Logs. Probe bật ba loại cảnh báo và kiểm tra thông số. Đánh giá bằng `python3 forPhan/scripts/native_mode_verified.py evaluate --strong /tmp/strong.csv --balanced /tmp/balanced.csv --protect /tmp/protect.csv --cost-bps 10 --out /tmp/forphan-mode-verified.json`. Công cụ chỉ dùng nến chung liên tục, kiểm tra lệnh xác nhận giống nhau, chọn chế độ trên validation và chấm cửa sổ kế tiếp. Các cảnh báo không tạo lợi nhuận lệnh riêng. Probe mới chưa được biên dịch trên TradingView.

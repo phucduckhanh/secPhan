@@ -1848,3 +1848,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - 39/72 cặp mới khớp toàn bộ cửa sổ thu; 33 cặp bỏ vài nến ở hai đầu do thời điểm tải khác nhau. Đoạn chung liên tục phải khớp OHLC, thời gian và nguồn. Không ghép qua khoảng trống bên trong.
 - [Tổng hợp 96 cặp](nghien-cuu-chung/doi-chieu/forphan-paired-all-20261218.json) dùng thiết lập cố định trên dữ liệu lịch sử. Các cửa sổ có nhãn OOS trong báo cáo là phân đoạn hồi cứu, chưa phải kiểm chứng ngoài mẫu độc lập.
 - [Kế hoạch hiện hành](forPhan/kiem-thu/native-all-plan-20261218.json) đặt mốc sau toàn bộ dữ liệu đã xem và thay thế kế hoạch trước. Chưa chọn mặc định hay mở cổng phát hành. Pine chính giữ nguyên.
+
+### 18/12/2026 — forPhan, kiểm kê ba chế độ
+
+- Hai báo cáo BTCUSDT 45m về ba chế độ dùng mã băm Pine cũ. [Kiểm kê](nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json) ghi 0/96 cặp có bộ ba biên nhận theo Pine hiện hành.
+- Thêm bộ sinh probe ba chế độ có kiểm tra thông số và bộ chấm cửa sổ tuần tự. Kiểm thử bằng dữ liệu giả lập chỉ xác minh bộ đọc và quy tắc chấm. Probe mới chưa được biên dịch native trên TradingView.
+- Giữ nguyên Pine chính và mặc định. Kế hoạch kiểm chứng 96 cặp vẫn áp dụng cho dữ liệu mới sau mốc đã khóa.

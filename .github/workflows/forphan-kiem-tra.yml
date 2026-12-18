@@ -28,6 +28,10 @@ jobs:
         run: python forPhan/scripts/audit_paired_reports.py --out /tmp/forphan-paired.json
       - name: Ma trận nghiên cứu dùng chung
         run: python forPhan/scripts/research_matrix_status.py
+      - name: Kiểm kê bằng chứng ba chế độ
+        run: |
+          python forPhan/scripts/native_mode_verified.py status --out /tmp/forphan-mode-status.json
+          cmp /tmp/forphan-mode-status.json nghien-cuu-chung/doi-chieu/forphan-native-mode-status-20261218.json
       - name: Ba chế độ trên dữ liệu Binance
         if: github.event_name == 'workflow_dispatch'
         run: python forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv

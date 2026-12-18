@@ -1,0 +1,22 @@
+{
+  "scope": "mode_evidence_inventory",
+  "source_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+  "expected_contexts": 96,
+  "current_attested_contexts": 0,
+  "current": [],
+  "historical_or_unattested": [
+    {
+      "report": "tv-pine-btcusdt-modes-20261218.json",
+      "source_sha256": "e0ef9dd663db4bb0104e377b7c6e08c70edb0fbeeee98089535a6fb88c6cac40",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45"
+    },
+    {
+      "report": "tv-walk-forward-modes-btcusdt-20261218.json",
+      "source_sha256": "e0ef9dd663db4bb0104e377b7c6e08c70edb0fbeeee98089535a6fb88c6cac40",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45"
+    }
+  ],
+  "promotion": false
+}
