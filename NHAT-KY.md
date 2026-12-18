@@ -47,13 +47,17 @@
 
 - **secPhan:** bản hiện hành **v2.1.1** (Release `v2.1.1`). Script TV đã lưu «secPhan 2.1.1». Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: (1) ô Xu hướng tự co theo cỡ chữ; (2) đo lại 2 ô Supertrend theo loại so với quy tắc thoát đợt 7; (3) EMA200/ADX chỉ hiển thị bối cảnh.
 - **forPhan:** v1.0.0 đang kiểm chứng trên [main](forPhan/README.md). Đã kiểm biên dịch và hai tập Binance. Chờ so sánh và walk-forward bằng tín hiệu Pine.
-- **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
+- **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. 12:25: đã chốt đủ thiết kế (trần sụt vốn 30%, danh mục 5 mã + 3 chỉ số, vốn là ô nhập), kế hoạch ghi ở mục robPhan, chờ «làm»; đang tạm dừng để ưu tiên secPhan. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
 <a id="phan-0"></a>
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
+
+### 18/12/2026 12:03–12:25 — [robPhan] chốt 4 điểm thiết kế; phân tích việc còn lại (CHƯA LÀM, tạm dừng để ưu tiên secPhan)
+
+- Người dùng chốt: (1) trần sụt vốn **30%** (thẻ chọn, 12:03); (2) danh mục 1.0.0: **EURUSD, GBPUSD, USDJPY, XAUUSD, BTCUSD** trên Exness + chỉ số **US500, US30, USTEC**; (3) vốn khởi điểm **cỡ nhỏ** (không ghi số vào kho), là **ô nhập của EA, đổi được khi vốn thay đổi**, lot tính lại theo số dư; (4) dữ liệu chỉ số lấy Dukascopy, cổ phiếu Mỹ lẻ để sau 1.0.0 (12:19 «Đồng ý»). 12:18 người dùng: tập trung secPhan, robPhan để sau. 12:20: «phân tích còn gì nữa, đưa vào nhật ký để triển khai khi nói làm» → chi tiết ở [mục robPhan](#robphan), «Kế hoạch triển khai 1.0.0».
 
 ### 18/12/2026 — [forPhan] triển khai trên main
 
@@ -680,6 +684,28 @@ chỉ cho phép đề xuất mặc định khi cùng một mode đồng thời �
 <a id="robphan"></a>
 
 ## robPhan
+
+- **18/12/2026 12:25 — đã chốt đủ thiết kế, chờ «làm»** (đang tạm dừng, người dùng ưu tiên secPhan). Kế hoạch dưới đây là việc làm khi người dùng nói «làm».
+
+### Kế hoạch triển khai robPhan 1.0.0 (ghi 18/12/2026 12:25, CHƯA LÀM)
+
+**Đã chốt:** sàn Exness; trần sụt vốn 30% (đo ngoài mẫu); danh mục EURUSD, GBPUSD, USDJPY, XAUUSD, BTCUSD + US500, US30, USTEC; vốn là ô nhập EA; khung ≥ 45m; chọn tham số walk-forward (dò 2 năm, kiểm 6 tháng kế, trượt); demo ≥ 2 tuần trước tiền thật. Học từ dự kiến: secPhan v2.1.1 (logic = 2.1.0, Supertrend theo loại × khung), forPhan (quy trình in-sample/validation/out-of-sample).
+
+**Điểm kỹ thuật phải xử lý (phân tích 12:25):**
+1. **MT5 không có khung 45m** (chỉ M1…M30, H1, H2, H3, H4, H6, H8, H12, D1). EA tự gộp 3 nến M15 thành nến 45m, mốc nến tính theo giờ UTC giống TradingView (giờ máy chủ Exness là GMT+0; Dukascopy UTC). Phải kiểm mốc nến 45m của EA khớp chart TV cùng mã trước khi chạy demo.
+2. **Lot nhỏ nhất 0,01 với vốn nhỏ:** vàng, chỉ số và BTC có thể không đặt được lệnh đủ nhỏ để giữ rủi ro một lệnh trong mức cho phép. Quy tắc: lệnh nào ở 0,01 lot vẫn vượt rủi ro tối đa thì **bỏ qua, không làm tròn lên**; bộ mô phỏng đếm số lệnh bị bỏ và báo mã nào không hợp với vốn hiện tại. Khi vốn tăng, mã tự được mở lại.
+3. **Rủi ro và trần sụt vốn:** rủi ro mỗi lệnh mặc định 1% (dò 0,5–2% trong walk-forward); tổng rủi ro mở tối đa ~4%; giới hạn mã cùng chiều USD (EURUSD/GBPUSD/USDJPY tương quan cao). **Cầu dao:** sụt từ đỉnh vốn chạm ~25% thì giảm nửa rủi ro, chạm 30% thì ngừng mở lệnh mới, chờ người dùng xem lại. Đòn bẩy tài khoản Exness có thể rất cao; EA tự giới hạn ký quỹ dùng (ô nhập), không dựa vào đòn bẩy sàn.
+4. **Phí và swap theo đặc tả Exness:** spread theo mã × giờ (rộng lúc mở phiên Á và quanh 05:00 giờ VN rollover), phí hoa hồng theo loại tài khoản, swap qua đêm và ngày swap ba lần (ngoại tệ/vàng thứ Tư; chỉ số và crypto theo bảng Exness, crypto tính cả cuối tuần). Mô phỏng dùng bảng đặc tả ghi trong kho (không có số dư); EA đọc spread/swap thật bằng SymbolInfo, ghi nhật ký để đối chiếu với giả định mô phỏng trong 2 tuần demo. Kiểm thêm trượt giá (slippage) giả định 0,5–1 spread.
+5. **Dữ liệu:** ngoại tệ, vàng, chỉ số: Dukascopy (UTC); BTC: data.binance.vision. Giá Exness lệch nguồn (BTC Exness chạy cả cuối tuần, chỉ số có giờ nghỉ khác) → chỉ dùng mốc nến và hướng tín hiệu từ nguồn, phí/swap từ đặc tả Exness. Không lưu nến vào kho. Cuối tuần và khoảng trống giá (gap) phải mô phỏng: SL khớp tại giá mở cửa nếu gap qua SL.
+6. **Tín hiệu:** chuyển logic secPhan v2.1.1 sang Python và MQL5. **Kiểm khớp 3 bên** trên cùng đoạn dữ liệu: lệnh Python = lệnh MT5 Strategy Tester (xuất CSV) = tín hiệu secPhan trên TV. Lệch thì sửa trước khi đo lợi nhuận.
+7. **Tham số dò trong walk-forward** (thay cho các câu hỏi chờ của bản nháp cũ, chọn bằng số liệu ngoài mẫu thay vì hỏi): lọc tham chiếu bật/tắt; hồ sơ theo mã hay theo loại; SL k×ATR (2–3); dời SL hoà vốn +1R/+1,5R hoặc kéo theo ATR; vàng vào sớm theo nến nhấn chìm/búa + khối lượng; phân bổ rủi ro theo mã. Giữ ít tham số, chọn vùng tham số ổn định (lân cận cũng lời) chứ không chọn một điểm đỉnh.
+8. **Chỉ tiêu chọn:** lợi nhuận năm sau phí + swap cao nhất với sụt vốn ngoài mẫu ≤ 30%; báo kèm số lệnh, tỷ lệ thắng, R trung bình, tháng lỗ dài nhất, từng mã và từng năm. Mã nào âm sau phí ngoài mẫu thì bỏ khỏi rổ 1.0.0.
+9. **Dịch .ex5 và chạy demo:** môi trường Claude không có MetaEditor → người dùng dịch bằng MetaEditor (MT5 Exness có bản macOS). EA cần máy bật liên tục: Mac để chạy suốt hoặc VPS (Exness có VPS miễn phí khi đủ điều kiện tài khoản). Workflow CI chỉ kiểm mô phỏng Python, không dịch MQL5.
+10. **Cổng phát hành `robPhan-v1.0.0`** (đủ 4 biên nhận): (a) kiểm khớp tín hiệu 3 bên; (b) walk-forward ngoài mẫu đạt chỉ tiêu mục 8; (c) dịch .ex5 không lỗi, chạy Strategy Tester khớp mô phỏng; (d) demo ≥ 2 tuần, phí/swap/trượt giá thực tế không xấu hơn giả định quá 20%.
+
+**Hỏi người dùng khi bắt đầu làm:** (a) loại tài khoản Exness (Raw Spread/Zero/Standard) cho từng nhóm mã và tài khoản có miễn swap (Swap-free) không; (b) chạy demo trên Mac hay VPS; (c) có viết hướng dẫn cài đặt/PDF cho 1.0.0 không (CLAUDE.md: hỏi mỗi bản mới).
+
+**Thứ tự làm:** bảng đặc tả Exness + bộ tải dữ liệu → mô phỏng Python có phí/swap/gap → chuyển tín hiệu secPhan + kiểm khớp → walk-forward theo thứ tự 5 loại (Ngoại tệ → Vàng → Crypto → Chỉ số; Việt Nam không áp dụng cho MT5) → EA MQL5 cùng đặc tả → người dùng dịch, Strategy Tester → demo 2 tuần → phát hành.
 
 - **18/12/2026 11:20 — robPhan mới đang ở bước thiết kế:** bản thiết kế ở Phần 0 mục 11:05–11:20 (Claude Doc). Sàn chính: Exness (người dùng đang dùng; rẻ nhất trong so sánh 03/2026). Chưa viết mã; chờ chốt trần sụt vốn, danh mục, vốn, nguồn dữ liệu Mỹ, rồi người dùng nói «làm».
 - **18/12/2026 11:03:** người dùng giao xây **robPhan mới hoàn toàn**, dựa trên secPhan và forPhan, mục tiêu hiệu quả tối ưu và lợi nhuận cao nhất. Mỗi bản robPhan ghi «Học từ» bản nào của secPhan/forPhan.
