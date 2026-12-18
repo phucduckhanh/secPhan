@@ -1,0 +1,9 @@
+{
+  "indicator": "forPhan v1.0.0",
+  "symbol": "BTCUSD",
+  "timeframe": "45",
+  "status": "rendered_on_chart",
+  "source_commit": "1a93c2e",
+  "verified_by_user": true,
+  "scope": "TradingView chart display confirmed; performance and walk-forward remain pending"
+}
