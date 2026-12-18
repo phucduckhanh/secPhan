@@ -103,7 +103,7 @@ class Contract(unittest.TestCase):
         self.assertIn('if ld == -pos and not hold and (px - entry) * pos > 0',PINE)
         # 1.8.0: mặc định Theo nhóm (đợt 4): Crypto + Ngoại tệ/CFD thoát nhỏ hơn 1 bậc, nhóm khác và hồ sơ riêng theo khung xem.
         self.assertIn('ltfIn = input.string("Theo nhóm (khuyến nghị)"',PINE)
-        self.assertIn('ltfGroupOn = ltfByGroup and (stockExitActive ? stockExitRule == 1 : forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))',PINE)
+        self.assertIn('ltfGroupOn = ltfByGroup and (forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))',PINE)
     def test_display_defaults_and_source(self):
         self.assertIn('overlay = true, max_labels_count', PINE)
         self.assertIn('showHistory = input.bool(false',PINE)

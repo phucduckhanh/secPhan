@@ -55,6 +55,12 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 — [chung] secPhan và forPhan phát triển độc lập
+
+- Người dùng xác nhận secPhan chỉ để đối chiếu, tham khảo và học hỏi. Mỗi sản phẩm tự quyết định logic và kiểm thử.
+- Điều chỉnh phần vừa thêm ở commit 84343a9. Không tự áp 15 quy tắc thoát sao từ secPhan vào forPhan. Chuyển chúng thành dữ liệu tham khảo nghiên cứu. Quy tắc nhóm và hồ sơ forPhan có trước đó được giữ nguyên.
+- Bảng Nhóm phân biệt ST riêng mã và ST theo nhóm. Chưa có bằng chứng ngoài mẫu độc lập cho các quan sát tham khảo. Cần biên dịch lại Pine trên TradingView sau thay đổi hiển thị.
+
 ### 18/12/2026 — [forPhan] Ưu tiên cổ phiếu có hồ sơ riêng
 
 - Theo yêu cầu, nhóm giữ quy tắc chung. Khi chọn Theo nhóm và bật Cá nhân hoá, 15 tổ hợp cổ phiếu/khung đã khảo sát từ secPhan được ưu tiên theo đúng nguồn, phiên chính, chiều BUY/THOÁT và điều kiện thử. Hồ sơ này chỉ đổi cách thoát. COST 1D giữ ST riêng đã có.

@@ -550,17 +550,7 @@ int forphanTypeRule = (cls == 1 or cls == 4) and activeProfile == 0 ? 1 : 0
 int forphanChartRule = 0
 int forphanSelectedRule = f_forphanExitRule(forphanSymbolRule, forphanTypeRule, forphanChartRule)
 ltfByGroup = ltfIn == "Theo nhóm (khuyến nghị)"
-// Học từ secPhan 2.1.2: quy tắc THOÁT riêng cổ phiếu đã khảo sát.
-// Chỉ đúng nguồn, mã, khung, phiên chính, BUY/THOÁT và cấu hình khảo sát.
-string stockExitRules = "|BATS:AAPL@D=0|BATS:AMZN@15=1|BATS:AMZN@240=1|BATS:COST@D=0|BATS:META@45=0|BATS:NVDA@240=0|BATS:NVDA@D=0|BATS:QQQ@240=0|BATS:QQQ@D=0|BATS:SPY@15=1|BATS:SPY@D=0|BATS:TSLA@15=0|HOSE:FPT@D=0|HOSE:MWG@D=0|HOSE:TCB@D=0|"
-f_stockExitRule(string prefix, string ticker, string tf) =>
-    string k = "|" + prefix + ":" + ticker + "@" + (tf == "1D" ? "D" : tf) + "="
-    str.contains(stockExitRules, k + "1|") ? 1 : str.contains(stockExitRules, k + "0|") ? 0 : -1
-bool stockExitContext = personalOn and isStock and groupIn == "Tự động" and chart.is_standard and syminfo.session == "regular" and side == "Chỉ BUY" and not filterRef and not m1Buy and not m1Sell and not m1Exit
-int stockExitRule = stockExitContext ? f_stockExitRule(syminfo.prefix, syminfo.ticker, timeframe.period) : -1
-bool stockExitActive = ltfByGroup and stockExitRule != -1
-ltfGroupOn = ltfByGroup and (stockExitActive ? stockExitRule == 1 : forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))
-string stockExitNote = stockExitRule == 1 ? "Thoát khung nhỏ theo khảo sát riêng mã." : "Thoát theo khung xem theo khảo sát riêng mã."
+ltfGroupOn = ltfByGroup and (forphanPolicyOn ? forphanSelectedRule == 1 : ((cls == 1 or cls == 4) and activeProfile == 0))
 ltfOff = ltfIn == "Tắt — theo khung xem" or (ltfByGroup and not ltfGroupOn)
 ltfSel = ltfOff ? "1" : ltfIn == "Tự động: nhỏ hơn 1 bậc" or ltfGroupOn ? ltfAuto : ltfIn
 minuteMode = useMinute and chartSec > 60
@@ -1562,7 +1552,7 @@ if barstate.islast
     f_rq(6, "SL", pos == 0 ? "—" : f_stfmt(confirmedST) + " · " + f_pct((confirmedST - entry) / entry * 100 * pos) + (liveOn ? " · tạm " + f_stfmt(liveSLv) : ""), (liveOn ? "Tạm (nét đứt xanh ngọc) = Supertrend của nến đang chạy, chưa chính thức.\n" : "") + "Thoát khi đóng nến qua ST hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
     f_rq(7, "TP", pos == 0 ? "—" : f_fmt(target) + " · " + f_pct((target - entry) / entry * 100 * pos) + " · đạt " + str.tostring(maxPart) + "/5 gốc" + (liveOn ? " · tạm " + f_fmt(liveTPv) : ""), (liveOn ? "Tạm (nét đứt xanh ngọc) = mục tiêu tính theo giá nến đang chạy, chưa chính thức.\n" : "") + "TP gốc " + f_fmt(firstTarget) + "\n" + targetWhy + "\n" + (reached ? "Đã chạm " + f_time(reachedTime) : "Chưa chạm TP gốc"), cTP)
     f_rq(8, "Trạng thái", status, "«đang âm x%» = giá hiện tại ngược điểm vào (lệnh đang lỗ dù ST còn giữ). «khung nhỏ ngược» = ≥2 khung nhỏ đang bật cùng ngược lệnh (chỉ báo, không thoát khi «Khung nhỏ cùng đảo» Tắt).\nTiếp cận khác đã chạm. Chạm không tự động thoát. Dấu mốc TP gốc được giữ sau khi TP mới dời.\n" + (barstate.isconfirmed ? "Nến khung chính đã đóng." : "Nến khung chính đang hình thành."), pending or nearTarget ? cSL : cText)
-    f_rq(9, "Tín hiệu", (m1Text != "" ? m1Text : useLtf ? f_tf(timeframe.period) + " · thoát " + f_tf(ltf) + (ltfCoverage ? (ltfGroupOn and not stockExitActive ? " · theo nhóm" : "") : " · thiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem" + (ltfByGroup and not stockExitActive ? " (nhóm)" : "")) + (stockExitActive ? " · riêng mã" : ""), (stockExitActive ? syminfo.prefix + ":" + syminfo.ticker + " · " + f_tf(timeframe.period) + ". " + stockExitNote + " Học từ secPhan, khảo sát chưa xác nhận ngoài mẫu.\n" : "") + "Bật nguồn 1m: cả BUY/SELL/thoát theo ST 1m đóng; không cần đợi nến cha đóng. Tắt: theo khung xem. LTF riêng khi tắt 1m: hai nến đã đóng đảo chiều, nến xác nhận còn lời; hoãn khi khoẻ nếu đã bật. Theo nhóm: ưu tiên hồ sơ riêng cổ phiếu đúng nguồn/khung/phiên/chiều; còn lại dùng quy tắc nhóm. Ngoại tệ/CFD và Crypto thoát nhỏ hơn 1 bậc khi không có hồ sơ riêng. Nhóm khác theo khung xem.", useLtf ? cSL : cText)
+    f_rq(9, "Tín hiệu", m1Text != "" ? m1Text : useLtf ? f_tf(timeframe.period) + " · thoát " + f_tf(ltf) + (ltfCoverage ? (ltfGroupOn ? " · theo nhóm" : "") : " · thiếu dữ liệu → khung xem") : f_tf(timeframe.period) + " · theo khung xem" + (ltfByGroup ? " (nhóm)" : ""), "Bật nguồn 1m: cả BUY/SELL/thoát theo ST 1m đóng; không cần đợi nến cha đóng. Tắt: theo khung xem. LTF riêng khi tắt 1m: hai nến đã đóng đảo chiều, nến xác nhận còn lời; hoãn khi khoẻ nếu đã bật. Theo nhóm (mặc định): Ngoại tệ/CFD và Crypto thoát nhỏ hơn 1 bậc, nhóm khác theo khung xem (đo TV đợt 4, 17/12/2026).", useLtf ? cSL : cText)
     f_rq(10, "Tham chiếu", "", "", cMuted)
     f_frameCell(1, 10, refTf, dRef, tRef, true, 5)
     panel.cell(2, 10, filterRef ? (refValid ? "Lọc" : "Lọc · không lớn hơn khung chính") : "Chỉ xem", width = 0, height = tblRowH, text_size = tSz, text_halign = text.align_left, text_color = filterRef and not refValid ? cSL : filterRef ? cText : cMuted, bgcolor = cInfo, tooltip = "Theo mã: crypto 4h; vàng/Forex 3h; cổ phiếu/chỉ số 1D (khung nhỏ). Chỉnh tay được. Chưa kiểm chứng tối ưu. Chỉ bộ lọc được bật mới tác động tín hiệu.")

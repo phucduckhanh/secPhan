@@ -2,7 +2,7 @@
 
 ## 1.0.0 — đang kiểm chứng
 
-Học từ: secPhan v2.1.1 — cách dùng thang giá mặc định và hồ sơ Supertrend từ v2.1.0; secPhan v2.1.2 — quy tắc thoát cổ phiếu theo đúng mã và khung.
+Học từ: secPhan v2.1.1 — cách dùng thang giá mặc định và hồ sơ Supertrend từ v2.1.0; secPhan v2.1.2 — tham khảo khảo sát quy tắc thoát cổ phiếu.
 
 Ưu tiên 15 hồ sơ thoát cổ phiếu đã khảo sát khi chọn Theo nhóm. Bảng thông tin ghi «riêng mã» và giải thích khi rê chuột. Chưa xác nhận biên dịch TradingView cho mã nguồn sau thay đổi này.
 

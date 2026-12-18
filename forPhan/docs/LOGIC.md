@@ -16,13 +16,13 @@ forPhan dùng nền tín hiệu của secPhan 2.0.0: BUY/SELL khi Supertrend n�
 5. **Hồ sơ rủi ro 5 loại:** SL cấu trúc + ATR, TP tối đa theo dư địa kỹ thuật, TP bậc thang và trailing. Hiện chỉ là cấu hình mô phỏng, chưa nối vào thoát lõi.
 6. **Xuất sự kiện:** ba plot ẩn ghi mã bit sự kiện, giá và thời điểm trên nến phát sinh, để Export chart data → `scripts/compare_signal_exports.py`.
 
-### Hồ sơ cổ phiếu riêng
+### Nhóm chung và hồ sơ riêng
 
-Quy tắc nhóm là mặc định chung. Khi bật Cá nhân hoá và chọn thoát Theo nhóm, hồ sơ thoát cổ phiếu khớp chính xác nguồn, mã và khung được ưu tiên. Điều kiện gồm biểu đồ chuẩn, phiên chính, chỉ BUY/THOÁT, lọc tham chiếu và các ô 1m tắt, nhóm Tự động. Chọn khung thoát bằng tay sẽ dùng lựa chọn đó.
+Nhóm dùng quy tắc chung của forPhan. Hồ sơ riêng đã có trong forPhan được ưu tiên đúng nguồn, mã, khung, phiên và chiều. Bảng thông tin ghi «ST riêng mã» hoặc «ST theo nhóm» ở dòng Nhóm khi phù hợp.
 
-Danh mục `nghien-cuu/forphan_stock_exit_profiles.py` ghi 15 tổ hợp nguồn/mã/khung học từ secPhan 2.1.2. Đây là quy tắc **thoát** đã khảo sát. Chúng không tự đổi tham số Supertrend hay chiều BUY/SELL. Bảng thông tin ở dòng Tín hiệu hiện «riêng mã» và phần giải thích khi rê chuột. Hồ sơ ST riêng hiện có của COST 1D vẫn áp dụng theo điều kiện của nó. Các mã khác dùng nhóm hoặc tham số cơ sở.
+`nghien-cuu/forphan_stock_exit_references.py` lưu 15 quan sát từ secPhan để tham khảo và đối chiếu. Chúng không tham gia tính tín hiệu hay thoát của forPhan. Muốn áp dụng một ý tưởng cần kiểm thử độc lập trên dữ liệu đúng nguồn, so với đối chứng và kiểm tra ngoài mẫu. Hồ sơ ST COST 1D đã có từ trước vẫn giữ nguyên trạng thái khảo sát.
 
-Các kết quả khảo sát chưa được xác nhận ngoài mẫu độc lập. Cần biên dịch lại trên TradingView và kiểm tra bảng trước khi phát hành bản Pine mới.
+Mã Pine sau thay đổi hiển thị cần được biên dịch lại trên TradingView.
 
 ## Cổng phát hành
 

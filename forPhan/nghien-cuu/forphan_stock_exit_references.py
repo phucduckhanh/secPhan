@@ -1,11 +1,11 @@
-"""Stock exit-only survey rules adapted from secPhan. No ST parameters are inferred.
+"""Reference observations from secPhan. Never used as live forPhan defaults.
 
 Source: secPhan 2.1.2 symRules (research rounds 6–7); COST D uses its
 existing chart-exit profile. These are exploratory, not untouched OOS.
 """
 
 # provider, ticker, exact chart timeframe, lower-timeframe exit, source note
-STOCK_EXIT_PROFILES = (
+STOCK_EXIT_REFERENCES = (
     ('BATS', 'AAPL', 'D', 0, '+76.8 +203.4'),
     ('BATS', 'AMZN', '15', 1, '+10.8 +0.8'),
     ('BATS', 'AMZN', '240', 1, '+11.7 -6.3'),
@@ -23,11 +23,7 @@ STOCK_EXIT_PROFILES = (
     ('HOSE', 'TCB', 'D', 0, '+23.8 +94.7'),
 )
 
-def find_stock_exit(provider, ticker, timeframe):
+def find_stock_reference(provider, ticker, timeframe):
     tf = "D" if timeframe.upper() == "1D" else timeframe.upper()
     key = (provider.upper(), ticker.upper(), tf)
-    return next((r for r in STOCK_EXIT_PROFILES if r[:3] == key), None)
-
-
-def pine_rules():
-    return "|" + "|".join(f"{p}:{s}@{tf}={rule}" for p, s, tf, rule, _ in STOCK_EXIT_PROFILES) + "|"
+    return next((r for r in STOCK_EXIT_REFERENCES if r[:3] == key), None)
