@@ -1814,3 +1814,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - 70: (tùy chọn) dấu gợi ý nến đảo chiều + khối lượng.
 - 68: viết phần ô "Lọc khung trên" trong HUONG-DAN.md; chốt tham số khi không lọc.
 - 74: secPhan làm riêng (số phiên bản riêng, sửa CLAUDE.md, README, LICH-SU, workflow đồng bộ); robot sang kho robPhan.
+
+### 18/12/2026 — forPhan, thử nghiệm vào theo phá biên
+
+- Thêm FP Break Lab riêng, cho phép vào khi trống vị thế và nến đóng phá biên cùng xu hướng, động lượng và bộ lọc khung. Dùng SL/TP và luồng thoát hiện có.
+- Tùy chọn mặc định tắt, tách namespace alert. Không thay bản chính hay secPhan. Chưa đủ dữ liệu ngoài mẫu để chọn mặc định.
+- Kiểm tra bản sinh và 161 kiểm thử Python đạt. Native compile và hiệu quả giao dịch cần xác minh riêng.
