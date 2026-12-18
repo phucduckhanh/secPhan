@@ -7,6 +7,14 @@
   ],
   "reports": [
     {
+      "file": "forphan-multimarket-filter-wf-20261218.json",
+      "sha256": "6a745af88abead759a2fbf49fa3d7c888796724d550978d1229051cbb98c3139",
+      "feed": "MULTI",
+      "timeframe": "45/240/1D",
+      "scope": "Walk-forward bộ lọc mô phỏng trên cặp Pine cùng OHLC",
+      "status": "research_only"
+    },
+    {
       "file": "forphan-lab-native-btcusdt-45m-20261218.json",
       "sha256": "88139d41aeedc4215e407dd758fa5229c1e8ecf1a4ce00f1ae2425e186484b32",
       "feed": "BINANCE:BTCUSDT",

@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] walk-forward đa mã từ cặp Pine
+
+- [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-multimarket-filter-wf-20261218.json) ghép OHLC và thời điểm của secPhan và forPhan trên BTCUSDT, ETHUSDT, XAUUSD 45m, AAPL và NVDA 4h/1D. Có 7 cặp, 14 cửa sổ OOS lịch sử không chồng lấn.
+- Cả 14 cửa sổ giữ cấu hình hiện hành theo tiêu chí validation. Báo cáo có expectancy, PF, drawdown, MFE/MAE, precision, recall, nhịp bỏ sót, độ trễ và đối chiếu secPhan. Phí khứ hồi giả định 10 bps.
+- Bộ lọc trên các mã này là mô phỏng từ tín hiệu Pine đã ghi và giữ điểm thoát gốc. Chỉ BTCUSDT 45m có biên bản Lab chạy trực tiếp cho cả ba bộ lọc. Mẫu đã được xem trước, chưa phải holdout độc lập.
+- Giữ nguyên forPhan v1.0.1. Chưa đủ dữ liệu mới để chọn bộ lọc hay mở cổng phát hành. Các mã và khung còn lại trong danh sách 12 mã vẫn cần bằng chứng đúng nguồn.
+
 ### 18/12/2026 — [forPhan] xác minh bộ lọc Lab trên TradingView
 
 - Đã biên dịch và chạy ba lựa chọn ADX14 + DI, hiệu quả 10 nến và cả hai trên BINANCE:BTCUSDT 45m. Bản thăm dò bỏ bảng hướng dẫn để giảm tải khi ghi log, giữ logic tín hiệu. Bản chính và các sản phẩm khác giữ nguyên.

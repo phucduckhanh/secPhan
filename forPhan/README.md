@@ -98,3 +98,9 @@ python3 forPhan/scripts/native_filter_lab_probe.py suite \
 ```
 
 Công cụ ghi mã băm, sai lệch tín hiệu và chỉ số nghiên cứu. Nhật ký Pine gốc giữ cục bộ. [Kết quả BTCUSDT 45m](../nghien-cuu-chung/doi-chieu/forphan-lab-native-btcusdt-45m-20261218.json) dùng 250 nến khởi động và phí giả định 10 bps. Mẫu này chưa đủ để đổi mặc định hay phát hành.
+
+### Walk-forward bộ lọc đa mã
+
+`python3 forPhan/scripts/multimarket_filter_walk_forward.py --pair /tmp/sec.csv /tmp/for.csv --out /tmp/wf.json`
+
+Lặp `--pair` cho từng mã và khung. Hai nhật ký phải cùng nguồn, thời điểm, OHLC và thiết lập mặc định. Công cụ dùng 250 nến khởi động, hai cửa sổ OOS 20% và chọn trên validation trước mỗi cửa sổ. Phí mặc định 10 bps khứ hồi. [Kết quả 7 cặp](../nghien-cuu-chung/doi-chieu/forphan-multimarket-filter-wf-20261218.json) là thăm dò trên mẫu đã xem. Bộ lọc mô phỏng giữ điểm thoát gốc, cần chạy Lab native riêng cho từng nguồn và khung trước khi cân nhắc thay mặc định.

@@ -22,6 +22,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -34,6 +36,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -46,6 +50,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -58,6 +64,8 @@
       "direction": "both",
       "native_pair_report": "forphan-native-xauusd-45m-20261218.json",
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -70,6 +78,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -82,6 +92,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -94,6 +106,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -106,6 +120,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -118,6 +134,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -130,6 +148,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -142,6 +162,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -154,6 +176,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -166,6 +190,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -178,6 +204,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -190,6 +218,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -202,6 +232,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -214,6 +246,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -226,6 +260,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -238,6 +274,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -250,6 +288,8 @@
       "direction": "both",
       "native_pair_report": "forphan-native-btcusdt-45m-20261218.json",
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": "forphan-lab-native-btcusdt-45m-20261218.json",
       "oos_promoted": false
     },
     {
@@ -262,6 +302,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -274,6 +316,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -286,6 +330,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -298,6 +344,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -310,6 +358,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -322,6 +372,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -334,6 +386,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -346,6 +400,8 @@
       "direction": "both",
       "native_pair_report": "forphan-native-ethusdt-45m-20261218.json",
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -358,6 +414,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -370,6 +428,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -382,6 +442,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -394,6 +456,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -406,6 +470,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -418,6 +484,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -430,6 +498,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -442,6 +512,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -454,6 +526,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -466,6 +540,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "research_only",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -478,6 +554,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -490,6 +568,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": "insufficient_warmup",
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -502,6 +582,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -514,6 +596,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -526,6 +610,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -538,6 +624,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -550,6 +638,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -562,6 +652,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -574,6 +666,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -586,6 +680,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -598,6 +694,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -610,6 +708,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -622,6 +722,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -634,6 +736,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -646,6 +750,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -658,6 +764,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -670,6 +778,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -682,6 +792,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -694,6 +806,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -706,6 +820,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -718,6 +834,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -730,6 +848,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -742,6 +862,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -754,6 +876,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -766,6 +890,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -778,6 +904,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -790,6 +918,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -802,6 +932,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -814,6 +946,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -826,6 +960,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -838,106 +974,12 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
       "feed": "OANDA:SPX500USD",
-      "timeframe": "4h",
-      "frame": "240",
-      "atr_length": 20,
-      "factor": 5.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:SPX500USD",
-      "timeframe": "1D",
-      "frame": "D",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:SPX500USD",
-      "timeframe": "1W",
-      "frame": "W",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
-      "timeframe": "1m",
-      "frame": "1",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
-      "timeframe": "5m",
-      "frame": "5",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
-      "timeframe": "15m",
-      "frame": "15",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
-      "timeframe": "45m",
-      "frame": "45",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
-      "timeframe": "1h",
-      "frame": "60",
-      "atr_length": 10,
-      "factor": 3.0,
-      "catalog_status": "hypothesis",
-      "direction": "both",
-      "native_pair_report": null,
-      "proxy_walk_forward_status": null,
-      "oos_promoted": false
-    },
-    {
-      "feed": "OANDA:NAS100USD",
       "timeframe": "4h",
       "frame": "240",
       "atr_length": 20,
@@ -946,6 +988,120 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:SPX500USD",
+      "timeframe": "1D",
+      "frame": "D",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:SPX500USD",
+      "timeframe": "1W",
+      "frame": "W",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "1m",
+      "frame": "1",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "5m",
+      "frame": "5",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "15m",
+      "frame": "15",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "45m",
+      "frame": "45",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "1h",
+      "frame": "60",
+      "atr_length": 10,
+      "factor": 3.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
+      "oos_promoted": false
+    },
+    {
+      "feed": "OANDA:NAS100USD",
+      "timeframe": "4h",
+      "frame": "240",
+      "atr_length": 20,
+      "factor": 5.0,
+      "catalog_status": "hypothesis",
+      "direction": "both",
+      "native_pair_report": null,
+      "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -958,6 +1114,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -970,6 +1128,8 @@
       "direction": "both",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -982,6 +1142,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -994,6 +1156,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1006,6 +1170,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1018,6 +1184,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1030,6 +1198,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1042,6 +1212,8 @@
       "direction": "buy_exit",
       "native_pair_report": "forphan-native-aapl-4h-20261218.json",
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1054,6 +1226,8 @@
       "direction": "buy_exit",
       "native_pair_report": "forphan-native-aapl-1d-20261218.json",
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1066,6 +1240,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1078,6 +1254,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1090,6 +1268,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1102,6 +1282,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1114,6 +1296,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1126,6 +1310,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1138,6 +1324,8 @@
       "direction": "buy_exit",
       "native_pair_report": "forphan-native-nvda-4h-20261218.json",
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1150,6 +1338,8 @@
       "direction": "buy_exit",
       "native_pair_report": "forphan-native-nvda-1d-20261218.json",
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": "forphan-multimarket-filter-wf-20261218.json",
+      "filter_native_report": null,
       "oos_promoted": false
     },
     {
@@ -1162,6 +1352,8 @@
       "direction": "buy_exit",
       "native_pair_report": null,
       "proxy_walk_forward_status": null,
+      "filter_walk_forward_report": null,
+      "filter_native_report": null,
       "oos_promoted": false
     }
   ]

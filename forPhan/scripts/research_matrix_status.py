@@ -44,6 +44,32 @@ def build():
                            for path, value in data.get("source_sha256", {}).items()))
         if current:
             proxy = {(r["symbol"], r["frame"]): r["status"] for r in data["results"]}
+    filter_wf = {}
+    wf_file = SHARED / "doi-chieu/forphan-multimarket-filter-wf-20261218.json"
+    wf_script = ROOT / "forPhan/scripts/multimarket_filter_walk_forward.py"
+    if wf_file.exists():
+        data = json.loads(wf_file.read_text())
+        dependencies = data.get("dependency_sha256", {})
+        current = (data.get("source_sha256") == hashes and wf_script.exists()
+                   and data.get("script_sha256") == digest(wf_script)
+                   and bool(dependencies) and all(
+                       (wf_script.parent / name).is_file() and digest(wf_script.parent / name) == value
+                       for name, value in dependencies.items()))
+        if current:
+            filter_wf = {(r["symbol"], r["timeframe"]): wf_file.name for r in data["results"]}
+    native_lab = {}
+    lab_file = SHARED / "doi-chieu/forphan-lab-native-btcusdt-45m-20261218.json"
+    lab_source = ROOT / "forPhan/tradingview/thu-nghiem/forPhan-filter-lab.pine"
+    if lab_file.exists() and lab_source.exists():
+        data = json.loads(lab_file.read_text())
+        modes = list(data.get("modes", {}).values())
+        if (modes and all(m.get("lab_sha256") == digest(lab_source)
+                          and m.get("feature_parity") and m.get("gate_mismatches") == 0
+                          and m.get("counterfactual_comparison", {}).get("event_code_mismatches") == 0
+                          and m.get("counterfactual_comparison", {}).get("event_value_mismatches") == 0
+                          for m in modes)
+                and data.get("identical_chart_bars_across_modes")):
+            native_lab = {(m["symbol"], m["timeframe"]): lab_file.name for m in modes}
     rows = []
     for item in matrix():
         feed = item["feed"] + ":" + item["ticker"]
@@ -53,7 +79,9 @@ def build():
         rows.append(dict(feed=feed, timeframe=item["name"], frame=item["frame"],
                          atr_length=item["atr_length"], factor=item["factor"],
                          catalog_status=item["status"], direction=item["direction"],
-                         native_pair_report=report, proxy_walk_forward_status=proxy_status, oos_promoted=False))
+                         native_pair_report=report, proxy_walk_forward_status=proxy_status,
+                         filter_walk_forward_report=filter_wf.get((feed, tf)),
+                         filter_native_report=native_lab.get((feed, tf)), oos_promoted=False))
     return dict(scope="research_candidates_not_trading_recommendations",
                 catalog_sha256=digest(ROOT / "forPhan/nghien-cuu/forphan_research_catalog.py"),
                 pine_sha256=hashes,
@@ -69,7 +97,7 @@ def markdown(report):
     feeds = list(dict.fromkeys(r["feed"] for r in report["rows"]))
     header = ["Nguồn"] + [v["name"] for v in FRAMES.values()]
     lines = ["# Ma trận tham số nghiên cứu", "",
-             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
+             "Mỗi ô là ATR length / hệ số Supertrend khởi đầu. Dấu † chỉ có đối chiếu tín hiệu Pine trong mẫu. Dấu ‡ chỉ có walk-forward Supertrend mô phỏng trên Binance. Dấu § là walk-forward bộ lọc mô phỏng từ cặp Pine. Dấu ◇ là bộ lọc Lab chạy native. Các tham số khởi đầu chưa được phê duyệt ngoài mẫu.", "",
              "| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     for feed in feeds:
         cells = []
@@ -78,6 +106,12 @@ def markdown(report):
             value = f'{row["atr_length"]}/{row["factor"]:g}'
             if row["native_pair_report"]:
                 value += " [†](doi-chieu/" + row["native_pair_report"] + ")"
+            if row["proxy_walk_forward_status"]:
+                value += " [‡](doi-chieu/binance-chart-walk-forward-20261218.json)"
+            if row["filter_walk_forward_report"]:
+                value += " [§](doi-chieu/" + row["filter_walk_forward_report"] + ")"
+            if row["filter_native_report"]:
+                value += " [◇](doi-chieu/" + row["filter_native_report"] + ")"
             cells.append(value)
         lines.append("| " + " | ".join([feed] + cells) + " |")
     lines += ["", "Nguồn tham số là [danh mục nghiên cứu](../forPhan/nghien-cuu/forphan_research_catalog.py). "
