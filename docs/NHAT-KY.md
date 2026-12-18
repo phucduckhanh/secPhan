@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 07:28 — «sửa luôn»: lề phải chart theo %
+
+- Chart TV (Chrome): lề phải đổi từ cố định 200 nến sang **50% bề rộng** → nến cuối luôn ở giữa ở mọi mức zoom (thay cách «margin 200 bars» 13/12). Đã lưu bố cục, tải lại vẫn giữ; secPhan v2.1.0 bám đúng nến.
+
 ### 18/12/2026 07:21–07:27 — chart Chrome «lệch nến»; «dán giúp» → script TV «secPhan 2.1.0»
 
 - Người dùng báo trên Chrome: chỉ báo lệch, không chạy theo nến, không biến động trong nến. Nguyên nhân: 07:09–07:22 Claude mở TV ở trình duyệt riêng để kiểm 2.1.0 → TV chỉ 1 phiên/tài khoản nên Chrome mất dữ liệu trực tiếp. Đã đóng phiên đó; kiểm trên Chrome: kéo thang giá, nhãn/vùng SL/TP bám đúng giá. Lề phải chart cố định 200 nến (nến cuối sát mép trái khi nến to) — chưa đổi, chờ người dùng.
