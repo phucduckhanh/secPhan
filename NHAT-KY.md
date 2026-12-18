@@ -61,6 +61,13 @@ Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Ch�
 - Lý do: `scale = scale.none` cho chỉ báo tự co thang riêng, dễ lệch khỏi nến hơn (lỗi lệch sáng 18/12 do TV mở 2 phiên, không do mã); `calc_bars_count = heavyBars` luôn nạp tới 5.000 nến con kể cả khi tắt LTF, trong khi bản 2.1.1 đã biên dịch được trên TV; 3 plot ẩn xuất sự kiện tốn token khi Pine chỉ còn ~2.360 token trống, để dành khi thật sự đo so với forPhan.
 - Đã làm: `secPhan/tradingview/secPhan.pine` và `test_contract.py` về đúng bản 2.1.1 (SHA256 c7f83354…, khớp biên bản native-2.1.1.json), workflow Phát hành hết lỗi. Mục ghi chú 10:59 bên dưới giữ làm lịch sử. Phần forPhan của mục đó (ở nhánh `forPhan`) không đổi.
 
+### 18/12/2026 11:05–11:20 — [robPhan] bản thiết kế robPhan 1.0.0 mới; chọn sàn
+
+- Bản thiết kế (Claude Doc, chờ người dùng xem/chốt): https://claude.ai/artifact/XeeEyuFu3SquZkAYhSWZ6c. Tóm tắt: mục tiêu lợi nhuận năm sau phí + swap cao nhất **trong trần sụt vốn** người dùng chọn; chọn tham số walk-forward (dò 2 năm, kiểm 6 tháng kế, trượt cửa sổ); bộ mô phỏng Python có phí + EA MQL5 cùng một đặc tả; không giao dịch khung dưới 45m (kiểm thử vàng 09/12: 15m/1h âm sau phí, H4 dương); danh mục động (ý mục 49 cũ), rủi ro chia động cho mã đang có lệnh; demo ≥ 2 tuần trước tiền thật. Học từ dự kiến: secPhan v2.1.0 (Supertrend theo loại × khung, đợt 9), forPhan (quy trình in-sample/validation/out-of-sample).
+- Chờ chốt: (1) trần sụt vốn (thẻ chọn: 20% / 30% khuyên / 50%); (2) danh mục ban đầu; (3) vốn khởi điểm (không ghi số dư thật vào kho); (4) nguồn dữ liệu Cổ phiếu Mỹ + Chỉ số hoặc để sau 1.0.0.
+- Người dùng 11:15–11:17: «MT5 có dùng được cho tài khoản mở ở đâu?» → MT5 dùng với sàn CFD/forex có MT5 (Exness, Pepperstone, IC Markets, XM…); không dùng cho chứng khoán VN hay Binance. «Đã dùng exness, xem xét mở tài khoản mới ở sàn tối ưu», «cả eur/usd và những mã tương tự».
+- So phí (bên thứ ba, đo 03/2026, khứ hồi mỗi lot): EUR/USD Exness Zero ~$7, IC Markets Raw ~$7,8, Pepperstone Razor ~$9; XAU/USD ~$13 / ~$17 / ~$17; BTC Exness Standard ~$18, IC ~$29, Pepperstone ~$32; ETH ~$1,2 / ~$8,5 / ~$8,8. Swap Exness cũng thấp nhất (vàng mua −$42/lot/đêm, bán +$12). Đề xuất: giữ Exness làm sàn chính (demo Raw Spread cho ngoại tệ/vàng, Standard cho crypto), IC Markets Raw dự phòng; robot đọc spread/swap thật từ tài khoản demo. Người dùng kiểm Exness Personal Area → Swap-free xem tài khoản có được miễn swap không. Thay cho «tài khoản demo Pepperstone» của bản nháp cũ.
+
 ### 18/12/2026 11:03–11:30 — [chung] một kho, một nhật ký, 3 sản phẩm độc lập
 
 - Người dùng: «Thống nhất tất cả lưu chung vào một file nhật ký, dọn lại toàn bộ repo cho sạch, mình sẽ phát triển secPhan và forPhan độc lập. Trên cơ sở đó xây dựng ra robPhan mới hoàn toàn để có hiệu quả tối ưu nhất, lợi nhuận cao nhất. Mỗi ver của 3 sản phẩm là độc lập, có ghi nội dung học hỏi từ ver nào của sản phẩm còn lại.»
@@ -667,6 +674,7 @@ chỉ cho phép đề xuất mặc định khi cùng một mode đồng thời �
 
 ## robPhan
 
+- **18/12/2026 11:20 — robPhan mới đang ở bước thiết kế:** bản thiết kế ở Phần 0 mục 11:05–11:20 (Claude Doc). Sàn chính: Exness (người dùng đang dùng; rẻ nhất trong so sánh 03/2026). Chưa viết mã; chờ chốt trần sụt vốn, danh mục, vốn, nguồn dữ liệu Mỹ, rồi người dùng nói «làm».
 - **18/12/2026 11:03:** người dùng giao xây **robPhan mới hoàn toàn**, dựa trên secPhan và forPhan, mục tiêu hiệu quả tối ưu và lợi nhuận cao nhất. Mỗi bản robPhan ghi «Học từ» bản nào của secPhan/forPhan.
 - Trước đó: 10:41 bỏ hẳn robPhan, nhánh `robPhan` xoá 10:47 (xem Phần 0). Robot MT5 cũ (theo secPhan 3.5.0, kiểm thử s1–s78 có phí) còn ở tag `luu-tru-v3`/`luu-tru-v1`; bản nháp robPhan 1.0.0 sáng 18/12 còn ở PR #54 (`refs/pull/54/head`, tệp `mt5/robPhan.mq5`).
 - Ghi chú dưới đây chép từ nhật ký của bản nháp 1.0.0 (nhánh `robPhan`, PR #54) để robPhan mới dùng làm đầu vào: câu hỏi chờ chốt, việc chờ từ robot cũ, điều đã thống nhất (tài khoản demo Pepperstone, cộng R sau phí + swap). Ghi chú robot 11/12 (`robPhan-ghi-chu.md`) ở Phần 0 mục 17/12 16:33.
