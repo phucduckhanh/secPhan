@@ -19,6 +19,10 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 10:54 — CLAUDE.md của forPhan: quy tắc dữ liệu, bỏ robPhan
+- Người dùng (thread robPhan): bỏ hẳn robPhan (nhánh `robPhan` đã xoá 10:47); quy tắc dữ liệu «đủ 5 loại, Việt Nam sau cùng» như secPhan («secPhan đã có rồi mà»), sửa cả forPhan.
+- Sửa CLAUDE.md: thay «Chỉ lấy và lưu dữ liệu Việt Nam» bằng đủ 5 loại theo thứ tự Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng; bỏ robPhan; bản lưu luu-tru-v1/v2/v3 là tag (không còn nhánh). Không đổi mã forPhan.
+
 ### 17/12/2026 16:42 — 3 dự án trong một kho, chạy độc lập; lưu 2.0.0
 
 - Người dùng: «Vậy là secPhan sẽ có 3 bản phải không» / «chạy độc lập hay có liên quan» / «hoàn thiện nốt những gì còn dở phía trên và lưu 2.0.0».
