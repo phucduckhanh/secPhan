@@ -28,6 +28,15 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
 - Quy tắc dữ liệu từ nay: đủ 5 loại mã theo thứ tự đã thống nhất 16/12 22:11 — Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Bỏ quy tắc 11/12 «chỉ lấy và lưu dữ liệu Việt Nam» (mục 95 bảng ghi chú).
 - Rà main: sửa CLAUDE.md (dòng quy tắc dữ liệu), Phần 1 «Nguyên tắc làm việc» của nhật ký này, ghi chú trong KET-QUA-TV-DOT7.md. Các mục cũ (bảng ghi chú mục 95, ghi chú 16/12) giữ nguyên làm lịch sử. Pine không có quy tắc này, không đổi.
 
+### 18/12/2026 — rà secPhan 2.1.1 và forPhan sau phản ánh lỗi kéo chart
+
+- Lỗi hiển thị: khi kéo nến theo chiều dọc, bản chỉ báo có thể không bám cùng thang giá. Đã đặt rõ `scale = scale.none` trong `indicator()` của cả `secPhan v2.1.1` và `forPhan v1.0.0`, để các plot/đối tượng dùng thang giá hiện hữu của chart. TradingView yêu cầu xoá và thêm lại script khi thay đổi khai báo hiển thị; phải kiểm lại trên chart sau khi cập nhật.
+- Lỗi tương thích Pine v6: `secPhan` còn truyền biểu thức điều kiện vào `calc_bars_count`; đã đổi sang `calc_bars_count = heavyBars`, giữ việc bật/tắt LTF ở điều kiện request, không đổi tín hiệu.
+- Đối soát: thêm ba plot ẩn `secPhan export event code/price/time`, gồm thời điểm TP từ nến con, để xuất CSV thật và so sánh bar-by-bar với forPhan.
+- Lỗi nghiên cứu: proxy forPhan trước đây dùng một `sqBase` cố định cho toàn cửa sổ và dùng slope thay vì giá trị cuối của `ta.linreg(..., 20, 0)`. Đã sửa nền cuốn chiếu theo từng mẫu, hồi quy đúng điểm cuối, recall nhịp mạnh theo đúng hướng và thêm test; proxy vẫn chỉ là `PROXY`, không mở release gate.
+- Kết quả proxy sau sửa trên BTCUSDT/ETHUSDT 45m: lựa chọn walk-forward vẫn không đồng nhất và OOS vẫn âm ở các context hiện có; không đổi chế độ mặc định, không gọi là tối ưu.
+- Điểm chưa đổi có chủ ý: hồ sơ Supertrend theo loại của đợt 9 hiện giữ thoát theo khung xem; chưa thay bằng quy tắc thoát mã → loại của đợt 6–7 cho tới khi có đo cuốn chiếu ngoài mẫu cùng điều kiện.
+
 ### 18/12/2026 10:16–10:30 — «Rà lại 1 lượt» → «triển khai làm tất cả»: bản 2.1.1 [hiển thị]
 
 - 10:16 rà: main sạch, test 51/51, build --require-native qua, CI xanh. Nêu 5 điểm: (1) tooltip Cá nhân hoá chưa nói 2 ô theo loại; (2) README/HUONG-DAN còn ghi 2.0.0, thiếu đợt 8–9; (3) 2 ô theo loại thoát lệnh theo khung xem, đè quy tắc thoát theo mã của đợt 7; (4) chỗ trống token chỉ ~2.360; (5) nhánh `claude/dot8` còn sót.
