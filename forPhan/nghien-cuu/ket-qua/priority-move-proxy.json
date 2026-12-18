@@ -1,0 +1,6466 @@
+{
+  "scope": "PROXY_chart_ST_not_secPhan_or_forPhan_Pine",
+  "source": "BINANCE_SPOT",
+  "cost_bps_assumed": 5,
+  "horizons": "research catalog per timeframe",
+  "label": "fixed non-overlapping blocks; 2 ATR favorable before 1 ATR adverse; ambiguous excluded",
+  "limitations": [
+    "Fewer than 250 bars or insufficient folds yields no OOS result",
+    "Chart-only ST; no Pine parity, lower-timeframe exits or advisory events",
+    "Fixed anchor sampling and omitted ambiguous blocks can bias estimates",
+    "Two-sided analytical trades; spot shorts may be unavailable",
+    "OOS excludes crossing trades; no native release evidence"
+  ],
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "horizon": 20,
+      "folds": [
+        {
+          "train": [
+            200,
+            66240
+          ],
+          "validation_range": [
+            66240,
+            79488
+          ],
+          "oos": [
+            79488,
+            92736
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 293,
+              "expectancy_r": -0.36043798207172184,
+              "pf": 0.5615359435252211,
+              "drawdown_r": 116.11096866370683,
+              "win_rate": 0.2593856655290102,
+              "mfe_r": 1.4338793460379025,
+              "mae_r": 0.544089590319966
+            },
+            "signal_metrics": {
+              "signals": 292,
+              "strong_moves": 458,
+              "matched": 15,
+              "precision": 0.05136986301369863,
+              "recall": 0.03275109170305677,
+              "missed": 443,
+              "latency_bars": 2.3333333333333335
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 305,
+              "expectancy_r": -0.3470235772735456,
+              "pf": 0.43424991793258305,
+              "drawdown_r": 108.09128405467112,
+              "win_rate": 0.29180327868852457,
+              "mfe_r": 1.1323099925955953,
+              "mae_r": 0.5471402927376212
+            },
+            "signal_metrics": {
+              "signals": 304,
+              "strong_moves": 462,
+              "matched": 17,
+              "precision": 0.05592105263157895,
+              "recall": 0.0367965367965368,
+              "missed": 445,
+              "latency_bars": 2.588235294117647
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 640,
+              "expectancy_r": -0.4537195792543014,
+              "pf": 0.41226258997592735,
+              "drawdown_r": 301.7789938345874,
+              "win_rate": 0.2640625,
+              "mfe_r": 1.2014767117276723,
+              "mae_r": 0.6166924371314034
+            },
+            "signal_metrics": {
+              "signals": 636,
+              "strong_moves": 462,
+              "matched": 52,
+              "precision": 0.08176100628930817,
+              "recall": 0.11255411255411256,
+              "missed": 410,
+              "latency_bars": 1.6346153846153846
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            79488
+          ],
+          "validation_range": [
+            79488,
+            92736
+          ],
+          "oos": [
+            92736,
+            105984
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 305,
+              "expectancy_r": -0.3470235772735456,
+              "pf": 0.43424991793258305,
+              "drawdown_r": 108.09128405467112,
+              "win_rate": 0.29180327868852457,
+              "mfe_r": 1.1323099925955953,
+              "mae_r": 0.5471402927376212
+            },
+            "signal_metrics": {
+              "signals": 304,
+              "strong_moves": 462,
+              "matched": 17,
+              "precision": 0.05592105263157895,
+              "recall": 0.0367965367965368,
+              "missed": 445,
+              "latency_bars": 2.588235294117647
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 314,
+              "expectancy_r": -0.5234805682337489,
+              "pf": 0.3219291113863151,
+              "drawdown_r": 176.83272389919722,
+              "win_rate": 0.23248407643312102,
+              "mfe_r": 1.0670602879163993,
+              "mae_r": 0.6134668427233594
+            },
+            "signal_metrics": {
+              "signals": 304,
+              "strong_moves": 454,
+              "matched": 18,
+              "precision": 0.05921052631578947,
+              "recall": 0.039647577092511016,
+              "missed": 436,
+              "latency_bars": 1.8333333333333333
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 676,
+              "expectancy_r": -0.7390148588354695,
+              "pf": 0.24556341361503947,
+              "drawdown_r": 509.28283804175857,
+              "win_rate": 0.19230769230769232,
+              "mfe_r": 1.0886323716265502,
+              "mae_r": 0.6456188310283618
+            },
+            "signal_metrics": {
+              "signals": 665,
+              "strong_moves": 454,
+              "matched": 53,
+              "precision": 0.07969924812030076,
+              "recall": 0.11674008810572688,
+              "missed": 401,
+              "latency_bars": 1.9433962264150944
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            92736
+          ],
+          "validation_range": [
+            92736,
+            105984
+          ],
+          "oos": [
+            105984,
+            119232
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 314,
+              "expectancy_r": -0.5234805682337489,
+              "pf": 0.3219291113863151,
+              "drawdown_r": 176.83272389919722,
+              "win_rate": 0.23248407643312102,
+              "mfe_r": 1.0670602879163993,
+              "mae_r": 0.6134668427233594
+            },
+            "signal_metrics": {
+              "signals": 304,
+              "strong_moves": 454,
+              "matched": 18,
+              "precision": 0.05921052631578947,
+              "recall": 0.039647577092511016,
+              "missed": 436,
+              "latency_bars": 1.8333333333333333
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 333,
+              "expectancy_r": -0.3899556693007307,
+              "pf": 0.4769003414144843,
+              "drawdown_r": 138.26346547308452,
+              "win_rate": 0.24324324324324326,
+              "mfe_r": 1.2043863633906449,
+              "mae_r": 0.5763685446175932
+            },
+            "signal_metrics": {
+              "signals": 330,
+              "strong_moves": 451,
+              "matched": 26,
+              "precision": 0.07878787878787878,
+              "recall": 0.057649667405764965,
+              "missed": 425,
+              "latency_bars": 3.1538461538461537
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 694,
+              "expectancy_r": -0.6150952489889681,
+              "pf": 0.34415582553341256,
+              "drawdown_r": 447.20150852030855,
+              "win_rate": 0.23054755043227665,
+              "mfe_r": 1.1742556796484427,
+              "mae_r": 0.6171590736824064
+            },
+            "signal_metrics": {
+              "signals": 689,
+              "strong_moves": 451,
+              "matched": 53,
+              "precision": 0.07692307692307693,
+              "recall": 0.11751662971175167,
+              "missed": 398,
+              "latency_bars": 3.6037735849056602
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            105984
+          ],
+          "validation_range": [
+            105984,
+            119232
+          ],
+          "oos": [
+            119232,
+            132480
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 333,
+              "expectancy_r": -0.3899556693007307,
+              "pf": 0.4769003414144843,
+              "drawdown_r": 138.26346547308452,
+              "win_rate": 0.24324324324324326,
+              "mfe_r": 1.2043863633906449,
+              "mae_r": 0.5763685446175932
+            },
+            "signal_metrics": {
+              "signals": 330,
+              "strong_moves": 451,
+              "matched": 26,
+              "precision": 0.07878787878787878,
+              "recall": 0.057649667405764965,
+              "missed": 425,
+              "latency_bars": 3.1538461538461537
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 326,
+              "expectancy_r": -0.3643022453296674,
+              "pf": 0.4401505524173585,
+              "drawdown_r": 119.69555170795435,
+              "win_rate": 0.2668711656441718,
+              "mfe_r": 1.1602744596104275,
+              "mae_r": 0.5301754739701828
+            },
+            "signal_metrics": {
+              "signals": 324,
+              "strong_moves": 439,
+              "matched": 32,
+              "precision": 0.09876543209876543,
+              "recall": 0.07289293849658314,
+              "missed": 407,
+              "latency_bars": 2.28125
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 661,
+              "expectancy_r": -0.4894032183956493,
+              "pf": 0.3923342992185807,
+              "drawdown_r": 331.1293223608807,
+              "win_rate": 0.24962178517397882,
+              "mfe_r": 1.2434779692088398,
+              "mae_r": 0.5512232501842934
+            },
+            "signal_metrics": {
+              "signals": 658,
+              "strong_moves": 439,
+              "matched": 46,
+              "precision": 0.06990881458966565,
+              "recall": 0.10478359908883828,
+              "missed": 393,
+              "latency_bars": 3.6956521739130435
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "horizon": 16,
+      "folds": [
+        {
+          "train": [
+            200,
+            13248
+          ],
+          "validation_range": [
+            13248,
+            15897
+          ],
+          "oos": [
+            15897,
+            18547
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 30,
+              "expectancy_r": 1.173306201260182,
+              "pf": 3.687275646516569,
+              "drawdown_r": 4.415147797186155,
+              "win_rate": 0.43333333333333335,
+              "mfe_r": 2.868293127908443,
+              "mae_r": 0.5260794157065283
+            },
+            "signal_metrics": {
+              "signals": 31,
+              "strong_moves": 98,
+              "matched": 2,
+              "precision": 0.06451612903225806,
+              "recall": 0.02040816326530612,
+              "missed": 96,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 33,
+              "expectancy_r": -0.08297393520762236,
+              "pf": 0.8102909057203647,
+              "drawdown_r": 5.736748444299735,
+              "win_rate": 0.30303030303030304,
+              "mfe_r": 1.3174910378271387,
+              "mae_r": 0.5889402575823628
+            },
+            "signal_metrics": {
+              "signals": 34,
+              "strong_moves": 105,
+              "matched": 6,
+              "precision": 0.17647058823529413,
+              "recall": 0.05714285714285714,
+              "missed": 99,
+              "latency_bars": 2
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 88,
+              "expectancy_r": -0.2542485545308352,
+              "pf": 0.5699343487515004,
+              "drawdown_r": 23.39208149561149,
+              "win_rate": 0.2840909090909091,
+              "mfe_r": 1.1803296315906175,
+              "mae_r": 0.6741978608009199
+            },
+            "signal_metrics": {
+              "signals": 89,
+              "strong_moves": 105,
+              "matched": 14,
+              "precision": 0.15730337078651685,
+              "recall": 0.13333333333333333,
+              "missed": 91,
+              "latency_bars": 2.9285714285714284
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            15897
+          ],
+          "validation_range": [
+            15897,
+            18547
+          ],
+          "oos": [
+            18547,
+            21196
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 33,
+              "expectancy_r": -0.08297393520762236,
+              "pf": 0.8102909057203647,
+              "drawdown_r": 5.736748444299735,
+              "win_rate": 0.30303030303030304,
+              "mfe_r": 1.3174910378271387,
+              "mae_r": 0.5889402575823628
+            },
+            "signal_metrics": {
+              "signals": 34,
+              "strong_moves": 105,
+              "matched": 6,
+              "precision": 0.17647058823529413,
+              "recall": 0.05714285714285714,
+              "missed": 99,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 39,
+              "expectancy_r": -0.3118534824690909,
+              "pf": 0.4661097655856578,
+              "drawdown_r": 19.26155092840567,
+              "win_rate": 0.23076923076923078,
+              "mfe_r": 1.2245504263093987,
+              "mae_r": 0.6794327993067527
+            },
+            "signal_metrics": {
+              "signals": 40,
+              "strong_moves": 100,
+              "matched": 2,
+              "precision": 0.05,
+              "recall": 0.02,
+              "missed": 98,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 79,
+              "expectancy_r": -0.31947619654369197,
+              "pf": 0.4872988001143926,
+              "drawdown_r": 37.04846713193933,
+              "win_rate": 0.27848101265822783,
+              "mfe_r": 1.2798989493115882,
+              "mae_r": 0.7089953912745405
+            },
+            "signal_metrics": {
+              "signals": 79,
+              "strong_moves": 100,
+              "matched": 9,
+              "precision": 0.11392405063291139,
+              "recall": 0.09,
+              "missed": 91,
+              "latency_bars": 1.5555555555555556
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            18547
+          ],
+          "validation_range": [
+            18547,
+            21196
+          ],
+          "oos": [
+            21196,
+            23846
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 39,
+              "expectancy_r": -0.3118534824690909,
+              "pf": 0.4661097655856578,
+              "drawdown_r": 19.26155092840567,
+              "win_rate": 0.23076923076923078,
+              "mfe_r": 1.2245504263093987,
+              "mae_r": 0.6794327993067527
+            },
+            "signal_metrics": {
+              "signals": 40,
+              "strong_moves": 100,
+              "matched": 2,
+              "precision": 0.05,
+              "recall": 0.02,
+              "missed": 98,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 29,
+              "expectancy_r": 0.24226399562816267,
+              "pf": 1.5292300915717314,
+              "drawdown_r": 5.962581019221458,
+              "win_rate": 0.3793103448275862,
+              "mfe_r": 1.7214705950574303,
+              "mae_r": 0.6039388599897834
+            },
+            "signal_metrics": {
+              "signals": 30,
+              "strong_moves": 94,
+              "matched": 3,
+              "precision": 0.1,
+              "recall": 0.031914893617021274,
+              "missed": 91,
+              "latency_bars": 0.6666666666666666
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 74,
+              "expectancy_r": 0.007438202590766657,
+              "pf": 1.013492771667358,
+              "drawdown_r": 9.63143990519037,
+              "win_rate": 0.32432432432432434,
+              "mfe_r": 1.6226249516350462,
+              "mae_r": 0.6409122903564122
+            },
+            "signal_metrics": {
+              "signals": 74,
+              "strong_moves": 94,
+              "matched": 9,
+              "precision": 0.12162162162162163,
+              "recall": 0.09574468085106383,
+              "missed": 85,
+              "latency_bars": 1.3333333333333333
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            21196
+          ],
+          "validation_range": [
+            21196,
+            23846
+          ],
+          "oos": [
+            23846,
+            26496
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 29,
+              "expectancy_r": 0.24226399562816267,
+              "pf": 1.5292300915717314,
+              "drawdown_r": 5.962581019221458,
+              "win_rate": 0.3793103448275862,
+              "mfe_r": 1.7214705950574303,
+              "mae_r": 0.6039388599897834
+            },
+            "signal_metrics": {
+              "signals": 30,
+              "strong_moves": 94,
+              "matched": 3,
+              "precision": 0.1,
+              "recall": 0.031914893617021274,
+              "missed": 91,
+              "latency_bars": 0.6666666666666666
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 38,
+              "expectancy_r": -0.35829258412497866,
+              "pf": 0.41458726738570917,
+              "drawdown_r": 18.732814000789027,
+              "win_rate": 0.23684210526315788,
+              "mfe_r": 0.9625899760657003,
+              "mae_r": 0.6811949546469244
+            },
+            "signal_metrics": {
+              "signals": 39,
+              "strong_moves": 103,
+              "matched": 3,
+              "precision": 0.07692307692307693,
+              "recall": 0.02912621359223301,
+              "missed": 100,
+              "latency_bars": 0.6666666666666666
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 90,
+              "expectancy_r": -0.3971009840875575,
+              "pf": 0.33508626133582814,
+              "drawdown_r": 40.160096962557745,
+              "win_rate": 0.24444444444444444,
+              "mfe_r": 1.0799502816182538,
+              "mae_r": 0.6163399281240335
+            },
+            "signal_metrics": {
+              "signals": 91,
+              "strong_moves": 103,
+              "matched": 16,
+              "precision": 0.17582417582417584,
+              "recall": 0.1553398058252427,
+              "missed": 87,
+              "latency_bars": 1.75
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "horizon": 12,
+      "folds": [
+        {
+          "train": [
+            200,
+            4416
+          ],
+          "validation_range": [
+            4416,
+            5299
+          ],
+          "oos": [
+            5299,
+            6182
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 16,
+              "expectancy_r": 2.437669459738526,
+              "pf": 5.396437791648231,
+              "drawdown_r": 6.350766759929499,
+              "win_rate": 0.5,
+              "mfe_r": 4.31644840440882,
+              "mae_r": 0.6277552519289018
+            },
+            "signal_metrics": {
+              "signals": 16,
+              "strong_moves": 43,
+              "matched": 1,
+              "precision": 0.0625,
+              "recall": 0.023255813953488372,
+              "missed": 42,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 25,
+              "expectancy_r": -0.33554686341889706,
+              "pf": 0.4113486996419759,
+              "drawdown_r": 8.519505369631839,
+              "win_rate": 0.28,
+              "mfe_r": 1.037081481952738,
+              "mae_r": 0.7598499036942818
+            },
+            "signal_metrics": {
+              "signals": 25,
+              "strong_moves": 32,
+              "matched": 2,
+              "precision": 0.08,
+              "recall": 0.0625,
+              "missed": 30,
+              "latency_bars": 1
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 25,
+              "expectancy_r": -0.33554686341889706,
+              "pf": 0.4113486996419759,
+              "drawdown_r": 8.519505369631839,
+              "win_rate": 0.28,
+              "mfe_r": 1.037081481952738,
+              "mae_r": 0.7598499036942818
+            },
+            "signal_metrics": {
+              "signals": 25,
+              "strong_moves": 32,
+              "matched": 2,
+              "precision": 0.08,
+              "recall": 0.0625,
+              "missed": 30,
+              "latency_bars": 1
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            5299
+          ],
+          "validation_range": [
+            5299,
+            6182
+          ],
+          "oos": [
+            6182,
+            7065
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.12350621820945415,
+              "pf": 1.628774703664773,
+              "drawdown_r": 1.107570250675932,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.4743376832110218,
+              "mae_r": 0.45200141381717673
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 32,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.0625,
+              "missed": 30,
+              "latency_bars": 4
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.5086559356613765,
+              "pf": 0.21156676754154483,
+              "drawdown_r": 4.136894516358141,
+              "win_rate": 0.25,
+              "mfe_r": 1.1195151226774314,
+              "mae_r": 0.8914840102717154
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 25,
+              "matched": 1,
+              "precision": 0.1111111111111111,
+              "recall": 0.04,
+              "missed": 24,
+              "latency_bars": 0
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 20,
+              "expectancy_r": -0.48806776117066697,
+              "pf": 0.2903200595404812,
+              "drawdown_r": 10.142068377558445,
+              "win_rate": 0.2,
+              "mfe_r": 1.059682405723453,
+              "mae_r": 0.9146800059229528
+            },
+            "signal_metrics": {
+              "signals": 21,
+              "strong_moves": 25,
+              "matched": 3,
+              "precision": 0.14285714285714285,
+              "recall": 0.12,
+              "missed": 22,
+              "latency_bars": 4.666666666666667
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            6182
+          ],
+          "validation_range": [
+            6182,
+            7065
+          ],
+          "oos": [
+            7065,
+            7948
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 20,
+              "expectancy_r": -0.48806776117066697,
+              "pf": 0.2903200595404812,
+              "drawdown_r": 10.142068377558445,
+              "win_rate": 0.2,
+              "mfe_r": 1.059682405723453,
+              "mae_r": 0.9146800059229528
+            },
+            "signal_metrics": {
+              "signals": 21,
+              "strong_moves": 25,
+              "matched": 3,
+              "precision": 0.14285714285714285,
+              "recall": 0.12,
+              "missed": 22,
+              "latency_bars": 4.666666666666667
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 18,
+              "expectancy_r": 0.433844439233263,
+              "pf": 1.7838569353942675,
+              "drawdown_r": 6.732399140992124,
+              "win_rate": 0.2777777777777778,
+              "mfe_r": 1.8622267019057175,
+              "mae_r": 0.7107173313447125
+            },
+            "signal_metrics": {
+              "signals": 19,
+              "strong_moves": 37,
+              "matched": 2,
+              "precision": 0.10526315789473684,
+              "recall": 0.05405405405405406,
+              "missed": 35,
+              "latency_bars": 3.5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 18,
+              "expectancy_r": 0.433844439233263,
+              "pf": 1.7838569353942675,
+              "drawdown_r": 6.732399140992124,
+              "win_rate": 0.2777777777777778,
+              "mfe_r": 1.8622267019057175,
+              "mae_r": 0.7107173313447125
+            },
+            "signal_metrics": {
+              "signals": 19,
+              "strong_moves": 37,
+              "matched": 2,
+              "precision": 0.10526315789473684,
+              "recall": 0.05405405405405406,
+              "missed": 35,
+              "latency_bars": 3.5
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            7065
+          ],
+          "validation_range": [
+            7065,
+            7948
+          ],
+          "oos": [
+            7948,
+            8832
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.7148299365665386,
+              "pf": 4.1462805551965065,
+              "drawdown_r": 1.1186849468232072,
+              "win_rate": 0.5,
+              "mfe_r": 1.9904478126276357,
+              "mae_r": 0.38710397583006273
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 37,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.02702702702702703,
+              "missed": 36,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 10,
+              "expectancy_r": -0.20701515985723545,
+              "pf": 0.42614093916536006,
+              "drawdown_r": 2.0701515985723544,
+              "win_rate": 0.3,
+              "mfe_r": 1.0780550795433173,
+              "mae_r": 0.5473933833614085
+            },
+            "signal_metrics": {
+              "signals": 10,
+              "strong_moves": 28,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 28,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 24,
+              "expectancy_r": -0.3994555472868917,
+              "pf": 0.3287093924357069,
+              "drawdown_r": 12.253936179148008,
+              "win_rate": 0.20833333333333334,
+              "mfe_r": 0.9952523333912175,
+              "mae_r": 0.756155435090143
+            },
+            "signal_metrics": {
+              "signals": 22,
+              "strong_moves": 28,
+              "matched": 1,
+              "precision": 0.045454545454545456,
+              "recall": 0.03571428571428571,
+              "missed": 27,
+              "latency_bars": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1472
+          ],
+          "validation_range": [
+            1472,
+            1766
+          ],
+          "oos": [
+            1766,
+            2060
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 1.8797601373259665,
+              "pf": 3.34894733907992,
+              "drawdown_r": 2.794821211070972,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 4.034668680720215,
+              "mae_r": 0.9024946210999958
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 12,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 12,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.19177753859401772,
+              "pf": 0.41963470539085096,
+              "drawdown_r": 1.7272513399815774,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.2096983389630733,
+              "mae_r": 0.5598561561222698
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.125,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.19177753859401772,
+              "pf": 0.41963470539085096,
+              "drawdown_r": 1.7272513399815774,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.2096983389630733,
+              "mae_r": 0.5598561561222698
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.125,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 3
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            2060
+          ],
+          "oos": [
+            2060,
+            2355
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.4795479463343468,
+              "pf": 6.466975900336518,
+              "drawdown_r": 0.6140205637514882,
+              "win_rate": 0.8571428571428571,
+              "mfe_r": 1.9880362453408214,
+              "mae_r": 0.40469983195945514
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.125,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 4
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 10,
+              "expectancy_r": 0.009775023459085186,
+              "pf": 1.0236586444779288,
+              "drawdown_r": 3.420752579164967,
+              "win_rate": 0.6,
+              "mfe_r": 1.780098025154956,
+              "mae_r": 1.1151248060315866
+            },
+            "signal_metrics": {
+              "signals": 11,
+              "strong_moves": 15,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 15,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.6640895331674362,
+              "pf": 0.02494246216962684,
+              "drawdown_r": 4.648626732172054,
+              "win_rate": 0.14285714285714285,
+              "mfe_r": 0.7794472880390353,
+              "mae_r": 0.9532478473430693
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 15,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 15,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2060
+          ],
+          "validation_range": [
+            2060,
+            2355
+          ],
+          "oos": [
+            2355,
+            2649
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 10,
+              "expectancy_r": 0.009775023459085186,
+              "pf": 1.0236586444779288,
+              "drawdown_r": 3.420752579164967,
+              "win_rate": 0.6,
+              "mfe_r": 1.780098025154956,
+              "mae_r": 1.1151248060315866
+            },
+            "signal_metrics": {
+              "signals": 11,
+              "strong_moves": 15,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 15,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": 0.6889567462313635,
+              "pf": 2.8784161078744592,
+              "drawdown_r": 1.5867021107083106,
+              "win_rate": 0.5,
+              "mfe_r": 1.954551422916993,
+              "mae_r": 0.5171171072957618
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 14,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07142857142857142,
+              "missed": 13,
+              "latency_bars": 1
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.35139013305931976,
+              "pf": 1.9093190335818249,
+              "drawdown_r": 2.455184211896884,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.6555060846674685,
+              "mae_r": 0.5884386531939718
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 14,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07142857142857142,
+              "missed": 13,
+              "latency_bars": 2
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2355
+          ],
+          "validation_range": [
+            2355,
+            2649
+          ],
+          "oos": [
+            2649,
+            2944
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": 0.6889567462313635,
+              "pf": 2.8784161078744592,
+              "drawdown_r": 1.5867021107083106,
+              "win_rate": 0.5,
+              "mfe_r": 1.954551422916993,
+              "mae_r": 0.5171171072957618
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 14,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07142857142857142,
+              "missed": 13,
+              "latency_bars": 1
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 12,
+              "expectancy_r": -0.02056181139678594,
+              "pf": 0.9455885724852676,
+              "drawdown_r": 3.444150334092984,
+              "win_rate": 0.25,
+              "mfe_r": 1.3990471821095853,
+              "mae_r": 0.669939939486635
+            },
+            "signal_metrics": {
+              "signals": 13,
+              "strong_moves": 5,
+              "matched": 2,
+              "precision": 0.15384615384615385,
+              "recall": 0.4,
+              "missed": 3,
+              "latency_bars": 1
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.2864974265885701,
+              "pf": 0.3570066843481034,
+              "drawdown_r": 3.103934363991352,
+              "win_rate": 0.25,
+              "mfe_r": 0.9282321125628612,
+              "mae_r": 0.6771776874633969
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 5,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 5,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1104
+          ],
+          "validation_range": [
+            1104,
+            1324
+          ],
+          "oos": [
+            1324,
+            1545
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 4.808605963779368,
+              "pf": 12.31616209826957,
+              "drawdown_r": 1.5396989542786261,
+              "win_rate": 0.4,
+              "mfe_r": 7.4251240710446185,
+              "mae_r": 0.6508859336435631
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 10,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.1,
+              "missed": 9,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.13117269684437516,
+              "pf": 1.6959691135001127,
+              "drawdown_r": 1.3193241770354474,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 1.6844050320914845,
+              "mae_r": 0.4504019622489226
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 10,
+              "matched": 3,
+              "precision": 0.375,
+              "recall": 0.3,
+              "missed": 7,
+              "latency_bars": 4.333333333333333
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.6399636015265686,
+              "pf": 0.07943566704576537,
+              "drawdown_r": 3.8397816091594117,
+              "win_rate": 0.16666666666666666,
+              "mfe_r": 0.6847328694264045,
+              "mae_r": 0.954576182910929
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 10,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.1,
+              "missed": 9,
+              "latency_bars": 4
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1324
+          ],
+          "validation_range": [
+            1324,
+            1545
+          ],
+          "oos": [
+            1545,
+            1766
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.13117269684437516,
+              "pf": 1.6959691135001127,
+              "drawdown_r": 1.3193241770354474,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 1.6844050320914845,
+              "mae_r": 0.4504019622489226
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 10,
+              "matched": 3,
+              "precision": 0.375,
+              "recall": 0.3,
+              "missed": 7,
+              "latency_bars": 4.333333333333333
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.09100861998573302,
+              "pf": 0.7016487811825974,
+              "drawdown_r": 1.2442182303954192,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.3792070892775516,
+              "mae_r": 0.563977990765783
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.14999613197163283,
+              "pf": 0.6148506518769198,
+              "drawdown_r": 2.2537417351691245,
+              "win_rate": 0.5,
+              "mfe_r": 1.255299886179936,
+              "mae_r": 0.5839243459995157
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.125,
+              "missed": 7,
+              "latency_bars": 2
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1545
+          ],
+          "validation_range": [
+            1545,
+            1766
+          ],
+          "oos": [
+            1766,
+            1987
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.09100861998573302,
+              "pf": 0.7016487811825974,
+              "drawdown_r": 1.2442182303954192,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.3792070892775516,
+              "mae_r": 0.563977990765783
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.46383388620235144,
+              "pf": 1.8851628887191487,
+              "drawdown_r": 2.165491347650213,
+              "win_rate": 0.5,
+              "mfe_r": 1.9845299392420046,
+              "mae_r": 0.7061705299387685
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.125,
+              "missed": 7,
+              "latency_bars": 2
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.07079290232660153,
+              "pf": 1.149533617260165,
+              "drawdown_r": 2.567269745833555,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.3261689952109659,
+              "mae_r": 0.5488206254601068
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 8,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.25,
+              "missed": 6,
+              "latency_bars": 1.5
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            1987
+          ],
+          "oos": [
+            1987,
+            2208
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.46383388620235144,
+              "pf": 1.8851628887191487,
+              "drawdown_r": 2.165491347650213,
+              "win_rate": 0.5,
+              "mfe_r": 1.9845299392420046,
+              "mae_r": 0.7061705299387685
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.125,
+              "missed": 7,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 10,
+              "expectancy_r": -0.2947990130697213,
+              "pf": 0.4756930881477012,
+              "drawdown_r": 3.411856217866185,
+              "win_rate": 0.2,
+              "mfe_r": 1.1165797007379028,
+              "mae_r": 0.827955599255532
+            },
+            "signal_metrics": {
+              "signals": 11,
+              "strong_moves": 8,
+              "matched": 1,
+              "precision": 0.09090909090909091,
+              "recall": 0.125,
+              "missed": 7,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 3,
+              "expectancy_r": -0.28385323336831125,
+              "pf": 0.10563192270311485,
+              "drawdown_r": 0.9521356158849784,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 0.8908441162423996,
+              "mae_r": 0.6274908890643276
+            },
+            "signal_metrics": {
+              "signals": 4,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "horizon": 8,
+      "folds": [
+        {
+          "train": [
+            200,
+            276
+          ],
+          "validation_range": [
+            276,
+            331
+          ],
+          "oos": [
+            331,
+            386
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 5,
+              "matched": 1,
+              "precision": 1.0,
+              "recall": 0.2,
+              "missed": 4,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            331
+          ],
+          "validation_range": [
+            331,
+            386
+          ],
+          "oos": [
+            386,
+            441
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.652931883463397,
+              "pf": 0.0,
+              "drawdown_r": 0.652931883463397,
+              "win_rate": 0.0,
+              "mfe_r": 0.18970186019639246,
+              "mae_r": 0.7428641153293594
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.652931883463397,
+              "pf": 0.0,
+              "drawdown_r": 0.652931883463397,
+              "win_rate": 0.0,
+              "mfe_r": 0.18970186019639246,
+              "mae_r": 0.7428641153293594
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            386
+          ],
+          "validation_range": [
+            386,
+            441
+          ],
+          "oos": [
+            441,
+            496
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.652931883463397,
+              "pf": 0.0,
+              "drawdown_r": 0.652931883463397,
+              "win_rate": 0.0,
+              "mfe_r": 0.18970186019639246,
+              "mae_r": 0.7428641153293594
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": -1.2883010932546763,
+              "pf": 0.0,
+              "drawdown_r": 2.5766021865093527,
+              "win_rate": 0.0,
+              "mfe_r": 0.5173183670822934,
+              "mae_r": 1.536295103044095
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 3,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "missed": 2,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": -1.2883010932546763,
+              "pf": 0.0,
+              "drawdown_r": 2.5766021865093527,
+              "win_rate": 0.0,
+              "mfe_r": 0.5173183670822934,
+              "mae_r": 1.536295103044095
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 3,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "missed": 2,
+              "latency_bars": 3
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            441
+          ],
+          "validation_range": [
+            441,
+            496
+          ],
+          "oos": [
+            496,
+            552
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": -1.2883010932546763,
+              "pf": 0.0,
+              "drawdown_r": 2.5766021865093527,
+              "win_rate": 0.0,
+              "mfe_r": 0.5173183670822934,
+              "mae_r": 1.536295103044095
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 3,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "missed": 2,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "horizon": 8,
+      "folds": []
+    },
+    {
+      "symbol": "BTCUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "horizon": 6,
+      "folds": []
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "horizon": 20,
+      "folds": [
+        {
+          "train": [
+            200,
+            66240
+          ],
+          "validation_range": [
+            66240,
+            79488
+          ],
+          "oos": [
+            79488,
+            92736
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 233,
+              "expectancy_r": -0.26102803846116873,
+              "pf": 0.6368232731986154,
+              "drawdown_r": 78.67691534802003,
+              "win_rate": 0.2575107296137339,
+              "mfe_r": 1.4280052521586335,
+              "mae_r": 0.6004549363107752
+            },
+            "signal_metrics": {
+              "signals": 232,
+              "strong_moves": 444,
+              "matched": 20,
+              "precision": 0.08620689655172414,
+              "recall": 0.04504504504504504,
+              "missed": 424,
+              "latency_bars": 3.85
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 245,
+              "expectancy_r": -0.2530639866002382,
+              "pf": 0.5453690081010114,
+              "drawdown_r": 63.4407895393252,
+              "win_rate": 0.24081632653061225,
+              "mfe_r": 1.2235834471525369,
+              "mae_r": 0.5627211520973505
+            },
+            "signal_metrics": {
+              "signals": 244,
+              "strong_moves": 444,
+              "matched": 28,
+              "precision": 0.11475409836065574,
+              "recall": 0.06306306306306306,
+              "missed": 416,
+              "latency_bars": 2.7142857142857144
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 515,
+              "expectancy_r": -0.3308974333193551,
+              "pf": 0.5015338568448212,
+              "drawdown_r": 174.6593609258117,
+              "win_rate": 0.2912621359223301,
+              "mfe_r": 1.2937606060471931,
+              "mae_r": 0.5941564670455525
+            },
+            "signal_metrics": {
+              "signals": 513,
+              "strong_moves": 444,
+              "matched": 48,
+              "precision": 0.0935672514619883,
+              "recall": 0.10810810810810811,
+              "missed": 396,
+              "latency_bars": 3.2083333333333335
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            79488
+          ],
+          "validation_range": [
+            79488,
+            92736
+          ],
+          "oos": [
+            92736,
+            105984
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 245,
+              "expectancy_r": -0.2530639866002382,
+              "pf": 0.5453690081010114,
+              "drawdown_r": 63.4407895393252,
+              "win_rate": 0.24081632653061225,
+              "mfe_r": 1.2235834471525369,
+              "mae_r": 0.5627211520973505
+            },
+            "signal_metrics": {
+              "signals": 244,
+              "strong_moves": 444,
+              "matched": 28,
+              "precision": 0.11475409836065574,
+              "recall": 0.06306306306306306,
+              "missed": 416,
+              "latency_bars": 2.7142857142857144
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 224,
+              "expectancy_r": -0.18668746203371753,
+              "pf": 0.6861069089508111,
+              "drawdown_r": 53.05366253919678,
+              "win_rate": 0.3080357142857143,
+              "mfe_r": 1.320536844943362,
+              "mae_r": 0.6037846719390535
+            },
+            "signal_metrics": {
+              "signals": 224,
+              "strong_moves": 428,
+              "matched": 15,
+              "precision": 0.06696428571428571,
+              "recall": 0.035046728971962614,
+              "missed": 413,
+              "latency_bars": 2.8666666666666667
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 531,
+              "expectancy_r": -0.40890527687420164,
+              "pf": 0.45333457919942466,
+              "drawdown_r": 221.8391339576771,
+              "win_rate": 0.2448210922787194,
+              "mfe_r": 1.2270781225479144,
+              "mae_r": 0.6463350976072505
+            },
+            "signal_metrics": {
+              "signals": 529,
+              "strong_moves": 428,
+              "matched": 41,
+              "precision": 0.07750472589792061,
+              "recall": 0.09579439252336448,
+              "missed": 387,
+              "latency_bars": 2.8780487804878048
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            92736
+          ],
+          "validation_range": [
+            92736,
+            105984
+          ],
+          "oos": [
+            105984,
+            119232
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 224,
+              "expectancy_r": -0.18668746203371753,
+              "pf": 0.6861069089508111,
+              "drawdown_r": 53.05366253919678,
+              "win_rate": 0.3080357142857143,
+              "mfe_r": 1.320536844943362,
+              "mae_r": 0.6037846719390535
+            },
+            "signal_metrics": {
+              "signals": 224,
+              "strong_moves": 428,
+              "matched": 15,
+              "precision": 0.06696428571428571,
+              "recall": 0.035046728971962614,
+              "missed": 413,
+              "latency_bars": 2.8666666666666667
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 243,
+              "expectancy_r": -0.19777094783178503,
+              "pf": 0.6705615885405952,
+              "drawdown_r": 50.806120782523955,
+              "win_rate": 0.2674897119341564,
+              "mfe_r": 1.2804077835752006,
+              "mae_r": 0.6102614968953355
+            },
+            "signal_metrics": {
+              "signals": 243,
+              "strong_moves": 438,
+              "matched": 26,
+              "precision": 0.10699588477366255,
+              "recall": 0.0593607305936073,
+              "missed": 412,
+              "latency_bars": 3.0384615384615383
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 530,
+              "expectancy_r": -0.33024135388637044,
+              "pf": 0.5251950575553738,
+              "drawdown_r": 175.80200096469537,
+              "win_rate": 0.25849056603773585,
+              "mfe_r": 1.2461249600151485,
+              "mae_r": 0.6540891570852796
+            },
+            "signal_metrics": {
+              "signals": 526,
+              "strong_moves": 438,
+              "matched": 52,
+              "precision": 0.09885931558935361,
+              "recall": 0.1187214611872146,
+              "missed": 386,
+              "latency_bars": 3.769230769230769
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            105984
+          ],
+          "validation_range": [
+            105984,
+            119232
+          ],
+          "oos": [
+            119232,
+            132480
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 243,
+              "expectancy_r": -0.19777094783178503,
+              "pf": 0.6705615885405952,
+              "drawdown_r": 50.806120782523955,
+              "win_rate": 0.2674897119341564,
+              "mfe_r": 1.2804077835752006,
+              "mae_r": 0.6102614968953355
+            },
+            "signal_metrics": {
+              "signals": 243,
+              "strong_moves": 438,
+              "matched": 26,
+              "precision": 0.10699588477366255,
+              "recall": 0.0593607305936073,
+              "missed": 412,
+              "latency_bars": 3.0384615384615383
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 262,
+              "expectancy_r": -0.33394462504489963,
+              "pf": 0.45649662566107546,
+              "drawdown_r": 91.3279574609085,
+              "win_rate": 0.2824427480916031,
+              "mfe_r": 1.0999750936921942,
+              "mae_r": 0.5814115473953676
+            },
+            "signal_metrics": {
+              "signals": 257,
+              "strong_moves": 419,
+              "matched": 27,
+              "precision": 0.10505836575875487,
+              "recall": 0.06443914081145585,
+              "missed": 392,
+              "latency_bars": 2.925925925925926
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 524,
+              "expectancy_r": -0.37462316799756007,
+              "pf": 0.44922815698161256,
+              "drawdown_r": 198.32914634774716,
+              "win_rate": 0.28053435114503816,
+              "mfe_r": 1.224952359189326,
+              "mae_r": 0.5983694714662623
+            },
+            "signal_metrics": {
+              "signals": 514,
+              "strong_moves": 419,
+              "matched": 54,
+              "precision": 0.10505836575875487,
+              "recall": 0.1288782816229117,
+              "missed": 365,
+              "latency_bars": 3.537037037037037
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "horizon": 16,
+      "folds": [
+        {
+          "train": [
+            200,
+            13248
+          ],
+          "validation_range": [
+            13248,
+            15897
+          ],
+          "oos": [
+            15897,
+            18547
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 34,
+              "expectancy_r": 0.5813434338263872,
+              "pf": 2.134124447896304,
+              "drawdown_r": 7.53384495389793,
+              "win_rate": 0.29411764705882354,
+              "mfe_r": 2.310028755996265,
+              "mae_r": 0.6411513805387394
+            },
+            "signal_metrics": {
+              "signals": 35,
+              "strong_moves": 93,
+              "matched": 2,
+              "precision": 0.05714285714285714,
+              "recall": 0.021505376344086023,
+              "missed": 91,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 29,
+              "expectancy_r": -0.10132638829011087,
+              "pf": 0.8169226700947614,
+              "drawdown_r": 6.5322631304285075,
+              "win_rate": 0.27586206896551724,
+              "mfe_r": 1.3117155087168437,
+              "mae_r": 0.7171274269720977
+            },
+            "signal_metrics": {
+              "signals": 30,
+              "strong_moves": 99,
+              "matched": 2,
+              "precision": 0.06666666666666667,
+              "recall": 0.020202020202020204,
+              "missed": 97,
+              "latency_bars": 0.5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 75,
+              "expectancy_r": -0.29127032305001066,
+              "pf": 0.491277083139965,
+              "drawdown_r": 22.573727819715987,
+              "win_rate": 0.28,
+              "mfe_r": 1.1538289112884081,
+              "mae_r": 0.7493245304440928
+            },
+            "signal_metrics": {
+              "signals": 76,
+              "strong_moves": 99,
+              "matched": 4,
+              "precision": 0.05263157894736842,
+              "recall": 0.04040404040404041,
+              "missed": 95,
+              "latency_bars": 2.25
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            15897
+          ],
+          "validation_range": [
+            15897,
+            18547
+          ],
+          "oos": [
+            18547,
+            21196
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 29,
+              "expectancy_r": -0.10132638829011087,
+              "pf": 0.8169226700947614,
+              "drawdown_r": 6.5322631304285075,
+              "win_rate": 0.27586206896551724,
+              "mfe_r": 1.3117155087168437,
+              "mae_r": 0.7171274269720977
+            },
+            "signal_metrics": {
+              "signals": 30,
+              "strong_moves": 99,
+              "matched": 2,
+              "precision": 0.06666666666666667,
+              "recall": 0.020202020202020204,
+              "missed": 97,
+              "latency_bars": 0.5
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 33,
+              "expectancy_r": -0.14846402236434267,
+              "pf": 0.6862272459729419,
+              "drawdown_r": 12.68560512575949,
+              "win_rate": 0.30303030303030304,
+              "mfe_r": 1.3784300906314875,
+              "mae_r": 0.6276581087853191
+            },
+            "signal_metrics": {
+              "signals": 34,
+              "strong_moves": 92,
+              "matched": 2,
+              "precision": 0.058823529411764705,
+              "recall": 0.021739130434782608,
+              "missed": 90,
+              "latency_bars": 4
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 72,
+              "expectancy_r": -0.07494430004994238,
+              "pf": 0.8540104763128114,
+              "drawdown_r": 19.709124701968435,
+              "win_rate": 0.3194444444444444,
+              "mfe_r": 1.4812078185504007,
+              "mae_r": 0.6533881260539863
+            },
+            "signal_metrics": {
+              "signals": 73,
+              "strong_moves": 92,
+              "matched": 11,
+              "precision": 0.1506849315068493,
+              "recall": 0.11956521739130435,
+              "missed": 81,
+              "latency_bars": 3.6363636363636362
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            18547
+          ],
+          "validation_range": [
+            18547,
+            21196
+          ],
+          "oos": [
+            21196,
+            23846
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 90,
+              "expectancy_r": -0.05298325096446506,
+              "pf": 0.9005942381685367,
+              "drawdown_r": 21.583968464029972,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.5280781969271078,
+              "mae_r": 0.6571347861582785
+            },
+            "signal_metrics": {
+              "signals": 91,
+              "strong_moves": 92,
+              "matched": 15,
+              "precision": 0.16483516483516483,
+              "recall": 0.16304347826086957,
+              "missed": 77,
+              "latency_bars": 4.533333333333333
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 89,
+              "expectancy_r": 0.06493359204825727,
+              "pf": 1.1191325700390817,
+              "drawdown_r": 10.905381647597839,
+              "win_rate": 0.2808988764044944,
+              "mfe_r": 1.5978832427549816,
+              "mae_r": 0.6445030038349396
+            },
+            "signal_metrics": {
+              "signals": 89,
+              "strong_moves": 93,
+              "matched": 19,
+              "precision": 0.21348314606741572,
+              "recall": 0.20430107526881722,
+              "missed": 74,
+              "latency_bars": 2.6315789473684212
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 69,
+              "expectancy_r": -0.015567637618057895,
+              "pf": 0.9725652413435507,
+              "drawdown_r": 11.410907693605292,
+              "win_rate": 0.36231884057971014,
+              "mfe_r": 1.4672805222866192,
+              "mae_r": 0.6983756743317497
+            },
+            "signal_metrics": {
+              "signals": 70,
+              "strong_moves": 93,
+              "matched": 11,
+              "precision": 0.15714285714285714,
+              "recall": 0.11827956989247312,
+              "missed": 82,
+              "latency_bars": 2.4545454545454546
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            21196
+          ],
+          "validation_range": [
+            21196,
+            23846
+          ],
+          "oos": [
+            23846,
+            26496
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 25,
+              "expectancy_r": 0.2695477532914376,
+              "pf": 1.500493321156249,
+              "drawdown_r": 10.416324893454885,
+              "win_rate": 0.4,
+              "mfe_r": 1.7148548703904305,
+              "mae_r": 0.6849699963754172
+            },
+            "signal_metrics": {
+              "signals": 26,
+              "strong_moves": 93,
+              "matched": 2,
+              "precision": 0.07692307692307693,
+              "recall": 0.021505376344086023,
+              "missed": 91,
+              "latency_bars": 2.5
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 29,
+              "expectancy_r": -0.19061700684212904,
+              "pf": 0.5890062333199183,
+              "drawdown_r": 8.841391220972941,
+              "win_rate": 0.3448275862068966,
+              "mfe_r": 1.2200558165955848,
+              "mae_r": 0.6313489796710491
+            },
+            "signal_metrics": {
+              "signals": 30,
+              "strong_moves": 98,
+              "matched": 5,
+              "precision": 0.16666666666666666,
+              "recall": 0.05102040816326531,
+              "missed": 93,
+              "latency_bars": 2.8
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 83,
+              "expectancy_r": -0.31430690034113806,
+              "pf": 0.464843165581343,
+              "drawdown_r": 27.211020146304175,
+              "win_rate": 0.24096385542168675,
+              "mfe_r": 1.1421503221577747,
+              "mae_r": 0.6512269199516307
+            },
+            "signal_metrics": {
+              "signals": 84,
+              "strong_moves": 98,
+              "matched": 15,
+              "precision": 0.17857142857142858,
+              "recall": 0.15306122448979592,
+              "missed": 83,
+              "latency_bars": 2.1333333333333333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "horizon": 12,
+      "folds": [
+        {
+          "train": [
+            200,
+            4416
+          ],
+          "validation_range": [
+            4416,
+            5299
+          ],
+          "oos": [
+            5299,
+            6182
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 2.5300280293120885,
+              "pf": 6.3700506364172655,
+              "drawdown_r": 2.589616343807717,
+              "win_rate": 0.5,
+              "mfe_r": 4.433340058266925,
+              "mae_r": 0.6619308428812439
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 42,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.023809523809523808,
+              "missed": 41,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.188840431799799,
+              "pf": 2.1363726756066512,
+              "drawdown_r": 0.6994287034235883,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.6933056612654265,
+              "mae_r": 0.438966497276926
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 29,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 29,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 17,
+              "expectancy_r": -0.023847275955389477,
+              "pf": 0.9493311724368776,
+              "drawdown_r": 5.2450836926306454,
+              "win_rate": 0.4117647058823529,
+              "mfe_r": 1.460581163043871,
+              "mae_r": 0.7504184443408494
+            },
+            "signal_metrics": {
+              "signals": 18,
+              "strong_moves": 29,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 29,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            5299
+          ],
+          "validation_range": [
+            5299,
+            6182
+          ],
+          "oos": [
+            6182,
+            7065
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.188840431799799,
+              "pf": 2.1363726756066512,
+              "drawdown_r": 0.6994287034235883,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.6933056612654265,
+              "mae_r": 0.438966497276926
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 29,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 29,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 9,
+              "expectancy_r": -0.10546451404741969,
+              "pf": 0.7017185294546907,
+              "drawdown_r": 2.7049129653127926,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.4695664773422996,
+              "mae_r": 0.5716883317672463
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 35,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 35,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 23,
+              "expectancy_r": -0.33799491424298644,
+              "pf": 0.39190401405095626,
+              "drawdown_r": 11.893292007003405,
+              "win_rate": 0.2608695652173913,
+              "mfe_r": 1.1971143311971348,
+              "mae_r": 0.694033597583333
+            },
+            "signal_metrics": {
+              "signals": 24,
+              "strong_moves": 35,
+              "matched": 4,
+              "precision": 0.16666666666666666,
+              "recall": 0.11428571428571428,
+              "missed": 31,
+              "latency_bars": 1
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            6182
+          ],
+          "validation_range": [
+            6182,
+            7065
+          ],
+          "oos": [
+            7065,
+            7948
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 9,
+              "expectancy_r": -0.10546451404741969,
+              "pf": 0.7017185294546907,
+              "drawdown_r": 2.7049129653127926,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.4695664773422996,
+              "mae_r": 0.5716883317672463
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 35,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 35,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.48800770637598534,
+              "pf": 4.155601166713142,
+              "drawdown_r": 1.0720680111626386,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.7815819221324898,
+              "mae_r": 0.3772825419547498
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 35,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.05714285714285714,
+              "missed": 33,
+              "latency_bars": 5.5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 17,
+              "expectancy_r": 0.21248258307026704,
+              "pf": 1.4807656409625094,
+              "drawdown_r": 4.140346686227728,
+              "win_rate": 0.4117647058823529,
+              "mfe_r": 1.5677805014393325,
+              "mae_r": 0.7309408753282672
+            },
+            "signal_metrics": {
+              "signals": 18,
+              "strong_moves": 35,
+              "matched": 1,
+              "precision": 0.05555555555555555,
+              "recall": 0.02857142857142857,
+              "missed": 34,
+              "latency_bars": 1
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            7065
+          ],
+          "validation_range": [
+            7065,
+            7948
+          ],
+          "oos": [
+            7948,
+            8832
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.48800770637598534,
+              "pf": 4.155601166713142,
+              "drawdown_r": 1.0720680111626386,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.7815819221324898,
+              "mae_r": 0.3772825419547498
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 35,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.05714285714285714,
+              "missed": 33,
+              "latency_bars": 5.5
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.06693949415342192,
+              "pf": 0.6158715343605852,
+              "drawdown_r": 1.3769334492074226,
+              "win_rate": 0.25,
+              "mfe_r": 1.1963575361719943,
+              "mae_r": 0.40087626881380173
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 32,
+              "matched": 1,
+              "precision": 0.1111111111111111,
+              "recall": 0.03125,
+              "missed": 31,
+              "latency_bars": 2
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 18,
+              "expectancy_r": -0.18330863204332473,
+              "pf": 0.6040390825881241,
+              "drawdown_r": 4.677776913956139,
+              "win_rate": 0.2777777777777778,
+              "mfe_r": 1.3130693497820733,
+              "mae_r": 0.6741005354974328
+            },
+            "signal_metrics": {
+              "signals": 19,
+              "strong_moves": 32,
+              "matched": 2,
+              "precision": 0.10526315789473684,
+              "recall": 0.0625,
+              "missed": 30,
+              "latency_bars": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1472
+          ],
+          "validation_range": [
+            1472,
+            1766
+          ],
+          "oos": [
+            1766,
+            2060
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 2.3631638255529963,
+              "pf": 4.461793461271729,
+              "drawdown_r": 4.062728606500616,
+              "win_rate": 0.16666666666666666,
+              "mfe_r": 4.179747015375773,
+              "mae_r": 0.924295789912367
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 17,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.058823529411764705,
+              "missed": 16,
+              "latency_bars": 1
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.18701791106290236,
+              "pf": 0.505492328315631,
+              "drawdown_r": 1.181899560312015,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.3152731365046046,
+              "mae_r": 0.6608404459350902
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.18701791106290236,
+              "pf": 0.505492328315631,
+              "drawdown_r": 1.181899560312015,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.3152731365046046,
+              "mae_r": 0.6608404459350902
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            2060
+          ],
+          "oos": [
+            2060,
+            2355
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.8356611208087587,
+              "pf": 28.46197712980673,
+              "drawdown_r": 0.21300825566969905,
+              "win_rate": 0.8571428571428571,
+              "mfe_r": 2.4828555003013735,
+              "mae_r": 0.5193625112224104
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 8,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 8,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 12,
+              "expectancy_r": -0.20518182250639436,
+              "pf": 0.5825908877596917,
+              "drawdown_r": 5.620505263733986,
+              "win_rate": 0.25,
+              "mfe_r": 1.3728012981651279,
+              "mae_r": 0.6692524411598559
+            },
+            "signal_metrics": {
+              "signals": 13,
+              "strong_moves": 15,
+              "matched": 2,
+              "precision": 0.15384615384615385,
+              "recall": 0.13333333333333333,
+              "missed": 13,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.5011423122689045,
+              "pf": 0.1514180389582737,
+              "drawdown_r": 4.7245153470262125,
+              "win_rate": 0.125,
+              "mfe_r": 0.9834561045719639,
+              "mae_r": 0.750772726484747
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 15,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 15,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2060
+          ],
+          "validation_range": [
+            2060,
+            2355
+          ],
+          "oos": [
+            2355,
+            2649
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.3007700182214781,
+              "pf": 0.41677000033973827,
+              "drawdown_r": 4.125576783041752,
+              "win_rate": 0.25,
+              "mfe_r": 1.4628896175589285,
+              "mae_r": 0.9234456855179415
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 15,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 15,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.297460660222704,
+              "pf": 1.8352665935485297,
+              "drawdown_r": 1.3843128696683866,
+              "win_rate": 0.5,
+              "mfe_r": 1.658163775401077,
+              "mae_r": 0.5669775396392461
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 1
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.14938684876247812,
+              "pf": 1.4672483506866802,
+              "drawdown_r": 1.573143717996059,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.3892905328715401,
+              "mae_r": 0.5146477591867893
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 1
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2355
+          ],
+          "validation_range": [
+            2355,
+            2649
+          ],
+          "oos": [
+            2649,
+            2944
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 1.5035802985677311,
+              "pf": 8.422539605902584,
+              "drawdown_r": 1.2154171308472759,
+              "win_rate": 0.6666666666666666,
+              "mfe_r": 2.8985965495599597,
+              "mae_r": 0.44661505388108597
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 12,
+              "expectancy_r": -0.25439205575330565,
+              "pf": 0.34406857952136927,
+              "drawdown_r": 3.0527046690396675,
+              "win_rate": 0.25,
+              "mfe_r": 1.2069688573084358,
+              "mae_r": 0.6095634521285039
+            },
+            "signal_metrics": {
+              "signals": 13,
+              "strong_moves": 12,
+              "matched": 4,
+              "precision": 0.3076923076923077,
+              "recall": 0.3333333333333333,
+              "missed": 8,
+              "latency_bars": 1.25
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.389690307316158,
+              "pf": 0.0,
+              "drawdown_r": 2.338141843896948,
+              "win_rate": 0.0,
+              "mfe_r": 0.9877357035571239,
+              "mae_r": 0.6576288697039611
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 12,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.08333333333333333,
+              "missed": 11,
+              "latency_bars": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1104
+          ],
+          "validation_range": [
+            1104,
+            1324
+          ],
+          "oos": [
+            1324,
+            1545
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 5.188338298458109,
+              "pf": 10.41320270483768,
+              "drawdown_r": 2.7181243816716414,
+              "win_rate": 0.6,
+              "mfe_r": 7.628702981955695,
+              "mae_r": 0.8726187344095839
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.33960419744205034,
+              "pf": 2.5627295824339678,
+              "drawdown_r": 1.0501177921125417,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 2.09278215281562,
+              "mae_r": 0.5740068921952081
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 8,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.25,
+              "missed": 6,
+              "latency_bars": 3
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": -0.9943219739782594,
+              "pf": 0.009059852420400756,
+              "drawdown_r": 2.006825490736086,
+              "win_rate": 0.5,
+              "mfe_r": 1.7273633976858396,
+              "mae_r": 1.5480203371633314
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 8,
+              "matched": 1,
+              "precision": 0.5,
+              "recall": 0.125,
+              "missed": 7,
+              "latency_bars": 7
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1324
+          ],
+          "validation_range": [
+            1324,
+            1545
+          ],
+          "oos": [
+            1545,
+            1766
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.33960419744205034,
+              "pf": 2.5627295824339678,
+              "drawdown_r": 1.0501177921125417,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 2.09278215281562,
+              "mae_r": 0.5740068921952081
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 8,
+              "matched": 2,
+              "precision": 0.25,
+              "recall": 0.25,
+              "missed": 6,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.10061126402893761,
+              "pf": 0.759958271045049,
+              "drawdown_r": 3.3531257908184617,
+              "win_rate": 0.25,
+              "mfe_r": 1.5522904957317891,
+              "mae_r": 0.7912285015391108
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 10,
+              "matched": 1,
+              "precision": 0.1111111111111111,
+              "recall": 0.1,
+              "missed": 9,
+              "latency_bars": 1
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.40469787621427533,
+              "pf": 0.11135735072425998,
+              "drawdown_r": 3.1878788800073687,
+              "win_rate": 0.14285714285714285,
+              "mfe_r": 1.1283377706662858,
+              "mae_r": 0.5666950000238526
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 10,
+              "matched": 2,
+              "precision": 0.2857142857142857,
+              "recall": 0.2,
+              "missed": 8,
+              "latency_bars": 4
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1545
+          ],
+          "validation_range": [
+            1545,
+            1766
+          ],
+          "oos": [
+            1766,
+            1987
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.10061126402893761,
+              "pf": 0.759958271045049,
+              "drawdown_r": 3.3531257908184617,
+              "win_rate": 0.25,
+              "mfe_r": 1.5522904957317891,
+              "mae_r": 0.7912285015391108
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 10,
+              "matched": 1,
+              "precision": 0.1111111111111111,
+              "recall": 0.1,
+              "missed": 9,
+              "latency_bars": 1
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.9474902536799329,
+              "pf": 4.117281348585702,
+              "drawdown_r": 1.8236857332941194,
+              "win_rate": 0.6666666666666666,
+              "mfe_r": 2.4396693795328317,
+              "mae_r": 0.48782981895089694
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 9,
+              "matched": 2,
+              "precision": 0.3333333333333333,
+              "recall": 0.2222222222222222,
+              "missed": 7,
+              "latency_bars": 2
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.10185903107558551,
+              "pf": 0.8145661013788306,
+              "drawdown_r": 2.4103766251376046,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.266146135229594,
+              "mae_r": 0.651632771469871
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 9,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 9,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            1987
+          ],
+          "oos": [
+            1987,
+            2208
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 0.9474902536799329,
+              "pf": 4.117281348585702,
+              "drawdown_r": 1.8236857332941194,
+              "win_rate": 0.6666666666666666,
+              "mfe_r": 2.4396693795328317,
+              "mae_r": 0.48782981895089694
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 9,
+              "matched": 2,
+              "precision": 0.3333333333333333,
+              "recall": 0.2222222222222222,
+              "missed": 7,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 12,
+              "expectancy_r": -0.5424401739996056,
+              "pf": 0.13473934032063428,
+              "drawdown_r": 6.509282087995268,
+              "win_rate": 0.08333333333333333,
+              "mfe_r": 0.8066210814873669,
+              "mae_r": 0.7925280127792949
+            },
+            "signal_metrics": {
+              "signals": 13,
+              "strong_moves": 10,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 10,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": -0.5009440916430664,
+              "pf": 0.0,
+              "drawdown_r": 2.504720458215332,
+              "win_rate": 0.0,
+              "mfe_r": 0.6979137104048546,
+              "mae_r": 0.8512169755596906
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 10,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 10,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "horizon": 8,
+      "folds": [
+        {
+          "train": [
+            200,
+            276
+          ],
+          "validation_range": [
+            276,
+            331
+          ],
+          "oos": [
+            331,
+            386
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            331
+          ],
+          "validation_range": [
+            331,
+            386
+          ],
+          "oos": [
+            386,
+            441
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            386
+          ],
+          "validation_range": [
+            386,
+            441
+          ],
+          "oos": [
+            441,
+            496
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -1.1361395932321132,
+              "pf": 0.0,
+              "drawdown_r": 1.1361395932321132,
+              "win_rate": 0.0,
+              "mfe_r": 0.46332318458715455,
+              "mae_r": 1.2236592798184687
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -1.1361395932321132,
+              "pf": 0.0,
+              "drawdown_r": 1.1361395932321132,
+              "win_rate": 0.0,
+              "mfe_r": 0.46332318458715455,
+              "mae_r": 1.2236592798184687
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            441
+          ],
+          "validation_range": [
+            441,
+            496
+          ],
+          "oos": [
+            496,
+            552
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -1.1361395932321132,
+              "pf": 0.0,
+              "drawdown_r": 1.1361395932321132,
+              "win_rate": 0.0,
+              "mfe_r": 0.46332318458715455,
+              "mae_r": 1.2236592798184687
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 1,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 1,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 1,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 1,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "horizon": 8,
+      "folds": []
+    },
+    {
+      "symbol": "ETHUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "horizon": 6,
+      "folds": []
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "1m",
+      "bars": 132480,
+      "horizon": 20,
+      "folds": [
+        {
+          "train": [
+            200,
+            66240
+          ],
+          "validation_range": [
+            66240,
+            79488
+          ],
+          "oos": [
+            79488,
+            92736
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 181,
+              "expectancy_r": 0.0624040118254518,
+              "pf": 1.1256341484004468,
+              "drawdown_r": 25.84614304775917,
+              "win_rate": 0.34806629834254144,
+              "mfe_r": 1.481837129565641,
+              "mae_r": 0.6194577474929924
+            },
+            "signal_metrics": {
+              "signals": 180,
+              "strong_moves": 418,
+              "matched": 13,
+              "precision": 0.07222222222222222,
+              "recall": 0.03110047846889952,
+              "missed": 405,
+              "latency_bars": 2.3076923076923075
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 193,
+              "expectancy_r": -0.12253467891285084,
+              "pf": 0.7537472988717142,
+              "drawdown_r": 31.593022427335036,
+              "win_rate": 0.25906735751295334,
+              "mfe_r": 1.2161908562525097,
+              "mae_r": 0.5789457794746903
+            },
+            "signal_metrics": {
+              "signals": 194,
+              "strong_moves": 426,
+              "matched": 16,
+              "precision": 0.08247422680412371,
+              "recall": 0.03755868544600939,
+              "missed": 410,
+              "latency_bars": 2.375
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 425,
+              "expectancy_r": -0.17768402667785768,
+              "pf": 0.6714731922124806,
+              "drawdown_r": 78.3381677404899,
+              "win_rate": 0.33176470588235296,
+              "mfe_r": 1.2636061111593087,
+              "mae_r": 0.6235377890589324
+            },
+            "signal_metrics": {
+              "signals": 424,
+              "strong_moves": 426,
+              "matched": 59,
+              "precision": 0.1391509433962264,
+              "recall": 0.13849765258215962,
+              "missed": 367,
+              "latency_bars": 2.983050847457627
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            79488
+          ],
+          "validation_range": [
+            79488,
+            92736
+          ],
+          "oos": [
+            92736,
+            105984
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 193,
+              "expectancy_r": -0.12253467891285084,
+              "pf": 0.7537472988717142,
+              "drawdown_r": 31.593022427335036,
+              "win_rate": 0.25906735751295334,
+              "mfe_r": 1.2161908562525097,
+              "mae_r": 0.5789457794746903
+            },
+            "signal_metrics": {
+              "signals": 194,
+              "strong_moves": 426,
+              "matched": 16,
+              "precision": 0.08247422680412371,
+              "recall": 0.03755868544600939,
+              "missed": 410,
+              "latency_bars": 2.375
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 206,
+              "expectancy_r": -0.23076108894826244,
+              "pf": 0.5645821529632657,
+              "drawdown_r": 48.77172274001645,
+              "win_rate": 0.28640776699029125,
+              "mfe_r": 1.1350438099198905,
+              "mae_r": 0.6081230739252439
+            },
+            "signal_metrics": {
+              "signals": 205,
+              "strong_moves": 428,
+              "matched": 18,
+              "precision": 0.08780487804878048,
+              "recall": 0.04205607476635514,
+              "missed": 410,
+              "latency_bars": 1.7222222222222223
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 473,
+              "expectancy_r": -0.28826957817829696,
+              "pf": 0.5229590040173058,
+              "drawdown_r": 136.35151047833446,
+              "win_rate": 0.28752642706131076,
+              "mfe_r": 1.1459631650805158,
+              "mae_r": 0.6369218863880712
+            },
+            "signal_metrics": {
+              "signals": 472,
+              "strong_moves": 428,
+              "matched": 42,
+              "precision": 0.08898305084745763,
+              "recall": 0.09813084112149532,
+              "missed": 386,
+              "latency_bars": 2.5476190476190474
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            92736
+          ],
+          "validation_range": [
+            92736,
+            105984
+          ],
+          "oos": [
+            105984,
+            119232
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 206,
+              "expectancy_r": -0.23076108894826244,
+              "pf": 0.5645821529632657,
+              "drawdown_r": 48.77172274001645,
+              "win_rate": 0.28640776699029125,
+              "mfe_r": 1.1350438099198905,
+              "mae_r": 0.6081230739252439
+            },
+            "signal_metrics": {
+              "signals": 205,
+              "strong_moves": 428,
+              "matched": 18,
+              "precision": 0.08780487804878048,
+              "recall": 0.04205607476635514,
+              "missed": 410,
+              "latency_bars": 1.7222222222222223
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 211,
+              "expectancy_r": -0.13476083676398204,
+              "pf": 0.7436010027239917,
+              "drawdown_r": 29.990177845960282,
+              "win_rate": 0.2938388625592417,
+              "mfe_r": 1.2125178059572475,
+              "mae_r": 0.6085353843235268
+            },
+            "signal_metrics": {
+              "signals": 210,
+              "strong_moves": 412,
+              "matched": 21,
+              "precision": 0.1,
+              "recall": 0.050970873786407765,
+              "missed": 391,
+              "latency_bars": 2.5238095238095237
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 479,
+              "expectancy_r": -0.2335630088325296,
+              "pf": 0.6018690512044972,
+              "drawdown_r": 111.87668123078167,
+              "win_rate": 0.267223382045929,
+              "mfe_r": 1.1935884624539528,
+              "mae_r": 0.621469081440588
+            },
+            "signal_metrics": {
+              "signals": 476,
+              "strong_moves": 412,
+              "matched": 50,
+              "precision": 0.10504201680672269,
+              "recall": 0.12135922330097088,
+              "missed": 362,
+              "latency_bars": 3.12
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            105984
+          ],
+          "validation_range": [
+            105984,
+            119232
+          ],
+          "oos": [
+            119232,
+            132480
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 211,
+              "expectancy_r": -0.13476083676398204,
+              "pf": 0.7436010027239917,
+              "drawdown_r": 29.990177845960282,
+              "win_rate": 0.2938388625592417,
+              "mfe_r": 1.2125178059572475,
+              "mae_r": 0.6085353843235268
+            },
+            "signal_metrics": {
+              "signals": 210,
+              "strong_moves": 412,
+              "matched": 21,
+              "precision": 0.1,
+              "recall": 0.050970873786407765,
+              "missed": 391,
+              "latency_bars": 2.5238095238095237
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 214,
+              "expectancy_r": -0.18927422928937723,
+              "pf": 0.6114322584819946,
+              "drawdown_r": 45.060008397336546,
+              "win_rate": 0.2897196261682243,
+              "mfe_r": 1.1031058332688963,
+              "mae_r": 0.5561972380476908
+            },
+            "signal_metrics": {
+              "signals": 214,
+              "strong_moves": 406,
+              "matched": 27,
+              "precision": 0.1261682242990654,
+              "recall": 0.0665024630541872,
+              "missed": 379,
+              "latency_bars": 2.888888888888889
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 463,
+              "expectancy_r": -0.1629678144737355,
+              "pf": 0.6986091061514016,
+              "drawdown_r": 85.82770268150911,
+              "win_rate": 0.3023758099352052,
+              "mfe_r": 1.2324722477616654,
+              "mae_r": 0.5803749323352378
+            },
+            "signal_metrics": {
+              "signals": 463,
+              "strong_moves": 406,
+              "matched": 52,
+              "precision": 0.11231101511879049,
+              "recall": 0.12807881773399016,
+              "missed": 354,
+              "latency_bars": 3.0576923076923075
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "5m",
+      "bars": 26496,
+      "horizon": 16,
+      "folds": [
+        {
+          "train": [
+            200,
+            13248
+          ],
+          "validation_range": [
+            13248,
+            15897
+          ],
+          "oos": [
+            15897,
+            18547
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 26,
+              "expectancy_r": 0.5403164383643934,
+              "pf": 2.4859829828454036,
+              "drawdown_r": 3.576637820395369,
+              "win_rate": 0.38461538461538464,
+              "mfe_r": 2.158517680989088,
+              "mae_r": 0.5251707949742779
+            },
+            "signal_metrics": {
+              "signals": 27,
+              "strong_moves": 87,
+              "matched": 1,
+              "precision": 0.037037037037037035,
+              "recall": 0.011494252873563218,
+              "missed": 86,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 21,
+              "expectancy_r": 0.29466330654244766,
+              "pf": 1.6273878448567698,
+              "drawdown_r": 5.257717697020138,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.615177801480701,
+              "mae_r": 0.6190027918046317
+            },
+            "signal_metrics": {
+              "signals": 21,
+              "strong_moves": 95,
+              "matched": 3,
+              "precision": 0.14285714285714285,
+              "recall": 0.031578947368421054,
+              "missed": 92,
+              "latency_bars": 4.333333333333333
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 64,
+              "expectancy_r": -0.09367835965541128,
+              "pf": 0.8094281086808974,
+              "drawdown_r": 11.463061453408075,
+              "win_rate": 0.34375,
+              "mfe_r": 1.3118965082807388,
+              "mae_r": 0.6752093730632829
+            },
+            "signal_metrics": {
+              "signals": 65,
+              "strong_moves": 95,
+              "matched": 15,
+              "precision": 0.23076923076923078,
+              "recall": 0.15789473684210525,
+              "missed": 80,
+              "latency_bars": 2.6666666666666665
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            15897
+          ],
+          "validation_range": [
+            15897,
+            18547
+          ],
+          "oos": [
+            18547,
+            21196
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 21,
+              "expectancy_r": 0.29466330654244766,
+              "pf": 1.6273878448567698,
+              "drawdown_r": 5.257717697020138,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.615177801480701,
+              "mae_r": 0.6190027918046317
+            },
+            "signal_metrics": {
+              "signals": 21,
+              "strong_moves": 95,
+              "matched": 3,
+              "precision": 0.14285714285714285,
+              "recall": 0.031578947368421054,
+              "missed": 92,
+              "latency_bars": 4.333333333333333
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 31,
+              "expectancy_r": -0.24866125882552326,
+              "pf": 0.5815593424824368,
+              "drawdown_r": 11.323415377643215,
+              "win_rate": 0.22580645161290322,
+              "mfe_r": 1.1527799093357198,
+              "mae_r": 0.7730497514775825
+            },
+            "signal_metrics": {
+              "signals": 32,
+              "strong_moves": 88,
+              "matched": 6,
+              "precision": 0.1875,
+              "recall": 0.06818181818181818,
+              "missed": 82,
+              "latency_bars": 2.8333333333333335
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 81,
+              "expectancy_r": -0.3919699242609129,
+              "pf": 0.37629503177658596,
+              "drawdown_r": 40.59238330958902,
+              "win_rate": 0.20987654320987653,
+              "mfe_r": 0.9910402397020471,
+              "mae_r": 0.7440425366839264
+            },
+            "signal_metrics": {
+              "signals": 82,
+              "strong_moves": 88,
+              "matched": 10,
+              "precision": 0.12195121951219512,
+              "recall": 0.11363636363636363,
+              "missed": 78,
+              "latency_bars": 2.9
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            18547
+          ],
+          "validation_range": [
+            18547,
+            21196
+          ],
+          "oos": [
+            21196,
+            23846
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 93,
+              "expectancy_r": -0.2196188701690799,
+              "pf": 0.6065046287458288,
+              "drawdown_r": 33.2883019249034,
+              "win_rate": 0.3118279569892473,
+              "mfe_r": 1.2653543971079377,
+              "mae_r": 0.725368067763119
+            },
+            "signal_metrics": {
+              "signals": 94,
+              "strong_moves": 88,
+              "matched": 13,
+              "precision": 0.13829787234042554,
+              "recall": 0.14772727272727273,
+              "missed": 75,
+              "latency_bars": 3.6153846153846154
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 85,
+              "expectancy_r": 0.07454890858718255,
+              "pf": 1.1482577923363257,
+              "drawdown_r": 8.971182317206418,
+              "win_rate": 0.3058823529411765,
+              "mfe_r": 1.471913487226791,
+              "mae_r": 0.6349794364097169
+            },
+            "signal_metrics": {
+              "signals": 86,
+              "strong_moves": 87,
+              "matched": 13,
+              "precision": 0.1511627906976744,
+              "recall": 0.14942528735632185,
+              "missed": 74,
+              "latency_bars": 2.769230769230769
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 72,
+              "expectancy_r": -0.15409160794622573,
+              "pf": 0.7377698350327727,
+              "drawdown_r": 16.44447289020845,
+              "win_rate": 0.2916666666666667,
+              "mfe_r": 1.1657172579438848,
+              "mae_r": 0.6864577321023834
+            },
+            "signal_metrics": {
+              "signals": 73,
+              "strong_moves": 87,
+              "matched": 11,
+              "precision": 0.1506849315068493,
+              "recall": 0.12643678160919541,
+              "missed": 76,
+              "latency_bars": 3.1818181818181817
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            21196
+          ],
+          "validation_range": [
+            21196,
+            23846
+          ],
+          "oos": [
+            23846,
+            26496
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 25,
+              "expectancy_r": 0.15742155527996654,
+              "pf": 1.3879256987505644,
+              "drawdown_r": 4.7077472561298315,
+              "win_rate": 0.52,
+              "mfe_r": 1.3755070212831932,
+              "mae_r": 0.5682046770117424
+            },
+            "signal_metrics": {
+              "signals": 26,
+              "strong_moves": 87,
+              "matched": 1,
+              "precision": 0.038461538461538464,
+              "recall": 0.011494252873563218,
+              "missed": 86,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 32,
+              "expectancy_r": -0.2516175243161492,
+              "pf": 0.49685747850177414,
+              "drawdown_r": 10.10858718554946,
+              "win_rate": 0.28125,
+              "mfe_r": 1.0128250008231112,
+              "mae_r": 0.6476446349858014
+            },
+            "signal_metrics": {
+              "signals": 33,
+              "strong_moves": 106,
+              "matched": 1,
+              "precision": 0.030303030303030304,
+              "recall": 0.009433962264150943,
+              "missed": 105,
+              "latency_bars": 0
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 71,
+              "expectancy_r": -0.14188031456634817,
+              "pf": 0.6878050433488553,
+              "drawdown_r": 17.704903302151116,
+              "win_rate": 0.38028169014084506,
+              "mfe_r": 1.209763175177178,
+              "mae_r": 0.612773767291967
+            },
+            "signal_metrics": {
+              "signals": 72,
+              "strong_moves": 106,
+              "matched": 12,
+              "precision": 0.16666666666666666,
+              "recall": 0.11320754716981132,
+              "missed": 94,
+              "latency_bars": 4.333333333333333
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "15m",
+      "bars": 8832,
+      "horizon": 12,
+      "folds": [
+        {
+          "train": [
+            200,
+            4416
+          ],
+          "validation_range": [
+            4416,
+            5299
+          ],
+          "oos": [
+            5299,
+            6182
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 11,
+              "expectancy_r": 1.0985970130489022,
+              "pf": 2.5635037037790585,
+              "drawdown_r": 4.301633084966802,
+              "win_rate": 0.09090909090909091,
+              "mfe_r": 3.158287782558342,
+              "mae_r": 0.799363174629228
+            },
+            "signal_metrics": {
+              "signals": 12,
+              "strong_moves": 39,
+              "matched": 1,
+              "precision": 0.08333333333333333,
+              "recall": 0.02564102564102564,
+              "missed": 38,
+              "latency_bars": 1
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.2853692461916202,
+              "pf": 2.3169369798073927,
+              "drawdown_r": 1.210846843333606,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.5550459097640756,
+              "mae_r": 0.4059190450092527
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 29,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 29,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 17,
+              "expectancy_r": 0.16351387438254886,
+              "pf": 1.3253807905827262,
+              "drawdown_r": 3.2135421477145014,
+              "win_rate": 0.4117647058823529,
+              "mfe_r": 1.4982323835404678,
+              "mae_r": 0.6202332372678405
+            },
+            "signal_metrics": {
+              "signals": 18,
+              "strong_moves": 29,
+              "matched": 2,
+              "precision": 0.1111111111111111,
+              "recall": 0.06896551724137931,
+              "missed": 27,
+              "latency_bars": 3
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            5299
+          ],
+          "validation_range": [
+            5299,
+            6182
+          ],
+          "oos": [
+            6182,
+            7065
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.2853692461916202,
+              "pf": 2.3169369798073927,
+              "drawdown_r": 1.210846843333606,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.5550459097640756,
+              "mae_r": 0.4059190450092527
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 29,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 29,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.19794140673259872,
+              "pf": 1.9749529868106697,
+              "drawdown_r": 0.6261239238664214,
+              "win_rate": 0.6,
+              "mfe_r": 1.451809330717516,
+              "mae_r": 0.48763775420406297
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 27,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.037037037037037035,
+              "missed": 26,
+              "latency_bars": 0
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 17,
+              "expectancy_r": -0.2323406053276742,
+              "pf": 0.6308028665702983,
+              "drawdown_r": 9.745892957049616,
+              "win_rate": 0.29411764705882354,
+              "mfe_r": 1.147764267053144,
+              "mae_r": 0.8752106102417461
+            },
+            "signal_metrics": {
+              "signals": 17,
+              "strong_moves": 27,
+              "matched": 1,
+              "precision": 0.058823529411764705,
+              "recall": 0.037037037037037035,
+              "missed": 26,
+              "latency_bars": 0
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            6182
+          ],
+          "validation_range": [
+            6182,
+            7065
+          ],
+          "oos": [
+            7065,
+            7948
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.19794140673259872,
+              "pf": 1.9749529868106697,
+              "drawdown_r": 0.6261239238664214,
+              "win_rate": 0.6,
+              "mfe_r": 1.451809330717516,
+              "mae_r": 0.48763775420406297
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 27,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.037037037037037035,
+              "missed": 26,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.7181645092143221,
+              "pf": 5.335452401491373,
+              "drawdown_r": 1.1595448638234251,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 1.9364849609698205,
+              "mae_r": 0.3692966364156975
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 39,
+              "matched": 3,
+              "precision": 0.375,
+              "recall": 0.07692307692307693,
+              "missed": 36,
+              "latency_bars": 1.6666666666666667
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 17,
+              "expectancy_r": 0.20876092187083173,
+              "pf": 1.4397287627243531,
+              "drawdown_r": 5.832115634878307,
+              "win_rate": 0.35294117647058826,
+              "mfe_r": 1.435170670732666,
+              "mae_r": 0.6825645378391009
+            },
+            "signal_metrics": {
+              "signals": 18,
+              "strong_moves": 39,
+              "matched": 2,
+              "precision": 0.1111111111111111,
+              "recall": 0.05128205128205128,
+              "missed": 37,
+              "latency_bars": 1.5
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            7065
+          ],
+          "validation_range": [
+            7065,
+            7948
+          ],
+          "oos": [
+            7948,
+            8832
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.7181645092143221,
+              "pf": 5.335452401491373,
+              "drawdown_r": 1.1595448638234251,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 1.9364849609698205,
+              "mae_r": 0.3692966364156975
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 39,
+              "matched": 3,
+              "precision": 0.375,
+              "recall": 0.07692307692307693,
+              "missed": 36,
+              "latency_bars": 1.6666666666666667
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              20,
+              5.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.2690324179152431,
+              "pf": 0.5197805991683049,
+              "drawdown_r": 2.313981073755732,
+              "win_rate": 0.375,
+              "mfe_r": 0.8954876813952986,
+              "mae_r": 0.7632390638038975
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 39,
+              "matched": 1,
+              "precision": 0.1111111111111111,
+              "recall": 0.02564102564102564,
+              "missed": 38,
+              "latency_bars": 5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 22,
+              "expectancy_r": -0.14464319651096783,
+              "pf": 0.6785026955741348,
+              "drawdown_r": 7.36864886728948,
+              "win_rate": 0.2727272727272727,
+              "mfe_r": 1.0975969279143607,
+              "mae_r": 0.6317702610150567
+            },
+            "signal_metrics": {
+              "signals": 23,
+              "strong_moves": 39,
+              "matched": 1,
+              "precision": 0.043478260869565216,
+              "recall": 0.02564102564102564,
+              "missed": 38,
+              "latency_bars": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "45m",
+      "bars": 2944,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1472
+          ],
+          "validation_range": [
+            1472,
+            1766
+          ],
+          "oos": [
+            1766,
+            2060
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": 6.638017247102557,
+              "pf": 22.322492644480878,
+              "drawdown_r": 0.6226305111490564,
+              "win_rate": 0.5,
+              "mfe_r": 11.245835941312015,
+              "mae_r": 0.4700191685860785
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 16,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.0625,
+              "missed": 15,
+              "latency_bars": 2
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.005754164846012068,
+              "pf": 0.9787688709661958,
+              "drawdown_r": 1.2630656722515152,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.1863306089895893,
+              "mae_r": 0.502936934060503
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 14,
+              "matched": 4,
+              "precision": 0.5,
+              "recall": 0.2857142857142857,
+              "missed": 10,
+              "latency_bars": 4.5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": -0.005754164846012068,
+              "pf": 0.9787688709661958,
+              "drawdown_r": 1.2630656722515152,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.1863306089895893,
+              "mae_r": 0.502936934060503
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 14,
+              "matched": 4,
+              "precision": 0.5,
+              "recall": 0.2857142857142857,
+              "missed": 10,
+              "latency_bars": 4.5
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            2060
+          ],
+          "oos": [
+            2060,
+            2355
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.43761347933639466,
+              "pf": 3.341011109790166,
+              "drawdown_r": 0.813678010548746,
+              "win_rate": 0.5714285714285714,
+              "mfe_r": 1.8519239245008416,
+              "mae_r": 0.40883939649704004
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 14,
+              "matched": 3,
+              "precision": 0.375,
+              "recall": 0.21428571428571427,
+              "missed": 11,
+              "latency_bars": 3
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.7216003914721677,
+              "pf": 5.199417373756372,
+              "drawdown_r": 0.5179594473101318,
+              "win_rate": 0.6,
+              "mfe_r": 2.2172305480394217,
+              "mae_r": 0.6286595253902905
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 11,
+              "matched": 2,
+              "precision": 0.3333333333333333,
+              "recall": 0.18181818181818182,
+              "missed": 9,
+              "latency_bars": 1.5
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": -0.2729854307594699,
+              "pf": 0.3114409792103155,
+              "drawdown_r": 1.7790158652986587,
+              "win_rate": 0.4,
+              "mfe_r": 1.2201372698686996,
+              "mae_r": 0.552542096202862
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 11,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 11,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2060
+          ],
+          "validation_range": [
+            2060,
+            2355
+          ],
+          "oos": [
+            2355,
+            2649
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.7216003914721677,
+              "pf": 5.199417373756372,
+              "drawdown_r": 0.5179594473101318,
+              "win_rate": 0.6,
+              "mfe_r": 2.2172305480394217,
+              "mae_r": 0.6286595253902905
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 11,
+              "matched": 2,
+              "precision": 0.3333333333333333,
+              "recall": 0.18181818181818182,
+              "missed": 9,
+              "latency_bars": 1.5
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 1.5403053664935416,
+              "pf": 7.972585311459275,
+              "drawdown_r": 1.5463615120971856,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 3.0132668488461114,
+              "mae_r": 0.49623379461416633
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 0
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.48143460599064053,
+              "pf": 2.6640550517064505,
+              "drawdown_r": 1.9272773345552285,
+              "win_rate": 0.42857142857142855,
+              "mfe_r": 1.8102962184187856,
+              "mae_r": 0.480953701142266
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 13,
+              "matched": 3,
+              "precision": 0.42857142857142855,
+              "recall": 0.23076923076923078,
+              "missed": 10,
+              "latency_bars": 2.6666666666666665
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            2355
+          ],
+          "validation_range": [
+            2355,
+            2649
+          ],
+          "oos": [
+            2649,
+            2944
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 1.5403053664935416,
+              "pf": 7.972585311459275,
+              "drawdown_r": 1.5463615120971856,
+              "win_rate": 0.7142857142857143,
+              "mfe_r": 3.0132668488461114,
+              "mae_r": 0.49623379461416633
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 13,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "missed": 12,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 10,
+              "expectancy_r": -0.28041467924007674,
+              "pf": 0.4935013812054068,
+              "drawdown_r": 4.326171669122649,
+              "win_rate": 0.3,
+              "mfe_r": 1.03887468633615,
+              "mae_r": 0.7356377273547612
+            },
+            "signal_metrics": {
+              "signals": 11,
+              "strong_moves": 12,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 12,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.24831018109894454,
+              "pf": 0.5543150836647659,
+              "drawdown_r": 2.9538400222146484,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 0.8840063438200058,
+              "mae_r": 0.7256213289984695
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 12,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.08333333333333333,
+              "missed": 11,
+              "latency_bars": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "1h",
+      "bars": 2208,
+      "horizon": 10,
+      "folds": [
+        {
+          "train": [
+            200,
+            1104
+          ],
+          "validation_range": [
+            1104,
+            1324
+          ],
+          "oos": [
+            1324,
+            1545
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 2,
+              "expectancy_r": 6.688720728568909,
+              "pf": 22.784932903230274,
+              "drawdown_r": 0.6140685177485317,
+              "win_rate": 0.5,
+              "mfe_r": 11.069928296733446,
+              "mae_r": 0.43813792291372716
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 14,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.07142857142857142,
+              "missed": 13,
+              "latency_bars": 4
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.14834644553931217,
+              "pf": 1.468307968633314,
+              "drawdown_r": 0.9288077177772451,
+              "win_rate": 0.4,
+              "mfe_r": 1.2914471525909708,
+              "mae_r": 0.4175375848403394
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 6,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.16666666666666666,
+              "missed": 5,
+              "latency_bars": 7
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.14834644553931217,
+              "pf": 1.468307968633314,
+              "drawdown_r": 0.9288077177772451,
+              "win_rate": 0.4,
+              "mfe_r": 1.2914471525909708,
+              "mae_r": 0.4175375848403394
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 6,
+              "matched": 1,
+              "precision": 0.16666666666666666,
+              "recall": 0.16666666666666666,
+              "missed": 5,
+              "latency_bars": 7
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1324
+          ],
+          "validation_range": [
+            1324,
+            1545
+          ],
+          "oos": [
+            1545,
+            1766
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": 0.4169448562573851,
+              "pf": 3.1716344631733477,
+              "drawdown_r": 0.5812927677721245,
+              "win_rate": 0.4,
+              "mfe_r": 1.5563670353072314,
+              "mae_r": 0.42571486140353815
+            },
+            "signal_metrics": {
+              "signals": 6,
+              "strong_moves": 6,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 6,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              2.5
+            ],
+            "trade_metrics": {
+              "trades": 5,
+              "expectancy_r": -0.13682904741296495,
+              "pf": 0.5688804700950019,
+              "drawdown_r": 1.1165902792430458,
+              "win_rate": 0.4,
+              "mfe_r": 1.129339316775684,
+              "mae_r": 0.5361841837379644
+            },
+            "signal_metrics": {
+              "signals": 5,
+              "strong_moves": 9,
+              "matched": 1,
+              "precision": 0.2,
+              "recall": 0.1111111111111111,
+              "missed": 8,
+              "latency_bars": 0
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 3,
+              "expectancy_r": -0.03776620141079936,
+              "pf": 0.7939922950389962,
+              "drawdown_r": 0.5499726539541078,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.318067233399937,
+              "mae_r": 0.4238384031502865
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 9,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.1111111111111111,
+              "missed": 8,
+              "latency_bars": 0
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1545
+          ],
+          "validation_range": [
+            1545,
+            1766
+          ],
+          "oos": [
+            1766,
+            1987
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 3,
+              "expectancy_r": -0.03776620141079936,
+              "pf": 0.7939922950389962,
+              "drawdown_r": 0.5499726539541078,
+              "win_rate": 0.3333333333333333,
+              "mfe_r": 1.318067233399937,
+              "mae_r": 0.4238384031502865
+            },
+            "signal_metrics": {
+              "signals": 3,
+              "strong_moves": 9,
+              "matched": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.1111111111111111,
+              "missed": 8,
+              "latency_bars": 0
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.06440137338163719,
+              "pf": 1.1560376193595672,
+              "drawdown_r": 2.1274549473890505,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.3954412263829372,
+              "mae_r": 0.5383247665394152
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 11,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 11,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 7,
+              "expectancy_r": 0.06440137338163719,
+              "pf": 1.1560376193595672,
+              "drawdown_r": 2.1274549473890505,
+              "win_rate": 0.2857142857142857,
+              "mfe_r": 1.3954412263829372,
+              "mae_r": 0.5383247665394152
+            },
+            "signal_metrics": {
+              "signals": 8,
+              "strong_moves": 11,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 11,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            1766
+          ],
+          "validation_range": [
+            1766,
+            1987
+          ],
+          "oos": [
+            1987,
+            2208
+          ],
+          "selection_fallback": false,
+          "validation": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": 1.1696620487973568,
+              "pf": 5.520765858488947,
+              "drawdown_r": 1.5523857046491403,
+              "win_rate": 0.6666666666666666,
+              "mfe_r": 2.621296111484583,
+              "mae_r": 0.47978731509247924
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 11,
+              "matched": 1,
+              "precision": 0.14285714285714285,
+              "recall": 0.09090909090909091,
+              "missed": 10,
+              "latency_bars": 4
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              14,
+              2.0
+            ],
+            "trade_metrics": {
+              "trades": 8,
+              "expectancy_r": -0.2568810660470876,
+              "pf": 0.5502864617987452,
+              "drawdown_r": 2.642671646944991,
+              "win_rate": 0.375,
+              "mfe_r": 1.0500561722413924,
+              "mae_r": 0.781177845630475
+            },
+            "signal_metrics": {
+              "signals": 9,
+              "strong_moves": 9,
+              "matched": 3,
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "missed": 6,
+              "latency_bars": 2.3333333333333335
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 6,
+              "expectancy_r": -0.46114283861109,
+              "pf": 0.22126482050347795,
+              "drawdown_r": 3.0477213256184297,
+              "win_rate": 0.16666666666666666,
+              "mfe_r": 0.6470786677847155,
+              "mae_r": 0.7277548050206564
+            },
+            "signal_metrics": {
+              "signals": 7,
+              "strong_moves": 9,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 9,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "4h",
+      "bars": 552,
+      "horizon": 8,
+      "folds": [
+        {
+          "train": [
+            200,
+            276
+          ],
+          "validation_range": [
+            276,
+            331
+          ],
+          "oos": [
+            331,
+            386
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            331
+          ],
+          "validation_range": [
+            331,
+            386
+          ],
+          "oos": [
+            386,
+            441
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 2,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 2,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.6512281536796991,
+              "pf": 0.0,
+              "drawdown_r": 0.6512281536796991,
+              "win_rate": 0.0,
+              "mfe_r": 0.26013087924009165,
+              "mae_r": 0.7922707600600062
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.6512281536796991,
+              "pf": 0.0,
+              "drawdown_r": 0.6512281536796991,
+              "win_rate": 0.0,
+              "mfe_r": 0.26013087924009165,
+              "mae_r": 0.7922707600600062
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            386
+          ],
+          "validation_range": [
+            386,
+            441
+          ],
+          "oos": [
+            441,
+            496
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 1,
+              "expectancy_r": -0.6512281536796991,
+              "pf": 0.0,
+              "drawdown_r": 0.6512281536796991,
+              "win_rate": 0.0,
+              "mfe_r": 0.26013087924009165,
+              "mae_r": 0.7922707600600062
+            },
+            "signal_metrics": {
+              "signals": 2,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          }
+        },
+        {
+          "train": [
+            200,
+            441
+          ],
+          "validation_range": [
+            441,
+            496
+          ],
+          "oos": [
+            496,
+            552
+          ],
+          "selection_fallback": true,
+          "validation": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 1,
+              "strong_moves": 4,
+              "matched": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "missed": 4,
+              "latency_bars": null
+            }
+          },
+          "oos_candidate": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 0,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": null,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          },
+          "oos_chart_st_baseline": {
+            "parameters": [
+              10,
+              3.0
+            ],
+            "trade_metrics": {
+              "trades": 0,
+              "expectancy_r": null,
+              "pf": null,
+              "drawdown_r": 0.0,
+              "win_rate": null,
+              "mfe_r": null,
+              "mae_r": null
+            },
+            "signal_metrics": {
+              "signals": 0,
+              "strong_moves": 3,
+              "matched": 0,
+              "precision": null,
+              "recall": 0.0,
+              "missed": 3,
+              "latency_bars": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "1D",
+      "bars": 92,
+      "horizon": 8,
+      "folds": []
+    },
+    {
+      "symbol": "SOLUSDT",
+      "frame": "1W",
+      "bars": 12,
+      "horizon": 6,
+      "folds": []
+    }
+  ]
+}

@@ -109,3 +109,9 @@ Phép đo thử dùng Supertrend tính bằng Python trên nến đóng, đảo 
 Yahoo AAPL/NVDA 1D được lưu cục bộ bằng `collect_priority_yahoo.py --output <thư-mục-ngoài-kho> --manifest <tệp>` và có manifest riêng. Nguồn này không phải BATS. Kiểm tra điều chỉnh doanh nghiệp và điều khoản nguồn trước khi dùng hoặc phân phối. OANDA và BATS cần dữ liệu đúng nguồn trước khi kiểm chứng hồ sơ tương ứng.
 
 Các ô màu trên bảng Xu hướng là hướng Supertrend theo từng khung. Khác màu giữa các khung có thể xuất hiện khi giá điều chỉnh. Rê ô để xem thời điểm đóng và tham số. Nếu khung nhỏ thiếu dữ liệu, mã hiện có thể giữ giá trị gần nhất, vì vậy cần kiểm thời điểm trước khi diễn giải màu. Các ô không tự bỏ phiếu BUY/SELL khi bộ lọc tham chiếu tắt.
+
+### Đo nhịp thăm dò trên Binance
+
+Chạy `python3 forPhan/scripts/measure_priority_moves.py --out /tmp/priority-moves.json` từ gốc kho. Báo cáo dùng nến đóng, các khối không chồng nhau và nhãn 2 ATR thuận trước 1 ATR ngược. Khối có thứ tự chạm trong nến không xác định được sẽ bị loại. Độ trễ tính từ đầu khối. Mỗi khối ghép tối đa một tín hiệu trước nến chạm mục tiêu.
+
+Đây là phép đo PROXY Supertrend trên khung biểu đồ, có thiên lệch do điểm neo cố định. Bốn cửa sổ dùng tập xác nhận để chọn tham số. Chi phí khứ hồi giả định 5 điểm cơ bản. Chưa tái hiện đầy đủ hai mã Pine, cảnh báo, thoát khung nhỏ hay chi phí thực. Khung thiếu 250 nến hoặc không đủ dữ liệu tạo cửa sổ không có kết quả OOS. Không dùng báo cáo để mở cổng phát hành.

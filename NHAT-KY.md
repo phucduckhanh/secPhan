@@ -53,6 +53,19 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] biên dịch lại và đo nhịp thăm dò
+
+- TradingView Desktop báo hoàn thành và thêm bản Pine hiện tại lên TVC:SPX 45m. Biên bản `forPhan/kiem-thu/native-1.0.0.json` ghi SHA256 nguồn trước khi dán. Chưa kiểm xong kéo dọc, gửi alert hoặc toàn bộ hình vẽ.
+- Bổ sung phép đo nhịp độc lập với tín hiệu trên Binance Spot BTCUSDT, ETHUSDT, SOLUSDT từ 1m đến 1W. Dữ liệu 1D/1W thiếu số nến khởi động, chưa có OOS. Báo cáo `priority-move-proxy.json` gồm 4 cửa sổ cho 1m–4h, giả định phí 5 điểm cơ bản. Điểm neo cố định có thể làm sai lệch precision/recall. Mô hình chỉ dùng Supertrend trên khung xem, chưa đối soát Pine, thoát khung nhỏ hoặc cảnh báo. Chưa chọn mặc định mới.
+- Cổng kiểm tra hiện nhận native_compile và raw_ohlc trong phạm vi Binance BTCUSDT/ETHUSDT của bộ kiểm. comparison và walk_forward còn thiếu biên bản Pine được duyệt. Chưa phát hành.
+- TradingView Basic hiển thị yêu cầu nâng gói khi nhập/tạo thêm danh sách. Đã chuẩn bị hai tệp watchlist trong kho, chưa tạo được danh sách mới trong tài khoản TV. Giữ nguyên danh sách cá nhân hiện có.
+
+### 18/12/2026 — [chung] danh mục mặc định forPhan, secPhan và robot
+
+- Người dùng chốt khi triển khai danh sách theo dõi mặc định của forPhan và secPhan chỉ gồm 12 mã đã thống nhất. Robot sau này cũng tập trung danh mục này. Chưa bật giao dịch tự động hay thay cấu hình giao dịch của robot.
+- Danh mục theo nguồn TradingView gồm OANDA:XAUUSD, OANDA:XAGUSD, BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT, OANDA:EURUSD, OANDA:GBPUSD, OANDA:USDJPY, OANDA:SPX500USD, OANDA:NAS100USD, BATS:AAPL, BATS:NVDA. Nhóm cổ phiếu Mỹ trong danh sách là AAPL và NVDA.
+- Tệp nhập danh sách forPhan ở `forPhan/tradingview/forPhan-watchlist.txt`. Giữ nguyên các danh sách cá nhân khác trên TradingView. Khi cấu hình robot, cần xác minh mã tương ứng tại broker và quyền giao dịch từng sản phẩm trước khi dùng.
+
 ### 18/12/2026 — [forPhan] học hiển thị secPhan 2.1.2
 
 - Áp dụng ô Xu hướng tự co theo cỡ chữ ở chế độ độ rộng tự động. Giữ độ rộng/chiều cao người dùng chọn khi nhập tay. ADX14 đã có ở dòng EMA50/200 của forPhan, giữ vai trò bối cảnh.
