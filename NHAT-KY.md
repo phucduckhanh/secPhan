@@ -55,6 +55,13 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 — [forPhan] Ma trận nghiên cứu theo mã và khung
+
+- Lập 96 tổ hợp cho 12 mã, từ 1m đến 1W gồm 1m, 5m, 15m, 45m, 1h, 4h, 1D và 1W. Dùng nguồn riêng từng mã, phân biệt hồ sơ đã khảo sát và giả thuyết.
+- Ghi tham số khởi đầu, chỉ báo, tiêu chí nhịp mạnh, chi phí, ngưỡng OOS và cách tổng hợp nhóm trong `forPhan/nghien-cuu/forphan_backtest_protocol.md`. Ma trận độ phủ ở `forPhan/nghien-cuu/ket-qua/research-matrix-20261218.json`.
+- Dữ liệu Binance BTC/ETH 15m đủ ghép 45m/1h/4h; 1D/1W thiếu 200 nến khởi động. Các khung 1m/5m và nguồn còn lại chưa có OHLC tương ứng trong kho. Chưa chạy walk-forward hoặc chọn mặc định mới.
+- 97 test đạt. Giữ nguyên Pine, bản quyền và cổng phát hành.
+
 ### 18/12/2026 — [forPhan] Đối chiếu nhật ký tín hiệu TradingView
 
 - Đo hai bản thăm dò riêng trên cùng FX_IDC:XAUUSD 45m, nến chuẩn, thiết lập mặc định. Trong 500 nến gần nhất, nhật ký có 11 BUY/SELL xác nhận ở mỗi bản, trùng nến, thời điểm và chiều cả 11. Bằng chứng ở `forPhan/nghien-cuu/ket-qua/tv-pair-xauusd-45m-20261218.json`.

@@ -50,3 +50,46 @@ phí/slippage, số tín hiệu, số lệnh, các chỉ số chính và lý do 
 Không chọn bản có lợi nhuận cao nhất nếu nó làm tăng mạnh drawdown, false signal,
 độ trễ hoặc số nhịp mạnh bỏ sót. Quyết định cuối dùng bảng cân bằng giữa recall,
 precision, expectancy và rủi ro.
+
+## Ma trận mã × khung
+
+Danh mục tại `forphan_research_catalog.py` khóa nguồn và mã. Chạy từ gốc kho
+
+```sh
+python3 forPhan/scripts/research_matrix.py
+```
+
+Có thể dùng `--out <đường-dẫn.json>` để lưu ma trận và kiểm tra dữ liệu cục bộ.
+Khung theo thứ tự 1m, 5m, 15m, 45m, 1h, 4h, 1D, 1W. Đây là khung xem hoặc nghiên cứu độc lập. 1W chủ yếu dùng xem bối cảnh. Khung nhỏ cần kiểm riêng phí và nhiễu.
+
+| Nguồn và mã | ST khởi đầu 45m | ST khởi đầu 4h | Điểm cần kiểm |
+|---|---:|---:|---|
+| OANDA:XAUUSD | 14/2 | 10/3 | Spread lúc tin Mỹ |
+| OANDA:XAGUSD | 7/3 | 10/3 | Biên độ và spread |
+| BINANCE:BTCUSDT | 10/2,5 | 10/3 | Cuối tuần, chi phí |
+| BINANCE:ETHUSDT | 14/2 | 10/3 | Nhiễu và độ trễ |
+| BINANCE:SOLUSDT | 10/2,5 | 10/3 | Biến động và trượt giá |
+| OANDA:EURUSD | 10/3 | 10/3 | Spread theo phiên |
+| OANDA:GBPUSD | 10/3 | 10/3 | Nến giãn biên |
+| OANDA:USDJPY | 10/3 | 10/3 | Phiên Tokyo |
+| OANDA:SPX500USD | 10/3 | 20/5 | Mở cửa Mỹ |
+| OANDA:NAS100USD | 10/3 | 20/5 | Biến động mở cửa |
+| BATS:AAPL | 10/3 | 20/5 | Gap và phiên chính |
+| BATS:NVDA | 10/3 | 20/5 | Gap, chia tách và phiên chính |
+
+Các số là **tham số khởi đầu nghiên cứu** theo độ dài ATR/hệ số Supertrend. Với các khung còn lại dùng 10/3 làm đối chứng ban đầu. Riêng OANDA:XAUUSD 45m, OANDA:XAGUSD 45m và BINANCE:ETHUSDT 45m đã có hồ sơ khảo sát trong mã hiện tại, chưa đủ kiểm chứng ngoài mẫu. Các điểm khởi đầu khác là giả thuyết hoặc tham số cơ sở. Không tự chuyển hồ sơ từ nguồn này sang nguồn khác. Chỉ số CFD, chỉ số tiền mặt và cổ phiếu cơ sở cần dữ liệu riêng.
+
+### Chỉ báo và đánh giá
+
+- Supertrend theo nến đóng là tín hiệu lõi. ATR14 đo biến động. EMA50/200 và động lượng 20 dùng để mô tả bối cảnh. Khối lượng so với SMA20 chỉ dùng khi có dữ liệu phù hợp. Volume tick của forex có ý nghĩa khác volume giao dịch. Thiếu volume phải ghi thiếu.
+- Ba chế độ breakout 10/20/30 hiện chỉ thay cảnh báo tham khảo. Khi đo, bật cảnh báo tương ứng và chấm riêng với BUY/SELL xác nhận. Không suy ra lợi nhuận của lệnh từ cảnh báo.
+- Đề xuất nhịp mạnh đạt 2 ATR thuận trước 1 ATR ngược trong số nến quy định ở từng khung. Xác định điểm bắt đầu độc lập với tín hiệu, gộp các nhịp trùng nhau theo quy tắc khóa trước. Loại nến chạm cả hai mức khi không có dữ liệu trong nến. ATR lấy tại điểm bắt đầu. Horizon trong ma trận là giả thuyết nghiên cứu.
+- Ghép tín hiệu và nhịp cùng chiều một lần. Tính precision, recall, nhịp bỏ sót và độ trễ theo nến. Đo expectancy sau phí, PF, MFE/MAE, drawdown R và thời gian hồi phục. Ghi spread, phí, trượt giá và dữ liệu thiếu theo nguồn. Dùng nến đóng, kiểm tra dữ liệu khung trên và khung dưới.
+- Chia theo thời gian thành in-sample, validation và OOS. Khóa ứng viên và tiêu chí trước khi xem OOS. Cuộn nhiều cửa sổ và so với secPhan trên cùng dữ liệu. Cổng đề xuất yêu cầu ít nhất 30 lệnh OOS, 3 cửa sổ OOS, expectancy dương và cao hơn đối chứng, drawdown tối đa 110% đối chứng, precision/recall giảm không quá 5 điểm phần trăm. Các ngưỡng này cần kiểm tra độ nhạy và không bảo đảm lợi nhuận.
+- Chỉ tổng hợp theo nhóm sau đánh giá từng mã và từng khung. Báo số mã đạt trên tổng số mã, trung vị mức cải thiện và các mã không đạt. Không áp kết quả nhóm lên mã chưa kiểm chứng.
+
+### Giới hạn hiện tại
+
+Ma trận chỉ ghi độ phủ dữ liệu và tham số đề xuất. Nguồn Binance 15m cho phép ghép nến UTC đủ thành 45m, 1h, 4h, 1D và 1W khi đủ nhóm. Không chia nến 15m thành 1m/5m. Dữ liệu hiện tại chưa đủ 200 nến khởi động cho 1D/1W. Các nguồn khác chưa có OHLC thô khớp trong kho. Chưa chạy walk-forward cho ma trận này và chưa thay mặc định Pine.
+
+Tham khảo [Supertrend](https://www.tradingview.com/support/solutions/43000634738-supertrend/), [dữ liệu đa khung](https://www.tradingview.com/pine-script-docs/faq/other-data-and-timeframes/) và [đặc điểm volume](https://www.tradingview.com/support/solutions/43000481397-the-volume-indicator-on-my-chart-looks-odd-or-displays-zero-or-n-a-values/).
