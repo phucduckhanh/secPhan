@@ -1,6 +1,7 @@
 # © 2026 @phucduckhanh · Bảo lưu mọi quyền.
 from pathlib import Path
 import json
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -41,6 +42,23 @@ class NativeSettingsReportTests(unittest.TestCase):
         self.assertFalse(complete["release_eligible"])
         with self.assertRaises(ValueError):
             report.coverage_status(plan, [a, a])
+
+    def test_archive_is_content_addressed_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as d:
+            source = Path(d) / "input.csv"
+            source.write_bytes(b"verified capture")
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            archive = Path(d) / "archive"
+            with patch.object(report, "verify", return_value=dict(capture_sha256=digest)):
+                target = report.archive_capture(source, "sec", archive)
+                self.assertEqual(target.name, f"sec-{digest}.csv")
+                self.assertEqual(report.archive_capture(source, "sec", archive), target)
+                target.write_bytes(b"corrupt")
+                with self.assertRaisesRegex(ValueError, "incorrect hash"):
+                    report.archive_capture(source, "sec", archive)
+                source.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    report.archive_capture(source, "sec", archive)
 
     def test_receipt_failure_stops_report(self):
         with tempfile.TemporaryDirectory() as d:

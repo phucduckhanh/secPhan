@@ -53,6 +53,11 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] lưu log đã xác minh
+
+- Bổ sung tùy chọn `--archive-dir` cho công cụ báo cáo holdout. Log được xác minh trước khi lưu theo SHA-256, không ghi đè tệp khác nội dung. Có kiểm thử tệp trùng, hỏng và thay đổi trong lúc xác minh.
+- Không thay tiêu chí, nguồn Pine hay trạng thái phát hành. Dữ liệu thô vẫn lưu cục bộ theo quy định nguồn.
+
 ### 18/12/2026 — [forPhan] kiểm tra holdout sau mốc đăng ký
 
 - Thu mới 7 cặp Pine Logs TradingView, xác minh nguồn, OHLC và đầu vào mặc định. Sau mốc 19:49 giờ Việt Nam, BTCUSDT và ETHUSDT 45m mỗi mã có 2 nến, XAUUSD 45m có 3 nến. AAPL và NVDA 4h/1D chưa có nến đóng hợp lệ sau mốc.

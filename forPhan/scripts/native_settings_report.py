@@ -59,11 +59,30 @@ def build(plan_path, pairs, captured_at):
                 coverage=coverage_status(plan, results), results=results)
 
 
+def archive_capture(path, tag, directory):
+    """Retain a verified local capture without overwriting an existing file."""
+    receipt = verify(path, tag)
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != receipt["capture_sha256"]:
+        raise ValueError("Capture changed during verification")
+    directory.mkdir(parents=True, exist_ok=True)
+    target = directory / f"{tag}-{digest}.csv"
+    try:
+        with target.open("xb") as handle:
+            handle.write(data)
+    except FileExistsError:
+        if sha(target) != digest:
+            raise ValueError("Existing archive has incorrect hash")
+    return target
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--plan", type=Path, required=True)
     p.add_argument("--pair", nargs=2, type=Path, action="append", required=True)
     p.add_argument("--captured-at", required=True, help="ISO 8601 capture time with timezone")
+    p.add_argument("--archive-dir", type=Path, help="Optional local directory for verified raw logs")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     report = build(args.plan, args.pair, args.captured_at)
