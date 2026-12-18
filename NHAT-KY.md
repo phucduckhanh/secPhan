@@ -20,9 +20,9 @@
 |---|---|
 | `NHAT-KY.md` | Nhật ký chung duy nhất (file này). |
 | `secPhan/` | Chỉ báo TradingView secPhan: `tradingview/`, `docs/`, `cau-hinh/`, `kiem-thu/`, `scripts/`, `nghien-cuu/` (các đợt đo TV 3–9). |
-| `forPhan/` | Dự án forPhan (chuyển từ nhánh `forPhan` vào đây). |
+| `forPhan/` | Chỉ báo TradingView forPhan: `tradingview/forPhan.pine`, `docs/` (LOGIC, LICH-SU), `nghien-cuu/` (forphan_*), `scripts/`, `kiem-thu/`. |
 | `robPhan/` | Robot MT5 robPhan mới, xây hoàn toàn mới. |
-| `du-lieu/` | Dữ liệu dùng chung cho cả 3 sản phẩm (`du-lieu/vn/`: nến ngày, nến 1 phút, phái sinh, nước ngoài của cổ phiếu VN). |
+| `du-lieu/` | Dữ liệu dùng chung cho cả 3 sản phẩm (`du-lieu/vn/`: nến ngày, nến 1 phút, phái sinh, nước ngoài của cổ phiếu VN; `du-lieu/binance/`: OHLC thô BTCUSDT/ETHUSDT 15m → 45m). |
 
 - Ba sản phẩm phát triển **độc lập**: sửa sản phẩm này không tự đổi sản phẩm kia. Muốn dùng lại một ý tưởng hay một đoạn mã thì chép có chủ đích và ghi «Học từ».
 - Mỗi sản phẩm có tài liệu riêng trong thư mục của mình (LOGIC, LICH-SU, hướng dẫn, ghi chú phát hành), nhưng ghi chú trao đổi chỉ ở file này.
