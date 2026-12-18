@@ -1985,3 +1985,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Lưu nguồn Pine cũ tại `forPhan/kiem-thu/fixtures/forPhan-v1.0.1-historical.pine` để kiểm lại báo cáo lịch sử. Các bài kiểm thử báo cáo cũ dùng bản này. Cổng phát hành vẫn so mã nguồn hiện tại, nên biên bản cũ không xác nhận bản mới.
 - 225 kiểm thử đạt. Chưa biên dịch hoặc xác nhận hiển thị bản sửa trên TradingView. Cổng native_compile, comparison và walk_forward còn đóng.
 - Hướng tiếp theo là xác nhận hiển thị TradingView và đo trên dữ liệu mới. forPhan tiếp tục là nền cá nhân hoá cho robPhan; secPhan giữ độc lập.
+
+### 18/12/2026 — ghi chú forPhan và Exness
+
+- Người dùng yêu cầu lưu ý Exness khi đánh giá forPhan, đặc biệt chi phí và lợi nhuận.
+- Khi kiểm chứng theo điều kiện Exness, ghi rõ mã giao dịch, loại tài khoản, tiền tệ tài khoản và thời điểm lấy biểu phí. Tính spread, commission, swap qua đêm, trượt giá và quy đổi tiền tệ nếu có. Dùng thông số đúng sản phẩm và tài khoản.
+- Báo cáo lợi nhuận gộp và ròng sau chi phí, expectancy, profit factor và drawdown. Phân biệt giá tín hiệu với giá khớp và tránh tính spread hai lần.
+- Dữ liệu nghiên cứu Binance Spot hiện có không xác nhận chi phí hay lợi nhuận trên Exness. Chưa có biểu phí hoặc lịch sử khớp Exness của tài khoản để xác minh. Không ghi nhận con số giả định như phí thực.
