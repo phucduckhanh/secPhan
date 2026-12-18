@@ -7,6 +7,14 @@
   ],
   "reports": [
     {
+      "file": "forphan-lab-native-btcusdt-45m-20261218.json",
+      "sha256": "88139d41aeedc4215e407dd758fa5229c1e8ecf1a4ce00f1ae2425e186484b32",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu bộ lọc Lab trên Pine native",
+      "status": "research_only"
+    },
+    {
       "file": "tv-pair-xauusd-45m-20261218.json",
       "sha256": "4ba5bb5acd9fb54575c606a454a821304ab80ce37cd4370eef5d4895caddda0e",
       "feed": "FX_IDC:XAUUSD",

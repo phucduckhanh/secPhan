@@ -86,3 +86,15 @@ python3 forPhan/scripts/native_mode_walk_forward.py \
 ```
 
 Công cụ dùng các cửa sổ huấn luyện mở rộng, validation liền trước và OOS không chồng lấn. Chỉ số cảnh báo dùng nhịp ATR độc lập. Lựa chọn ưu tiên recall, precision rồi độ trễ, với tối thiểu 3 tín hiệu và mức giảm precision/recall tối đa 0,05 trên validation. Khi thiếu mẫu, dùng Cân bằng. Các ngưỡng này là giả định nghiên cứu. Cảnh báo không thay đổi lệnh xác nhận trong bản hiện tại. Kết quả chưa đủ để chọn mặc định hay mở cổng phát hành.
+
+### Xác minh bộ lọc Lab trên Pine
+
+Tạo bản thăm dò tạm bằng `python3 forPhan/scripts/native_filter_lab_probe.py probe adx14 /tmp/adx.pine`. Các lựa chọn gồm `adx14`, `efficiency10`, `both` và `off`. Tạo bản đo chỉ số bằng lệnh `feature-probe /tmp/features.pine` của cùng công cụ. Chạy từng bản trên cùng biểu đồ, tải Pine Logs và giữ bản đối chứng cùng nguồn, khung, thời điểm và OHLC.
+
+```sh
+python3 forPhan/scripts/native_filter_lab_probe.py suite \
+  --adx14 /tmp/adx.csv --efficiency10 /tmp/efficiency.csv --both /tmp/both.csv \
+  --features /tmp/features.csv --baseline /tmp/baseline.csv --out /tmp/lab-report.json
+```
+
+Công cụ ghi mã băm, sai lệch tín hiệu và chỉ số nghiên cứu. Nhật ký Pine gốc giữ cục bộ. [Kết quả BTCUSDT 45m](../nghien-cuu-chung/doi-chieu/forphan-lab-native-btcusdt-45m-20261218.json) dùng 250 nến khởi động và phí giả định 10 bps. Mẫu này chưa đủ để đổi mặc định hay phát hành.

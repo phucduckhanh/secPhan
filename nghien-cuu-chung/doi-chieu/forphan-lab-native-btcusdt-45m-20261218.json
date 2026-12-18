@@ -1,0 +1,389 @@
+{
+  "scope": "native_filter_lab_suite_research_only",
+  "identical_chart_bars_across_modes": true,
+  "standalone_features": {
+    "scope": "native_feature_parity_research_only",
+    "symbol": "BINANCE:BTCUSDT",
+    "timeframe": "45",
+    "bars": 499,
+    "first_time": 1796247900000,
+    "last_time": 1797592500000,
+    "lab_sha256": "dbe4b13b63f4aa5b74acd3415804693bce6150fbe24215449b643b9a88f6e9de",
+    "probe_sha256": "28caff432c139534e2e00cd0d0e3bd867144bb794b3c2050addae4551fb63d5e",
+    "capture_sha256": "db037141a4745196185a7eaddb3a39e0ccb4b4f7d4131a5c102473ff8aad5d36",
+    "tolerance": 1e-06,
+    "selected_warmup_bars": 250,
+    "checks": {
+      "100": {
+        "checked_bars": 399,
+        "warmup_bars": 100,
+        "max_absolute_error": {
+          "adx14": 0.13728270442921797,
+          "plus_di": 0.001791061980352282,
+          "minus_di": 0.004520208442244211,
+          "efficiency10": 4.9997561646364375e-11
+        },
+        "availability_mismatches": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_mismatches": {
+          "adx14": 1,
+          "efficiency10": 0,
+          "both": 1
+        },
+        "native_gate_passes_both_directions": {
+          "adx14": 306,
+          "efficiency10": 202,
+          "both": 149
+        },
+        "feature_parity": false
+      },
+      "200": {
+        "checked_bars": 299,
+        "warmup_bars": 200,
+        "max_absolute_error": {
+          "adx14": 9.752977899069037e-06,
+          "plus_di": 3.012654662626346e-06,
+          "minus_di": 6.723899598881644e-06,
+          "efficiency10": 4.9997561646364375e-11
+        },
+        "availability_mismatches": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_mismatches": {
+          "adx14": 0,
+          "efficiency10": 0,
+          "both": 0
+        },
+        "native_gate_passes_both_directions": {
+          "adx14": 256,
+          "efficiency10": 156,
+          "both": 127
+        },
+        "feature_parity": false
+      },
+      "250": {
+        "checked_bars": 249,
+        "warmup_bars": 250,
+        "max_absolute_error": {
+          "adx14": 2.646166876729694e-07,
+          "plus_di": 4.205732118123251e-08,
+          "minus_di": 1.3246841490399675e-07,
+          "efficiency10": 4.9997561646364375e-11
+        },
+        "availability_mismatches": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_mismatches": {
+          "adx14": 0,
+          "efficiency10": 0,
+          "both": 0
+        },
+        "native_gate_passes_both_directions": {
+          "adx14": 215,
+          "efficiency10": 127,
+          "both": 103
+        },
+        "feature_parity": true
+      }
+    },
+    "feature_parity": true,
+    "release_eligible": false,
+    "limits": [
+      "Warmup 250 selected after inspecting this sample",
+      "Standalone Pine feature probe, not full Lab event replay",
+      "No independent holdout or profitability validation"
+    ]
+  },
+  "modes": {
+    "adx14": {
+      "scope": "native_lab_replay_research_only",
+      "mode": "adx14",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "bars": 499,
+      "first_time": 1796247900000,
+      "last_time": 1797592500000,
+      "lab_sha256": "dbe4b13b63f4aa5b74acd3415804693bce6150fbe24215449b643b9a88f6e9de",
+      "probe_sha256": "4bbc0823828e4c555b0e62448e23a5a340a425e93c40e5db108127c92e6f0a4a",
+      "capture_sha256": "727e38e03b93c385ad583f64c25a555d778242ab449177b507fabe988bfbca53",
+      "checked_after_warmup": 249,
+      "warmup_bars": 250,
+      "max_absolute_error": {
+        "adx14": 2.646166876729694e-07,
+        "plus_di": 4.205732118123251e-08,
+        "minus_di": 1.3246841490399675e-07,
+        "efficiency10": 4.9997561646364375e-11
+      },
+      "gate_mismatches": 0,
+      "tolerance": 1e-06,
+      "feature_parity": true,
+      "native_trades": {
+        "trades": 5,
+        "expectancy_r": 0.1705007868647707,
+        "pf": 1.4216897066626029,
+        "drawdown_r": 2.0216379979271055,
+        "mfe_r": 1.3913406154522983,
+        "mae_r": 0.6143219459620172,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "limits": [
+        "Chart-bar mode only",
+        "10 bps round-trip cost assumed",
+        "Warmup 250 chosen after standalone feature sample inspection",
+        "Feature parity does not establish profitability or release readiness"
+      ],
+      "counterfactual_comparison": {
+        "common_bars": 497,
+        "checked_bars": 247,
+        "event_value_mismatches": 0,
+        "baseline_signals": {
+          "signals": 8,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "lab_signals": {
+          "signals": 6,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "baseline_trades": {
+          "trades": 7,
+          "expectancy_r": 0.1128804844392284,
+          "pf": 1.2935135179571464,
+          "drawdown_r": 2.0216379979271055,
+          "mfe_r": 1.3607043679995687,
+          "mae_r": 0.5594892031354803,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "lab_trades": {
+          "trades": 5,
+          "expectancy_r": 0.1705007868647707,
+          "pf": 1.4216897066626029,
+          "drawdown_r": 2.0216379979271055,
+          "mfe_r": 1.3913406154522983,
+          "mae_r": 0.6143219459620172,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "baseline_sha256": "045c3b3731ac94d2775c823e9cfc1bdba061807bc59db1b20f684649ccd16bef",
+        "event_code_mismatches": 0,
+        "first_mismatch_times": [],
+        "note": "Counterfactual retains original exits. Pine may enter after skipped trades."
+      }
+    },
+    "efficiency10": {
+      "scope": "native_lab_replay_research_only",
+      "mode": "efficiency10",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "bars": 499,
+      "first_time": 1796247900000,
+      "last_time": 1797592500000,
+      "lab_sha256": "dbe4b13b63f4aa5b74acd3415804693bce6150fbe24215449b643b9a88f6e9de",
+      "probe_sha256": "ec22c833ae6e3e2f501aa5d4bd755e5a57677a511e9719968e6d7f3cf74577e6",
+      "capture_sha256": "bb795730dae06f750661dae47d9e442c20a11e6d7a7ff75860acdfa86a257b07",
+      "checked_after_warmup": 249,
+      "warmup_bars": 250,
+      "max_absolute_error": {
+        "adx14": 2.646166876729694e-07,
+        "plus_di": 4.205732118123251e-08,
+        "minus_di": 1.3246841490399675e-07,
+        "efficiency10": 4.9997561646364375e-11
+      },
+      "gate_mismatches": 0,
+      "tolerance": 1e-06,
+      "feature_parity": true,
+      "native_trades": {
+        "trades": 2,
+        "expectancy_r": -0.5803344108133842,
+        "pf": 0.0029742525371222054,
+        "drawdown_r": 1.1641312419266119,
+        "mfe_r": 0.4589605567986993,
+        "mae_r": 0.6197030591190816,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "limits": [
+        "Chart-bar mode only",
+        "10 bps round-trip cost assumed",
+        "Warmup 250 chosen after standalone feature sample inspection",
+        "Feature parity does not establish profitability or release readiness"
+      ],
+      "counterfactual_comparison": {
+        "common_bars": 497,
+        "checked_bars": 247,
+        "event_value_mismatches": 0,
+        "baseline_signals": {
+          "signals": 8,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "lab_signals": {
+          "signals": 3,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "baseline_trades": {
+          "trades": 7,
+          "expectancy_r": 0.1128804844392284,
+          "pf": 1.2935135179571464,
+          "drawdown_r": 2.0216379979271055,
+          "mfe_r": 1.3607043679995687,
+          "mae_r": 0.5594892031354803,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "lab_trades": {
+          "trades": 2,
+          "expectancy_r": -0.5803344108133842,
+          "pf": 0.0029742525371222054,
+          "drawdown_r": 1.1641312419266119,
+          "mfe_r": 0.4589605567986993,
+          "mae_r": 0.6197030591190816,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "baseline_sha256": "045c3b3731ac94d2775c823e9cfc1bdba061807bc59db1b20f684649ccd16bef",
+        "event_code_mismatches": 0,
+        "first_mismatch_times": [],
+        "note": "Counterfactual retains original exits. Pine may enter after skipped trades."
+      }
+    },
+    "both": {
+      "scope": "native_lab_replay_research_only",
+      "mode": "both",
+      "symbol": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "bars": 499,
+      "first_time": 1796247900000,
+      "last_time": 1797592500000,
+      "lab_sha256": "dbe4b13b63f4aa5b74acd3415804693bce6150fbe24215449b643b9a88f6e9de",
+      "probe_sha256": "f36b5f750a2427ad9c912587b16798dc357891299c0618800704aeb47589ed0a",
+      "capture_sha256": "6b1d9a43b623b18e46938eb50f8980df4c20ac335b3993382a6bca2138bbf4f9",
+      "checked_after_warmup": 249,
+      "warmup_bars": 250,
+      "max_absolute_error": {
+        "adx14": 2.646166876729694e-07,
+        "plus_di": 4.205732118123251e-08,
+        "minus_di": 1.3246841490399675e-07,
+        "efficiency10": 4.9997561646364375e-11
+      },
+      "gate_mismatches": 0,
+      "tolerance": 1e-06,
+      "feature_parity": true,
+      "native_trades": {
+        "trades": 2,
+        "expectancy_r": -0.5803344108133842,
+        "pf": 0.0029742525371222054,
+        "drawdown_r": 1.1641312419266119,
+        "mfe_r": 0.4589605567986993,
+        "mae_r": 0.6197030591190816,
+        "orphan_exits": 1,
+        "invalid_entries": 0,
+        "open_at_end": true
+      },
+      "limits": [
+        "Chart-bar mode only",
+        "10 bps round-trip cost assumed",
+        "Warmup 250 chosen after standalone feature sample inspection",
+        "Feature parity does not establish profitability or release readiness"
+      ],
+      "counterfactual_comparison": {
+        "common_bars": 497,
+        "checked_bars": 247,
+        "event_value_mismatches": 0,
+        "baseline_signals": {
+          "signals": 8,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "lab_signals": {
+          "signals": 3,
+          "strong_moves": 12,
+          "matched": 0,
+          "missed": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mean_latency_bars": null,
+          "scored_blocks": 22
+        },
+        "baseline_trades": {
+          "trades": 7,
+          "expectancy_r": 0.1128804844392284,
+          "pf": 1.2935135179571464,
+          "drawdown_r": 2.0216379979271055,
+          "mfe_r": 1.3607043679995687,
+          "mae_r": 0.5594892031354803,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "lab_trades": {
+          "trades": 2,
+          "expectancy_r": -0.5803344108133842,
+          "pf": 0.0029742525371222054,
+          "drawdown_r": 1.1641312419266119,
+          "mfe_r": 0.4589605567986993,
+          "mae_r": 0.6197030591190816,
+          "orphan_exits": 1,
+          "invalid_entries": 0,
+          "open_at_end": true
+        },
+        "baseline_sha256": "045c3b3731ac94d2775c823e9cfc1bdba061807bc59db1b20f684649ccd16bef",
+        "event_code_mismatches": 0,
+        "first_mismatch_times": [],
+        "note": "Counterfactual retains original exits. Pine may enter after skipped trades."
+      }
+    }
+  },
+  "promotion": false,
+  "release_eligible": false,
+  "limits": [
+    "Same historical chart sample, not an independent holdout",
+    "Few closed trades, boundary-crossing positions excluded",
+    "No walk-forward selection or full release evidence"
+  ]
+}

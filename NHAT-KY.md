@@ -53,6 +53,14 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] xác minh bộ lọc Lab trên TradingView
+
+- Đã biên dịch và chạy ba lựa chọn ADX14 + DI, hiệu quả 10 nến và cả hai trên BINANCE:BTCUSDT 45m. Bản thăm dò bỏ bảng hướng dẫn để giảm tải khi ghi log, giữ logic tín hiệu. Bản chính và các sản phẩm khác giữ nguyên.
+- Mỗi lựa chọn có 499 nến Pine. Ghép được 497 nến với đối chứng cùng OHLC, còn 247 nến sau khởi động. Không có sai lệch mã tín hiệu hoặc giá sự kiện so với mô hình đối chiếu trong đoạn này. Các giá trị ADX/DI và hiệu quả đường giá đạt sai số 1e-6 sau 250 nến. Mốc 250 được chọn sau khi xem mẫu, 100 nến còn một sai lệch điều kiện.
+- [Biên bản](nghien-cuu-chung/doi-chieu/forphan-lab-native-btcusdt-45m-20261218.json) ghi mã băm và chỉ số. Đối chứng có 7 lệnh đóng, expectancy 0,113R, PF 1,294, drawdown 2,022R. ADX có 5 lệnh, 0,171R, PF 1,422, drawdown 2,022R. Hai lựa chọn còn lại có 2 lệnh mỗi loại, −0,580R, PF 0,003. Giả định phí khứ hồi 10 bps. Lệnh qua biên cửa sổ bị loại.
+- Phép chấm nhịp mạnh theo khối 10 nến ghi nhận 12 nhịp và chưa ghép được tín hiệu đúng hạn ở cả đối chứng lẫn Lab. Mẫu ít, đã được xem khi thiết kế phép thử, chưa có holdout độc lập. Chưa chọn bộ lọc mặc định, chưa mở cổng phát hành.
+
+
 ### 18/12/2026 — [forPhan] kiểm tra bộ lọc vào lệnh thử nghiệm
 
 - Giữ nguyên forPhan v1.0.1 và mặc định Cân bằng. Thử ADX14 + DI, hiệu quả đường giá 10 nến và kết hợp hai điều kiện trên 7 cặp nhật ký Pine cùng OHLC với secPhan v2.1.2.
