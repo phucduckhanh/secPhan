@@ -1,0 +1,13 @@
+{
+  "indicator": "robPhan 1.0.0 prototype",
+  "status": "compiled",
+  "source_sha256": "be9465c7829d9e4ae622a263d7529c3abcadcff4d35461778b46a7b46a975101",
+  "ex5_sha256": "cb6778197c391e796ca488be2ffa82e3d6e541604f8e043d91802cc30d9825bd",
+  "compiler": "MetaEditor 5, X64 Regular, Wine isolated copy",
+  "errors": 0,
+  "warnings": 0,
+  "limits": [
+    "Compilation only",
+    "Strategy Tester, signal parity and broker demo remain unverified"
+  ]
+}

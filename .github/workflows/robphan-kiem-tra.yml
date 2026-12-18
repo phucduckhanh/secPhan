@@ -1,0 +1,20 @@
+name: robPhan
+on:
+  push:
+    branches: [main]
+    paths: ['robPhan/**', '.github/workflows/robphan-kiem-tra.yml']
+  pull_request:
+    branches: [main]
+    paths: ['robPhan/**', '.github/workflows/robphan-kiem-tra.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kiểm thử tham chiếu và biên nhận nguồn
+        run: python -m unittest discover -s robPhan/kiem-thu

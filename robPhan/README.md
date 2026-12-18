@@ -1,5 +1,21 @@
 # robPhan
 
-[Kết quả đối chiếu chung](../nghien-cuu-chung/) là đầu vào nghiên cứu cho robot. Cần kiểm chứng riêng theo dữ liệu và điều kiện khớp lệnh MT5.
+Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghien-cuu-chung/) và [nhật ký chung](../NHAT-KY.md#robphan) lưu bối cảnh nghiên cứu.
 
-Robot MetaTrader 5 robPhan, xây mới hoàn toàn từ 18/12/2026 trên cơ sở secPhan và forPhan, mục tiêu hiệu quả tối ưu và lợi nhuận cao nhất. Trạng thái và việc chờ: mục robPhan trong [NHAT-KY.md](../NHAT-KY.md#robphan). Tag phát hành: `robPhan-vX.Y.Z` (bắt đầu 1.0.0); mỗi bản ghi «Học từ» bản nào của secPhan/forPhan.
+## Bản thử nghiệm 1.0.0
+
+Nguồn [robPhan.mq5](mt5/robPhan.mq5) tạo nến 45 phút từ M15 đã đóng theo UTC, tính Supertrend Wilder, theo dõi danh sách mã có thể chỉnh theo tên broker. Tín hiệu đảo chiều đóng nến dùng để mở/đóng vị thế. Stop tại broker được siết theo Supertrend trên nến đóng. Đây là quy tắc khớp lệnh riêng cần đối soát với secPhan.
+
+Học từ secPhan v2.1.2 — Supertrend và nến đóng. Học từ forPhan v1.0.0 — nguyên tắc tách dữ liệu nghiên cứu và kiểm tra ngoài mẫu. Bản này chưa triển khai đầy đủ walk-forward.
+
+- Mặc định chỉ ghi tín hiệu. Đặt lệnh chỉ được phép trên tài khoản demo khi bật cả ba ô `EnableDemoOrders`, `ConfirmBrokerSymbols` và `ConfirmServerUtcOffset`. Tài khoản thật bị chặn.
+- Xác minh tên mã, phiên và lệch giờ máy chủ trước khi bật demo. Nếu broker đổi giờ mùa hè, phải cập nhật độ lệch UTC và xác minh lại mốc 45 phút. Chưa xác nhận các tên mã mặc định với Exness.
+- Giới hạn rủi ro mỗi lệnh, tổng rủi ro theo stop của vị thế, ký quỹ và sụt vốn từ đỉnh equity. Từ 25% sụt vốn với trần mặc định 30%, giảm nửa rủi ro. Không mở lệnh mới khi chạm trần. Lệnh đang mở vẫn có thể lỗ thêm. Mức lot tối thiểu vượt ngân sách sẽ bị bỏ qua.
+- `CapitalLimit` giới hạn vốn dùng tính rủi ro theo đơn vị tiền tài khoản, 0 dùng equity hiện tại. Rủi ro tính theo giá và stop, chưa tính đủ phí, gap, trượt giá, swap hoặc tương quan USD. Lệnh chờ chưa được tính vào rủi ro.
+- Trạng thái đỉnh equity được lưu trong biến toàn cục của terminal theo tài khoản và magic. Nạp/rút tiền cần rà lại mốc này trước khi tiếp tục.
+
+## Kiểm chứng
+
+`python3 -m unittest discover -s robPhan/kiem-thu` kiểm tra tham chiếu Python và hợp đồng nguồn. [Biên nhận MetaEditor](kiem-thu/native-1.0.0.json) gắn với SHA-256 của nguồn, biên dịch 0 lỗi và 0 cảnh báo. Chưa kiểm chứng khớp tín hiệu Python–MT5–TradingView, Strategy Tester, walk-forward, phí broker hoặc demo hai tuần. Chưa đủ điều kiện phát hành hay giao dịch thật. Tệp EX5 thử nghiệm không được phát hành.
+
+© 2026 @phucduckhanh. Bảo lưu mọi quyền. Thư viện chuẩn MQL5 thuộc chủ sở hữu tương ứng.

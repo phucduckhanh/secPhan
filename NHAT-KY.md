@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [robPhan] xây bản thử nghiệm MT5 đầu tiên
+
+- Thêm EA MQL5 độc lập, danh mục 12 mã có thể ánh xạ tên broker, ghép M15 thành 45m UTC, Supertrend nến đóng và stop dời theo đường. Học từ secPhan 2.1.2 về Supertrend, từ forPhan 1.0.0 về quy trình nghiên cứu.
+- Mặc định chỉ ghi tín hiệu. EA chỉ cho phép đặt lệnh demo khi xác nhận tên mã, lệch giờ máy chủ và bật riêng. Có giới hạn lot, rủi ro theo stop, ký quỹ và sụt vốn. Chưa tính đủ phí, swap, gap và tương quan. Cần kiểm tên mã, giờ và điều kiện Exness.
+- MetaEditor trong bản sao Wine biên dịch nguồn cuối 0 lỗi, 0 cảnh báo. Biên nhận SHA-256 ở `robPhan/kiem-thu/native-1.0.0.json`. Test tham chiếu Python và kiểm hợp đồng nguồn đạt. Chưa xác minh khớp Python–MT5–TradingView.
+- Chưa chạy Strategy Tester, walk-forward theo broker hoặc demo hai tuần. Chưa mở cổng phát hành, chưa bật giao dịch thật. Giữ kết quả đối chiếu tại [kho chung](nghien-cuu-chung/README.md).
+
 ### 18/12/2026 — [chung] kiểm tra walk-forward cảnh báo
 
 - Thêm công cụ chọn chế độ bằng validation và chấm bốn cửa sổ OOS liên tiếp từ Pine Logs BTCUSDT 45m. Kết quả ở [báo cáo chung](nghien-cuu-chung/doi-chieu/tv-walk-forward-modes-btcusdt-20261218.json). Chọn lần lượt Cân bằng, Bắt nhịp mạnh, Bắt nhịp mạnh, Cân bằng. Tổng cộng khớp 4/23 nhịp so với 3/23 của Cân bằng trong các cửa sổ này. Có 26 cảnh báo so với 25.
