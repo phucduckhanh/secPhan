@@ -189,6 +189,14 @@
       "timeframe": "15/45/60/240",
       "scope": "Walk-forward mô phỏng lõi, không phải Pine",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-entry-filter-research-20261218.json",
+      "sha256": "4a090dc02d2e4010875d9f96356ec973d54fe1d1270535e4e6b568ff4b042bc2",
+      "feed": "BINANCE/OANDA/BATS",
+      "timeframe": "45/240/1D",
+      "scope": "Thử bộ lọc trên sự kiện native, chưa phát lại trạng thái Pine",
+      "status": "research_only"
     }
   ]
 }

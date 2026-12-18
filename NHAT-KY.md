@@ -53,6 +53,14 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] kiểm tra bộ lọc vào lệnh thử nghiệm
+
+- Giữ nguyên forPhan v1.0.1 và mặc định Cân bằng. Thử ADX14 + DI, hiệu quả đường giá 10 nến và kết hợp hai điều kiện trên 7 cặp nhật ký Pine cùng OHLC với secPhan v2.1.2.
+- [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-entry-filter-research-20261218.json) có 14 cửa sổ OOS. Cả 14 chọn đối chứng hiện hành theo tiêu chí validation. Đã điều chỉnh độ dài cửa sổ sau khi mẫu 10% quá thưa, nên kết quả mang tính thăm dò. Lệnh được lọc vẫn dùng điểm thoát gốc, chưa mô phỏng lại toàn bộ trạng thái Pine. ADX cần kiểm tra tương đương trên Pine.
+- [forPhan Lab](forPhan/tradingview/thu-nghiem/forPhan-filter-lab.pine) là chỉ báo riêng, mặc định tắt bộ lọc. TradingView Pine Editor đã biên dịch và thêm lên BINANCE:BTCUSDT 45m ở thiết lập mặc định. [Biên bản](forPhan/kiem-thu/native-filter-lab.json) ghi mã băm. Chưa xác minh tín hiệu khi bật bộ lọc hoặc hiệu quả giao dịch native của Lab.
+- Chưa mở cổng phát hành. Cần dữ liệu ngoài mẫu mới và đối chiếu trạng thái, tín hiệu, sụt vốn trước khi cân nhắc thay mặc định. Không sửa secPhan hay robPhan.
+
+
 ### 18/12/2026 — [forPhan] mở rộng đối chiếu và thử tín hiệu lõi
 
 - Học từ: secPhan v2.1.2 — đối chứng độc lập, không sửa secPhan. Giữ nguyên forPhan v1.0.1 và chế độ Cân bằng.

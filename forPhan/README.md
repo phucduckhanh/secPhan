@@ -12,6 +12,12 @@ Chọn Bắt nhịp mạnh (10 nến), Cân bằng (20) hoặc Bảo toàn (30).
 
 Mã sự kiện cộng các cờ BUY 1, SELL 2, thoát 4, TP 8, sớm 16/32, tiếp diễn 64/128, vào lại 256/512 (BUY/SELL). Cột giá và giờ ưu tiên vào → thoát → TP → cảnh báo. Một nến có nhiều cờ hoặc nhiều sự kiện 1m cần đối chiếu chi tiết trước khi so sánh. Không dùng bộ giải mã của nhánh cũ.
 
+## Bản Lab
+
+[forPhan Lab](tradingview/thu-nghiem/forPhan-filter-lab.pine) thử bộ lọc ADX và hiệu quả đường giá. Bộ lọc mặc định tắt. Bản chính giữ nguyên. [Biên bản biên dịch](kiem-thu/native-filter-lab.json) chỉ xác nhận thiết lập mặc định trên BTCUSDT 45m.
+
+Chạy `python3 forPhan/scripts/build_filter_lab.py --check` từ gốc kho để kiểm tra bản tạo tự động. Chạy cùng lệnh không có `--check` để tạo lại sau khi sửa nguồn. [Báo cáo nghiên cứu](../nghien-cuu-chung/doi-chieu/forphan-entry-filter-research-20261218.json) chưa đủ để chọn bộ lọc mặc định.
+
 ## Kiểm tra từ gốc kho
 
 - `python3 -m unittest discover -s forPhan/kiem-thu/chi-bao`

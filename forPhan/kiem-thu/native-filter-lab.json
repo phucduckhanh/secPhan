@@ -1,0 +1,15 @@
+{
+  "scope": "experimental_native_compile_only",
+  "date": "2026-12-18",
+  "artifact": "forPhan/tradingview/thu-nghiem/forPhan-filter-lab.pine",
+  "artifact_sha256": "dbe4b13b63f4aa5b74acd3415804693bce6150fbe24215449b643b9a88f6e9de",
+  "base_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+  "generator_sha256": "53bd607d4ac798e03b69538f72aa251e229819b813bcdad4aa9ed7cf161457d8",
+  "platform": "TradingView Pine Editor web",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "45",
+  "result": "compiled_and_added_to_chart",
+  "filter_setting": "Tắt",
+  "runtime_filter_parity_verified": false,
+  "release_eligible": false
+}
