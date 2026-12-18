@@ -55,12 +55,18 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 11:20–11:25 — [secPhan] hoàn lại thay đổi Pine của commit c9cc9ed
+
+- Người dùng hỏi «cách nào tốt hơn» (làm 2.1.2 hay hoàn lại), Claude đề nghị hoàn lại; người dùng: «làm».
+- Lý do: `scale = scale.none` cho chỉ báo tự co thang riêng, dễ lệch khỏi nến hơn (lỗi lệch sáng 18/12 do TV mở 2 phiên, không do mã); `calc_bars_count = heavyBars` luôn nạp tới 5.000 nến con kể cả khi tắt LTF, trong khi bản 2.1.1 đã biên dịch được trên TV; 3 plot ẩn xuất sự kiện tốn token khi Pine chỉ còn ~2.360 token trống, để dành khi thật sự đo so với forPhan.
+- Đã làm: `secPhan/tradingview/secPhan.pine` và `test_contract.py` về đúng bản 2.1.1 (SHA256 c7f83354…, khớp biên bản native-2.1.1.json), workflow Phát hành hết lỗi. Mục ghi chú 10:59 bên dưới giữ làm lịch sử. Phần forPhan của mục đó (ở nhánh `forPhan`) không đổi.
+
 ### 18/12/2026 11:03–11:30 — [chung] một kho, một nhật ký, 3 sản phẩm độc lập
 
 - Người dùng: «Thống nhất tất cả lưu chung vào một file nhật ký, dọn lại toàn bộ repo cho sạch, mình sẽ phát triển secPhan và forPhan độc lập. Trên cơ sở đó xây dựng ra robPhan mới hoàn toàn để có hiệu quả tối ưu nhất, lợi nhuận cao nhất. Mỗi ver của 3 sản phẩm là độc lập, có ghi nội dung học hỏi từ ver nào của sản phẩm còn lại.»
 - Người dùng chọn (thẻ chọn 11:05): **một nhánh main, 3 thư mục** (không giữ nhánh riêng từng sản phẩm).
 - Đã làm (nhánh `claude/mot-kho-ba-san-pham`): gộp nhật ký main + forPhan + robPhan vào `NHAT-KY.md` ở gốc; chuyển secPhan vào `secPhan/`, dữ liệu VN vào `du-lieu/vn/`; bỏ khỏi main các bản lưu đã có trong tag/lịch sử (`backups/`, `*/luu-tru/`, workflow MT5 giữ chỗ, `docs/LICH.md` (2 lịch đã tắt), tài liệu, PDF và biên bản của bản cũ 1.x, 2.0.0, 2.1.0). Quy ước phiên bản và «Học từ» ghi ở [Quy ước chung](#quy-uoc-chung). Không đổi mã Pine.
-- Lưu ý [secPhan]: commit c9cc9ed (10:59, `scale = scale.none`, `calc_bars_count = heavyBars`, 3 plot ẩn xuất sự kiện) đổi `secPhan.pine` mà chưa có biên bản biên dịch TV mới và chưa đổi số bản, nên workflow Phát hành trên main báo lỗi (mã băm khác biên bản 2.1.1). Cần chốt: làm 2.1.2 (dán lên TV, ghi biên bản) hay hoàn lại thay đổi đó.
+- Lưu ý [secPhan]: commit c9cc9ed (10:59, `scale = scale.none`, `calc_bars_count = heavyBars`, 3 plot ẩn xuất sự kiện) đổi `secPhan.pine` mà chưa có biên bản biên dịch TV mới và chưa đổi số bản, nên workflow Phát hành trên main báo lỗi (mã băm khác biên bản 2.1.1). Đã chốt 11:21: hoàn lại (mục trên).
 - Việc tiếp: chuyển mã forPhan từ nhánh `forPhan` vào `forPhan/` (thread forPhan); dựng `robPhan/` mới (thread robPhan). Sau khi chuyển xong, nhánh `forPhan` có thể xoá (người dùng xoá tay trên GitHub).
 
 ### 18/12/2026 (khoảng 11:00) — [forPhan] rà lỗi hiển thị và proxy nghiên cứu cho secPhan/forPhan

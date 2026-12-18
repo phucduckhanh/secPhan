@@ -106,7 +106,6 @@ class Contract(unittest.TestCase):
         self.assertIn('ltfGroupOn = ltfByGroup and activeProfile == 0 and (symRule == 1 or (symRule == -1 and typeLtf))',PINE)
         self.assertNotIn('@@',PINE)  # đã điền quy tắc đo
     def test_display_defaults_and_source(self):
-        self.assertIn('overlay = true, scale = scale.none',PINE)
         self.assertIn('showHistory = input.bool(false',PINE)
         self.assertIn('showScale = input.bool(false',PINE)
         self.assertIn('showSTScale = input.bool(true',PINE)
@@ -128,9 +127,6 @@ class Contract(unittest.TestCase):
         self.assertIn('varip array<string> sentAlerts',PINE)
         self.assertIn('not sentAlerts.includes(key)',PINE)
         self.assertIn('string prefix = "secPhan '+VERSION+' · "',PINE)
-        self.assertIn('secPhan export event code', PINE)
-        self.assertIn('secPhan export event price', PINE)
-        self.assertIn('secPhan export event time', PINE)
     def test_distinct_price_colors_and_separate_scale_toggles(self):
         colors=[assignment(k) for k in ['cBuy','cSell','cSL','cTP','cExit']]
         self.assertEqual(len(set(colors)),5)
@@ -234,7 +230,6 @@ class Contract(unittest.TestCase):
         # (11) nạp tối đa chỉ khi bật lịch sử
         self.assertIn('heavyBars = showHistory ? 5000 : 2000',PINE)
         self.assertNotIn('calc_bars_count = 5000',PINE)
-        self.assertIn('calc_bars_count = heavyBars)', PINE)
         # mục 10: xếp nhỏ→lớn, tham chiếu dòng riêng
         self.assertIn('frameOrder = array.sort_indices(frameSeconds, order.ascending)',PINE)
         self.assertIn('f_frameCell(1, 10, refTf, dRef, tRef, true, 5)',PINE)
