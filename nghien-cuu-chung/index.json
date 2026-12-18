@@ -1069,6 +1069,14 @@
       "timeframe": "1/5/15/60/240/1D/1W",
       "scope": "Đối chiếu mô hình ST trên OHLC và tín hiệu Pine lịch sử",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-btc45-modes-unattested-20261218.json",
+      "sha256": "b4f289144026bedf62e5a9bf32c609e9a955cca4803a68d07d76a75efb7f98ba",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "So sánh ba chế độ lịch sử thiếu biên nhận thiết lập",
+      "status": "research_only"
     }
   ]
 }

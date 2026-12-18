@@ -1907,3 +1907,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-binance-st-proxy-20261218.json) đối chiếu mô hình ST 10/3 với điểm vào Pine lịch sử trên 21 tổ hợp Binance. Sau khởi động 200 nến và loại ảnh hưởng các nến lệch giá, 265/265 điểm vào trùng thời gian và chiều trên 11.073 nến.
 - Sau mốc khóa, 312 nến 1m mỗi mã cho mô hình 13 điểm vào BTC, 12 ETH, 6 SOL. Đây là tín hiệu mô hình, chưa có log Pine mới xác nhận. Với nhãn nhịp mạnh 10 nến, số khớp lần lượt là 1/12, 1/15 và 2/14 nhịp.
 - Mô hình chưa tái hiện thoát khung nhỏ, cảnh báo hoặc thực thi. Giữ nguyên Pine và mặc định.
+
+### 18/12/2026 — forPhan, ba chế độ BTCUSDT 45m hồi cứu
+
+- Tìm được ba log TradingView lịch sử ghi mã băm Pine hiện hành. [Báo cáo sơ bộ](nghien-cuu-chung/doi-chieu/forphan-btc45-modes-unattested-20261218.json) ghi mã băm log, so sánh luồng lệnh xác nhận và chấm cửa sổ tuần tự.
+- Sau khởi động, Bắt nhịp mạnh có 51 tín hiệu, khớp 10/47 nhịp mạnh; Cân bằng 46, khớp 8/47; Bảo toàn 44, khớp 7/47. Ba luồng lệnh xác nhận giống nhau trong log.
+- Log thiếu biên nhận thiết lập nên chưa xác minh được toàn bộ đầu vào. Dữ liệu kết thúc trước mốc khóa, chưa kiểm được alert hoặc ngoài mẫu mới. Giữ nguyên mặc định và Pine.
