@@ -66,6 +66,12 @@ def evaluate_context(plan, market, item):
         trade = result["for"]["trade"]
         if trade["expectancy_r"] is None or trade["expectancy_r"] <= 0 or trade["pf"] is None or trade["pf"] <= 1:
             reasons.append("candidate_profit_factor_or_expectancy")
+        scores = [result[tag] for tag in ("sec", "for")]
+        scores.extend(fold[tag] for fold in result["folds"] for tag in ("sec", "for"))
+        if any(s["trade"]["invalid_entries"] != 0 for s in scores):
+            reasons.append("invalid_entry_risk")
+        if not all(score_valid(s) for s in scores):
+            reasons.append("incomplete_or_invalid_scores")
     mode_result = None
     if set(item.get("modes", {})) != set(MODES):
         reasons.append("three_mode_captures_required")
@@ -130,6 +136,9 @@ def score_valid(score):
                trade["mfe_r"], trade["mae_r"], signals["precision"], signals["recall"],
                signals["mean_latency_bars"])
     return (type(trade["trades"]) is int and trade["trades"] > 0
+            and type(trade["invalid_entries"]) is int and trade["invalid_entries"] == 0
+            and type(trade["orphan_exits"]) is int and trade["orphan_exits"] >= 0
+            and type(trade["open_at_end"]) is bool
             and all(type(v) in (int, float) and math.isfinite(v) for v in numbers)
             and trade["pf"] >= 0 and trade["drawdown_r"] >= 0
             and all(0 <= signals[k] <= 1 for k in ("precision", "recall")))

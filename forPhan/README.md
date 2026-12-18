@@ -162,6 +162,8 @@ python3 forPhan/scripts/native_review_batch.py --manifest /path/manifest.json --
 
 Công cụ chỉ chấm nến sau mốc trong `native-all-plan-20261218.json`, đối chiếu OHLC và lệnh xác nhận giữa các probe. Cần ít nhất 335 nến chung để tạo ba cửa sổ chế độ, cùng đủ lệnh và tín hiệu theo tiêu chí. Với khung tuần, thời gian thu thập có thể kéo dài nhiều năm. Thiếu dữ liệu, tín hiệu hoặc biên nhận sẽ chặn xét duyệt. Không truyền manifest sẽ hiển thị toàn bộ cặp chưa nộp. Kết quả không tự mở phát hành.
 
+Bộ xét duyệt cũng chặn nếu lệnh có SL sai phía giá vào hoặc điểm rủi ro không hợp lệ. Lệnh cắt qua ranh giới cửa sổ có thể không được tính vào cửa sổ đó.
+
 Sau khi người có trách nhiệm đã rà soát bằng chứng, lưu báo cáo đầy đủ tại `kiem-thu/native-batch-review.json`. Biên bản duyệt riêng `kiem-thu/native-batch-approval.json` phải ghi `reviewed`, `reviewer`, `reviewed_at` có múi giờ, `plan_sha256` và `report_sha256` đúng mã băm. Không tạo biên bản duyệt khi chưa rà soát. Cổng cũ vẫn yêu cầu đủ native compile, OHLC, comparison và walk-forward. Bộ hàng loạt bổ sung kiểm tra phạm vi 96 cặp.
 
 ### Nhận log TradingView tự động

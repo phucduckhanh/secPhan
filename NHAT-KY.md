@@ -1871,3 +1871,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Đối chiếu khai báo hiện hành với [tài liệu Pine](https://www.tradingview.com/pine-script-docs/language/declaration-statements/#overlay-scale-and-behind_chart). Nguồn dùng `overlay=true` và không khai báo thang riêng. Thêm kiểm thử các plot xuất mã và thời gian phải luôn ẩn khỏi thang giá.
 - [TradingView hướng dẫn](https://www.tradingview.com/support/solutions/43000775579-indicator-moves-separately-or-is-not-attached-to-the-price/) ghim chỉ báo vào cùng thang của mã giá qua Pin to Scale. Trạng thái ghim trên bố cục chưa được xác minh trực tiếp. Đã bổ sung cách kiểm tra trong README và giữ nguyên Pine để bảo toàn mã băm bằng chứng.
+
+### 18/12/2026 — forPhan, kiểm rủi ro lệnh trong báo cáo
+
+- Bộ xét duyệt hàng loạt chặn báo cáo có điểm rủi ro lệnh không hợp lệ và điểm số thiếu hoặc không hữu hạn. Lệnh qua ranh giới cửa sổ vẫn có thể không được tính vào cửa sổ đó.
+- Thêm kiểm thử hồi quy. Chưa có dữ liệu native ngoài mẫu mới để xác nhận hiệu quả; giữ nguyên Pine.

@@ -15,7 +15,7 @@ from tv_audit_capture import sha
 
 def score(expectancy):
     return dict(trade=dict(trades=30, expectancy_r=expectancy, pf=1.5, drawdown_r=2,
-                           mfe_r=2, mae_r=.5),
+                           mfe_r=2, mae_r=.5, invalid_entries=0, orphan_exits=0, open_at_end=False),
                 signals=dict(precision=.6, recall=.6, mean_latency_bars=1))
 
 
@@ -48,6 +48,12 @@ def synthetic_report(plan, plan_path):
 
 
 class BatchReviewTests(unittest.TestCase):
+    def test_invalid_entry_risk_cannot_pass_review(self):
+        value = score(.2)
+        self.assertTrue(batch.score_valid(value))
+        value["trade"]["invalid_entries"] = 1
+        self.assertFalse(batch.score_valid(value))
+
     def test_empty_and_duplicate_submissions(self):
         plan = json.loads(batch.PLAN.read_text())
         result = batch.build(plan, [])
