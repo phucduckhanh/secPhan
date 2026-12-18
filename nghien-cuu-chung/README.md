@@ -7,7 +7,7 @@
 - Mỗi báo cáo giữ nguồn, mã, khung, phạm vi, mã băm và giới hạn phép đo. Kiểm tra mã băm bằng `python3 nghien-cuu-chung/verify.py` từ gốc kho.
 - secPhan và forPhan dùng kết quả để đối chiếu phiên bản và nghiên cứu riêng. Ba chế độ forPhan chỉ đổi cảnh báo tham khảo.
 - robPhan có thể dùng số liệu tổng hợp để thiết kế thử nghiệm. Cần kiểm chứng riêng dữ liệu broker, quy cách hợp đồng, spread, phí, trượt giá và khớp lệnh MT5 trước khi giao dịch.
-- Các đoạn ngoài mẫu dùng cấu hình cố định. Chưa có chọn tham số và cuốn cửa sổ đầy đủ. Không dùng báo cáo để mở cổng phát hành hoặc bật robot tự giao dịch.
+- Báo cáo walk-forward cảnh báo chọn giữa ba chế độ trên validation. Các báo cáo đối chiếu lệnh còn dùng cấu hình cố định. Chưa có chọn tham số lệnh và cuốn cửa sổ đầy đủ. Không dùng báo cáo để mở cổng phát hành hoặc bật robot tự giao dịch.
 - Báo cáo Pine Logs có thể gồm thoát khung nhỏ theo dữ liệu TradingView có sẵn. Chi phí 10 điểm cơ bản khứ hồi là giả định nghiên cứu. Sụt vốn tính theo R của lệnh đã đóng. MFE/MAE bỏ biên độ nến vào và thoát.
 
 ## Quyền và nguồn
@@ -27,3 +27,4 @@
 | BATS:NVDA | 1D | Tín hiệu Pine cùng nến | [tv-pine-nvda-1d-20261218.json](doi-chieu/tv-pine-nvda-1d-20261218.json) |
 | BATS:NVDA | 240 | Tín hiệu Pine cùng nến | [tv-pine-nvda-4h-20261218.json](doi-chieu/tv-pine-nvda-4h-20261218.json) |
 | OANDA:XAUUSD | 45 | Tín hiệu Pine cùng nến | [tv-pine-xauusd-20261218.json](doi-chieu/tv-pine-xauusd-20261218.json) |
+| BINANCE:BTCUSDT | 45 | Walk-forward cảnh báo ba chế độ | [tv-walk-forward-modes-btcusdt-20261218.json](doi-chieu/tv-walk-forward-modes-btcusdt-20261218.json) |

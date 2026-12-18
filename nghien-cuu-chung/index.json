@@ -77,6 +77,14 @@
       "timeframe": "45",
       "scope": "Tín hiệu Pine cùng nến",
       "status": "research_only"
+    },
+    {
+      "file": "tv-walk-forward-modes-btcusdt-20261218.json",
+      "sha256": "b744b8b9ef83098679aba581ef456a11463dc7b8845d07db829699916d4afa51",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Walk-forward cảnh báo ba chế độ",
+      "status": "research_only"
     }
   ]
 }

@@ -68,3 +68,15 @@ python3 forPhan/scripts/tv_audit_capture.py modes --strong /tmp/strong.csv --bal
 Hệ thống kiểm tra mã băm, thời gian và OHLC từng nến. Phép đo bỏ 200 nến đầu, dùng nhịp 2 ATR trước 1 ATR trong các khối 10 nến, bỏ trường hợp thứ tự chạm không rõ. Độ trễ tính từ đầu khối. Chi phí khứ hồi tính bằng điểm cơ bản theo giá vào. MFE/MAE bỏ biên độ nến vào và thoát vì chưa biết thứ tự trong nến. Lệnh đang mở ở biên cửa sổ bị loại khỏi kết quả lệnh đóng.
 
 Ba đoạn cuối là kiểm tra ngoài mẫu với cấu hình cố định. Công cụ chưa chọn lại tham số theo từng cửa sổ và chưa tạo biên bản phát hành. Thoát khung nhỏ phụ thuộc dữ liệu TradingView cung cấp. Kiểm tra riêng phiên, thiết lập và khả năng gửi alert trước khi dùng kết quả.
+
+### Walk-forward cảnh báo từ Pine Logs
+
+Khi đã tải ba bản thăm dò chế độ trên cùng biểu đồ, có thể chọn chế độ bằng dữ liệu quá khứ và chấm trên cửa sổ tiếp theo.
+
+```sh
+python3 forPhan/scripts/native_mode_walk_forward.py \
+  --strong /tmp/strong.csv --balanced /tmp/balanced.csv \
+  --protect /tmp/protect.csv --cost-bps 10 --out /tmp/mode-wf.json
+```
+
+Công cụ dùng các cửa sổ huấn luyện mở rộng, validation liền trước và OOS không chồng lấn. Chỉ số cảnh báo dùng nhịp ATR độc lập. Lựa chọn ưu tiên recall, precision rồi độ trễ, với tối thiểu 3 tín hiệu và mức giảm precision/recall tối đa 0,05 trên validation. Khi thiếu mẫu, dùng Cân bằng. Các ngưỡng này là giả định nghiên cứu. Cảnh báo không thay đổi lệnh xác nhận trong bản hiện tại. Kết quả chưa đủ để chọn mặc định hay mở cổng phát hành.

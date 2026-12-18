@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [chung] kiểm tra walk-forward cảnh báo
+
+- Thêm công cụ chọn chế độ bằng validation và chấm bốn cửa sổ OOS liên tiếp từ Pine Logs BTCUSDT 45m. Kết quả ở [báo cáo chung](nghien-cuu-chung/doi-chieu/tv-walk-forward-modes-btcusdt-20261218.json). Chọn lần lượt Cân bằng, Bắt nhịp mạnh, Bắt nhịp mạnh, Cân bằng. Tổng cộng khớp 4/23 nhịp so với 3/23 của Cân bằng trong các cửa sổ này. Có 26 cảnh báo so với 25.
+- Đây là phép đo thăm dò trên mẫu đã được xem trước. Ba chế độ có cùng luồng lệnh xác nhận. Chưa có cơ sở đổi mặc định hoặc kết luận vượt secPhan về lợi nhuận.
+- Chạy lại phép đo Supertrend proxy trên 24 tổ hợp Binance, kết quả khớp tệp nghiên cứu đã lưu. Proxy chưa đối soát toàn bộ Pine và khớp lệnh.
+- Còn thiếu đối chiếu native cho XAGUSD, SOLUSDT, EURUSD, GBPUSD, USDJPY, SPX500USD, NAS100USD và các khung khác. Chưa xác minh alert, thao tác kéo theo trục giá và dữ liệu broker MT5. Giữ cổng phát hành đóng.
+
 ### 18/12/2026 — [chung] lưu kết quả đối chiếu cho ba sản phẩm
 
 - Chuyển các báo cáo BTC, ETH và vàng lịch sử vào [nghiên cứu chung](nghien-cuu-chung/README.md). Danh mục máy đọc và mã SHA-256 kiểm tra báo cáo phục vụ cả secPhan, forPhan, robPhan. Giữ nhật ký trao đổi duy nhất ở tệp này.
