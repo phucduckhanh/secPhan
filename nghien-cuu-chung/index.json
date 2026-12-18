@@ -213,6 +213,14 @@
       "timeframe": "45/240/1D",
       "scope": "Thử bộ lọc trên sự kiện native, chưa phát lại trạng thái Pine",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-settings-native-20261218.json",
+      "sha256": "ce8428f7092923300c7210e73d97a99680f797234272669c2006b51b6ba8c776",
+      "feed": "BINANCE/OANDA",
+      "timeframe": "45",
+      "scope": "Đối chiếu Pine với biên nhận đầu vào mặc định",
+      "status": "research_only"
     }
   ]
 }

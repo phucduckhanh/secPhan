@@ -53,6 +53,15 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] xác minh đầu vào Pine trên TradingView
+
+- Học từ: secPhan chỉ làm đối chứng. Không đổi mã giao dịch của hai sản phẩm.
+- TradingView biên dịch và chạy bản thăm dò của cả hai nguồn trên BINANCE:BTCUSDT, BINANCE:ETHUSDT và OANDA:XAUUSD 45m. Mỗi cặp có 1.199 nến OHLC trùng nhau. Biên nhận xác nhận 69 đầu vào secPhan và 74 đầu vào forPhan ở mặc định.
+- Sau 200 nến khởi động, tín hiệu xác nhận cùng nến và chiều lần lượt là 31/31, 37/37 và 37/37. Kết quả này chưa chứng minh forPhan vượt secPhan. Phí 10 bps là giả định nghiên cứu.
+- [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-settings-native-20261218.json) lưu số liệu tổng hợp, mã băm, biên nhận và trạng thái kiểm tra tương lai. Chưa có nến sau mốc đăng ký trong log được xuất. Cần thu log mới sau mốc, đủ số lệnh và qua tiêu chí đã đăng ký.
+- Khi mở thêm chỉ báo thử trên BATS:AAPL, TradingView cảnh báo vượt thời gian tính toán của gói. Không dùng lần thử này làm bằng chứng đạt trên cổ phiếu. Đã đóng tab thử, giữ nguyên bố cục người dùng.
+- Biên dịch bản thăm dò đã đạt trên ba mã. Kiểm tra giao diện và gửi alert thực tế vẫn cần xác minh riêng. Giữ mặc định hiện tại và đóng cổng phát hành.
+
 ### 18/12/2026 — [forPhan] xác nhận thiết lập trong Pine Logs
 
 - TradingView web mở được Pine Editor trên Safari. Người dùng chuyển tab trong lúc nhập mã nên đã đóng tab thử, chưa biên dịch bản thăm dò mới.

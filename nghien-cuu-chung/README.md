@@ -47,3 +47,7 @@
 Các báo cáo native ETHUSDT, XAUUSD, AAPL và NVDA trong danh mục dùng Pine Logs cùng OHLC với secPhan. Công cụ [ghép và chấm](../forPhan/scripts/audit_native_pair.py) yêu cầu nhật ký secPhan và forPhan Cân bằng, cùng nguồn và khung. Chỉ các số liệu tổng hợp và mã băm được đưa vào kho.
 
 [Walk-forward thử lõi](doi-chieu/forphan-core-proxy-walk-forward-20261218.json) là mô phỏng nghiên cứu trên Binance Spot. Công cụ [tái tạo](../forPhan/scripts/core_research_walk_forward.py) dùng các kho lưu trữ 1m đã xác minh theo manifest. Chưa có kiểm chứng Pine cho hai biến thể breakout, chưa có tập kiểm tra cuối chưa từng xem. Kết quả không mở cổng phát hành.
+
+### Biên nhận đầu vào Pine
+
+[Báo cáo](doi-chieu/forphan-settings-native-20261218.json) xác nhận đầu vào mặc định trên BTCUSDT, ETHUSDT và XAUUSD 45m. Dữ liệu lịch sử chỉ dùng nghiên cứu. Cổng kiểm tra tương lai vẫn chờ log sau mốc đăng ký.
