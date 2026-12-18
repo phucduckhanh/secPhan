@@ -1883,3 +1883,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - 95/96 tổ hợp có ít nhất ba cửa sổ theo thứ tự thời gian. Có 84 tổ hợp đủ kết quả để so expectancy hai bên, trong đó 5 có forPhan cao hơn. Quy tắc chọn trên huấn luyện và xác thực giữ secPhan ở cả 382 cửa sổ.
 - Trong 382 cửa sổ, 362 thiếu số lệnh huấn luyện, 16 thiếu số lệnh xác thực và 4 không vượt expectancy của secPhan.
 - Không tổ hợp nào có ít nhất 30 lệnh mỗi bên trong các cửa sổ kiểm tra gộp. Các mẫu đã được xem trước, chi phí 10 điểm cơ bản mỗi vòng là giả định. Kết quả không xác nhận ba chế độ hoặc đủ điều kiện phát hành. Giữ nguyên Pine và mặc định.
+
+### 18/12/2026 — forPhan, thử lọc trên 96 tổ hợp
+
+- [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-native-filter-matrix-20261218.json) thử ADX/DMI 14, hiệu quả đường giá 10 nến và kết hợp trên các luồng vào đã ghi. Mỗi lệnh được giữ sử dụng lối thoát gốc, chưa biên dịch Pine cho các bộ lọc này.
+- Qua 382 cửa sổ, không bộ lọc nào được chọn. ADX thiếu lệnh huấn luyện ở 381 cửa sổ, hiệu quả đường giá ở 378 và kết hợp ở 382. Không biến thể nào đạt đồng thời ngưỡng lịch sử về số lệnh và rủi ro.
+- Giữ nguyên Pine và mặc định. Kết quả hồi cứu sử dụng chi phí giả định và dữ liệu đã xem, chưa đủ bằng chứng ngoài mẫu.

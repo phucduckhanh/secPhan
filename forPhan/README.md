@@ -180,3 +180,7 @@ Thư mục đầu vào chứa log `.csv`, `.log` hoặc `.txt`. Công cụ kiể
 [Báo cáo](../nghien-cuu-chung/doi-chieu/forphan-native-retrospective-wf-20261218.json) ghi từng cửa sổ huấn luyện, xác thực và kiểm tra của 96 tổ hợp. Quy tắc chọn giữa hai luồng xác nhận cố định trên dữ liệu huấn luyện và xác thực. Điểm kiểm tra chỉ được tính sau bước chọn. Có 79 tổ hợp có biên nhận cho toàn bộ đoạn và 17 chỉ có biên nhận trên đoạn chồng lấp.
 
 Chạy lại từ gốc kho khi có log gốc trong `forPhan/kiem-thu/native-captures-local` bằng `python3 forPhan/scripts/native_retrospective_walk_forward.py --out /tmp/forphan-wf.json`. Báo cáo ghi chi phí giả định 10 điểm cơ bản mỗi vòng, bỏ lệnh cắt ranh giới cửa sổ. Dữ liệu đã được xem trước nên kết quả chỉ dùng nghiên cứu, chưa xác nhận ba chế độ hoặc mở phát hành.
+
+### Thử bộ lọc trên ma trận
+
+[Báo cáo bộ lọc](../nghien-cuu-chung/doi-chieu/forphan-native-filter-matrix-20261218.json) thử ADX/DMI 14, hiệu quả đường giá 10 nến và kết hợp hai bộ lọc. Bộ lọc chỉ loại lệnh vào đã ghi và giữ lối thoát gốc. Chưa có xác nhận Pine cho các biến thể này. Chạy lại bằng `python3 forPhan/scripts/native_filter_matrix_research.py --out /tmp/forphan-filter-matrix.json` khi có log cục bộ.

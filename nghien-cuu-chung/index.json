@@ -1037,6 +1037,14 @@
       "timeframe": "1/5/15/45/60/240/1D/1W",
       "scope": "Walk-forward hồi cứu hai luồng Pine native trên 96 tổ hợp",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-native-filter-matrix-20261218.json",
+      "sha256": "9504067474bd29e230521e5a9e597925646d66c20059bdbdde3c1718bba7ee8a",
+      "feed": "MULTI",
+      "timeframe": "1/5/15/45/60/240/1D/1W",
+      "scope": "Thử bộ lọc hồi cứu trên tín hiệu Pine native",
+      "status": "research_only"
     }
   ]
 }
