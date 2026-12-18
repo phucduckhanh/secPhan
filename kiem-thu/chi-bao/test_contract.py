@@ -141,6 +141,13 @@ class Contract(unittest.TestCase):
         self.assertIn('forphanShortMomentum', PINE)
         self.assertIn('không thay BUY/SELL lõi', PINE)
 
+    def test_forphan_learns_secphan_210_type_timeframe_profiles(self):
+        self.assertIn('cls == 2 and tf == "240" ? 3', PINE)
+        self.assertIn('cls == 1 and tf == "45" ? 4', PINE)
+        self.assertIn('f_pN(p) => p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : stN', PINE)
+        self.assertIn('f_pF(p) => p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : stF', PINE)
+        self.assertIn('theo loại · đợt 2.1.0', PINE)
+
     def test_early_signal_is_advisory_and_opt_in(self):
         self.assertIn('earlySignalOn = input.bool(false', PINE)
         early = PINE.split('earlyBuyEvent :=', 1)[1].split('if not minuteMode and barstate.isconfirmed and flip', 1)[0]
@@ -281,11 +288,12 @@ class Contract(unittest.TestCase):
             env=dict(syminfo=SimpleNamespace(prefix=prefix,ticker=ticker,session='regular'),tf=tf,
                      chart=SimpleNamespace(is_standard=True),
                      isStock=stock,side='Chỉ BUY' if stock else 'Cả hai',personalOn=True,
-                     filterRef=False,ltfIn='Tắt — theo khung xem',m1Buy=False,m1Sell=False,m1Exit=False)
+                     filterRef=False,ltfIn='Tắt — theo khung xem',m1Buy=False,m1Sell=False,m1Exit=False,
+                     cls=2 if prefix in ('NASDAQ','BATS') and stock else 1 if prefix == 'BINANCE' else 4)
             env.update(changes)
             for name,formula in formulas.items():env[name]=expr(formula,**env)
             return expr(output,**env)
-        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,0)]:
+        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,4)]:
             self.assertEqual(profile(prefix,ticker,tf,stock),want)
         for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(m1Buy=True),dict(m1Exit=True),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
             self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
