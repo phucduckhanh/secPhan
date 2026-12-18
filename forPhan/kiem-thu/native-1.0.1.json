@@ -6,5 +6,49 @@
   "chart": "OANDA:XAGUSD",
   "timeframe": "1D",
   "observed_vn": "2026-12-18",
-  "method": "Dán nguồn cục bộ vào script mới trong TradingView Desktop. Console báo hoàn thành và thêm vào biểu đồ. Sau đó gỡ riêng bản thử để khôi phục biểu đồ."
+  "method": "Dán nguồn cục bộ vào script mới trong TradingView Desktop. Console báo hoàn thành và thêm vào biểu đồ. Sau đó gỡ riêng bản thử để khôi phục biểu đồ.",
+  "web_verification": {
+    "observed_vn": "2026-12-18T20:56:00+07:00",
+    "source_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+    "method": "Dán nguyên nguồn từ main vào Pine Editor web, thêm riêng vào chart thử, đóng tab sau kiểm tra.",
+    "charts": [
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "timeframe": "45",
+        "observed": "Thêm chỉ báo vào chart"
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "timeframe": "45",
+        "observed": "Chỉ báo hiển thị riêng"
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "timeframe": "240",
+        "observed": "Bảng chỉ báo hiển thị ở 4h"
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "timeframe": "1D",
+        "observed": "Bảng chỉ báo hiển thị ở 1D"
+      },
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "timeframe": "45",
+        "observed": "Kéo dọc vùng nến khoảng 110 px. Nhãn SELL và đường giá dịch cùng nến trong quan sát trực quan."
+      }
+    ],
+    "alert_options": [
+      "Any alert() function call",
+      "forPhan BUY",
+      "forPhan SELL",
+      "forPhan THOÁT",
+      "forPhan CHẠM TP"
+    ],
+    "limits": [
+      "Chưa kiểm tra gửi alert thời gian thực. Kéo dọc chỉ kiểm tra trực quan trên một chart ETHUSDT 45m.",
+      "Chưa đo thời gian chạy định lượng, không bảo đảm mọi gói hoặc mọi cấu hình.",
+      "Không lưu script lên thư viện hay tạo alert."
+    ]
+  }
 }

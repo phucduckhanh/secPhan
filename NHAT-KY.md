@@ -53,6 +53,13 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] kiểm tra riêng bản sản phẩm trên TradingView
+
+- Học từ: không thay đổi mã secPhan. Bản thăm dò chạy đồng thời có thể tăng tải tính toán.
+- Dán nguyên nguồn forPhan v1.0.1 từ main, biên dịch và thêm riêng vào BINANCE:ETHUSDT 45m. Trên BATS:AAPL, kiểm tra chart 45m, 4h và 1D, bảng hiển thị ở 4h/1D. Lần chạy riêng không thấy cảnh báo quá thời gian trong các trạng thái đã xem.
+- Hộp tạo alert có Any alert() function call, BUY, SELL, THOÁT và CHẠM TP. Đã hủy hộp thoại, đóng tab thử. Trên ETHUSDT 45m, kéo dọc vùng nến khoảng 110 px cho thấy nhãn SELL và đường giá dịch cùng nến. Chưa kiểm chứng gửi alert, kéo riêng trục giá hoặc thời gian chạy định lượng.
+- [Biên nhận native](forPhan/kiem-thu/native-1.0.1.json) gắn mã băm nguồn. Kết quả này chưa xác minh lợi thế giao dịch hay walk-forward. Giữ nguyên mặc định và chưa phát hành.
+
 ### 18/12/2026 — [forPhan] xác minh đầu vào Pine trên TradingView
 
 - Học từ: secPhan chỉ làm đối chứng. Không đổi mã giao dịch của hai sản phẩm.
