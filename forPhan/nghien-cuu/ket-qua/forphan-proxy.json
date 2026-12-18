@@ -1,0 +1,150 @@
+{
+  "du-lieu/binance/BTCUSDT_45m.csv": {
+    "modes": {
+      "Bắt nhịp mạnh": {
+        "label": "PROXY",
+        "trades": 256,
+        "win_rate": 0.4140625,
+        "expectancy_r": 0.1041666666666663,
+        "profit_factor": 1.1777777777777758,
+        "max_drawdown_r": 14.666666666666682,
+        "avg_mfe_r": 1.2369234484639506,
+        "avg_mae_r": 0.9675491916227081,
+        "strong_move_recall_proxy": 0.19140625
+      },
+      "Cân bằng": {
+        "label": "PROXY",
+        "trades": 216,
+        "win_rate": 0.4166666666666667,
+        "expectancy_r": 0.11111111111111058,
+        "profit_factor": 1.1904761904761894,
+        "max_drawdown_r": 13.999999999999922,
+        "avg_mfe_r": 1.257503604694496,
+        "avg_mae_r": 0.9339902954935251,
+        "strong_move_recall_proxy": 0.19907407407407407
+      },
+      "Bảo toàn": {
+        "label": "PROXY",
+        "trades": 188,
+        "win_rate": 0.40425531914893614,
+        "expectancy_r": 0.07801418439716241,
+        "profit_factor": 1.1309523809523796,
+        "max_drawdown_r": 13.333333333333368,
+        "avg_mfe_r": 1.269208250610226,
+        "avg_mae_r": 0.9550147797701651,
+        "strong_move_recall_proxy": 0.2074468085106383
+      }
+    },
+    "walk_forward": {
+      "label": "PROXY_WALK_FORWARD",
+      "chosen_on_train": "Bảo toàn",
+      "train": {
+        "label": "PROXY",
+        "trades": 114,
+        "win_rate": 0.42105263157894735,
+        "expectancy_r": 0.12280701754385859,
+        "profit_factor": 1.2121212121212104,
+        "max_drawdown_r": 13.333333333333368,
+        "avg_mfe_r": 1.284036439074576,
+        "avg_mae_r": 0.9184750723212914,
+        "strong_move_recall_proxy": 0.21052631578947367
+      },
+      "validation": {
+        "label": "PROXY",
+        "trades": 31,
+        "win_rate": 0.3225806451612903,
+        "expectancy_r": -0.1397849462365585,
+        "profit_factor": 0.7936507936507946,
+        "max_drawdown_r": 6.666666666666657,
+        "avg_mfe_r": 1.103453056387257,
+        "avg_mae_r": 1.0872987001161691,
+        "strong_move_recall_proxy": 0.16129032258064516
+      },
+      "out_of_sample": {
+        "label": "PROXY",
+        "trades": 36,
+        "win_rate": 0.3611111111111111,
+        "expectancy_r": -0.03703703703703646,
+        "profit_factor": 0.9420289855072473,
+        "max_drawdown_r": 7.333333333333327,
+        "avg_mfe_r": 1.3141843254903474,
+        "avg_mae_r": 1.018948231150019,
+        "strong_move_recall_proxy": 0.25
+      }
+    }
+  },
+  "du-lieu/binance/ETHUSDT_45m.csv": {
+    "modes": {
+      "Bắt nhịp mạnh": {
+        "label": "PROXY",
+        "trades": 250,
+        "win_rate": 0.384,
+        "expectancy_r": 0.024,
+        "profit_factor": 1.0389610389610382,
+        "max_drawdown_r": 14.666666666666595,
+        "avg_mfe_r": 1.2499688476501951,
+        "avg_mae_r": 0.9738778366493285,
+        "strong_move_recall_proxy": 0.212
+      },
+      "Cân bằng": {
+        "label": "PROXY",
+        "trades": 215,
+        "win_rate": 0.3767441860465116,
+        "expectancy_r": 0.004651162790697568,
+        "profit_factor": 1.0074626865671639,
+        "max_drawdown_r": 22.333333333333332,
+        "avg_mfe_r": 1.340757297867982,
+        "avg_mae_r": 0.958811926158774,
+        "strong_move_recall_proxy": 0.23255813953488372
+      },
+      "Bảo toàn": {
+        "label": "PROXY",
+        "trades": 184,
+        "win_rate": 0.391304347826087,
+        "expectancy_r": 0.043478260869565445,
+        "profit_factor": 1.0714285714285714,
+        "max_drawdown_r": 15.333333333333352,
+        "avg_mfe_r": 1.3733128107601884,
+        "avg_mae_r": 0.9333918353638448,
+        "strong_move_recall_proxy": 0.25
+      }
+    },
+    "walk_forward": {
+      "label": "PROXY_WALK_FORWARD",
+      "chosen_on_train": "Bắt nhịp mạnh",
+      "train": {
+        "label": "PROXY",
+        "trades": 144,
+        "win_rate": 0.3819444444444444,
+        "expectancy_r": 0.018518518518518677,
+        "profit_factor": 1.0299625468164797,
+        "max_drawdown_r": 9.999999999999902,
+        "avg_mfe_r": 1.2596177641021205,
+        "avg_mae_r": 0.9849988166199609,
+        "strong_move_recall_proxy": 0.2222222222222222
+      },
+      "validation": {
+        "label": "PROXY",
+        "trades": 44,
+        "win_rate": 0.3181818181818182,
+        "expectancy_r": -0.15151515151515105,
+        "profit_factor": 0.7777777777777786,
+        "max_drawdown_r": 13.0,
+        "avg_mfe_r": 1.1185608301208705,
+        "avg_mae_r": 1.0196483677971464,
+        "strong_move_recall_proxy": 0.18181818181818182
+      },
+      "out_of_sample": {
+        "label": "PROXY",
+        "trades": 53,
+        "win_rate": 0.39622641509433965,
+        "expectancy_r": 0.05660377358490536,
+        "profit_factor": 1.09375,
+        "max_drawdown_r": 8.0,
+        "avg_mfe_r": 1.2659175575619412,
+        "avg_mae_r": 0.9709981288479909,
+        "strong_move_recall_proxy": 0.20754716981132076
+      }
+    }
+  }
+}

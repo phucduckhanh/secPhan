@@ -20,9 +20,9 @@
 |---|---|
 | `NHAT-KY.md` | Nhật ký chung duy nhất (file này). |
 | `secPhan/` | Chỉ báo TradingView secPhan: `tradingview/`, `docs/`, `cau-hinh/`, `kiem-thu/`, `scripts/`, `nghien-cuu/` (các đợt đo TV 3–9). |
-| `forPhan/` | Dự án forPhan (chuyển từ nhánh `forPhan` vào đây). |
+| `forPhan/` | Chỉ báo TradingView forPhan: `tradingview/forPhan.pine`, `docs/` (LOGIC, LICH-SU), `nghien-cuu/` (forphan_*), `scripts/`, `kiem-thu/`. |
 | `robPhan/` | Robot MT5 robPhan mới, xây hoàn toàn mới. |
-| `du-lieu/` | Dữ liệu dùng chung cho cả 3 sản phẩm (`du-lieu/vn/`: nến ngày, nến 1 phút, phái sinh, nước ngoài của cổ phiếu VN). |
+| `du-lieu/` | Dữ liệu dùng chung cho cả 3 sản phẩm (`du-lieu/vn/`: nến ngày, nến 1 phút, phái sinh, nước ngoài của cổ phiếu VN; `du-lieu/binance/`: OHLC thô BTCUSDT/ETHUSDT 15m → 45m). |
 
 - Ba sản phẩm phát triển **độc lập**: sửa sản phẩm này không tự đổi sản phẩm kia. Muốn dùng lại một ý tưởng hay một đoạn mã thì chép có chủ đích và ghi «Học từ».
 - Mỗi sản phẩm có tài liệu riêng trong thư mục của mình (LOGIC, LICH-SU, hướng dẫn, ghi chú phát hành), nhưng ghi chú trao đổi chỉ ở file này.
@@ -46,7 +46,7 @@
 ## Trạng thái 3 sản phẩm (18/12/2026)
 
 - **secPhan:** bản hiện hành **v2.1.1** (Release `v2.1.1`). Script TV đã lưu «secPhan 2.1.1». Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: (1) ô Xu hướng tự co theo cỡ chữ; (2) đo lại 2 ô Supertrend theo loại so với quy tắc thoát đợt 7; (3) EMA200/ADX chỉ hiển thị bối cảnh.
-- **forPhan:** **v1.0.0 chưa phát hành** (cổng phát hành chặn ở 4 biên nhận: biên dịch TV, OHLC thô, so sánh với secPhan, walk-forward). Mã đang ở nhánh `forPhan`, sẽ chuyển vào `forPhan/`. Chi tiết ở [mục forPhan](#forphan).
+- **forPhan:** **v1.0.0 chưa phát hành** (cổng phát hành chặn ở 4 biên nhận: biên dịch TV, OHLC thô, so sánh với secPhan, walk-forward). Mã ở `forPhan/` (chuyển từ nhánh `forPhan` 18/12/2026); đã có biên dịch TV và OHLC thô, còn thiếu so sánh và walk-forward. Chi tiết ở [mục forPhan](#forphan).
 - **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
 <a id="phan-0"></a>
@@ -54,6 +54,19 @@
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
+
+### 18/12/2026 12:05 — [forPhan] gộp phần chuyển forPhan vào main, không đụng secPhan
+
+- Nhánh `claude/forphan-thu-muc` khi gộp main đã kéo lại thay đổi `secPhan.pine` của c9cc9ed (`scale.none`, `calc_bars_count = heavyBars`, 3 plot ẩn) mà PR #60 vừa hoàn lại, và ghi đè mục secPhan 11:20 trong nhật ký.
+- Làm nhánh mới `claude/forphan-vao-thu-muc` từ main: chỉ lấy các tệp forPhan (`forPhan/`, `du-lieu/binance/`, `du-lieu/README.md`, workflow `forphan-kiem-tra.yml`); `secPhan/` giữ nguyên bản 2.1.1 đã kiểm TV; giữ mục secPhan 11:20. Kiểm lại: 80/80 test forPhan đạt.
+- Sau khi gộp: nhánh `forPhan` cũ và `claude/forphan-thu-muc` có thể xoá (người dùng xoá tay hoặc bảo Claude).
+
+### 18/12/2026 11:20–11:40 — [forPhan] chuyển mã từ nhánh `forPhan` vào `forPhan/`
+
+- Theo cấu trúc chung (một nhánh main, 3 thư mục), chép từ đầu nhánh `forPhan` (41a8351): Pine → `forPhan/tradingview/forPhan.pine` (đổi tên tệp, không đổi mã); `nghien-cuu/forphan_*` + kết quả proxy; script `compare_signal_exports`, `download_binance_ohlc`, `forphan_gate_report`; test forphan + test hợp đồng Pine; biên bản `native-forphan-1.0.0.json`; `requirements-research.txt`. Dữ liệu Binance → `du-lieu/binance/`; sửa đường dẫn trong script/kết quả proxy.
+- Không chép phần trùng secPhan (các đợt đo 3–7, danh mục cổ phiếu, hồ sơ TV, hướng dẫn/PDF 2.0.0, bản lưu): đã có ở `secPhan/` hoặc tag `v2.0.0`. Viết mới `forPhan/README.md`, `docs/LOGIC.md` (chỉ phần khác secPhan), `docs/LICH-SU.md` (bản 1.0.0 có dòng «Học từ: secPhan v2.0.0 …; secPhan v2.1.0 …»).
+- `forPhan/scripts/build.py` mới: kiểm số bản Pine/README/LICH-SU/LOGIC, bắt buộc dòng «Học từ», chạy test, báo cổng phát hành, đóng gói. Workflow `forphan-kiem-tra.yml` chỉ chạy khi `forPhan/**` hoặc `du-lieu/binance/**` đổi; chưa có workflow phát hành.
+- Kiểm: 80/80 test đạt; cổng phát hành: biên dịch TV ✓, OHLC thô ✓, so sánh ✗, walk-forward ✗ → chưa phát hành `forPhan-v1.0.0`. Nhánh `forPhan` nay đã có đủ trên main; người dùng có thể xoá tay trên GitHub.
 
 ### 18/12/2026 11:20–11:25 — [secPhan] hoàn lại thay đổi Pine của commit c9cc9ed
 
