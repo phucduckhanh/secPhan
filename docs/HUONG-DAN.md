@@ -1,6 +1,6 @@
-# Hướng dẫn đầy đủ secPhan 2.0.0
+# Hướng dẫn đầy đủ secPhan 2.1.0
 
-**Phiên bản 2.0.0 · cập nhật 17/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
+**Phiên bản 2.1.0 · cập nhật 18/12/2026.** Chỉ báo TradingView (Pine v6) phân tích kỹ thuật độc lập của @phucduckhanh. Tài liệu này được phát hành kèm mỗi bản dưới dạng PDF (`secPhan-huong-dan-X.Y.Z.pdf`), nội dung khớp đúng bản đó. Bản sau sẽ cập nhật cùng các chỗ sửa.
 
 > secPhan **không** đặt lệnh, **không** tính vốn, phí, đòn bẩy hay lợi nhuận tiền. Mọi con số «tốt/kém» trong tài liệu là **% thay đổi giá theo chiều tín hiệu** đo trên dữ liệu TradingView trong quá khứ. Đây là thông tin kỹ thuật để tham khảo, không phải lời khuyên đầu tư và không bảo đảm kết quả tương lai.
 
@@ -21,7 +21,7 @@
 
 ## 1. Cài đặt và cập nhật
 
-1. Tải mã `secPhan.pine` từ Release `v2.0.0` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu «secPhan 2.0.0».
+1. Tải mã `secPhan.pine` từ Release `v2.1.0` trên GitHub (kho riêng tư phucduckhanh/secPhan) hoặc mở script đã lưu «secPhan 2.0.0» (tên script TV giữ nguyên, dán đè bản mới).
 2. TradingView → **Pine Editor** → tạo indicator mới (hoặc mở script đã lưu) → dán toàn bộ mã → **Save** → **Add to chart**.
 3. Không Publish. Gói Basic chỉ lưu 1 script: cập nhật bản mới bằng cách dán đè lên script đã lưu rồi Save.
 4. Sau khi cập nhật, kiểm lại các lựa chọn bạn đã đổi tay (vd «Hiện lịch sử»), vì TradingView giữ giá trị cũ của từng ô.
@@ -100,7 +100,7 @@ RSI 14 thoát vùng 30/70 hoặc WaveTrend 10/21 cắt ở vùng cực trị →
 - **Xu hướng:** 7 ô rộng đều, tự chọn (mặc định 1m/5m/15m/45m/4h/1D bật, 1W tắt), xếp nhỏ → lớn; mỗi ô là Supertrend nến đã đóng của khung đó (↑ xanh tăng, ↓ đỏ giảm), ô khung đang xem có nền khác. Chỉ để xem, trừ khi bật «Khung nhỏ cùng đảo».
 - **Tham chiếu:** khung lớn theo loại (Crypto 4h; Vàng/Ngoại tệ 3h; cổ phiếu/chỉ số 1D; khung xem > 1h dùng 1D, từ 1D dùng 1W), ô hiện khung + mũi tên. Mặc định «Chỉ xem»; bật «Lọc vào theo khung tham chiếu» thì chỉ vào lệnh cùng chiều.
 
-### 3.8 Cá nhân hoá (4 hồ sơ Supertrend riêng)
+### 3.8 Cá nhân hoá (4 hồ sơ Supertrend riêng + 2 ô theo loại)
 
 | Nguồn/mã | Khung | ATR / hệ số |
 |---|---|---|
@@ -110,6 +110,8 @@ RSI 14 thoát vùng 30/70 hoặc WaveTrend 10/21 cắt ở vùng cực trị →
 | BATS:COST | 1D | 14 / 2 |
 
 Chỉ áp khi đúng nguồn, khung, phiên thường, biểu đồ chuẩn và không bật lọc/1m. Đợt 6: tắt Cá nhân hoá **kém hơn ở 3/3 hồ sơ** đo được.
+
+**Theo loại × khung (2.1.0, đợt 9):** mã không có hồ sơ riêng dùng Supertrend theo loại ở 2 ô thắng ngoài mẫu: **Mỹ + Chỉ số 4h 20/5**, **Crypto 45m 10/2,5** (chọn ở nửa đầu dữ liệu, kiểm ở nửa sau: hơn 10/3 ở 6/8 mã). Mọi ô khác giữ 10/3 vì bộ tốt nhất quá khứ thường tụt ở nửa sau. Cùng điều kiện áp dụng như hồ sơ riêng; thoát theo khung xem. Chi tiết docs/KET-QUA-TV-DOT9.md.
 
 ### 3.9 Mô hình giá và mô hình nến (mặc định tắt)
 
@@ -131,7 +133,7 @@ Rê chuột **cột trái** để xem ý nghĩa/công thức, **cột phải** �
 
 | Dòng | Nội dung | Cách dùng |
 |---|---|---|
-| Tiêu đề | «secPhan v2.0.0» · «MÃ · khung» | Kiểm đúng bản và khung |
+| Tiêu đề | «secPhan v2.1.0» · «MÃ · khung» | Kiểm đúng bản và khung |
 | Xu hướng | Supertrend từng khung bật (↑/↓) | Nhiều khung nhỏ cùng chiều lệnh = nhịp khoẻ; khung nhỏ ngược = cẩn thận |
 | Loại | 1 trong 5 loại (như 3.5.0), «riêng TV» nếu có hồ sơ; rê chuột xem sàn:mã | Loại quyết định tham chiếu, cách thoát mặc định |
 | Supertrend | ↑ TĂNG/↓ GIẢM · giá Supertrend | Đóng nến qua mức này là đảo chiều |
@@ -193,7 +195,7 @@ Ký hiệu: **(MĐ)** = mặc định. Số đo lấy từ các đợt TV (mục
 
 ### 6.4 Thông số
 
-Supertrend ATR 10, hệ số 3 (MĐ). Hệ số nhỏ → nhạy hơn, nhiều tín hiệu nhiễu; lớn → ít tín hiệu, trễ hơn. Chỉ có tác dụng khi mã không có hồ sơ hoặc tắt Cá nhân hoá.
+Supertrend ATR 10, hệ số 3 (MĐ). Hệ số nhỏ → nhạy hơn, nhiều tín hiệu nhiễu; lớn → ít tín hiệu, trễ hơn. Chỉ có tác dụng khi mã không có hồ sơ riêng/theo loại hoặc tắt Cá nhân hoá.
 
 ### 6.5 Hiển thị
 

@@ -163,14 +163,20 @@ class Contract(unittest.TestCase):
             env=dict(syminfo=SimpleNamespace(prefix=prefix,ticker=ticker,session='regular'),tf=tf,
                      chart=SimpleNamespace(is_standard=True),
                      isStock=stock,side='Chỉ BUY' if stock else 'Cả hai',personalOn=True,
-                     filterRef=False,ltfIn='Tắt — theo khung xem',m1Buy=False,m1Sell=False,m1Exit=False)
+                     filterRef=False,ltfIn='Tắt — theo khung xem',m1Buy=False,m1Sell=False,m1Exit=False,
+                     cls=1 if prefix=='BINANCE' else 2 if prefix in ('BATS','NASDAQ') else 0)
             env.update(changes)
             for name,formula in formulas.items():env[name]=expr(formula,**env)
             return expr(output,**env)
-        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','45',False,0)]:
+        for prefix,ticker,tf,stock,want in [('OANDA','XAUUSD','45',False,1),('OANDA','XAGUSD','45',False,2),('BINANCE','ETHUSDT','45',False,1),('BATS','COST','1D',True,1),('BATS','COST','D',True,1),('NASDAQ','COST','1D',True,0),('OANDA','XAUUSD','1',False,0),('BINANCE','BTCUSDT','15',False,0),
+                                               # 2.1.0 đợt 9: theo loại × khung sau hồ sơ theo mã
+                                               ('BINANCE','BTCUSDT','45',False,4),('BATS','SPY','240',True,3),('BATS','COST','240',True,3),('BATS','SPY','45',True,0),('BINANCE','BTCUSDT','240',False,0),('OANDA','EURUSD','240',False,0)]:
             self.assertEqual(profile(prefix,ticker,tf,stock),want)
         for changes in [dict(personalOn=False),dict(chart=SimpleNamespace(is_standard=False)),dict(filterRef=True),dict(ltfIn='5'),dict(m1Buy=True),dict(m1Exit=True),dict(side='Chỉ SELL'),dict(syminfo=SimpleNamespace(prefix='OANDA',ticker='XAUUSD',session='extended'))]:
             self.assertEqual(profile('OANDA','XAUUSD','45',**changes),0)
+            self.assertEqual(profile('BINANCE','BTCUSDT','45',**changes),0)
+        self.assertIn('f_pN(int p) => p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : stN',PINE)
+        self.assertIn('f_pF(int p) => p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : stF',PINE)
         self.assertIn('personalOn = input.bool(true',PINE)
         self.assertEqual(PINE.count('ta.supertrend('),1)
         self.assertIn('simple int profile = f_profile(timeframe.period)',PINE)

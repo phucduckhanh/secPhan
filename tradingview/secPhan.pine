@@ -1,4 +1,5 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
+// 2.1.0 — 18/12/2026: Supertrend theo loại × khung khi bật Cá nhân hoá (đợt 9, chọn ngoài mẫu): Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; còn lại 10/3, hồ sơ theo mã giữ nguyên.
 // 2.0.0 — 17/12/2026: ghi đủ «Supertrend»; sửa ô khung Tham chiếu trống (1.10.0); thoát mặc định «Theo mã → loại» (đo TV đợt 6–7); 5 loại mã như 3.5.0 (bỏ «nhóm»); hướng dẫn đầy đủ PDF kèm Release; tag v2.0.0. Cập nhật 17/12 chiều [hiển thị]: bỏ dòng Nguồn; Tín hiệu 2 dòng; Xu hướng 7 ô đều (thêm 4h/1D/1W); giờ, lịch phiên theo giờ VN; giờ biến động ghi % trung bình ngày.
 // 1.10.0 — 17/12/2026: 27 mô hình giá + nến phổ biến (đợt 5 đo TV 52 mã×khung, 2 cách chấm), «Mô hình hiện» Theo nhóm/Tất cả/Chỉ giá/Chỉ nến; % đúng và kết quả TB theo R đo trên chart.
 // 1.9.0 — 17/12/2026: mô hình giá (góp ý 12) cờ/cờ đuôi nheo, harmonic Bướm và Cua, mặc định tắt; tỉ lệ đúng đo trên chart đang xem, dòng «Mô hình» trong bảng.
@@ -12,7 +13,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v2.0.0", shorttitle = "secPhan v2.0.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v2.1.0", shorttitle = "secPhan v2.1.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -193,18 +194,21 @@ f_profile(simple string tf) =>
     bool contextOK = personalOn and chart.is_standard and not filterRef and (ltfIn == "Tắt — theo khung xem" or ltfIn == "Theo mã → loại (khuyến nghị)") and not m1Buy and not m1Sell and not m1Exit and syminfo.session == "regular" and eligibleSide
     bool fastProfile = (syminfo.prefix == "OANDA" and syminfo.ticker == "XAUUSD" and tf == "45") or (syminfo.prefix == "BINANCE" and syminfo.ticker == "ETHUSDT" and tf == "45") or (syminfo.prefix == "BATS" and syminfo.ticker == "COST" and (tf == "D" or tf == "1D"))
     bool silverProfile = syminfo.prefix == "OANDA" and syminfo.ticker == "XAGUSD" and tf == "45"
-    contextOK ? (fastProfile ? 1 : silverProfile ? 2 : 0) : 0
+    // 2.1.0 (đợt 9, 18/12/2026, chọn ngoài mẫu): theo loại × khung, sau hồ sơ theo mã. 3 = Mỹ + Chỉ số 4h 20/5, 4 = Crypto 45m 10/2,5.
+    contextOK ? (fastProfile ? 1 : silverProfile ? 2 : cls == 2 and tf == "240" ? 3 : cls == 1 and tf == "45" ? 4 : 0) : 0
 f_profileForFrame(string tf) =>
-    tf == "45" ? f_profile("45") : tf == "D" or tf == "1D" ? f_profile("1D") : 0
+    tf == "45" ? f_profile("45") : tf == "240" ? f_profile("240") : tf == "D" or tf == "1D" ? f_profile("1D") : 0
+f_pN(int p) => p == 1 ? 14 : p == 2 ? 7 : p == 3 ? 20 : p == 4 ? 10 : stN
+f_pF(int p) => p == 1 ? 2.0 : p == 2 ? 3.0 : p == 3 ? 5.0 : p == 4 ? 2.5 : stF
 f_st() =>
     simple int profile = f_profile(timeframe.period)
     // Một ST trong mỗi ngữ cảnh, không tính cả ba bộ rồi bỏ hai bộ.
-    ta.supertrend(profile == 1 ? 2.0 : profile == 2 ? 3.0 : stF, profile == 1 ? 14 : profile == 2 ? 7 : stN)
+    ta.supertrend(f_pF(profile), f_pN(profile))
 int activeProfile = f_profile(useMinute ? "1" : timeframe.period)
-int activeStN = activeProfile == 1 ? 14 : activeProfile == 2 ? 7 : stN
-float activeStF = activeProfile == 1 ? 2.0 : activeProfile == 2 ? 3.0 : stF
-string paramStatus = activeProfile != 0 ? "riêng TV · khảo sát" : personalOn ? "cơ sở · chưa có hồ sơ phù hợp" : "tham số tay"
-string paramTip = "Supertrend" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus + ".\nHồ sơ 13/12/2026 theo đúng provider:ticker/khung/phiên, dữ liệu TV, chưa kiểm ngoài mẫu. Tắt Cá nhân hoá để dùng tham số tay."
+int activeStN = f_pN(activeProfile)
+float activeStF = f_pF(activeProfile)
+string paramStatus = activeProfile >= 3 ? "theo loại · đợt 9" : activeProfile != 0 ? "riêng TV · khảo sát" : personalOn ? "cơ sở · chưa có hồ sơ phù hợp" : "tham số tay"
+string paramTip = "Supertrend" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus + ".\nHồ sơ theo mã 13/12/2026; theo loại 18/12/2026 (Mỹ 4h 20/5, Crypto 45m 10/2,5, kiểm ngoài mẫu). Tắt Cá nhân hoá để dùng tham số tay."
 f_dir() =>
     [l, d] = f_st()
     na(l) ? 0 : d < 0 ? 1 : -1
@@ -502,7 +506,7 @@ f_rule() =>
 [symRule, typeLtf, symKey, typeKey] = f_rule()
 ltfByGroup = ltfIn == "Theo mã → loại (khuyến nghị)"
 ltfGroupOn = ltfByGroup and activeProfile == 0 and (symRule == 1 or (symRule == -1 and typeLtf))
-string ruleBy = not barstate.islast ? "" : activeProfile != 0 ? "hồ sơ riêng" : symRule != -1 ? "theo mã: " + f_why(f_rec(symRules, symKey), true) : "theo loại " + assetName + ": " + f_why(f_rec(typeRules, typeKey), false)
+string ruleBy = not barstate.islast ? "" : activeProfile >= 3 ? "Supertrend theo loại (đợt 9)" : activeProfile != 0 ? "hồ sơ riêng" : symRule != -1 ? "theo mã: " + f_why(f_rec(symRules, symKey), true) : "theo loại " + assetName + ": " + f_why(f_rec(typeRules, typeKey), false)
 ltfOff = ltfIn == "Tắt — theo khung xem" or (ltfByGroup and not ltfGroupOn)
 ltfSel = ltfOff ? "1" : ltfIn == "Tự động: nhỏ hơn 1 bậc" or ltfGroupOn ? ltfAuto : ltfIn
 minuteMode = useMinute and chartSec > 60
@@ -687,7 +691,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 2.0.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 2.1.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -1408,15 +1412,15 @@ f_rq(int r, string key, string value, string tip, color c) =>
     rC.push(c)
 f_frameCell(int col, int row, string tf, int d, int stamp, bool reference, int n) =>
     int frameProfile = f_profileForFrame(tf)
-    int frameN = frameProfile == 1 ? 14 : frameProfile == 2 ? 7 : stN
-    float frameF = frameProfile == 1 ? 2.0 : frameProfile == 2 ? 3.0 : stF
+    int frameN = f_pN(frameProfile)
+    float frameF = f_pF(frameProfile)
     bool main = timeframe.in_seconds(tf) == chartSec
     color c = d == 1 ? bullColor : d == -1 ? bearColor : cMuted
     string caption = reference ? f_tf(tf) + " " + (d == 1 ? "↑" : d == -1 ? "↓" : "—") : f_tf(tf) + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     float w = tblWidth > 0 ? tblWidth * 0.74 / L : 5.5   // 2.0.0: ô rộng đều, đủ rộng để dòng chữ dài không kéo giãn ô cuối
-    panel.cell(col, row, caption, width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : w * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Supertrend(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính Supertrend trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
+    panel.cell(col, row, caption, width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 : w * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Supertrend(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile >= 3 ? " · theo loại, đợt 9" : frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính Supertrend trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
 if barstate.islast
-    panel.cell(0, 0, "secPhan v2.0.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+    panel.cell(0, 0, "secPhan v2.1.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(hc, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Supertrend từng khung đang bật (mục 3) trên nến đã đóng; ↑ xanh tăng, ↓ đỏ giảm, nền xanh dương = khung đang xem. Chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo».")
     // 1.7.0: chỉ các ô đang bật, xếp theo thời lượng nhỏ → lớn (không theo thứ tự nhập); tham chiếu ở dòng riêng.
@@ -1434,7 +1438,7 @@ if barstate.islast
             int k = frameOrder.get(j)
             f_frameCell(j + 1, 1, frameNames.get(k), frameDirs.get(k), frameTimes.get(k), false, nShow)
     panel.clear(0, 2, L, 2)   // 2.0.0: bỏ dòng Nguồn
-    f_rq(3, "Loại", assetName + (groupIn != "Tự động" ? " · chọn tay" : "") + (activeProfile != 0 ? " · riêng TV" : ""), "Phân loại như 3.5.0. Chiều: " + side + ".\n" + paramTip, cText)
+    f_rq(3, "Loại", assetName + (groupIn != "Tự động" ? " · chọn tay" : "") + (activeProfile >= 3 ? " · Supertrend theo loại" : activeProfile != 0 ? " · riêng TV" : ""), "Phân loại như 3.5.0. Chiều: " + side + ".\n" + paramTip, cText)
     f_rq(4, "Supertrend", (confirmedTrend == 1 ? "↑ TĂNG" : confirmedTrend == -1 ? "↓ GIẢM" : "—") + " · " + f_stfmt(confirmedST), "Nến đã đóng. Giá Supertrend đang hình thành chỉ là tham khảo trên đường chart.\n" + paramTip, confirmedTrend == 1 ? bullColor : bearColor)
     f_rq(5, "Lệnh", pos == 0 ? "Chưa có lệnh" : (pos == 1 ? "BUY " : "SELL ") + f_fmt(entry) + " " + f_starText(entryStars), "Vào tại đóng nến " + f_time(entryTime) + ".\n★ 1–5: Supertrend đổi chiều, động lượng, khối lượng ≥ MA20, phía EMA50/200, tham chiếu. ★ là SỐ XÁC NHẬN, không phải xác suất.", pos == 1 ? cBuy : pos == -1 ? cSell : cMuted)
     f_rq(6, "SL", pos == 0 ? "—" : f_stfmt(confirmedST) + " · " + f_pct((confirmedST - entry) / entry * 100 * pos) + (liveOn ? " · tạm " + f_stfmt(liveSLv) : ""), (liveOn ? "Tạm (nét đứt xanh ngọc) = Supertrend của nến đang chạy, chưa chính thức.\n" : "") + "Thoát khi đóng nến qua Supertrend hoặc sự kiện LTF đã chọn. Không có lệnh stop tự động tại broker.", cSL)
@@ -1495,7 +1499,7 @@ f_g(string c, string t) =>
     gTip.push(t)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_g("secPhan 2.0.0 · HƯỚNG DẪN", "Hướng dẫn đầy đủ: file PDF kèm Release trên GitHub.")
+        f_g("secPhan 2.1.0 · HƯỚNG DẪN", "Hướng dẫn đầy đủ: file PDF kèm Release trên GitHub.")
         f_g("BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_g("Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_g("Vào: Supertrend khung xem · thoát theo mã → loại\nÔ tích 1m riêng: BUY · SELL · thoát", "Thoát theo mã đã đo, còn lại theo loại × khung (dòng Tín hiệu ghi rõ). Ô 1m: xem tooltip mục 1 cài đặt.")
@@ -1558,6 +1562,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "secPhan ver 2.0.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 2.0.0 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "secPhan ver 2.1.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 2.1.0 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)
