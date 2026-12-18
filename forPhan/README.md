@@ -33,3 +33,13 @@ python3 forPhan/scripts/tv_signal_audit.py compare chart.csv --feed FX_IDC:XAUUS
 ```
 
 Kết quả ghép một lần các BUY/SELL xác nhận cùng chiều trong phạm vi mặc định 1 nến. `lag_bars` dương nghĩa là forPhan muộn hơn. Công cụ từ chối cột thiếu, thời gian không rõ múi giờ và nến có cả BUY lẫn SELL. Nguồn và thiết lập cần kiểm tra riêng. Đây là phép đo thời điểm, chưa đo lợi nhuận hoặc mở cổng phát hành. Khi dùng chế độ 1m, nhiều sự kiện trong một nến có thể bị gộp, cần đối chiếu riêng.
+
+Nếu không xuất được CSV, có thể dùng nhật ký Pine để đối chiếu sơ bộ 500 nến gần nhất. Tạo hai bản thăm dò chưa lưu bằng các lệnh sau, rồi dán lần lượt vào Pine Editor trên cùng chart và sao chép các dòng `PAIR sec|` và `PAIR for|` vào hai tệp văn bản. Không lưu đè chỉ báo gốc.
+
+```sh
+python3 forPhan/scripts/tv_pair_log_probe.py probe sec secPhan/tradingview/secPhan.pine /tmp/sec-pair.pine
+python3 forPhan/scripts/tv_pair_log_probe.py probe for forPhan/tradingview/forPhan.pine /tmp/for-pair.pine
+python3 forPhan/scripts/tv_pair_log_probe.py compare /tmp/sec-log.txt /tmp/for-log.txt
+```
+
+Giữ nguyên nguồn, khung, loại nến, phiên và thiết lập giữa hai lượt. Công cụ ghép theo cùng chỉ số nến và chiều, đồng thời đếm thời điểm trùng. Chỉ số nến phụ thuộc lịch sử được nạp. Đây là đối chiếu tín hiệu, không đo hiệu quả giao dịch hay thay thế OHLC và walk-forward.

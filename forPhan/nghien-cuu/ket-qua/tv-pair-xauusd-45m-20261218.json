@@ -1,0 +1,48 @@
+{
+  "status": "research_only",
+  "date": "2026-12-18",
+  "baseline": "d0c0cd2",
+  "feed": "FX_IDC:XAUUSD",
+  "timeframe": "45",
+  "chart": "standard",
+  "scope": "last 500 chart bars; confirmed BUY/SELL only",
+  "settings": "default probe inputs; 1m entry and exit disabled",
+  "source_sha256": {
+    "secPhan": "945fb2c5d8becdf20a58f1a44d8a1edfb97f5fe04c4e6ebad844567d4684a4b8",
+    "forPhan": "025c91c76b3f170517bd81db875d8997bea3fbbd2f9fbab8702f488ce7204887"
+  },
+  "method": "TradingView Pine logs from separate temporary probes on the same chart; guide panel removed in probes to fit Pine token limit",
+  "sec_events": [
+    "2048|1795793400000|SELL",
+    "2055|1795995900000|BUY",
+    "2074|1796047200000|SELL",
+    "2099|1796117400000|BUY",
+    "2107|1796139000000|SELL",
+    "2132|1796209200000|BUY",
+    "2184|1796355000000|SELL",
+    "2198|1796392800000|BUY",
+    "2234|1796665500000|SELL",
+    "2293|1796830200000|BUY",
+    "2298|1796843700000|SELL"
+  ],
+  "for_events": [
+    "2048|1795793400000|SELL",
+    "2055|1795995900000|BUY",
+    "2074|1796047200000|SELL",
+    "2099|1796117400000|BUY",
+    "2107|1796139000000|SELL",
+    "2132|1796209200000|BUY",
+    "2184|1796355000000|SELL",
+    "2198|1796392800000|BUY",
+    "2234|1796665500000|SELL",
+    "2293|1796830200000|BUY",
+    "2298|1796843700000|SELL"
+  ],
+  "matched_same_bar_time_direction": 11,
+  "limitations": [
+    "One feed and timeframe only",
+    "No profit, precision, recall or walk-forward conclusion from matching events",
+    "Chart bar indices depend on loaded history; compare timestamps as well",
+    "No raw chart CSV exported from TradingView"
+  ]
+}

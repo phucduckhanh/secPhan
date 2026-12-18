@@ -55,6 +55,14 @@
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
 
+### 18/12/2026 — [forPhan] Đối chiếu nhật ký tín hiệu TradingView
+
+- Đo hai bản thăm dò riêng trên cùng FX_IDC:XAUUSD 45m, nến chuẩn, thiết lập mặc định. Trong 500 nến gần nhất, nhật ký có 11 BUY/SELL xác nhận ở mỗi bản, trùng nến, thời điểm và chiều cả 11. Bằng chứng ở `forPhan/nghien-cuu/ket-qua/tv-pair-xauusd-45m-20261218.json`.
+- Đo tổng hợp sơ bộ trên BINANCE:ETHUSDT 45m và BATS:AAPL 4h/1D. Các số tổng hợp quan sát được trùng nhau. Chưa đối chiếu từng sự kiện ở các chart này.
+- Thêm công cụ tạo bản thăm dò và đọc nhật ký khi không xuất được CSV. Bỏ bảng hướng dẫn khỏi bản thăm dò để đáp ứng giới hạn token Pine. Giữ bản quyền và mã sản phẩm nguyên vẹn.
+- 1m mặc định tắt cho BUY/SELL/thoát. Khi bật riêng BUY hoặc SELL, ST 1m đã đóng phải đảo cùng chiều ST khung xem đã xác nhận. Bật cả ba ô sẽ dùng bộ tính 1m; lựa chọn thoát khung nhỏ riêng có thể dùng khung khác 1m. Chưa có bằng chứng rằng bật 1m giảm nhiễu trên mọi mã.
+- CSV TradingView yêu cầu nâng gói trên tài khoản đang dùng. Chưa có OHLC xuất từ các chart này, nhãn nhịp mạnh độc lập hoặc walk-forward đủ điều kiện. Không đổi tín hiệu, không chọn chế độ mặc định mới, không phát hành.
+
 
 ### 18/12/2026 — [forPhan] Kiểm chứng tín hiệu trên cùng chart
 
