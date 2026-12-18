@@ -26,6 +26,15 @@ Môi trường kiểm thử nghiên cứu dùng `python3 -m pip install -r
 requirements-research.txt`; các dependency này chỉ phục vụ kiểm thử/phân
 tích, không thay thế biên dịch Pine trên TradingView.
 
+## Signal export
+
+`tradingview/secPhan.pine` có ba plot ẩn dành cho xuất dữ liệu chart:
+`forPhan export event code`, `forPhan export event price` và `forPhan export
+event time`. Bit code được ghi ngay trên nến phát sinh sự kiện. Sau khi dán
+file mới vào Pine Editor và compile, dùng chức năng Export chart data để lấy
+CSV; không dùng giá nhìn trên màn hình thay thế cho CSV. CSV đó là đầu vào cho
+`scripts/compare_signal_exports.py` sau khi tách thành event rows.
+
 ## Tiêu chí chọn mặc định
 
 Không có một mode “tối ưu nhất” chung chỉ từ BTC/ETH hoặc từ proxy. Bộ chọn

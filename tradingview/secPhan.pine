@@ -1000,6 +1000,16 @@ plot(barstate.islast and showScale and pos != 0 ? confirmedST : na, "SL", cSL, s
 plot(barstate.islast and showScale and pos != 0 ? target : na, "TP", cTP, show_last = 1, display = display.price_scale)
 plot(showEma ? (minuteMode ? minuteEma50 : ema50) : na, "EMA 50", #00838f, 2, display = showEmaScale ? display.pane + display.price_scale : display.pane)
 plot(showEma ? (minuteMode ? minuteEma200 : ema200) : na, "EMA 200", light ? #6d4c41 : #bcaaa4, 2, display = showEmaScale ? display.pane + display.price_scale : display.pane)
+// Research export only: hidden numeric streams for TradingView chart-data export.
+// Bit flags: BUY=1, SELL=-1, EXIT=2, TP=4, EARLY=8, CONTINUATION=16, REENTRY=32.
+// These streams do not change the chart or trading logic and must be reconciled
+// bar-for-bar before being used as a comparison receipt.
+int exportCode = (buyEvent ? 1 : 0) + (sellEvent ? -1 : 0) + (exitEvent ? 2 : 0) + (tpEvent ? 4 : 0) + ((earlyBuyEvent or earlySellEvent) ? 8 : 0) + ((continuationBuyEvent or continuationSellEvent) ? 16 : 0) + ((reEntryBuyEvent or reEntrySellEvent) ? 32 : 0)
+float exportPrice = buyEvent or sellEvent ? entry : exitEvent ? exitPrice : tpEvent ? tpEventPrice : na
+float exportTime = buyEvent or sellEvent ? entryTime : exitEvent ? exitTime : tpEvent ? (not na(reachedTime) ? reachedTime : time_close) : na
+plot(exportCode != 0 ? exportCode : na, "forPhan export event code", display = display.none)
+plot(exportPrice, "forPhan export event price", display = display.none)
+plot(exportTime, "forPhan export event time", display = display.none)
 plotshape(showHistory and showGood and (minuteMode ? minuteGoodBuy : barstate.isconfirmed and trend == 1 and goodBuy and not flip), "Điểm BUY", shape.circle, location.belowbar, color.new(cBuy, 30), size = size.tiny, display = display.pane)
 plotshape(showHistory and showGood and (minuteMode ? minuteGoodSell : barstate.isconfirmed and trend == -1 and goodSell and not flip), "Điểm SELL", shape.circle, location.abovebar, color.new(cSell, 30), size = size.tiny, display = display.pane)
 var array<label> planLabels = array.new<label>()
