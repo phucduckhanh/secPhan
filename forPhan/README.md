@@ -43,3 +43,26 @@ python3 forPhan/scripts/tv_pair_log_probe.py compare /tmp/sec-log.txt /tmp/for-l
 ```
 
 Giữ nguyên nguồn, khung, loại nến, phiên và thiết lập giữa hai lượt. Công cụ ghép theo cùng chỉ số nến và chiều, đồng thời đếm thời điểm trùng. Chỉ số nến phụ thuộc lịch sử được nạp. Đây là đối chiếu tín hiệu, không đo hiệu quả giao dịch hay thay thế OHLC và walk-forward.
+
+## Đo từ Pine Logs
+
+Có thể lấy OHLC và sự kiện xác nhận bằng bản thăm dò chưa lưu. Giữ chart nến chuẩn, cùng nguồn, khung, phiên và thiết lập mặc định. Tắt ba tùy chọn 1m. Trong Pine Editor mở Nhật ký Pine, chọn đúng bản thăm dò và tải nhật ký CSV. Mỗi bản ghi chứa mã băm nguồn gốc. Giữ bản sao nhật ký cục bộ theo điều khoản dữ liệu của TradingView.
+
+```sh
+python3 forPhan/scripts/tv_audit_capture.py probe sec /tmp/sec.pine
+python3 forPhan/scripts/tv_audit_capture.py probe for /tmp/for.pine
+python3 forPhan/scripts/tv_audit_capture.py analyze /tmp/sec.csv /tmp/for.csv --cost-bps 10 --out /tmp/comparison.json
+```
+
+Đo ba chế độ cảnh báo bằng ba bản thăm dò riêng. Các bản này bật cả ba loại cảnh báo. Tải nhật ký của từng bản trên cùng chart rồi chạy
+
+```sh
+python3 forPhan/scripts/tv_audit_capture.py probe for /tmp/strong.pine --mode strong
+python3 forPhan/scripts/tv_audit_capture.py probe for /tmp/balanced.pine --mode balanced
+python3 forPhan/scripts/tv_audit_capture.py probe for /tmp/protect.pine --mode protect
+python3 forPhan/scripts/tv_audit_capture.py modes --strong /tmp/strong.csv --balanced /tmp/balanced.csv --protect /tmp/protect.csv --out /tmp/modes.json
+```
+
+Hệ thống kiểm tra mã băm, thời gian và OHLC từng nến. Phép đo bỏ 200 nến đầu, dùng nhịp 2 ATR trước 1 ATR trong các khối 10 nến, bỏ trường hợp thứ tự chạm không rõ. Độ trễ tính từ đầu khối. Chi phí khứ hồi tính bằng điểm cơ bản theo giá vào. MFE/MAE bỏ biên độ nến vào và thoát vì chưa biết thứ tự trong nến. Lệnh đang mở ở biên cửa sổ bị loại khỏi kết quả lệnh đóng.
+
+Ba đoạn cuối là kiểm tra ngoài mẫu với cấu hình cố định. Công cụ chưa chọn lại tham số theo từng cửa sổ và chưa tạo biên bản phát hành. Thoát khung nhỏ phụ thuộc dữ liệu TradingView cung cấp. Kiểm tra riêng phiên, thiết lập và khả năng gửi alert trước khi dùng kết quả.

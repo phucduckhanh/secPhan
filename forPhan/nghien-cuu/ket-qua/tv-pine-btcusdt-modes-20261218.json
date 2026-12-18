@@ -1,0 +1,239 @@
+{
+  "scope": "RESEARCH_ONLY_advisory_fixed_settings",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "45",
+  "bars": 1199,
+  "first_time": 1794344400000,
+  "last_time": 1797579000000,
+  "source_sha256": "e0ef9dd663db4bb0104e377b7c6e08c70edb0fbeeee98089535a6fb88c6cac40",
+  "confirmed_trade_streams_identical": true,
+  "limitations": [
+    "All advisory switches enabled for probes",
+    "No parameter selection or rolling retraining",
+    "Non-overlapping 10-bar blocks, 2 ATR target before 1 ATR adverse",
+    "Advisories do not open positions; no execution PnL or release receipt"
+  ],
+  "results": {
+    "strong": {
+      "category_counts": {
+        "early_buy": 0,
+        "early_sell": 0,
+        "continuation_buy": 15,
+        "continuation_sell": 48,
+        "reentry_buy": 1,
+        "reentry_sell": 3
+      },
+      "full_after_warmup": {
+        "signals": 55,
+        "strong_moves": 52,
+        "matched": 7,
+        "missed": 45,
+        "precision": 0.12727272727272726,
+        "recall": 0.1346153846153846,
+        "mean_latency_bars": 2.5714285714285716,
+        "scored_blocks": 90
+      },
+      "folds": [
+        {
+          "oos": [
+            839,
+            959
+          ],
+          "metrics": {
+            "signals": 8,
+            "strong_moves": 7,
+            "matched": 3,
+            "missed": 4,
+            "precision": 0.375,
+            "recall": 0.42857142857142855,
+            "mean_latency_bars": 1.3333333333333333,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            959,
+            1079
+          ],
+          "metrics": {
+            "signals": 4,
+            "strong_moves": 5,
+            "matched": 0,
+            "missed": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            1079,
+            1199
+          ],
+          "metrics": {
+            "signals": 8,
+            "strong_moves": 6,
+            "matched": 0,
+            "missed": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        }
+      ]
+    },
+    "balanced": {
+      "category_counts": {
+        "early_buy": 0,
+        "early_sell": 0,
+        "continuation_buy": 12,
+        "continuation_sell": 44,
+        "reentry_buy": 1,
+        "reentry_sell": 3
+      },
+      "full_after_warmup": {
+        "signals": 50,
+        "strong_moves": 52,
+        "matched": 5,
+        "missed": 47,
+        "precision": 0.1,
+        "recall": 0.09615384615384616,
+        "mean_latency_bars": 3.0,
+        "scored_blocks": 90
+      },
+      "folds": [
+        {
+          "oos": [
+            839,
+            959
+          ],
+          "metrics": {
+            "signals": 7,
+            "strong_moves": 7,
+            "matched": 2,
+            "missed": 5,
+            "precision": 0.2857142857142857,
+            "recall": 0.2857142857142857,
+            "mean_latency_bars": 1.5,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            959,
+            1079
+          ],
+          "metrics": {
+            "signals": 4,
+            "strong_moves": 5,
+            "matched": 0,
+            "missed": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            1079,
+            1199
+          ],
+          "metrics": {
+            "signals": 7,
+            "strong_moves": 6,
+            "matched": 0,
+            "missed": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        }
+      ]
+    },
+    "protect": {
+      "category_counts": {
+        "early_buy": 0,
+        "early_sell": 0,
+        "continuation_buy": 11,
+        "continuation_sell": 43,
+        "reentry_buy": 1,
+        "reentry_sell": 3
+      },
+      "full_after_warmup": {
+        "signals": 48,
+        "strong_moves": 52,
+        "matched": 5,
+        "missed": 47,
+        "precision": 0.10416666666666667,
+        "recall": 0.09615384615384616,
+        "mean_latency_bars": 3.0,
+        "scored_blocks": 90
+      },
+      "folds": [
+        {
+          "oos": [
+            839,
+            959
+          ],
+          "metrics": {
+            "signals": 8,
+            "strong_moves": 7,
+            "matched": 2,
+            "missed": 5,
+            "precision": 0.25,
+            "recall": 0.2857142857142857,
+            "mean_latency_bars": 1.5,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            959,
+            1079
+          ],
+          "metrics": {
+            "signals": 4,
+            "strong_moves": 5,
+            "matched": 0,
+            "missed": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        },
+        {
+          "oos": [
+            1079,
+            1199
+          ],
+          "metrics": {
+            "signals": 7,
+            "strong_moves": 6,
+            "matched": 0,
+            "missed": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mean_latency_bars": null,
+            "scored_blocks": 10
+          }
+        }
+      ]
+    }
+  },
+  "capture_provenance": {
+    "date": "2026-12-18",
+    "platform": "TradingView Desktop Pine Logs",
+    "log_sha256": {
+      "strong": "3568b89c479d19625703bdfa5de090ae7c6090f8d997bfc0c3724f90299ef190",
+      "balanced": "e17bdc15876a17e6fa03aa5a66e04e11064b285a6130b5501fd79aa9c564617a",
+      "protect": "dc61b4967d83f6a7cb3fc209ddb02865ef365cd531bab33e42d639dea697b4d4"
+    },
+    "raw_logs_committed": false,
+    "settings": "Standard chart 45m, default inputs except all advisory switches enabled for mode probes and balanced for forPhan comparison; 1m entry/exit switches off. Lower-timeframe exit follows default policy when available."
+  }
+}

@@ -53,6 +53,15 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] đối chiếu Pine Logs trên BTCUSDT và ETHUSDT
+
+- TradingView Desktop chạy các bản thăm dò tạm từ secPhan 2.1.2 và forPhan 1.0.0 trên BINANCE:BTCUSDT và BINANCE:ETHUSDT 45m. Mỗi cặp có 1.199 nến đóng khớp OHLC và thời gian. Sau bỏ 200 nến đầu, BTC có 31/31 và ETH có 37/37 BUY/SELL cùng nến và chiều.
+- Với phí khứ hồi giả định 10 điểm cơ bản, 30 lệnh BTC đóng đạt expectancy 0,235R, PF 1,636, sụt 2,975R. ETH có 36 lệnh đóng, 0,375R, PF 2,069, sụt 4,276R. Hai bản có cùng kết quả trong mẫu này. Lệnh biên bị loại. MFE/MAE bỏ biên độ nến vào và thoát.
+- Ba chế độ forPhan trên BTC có luồng lệnh xác nhận giống nhau. Bật cả ba loại cảnh báo để đo riêng, Bắt nhịp mạnh/Cân bằng/Bảo toàn có precision 12,7%/10,0%/10,4%, recall 13,5%/9,6%/9,6% theo khối 10 nến, mục tiêu 2 ATR trước 1 ATR. Chỉ có 52 nhịp theo định nghĩa này. Chưa đủ cơ sở đổi mặc định.
+- Báo cáo tổng hợp ở `forPhan/nghien-cuu/ket-qua/tv-pine-*-20261218.json` có mã băm nguồn và nhật ký tải về. Giữ nhật ký dữ liệu thô cục bộ. Đây là phép đo từ Pine Logs, phụ thuộc dữ liệu và chính sách thoát khung nhỏ của TradingView. Chưa xác minh gửi alert.
+- Ba đoạn OOS dùng cấu hình cố định. Chưa có chọn tham số trên validation và cuốn cửa sổ đầy đủ. Chưa hoàn tất cặp đối chiếu OANDA:XAUUSD và mã Mỹ. Giữ comparison/walk_forward ở trạng thái chờ duyệt, chưa tag hoặc phát hành.
+- TradingView Basic giới hạn chỉ báo và bố cục. Đã dùng tab thử, không lưu thay đổi lên bố cục gốc. Cơ chế phê duyệt tự động chặn thao tác tải lại không lưu vì có nguy cơ mất thay đổi chưa lưu. Không thực hiện thao tác đó.
+
 ### 18/12/2026 — [forPhan] biên dịch lại và đo nhịp thăm dò
 
 - TradingView Desktop báo hoàn thành và thêm bản Pine hiện tại lên TVC:SPX 45m. Biên bản `forPhan/kiem-thu/native-1.0.0.json` ghi SHA256 nguồn trước khi dán. Chưa kiểm xong kéo dọc, gửi alert hoặc toàn bộ hình vẽ.
