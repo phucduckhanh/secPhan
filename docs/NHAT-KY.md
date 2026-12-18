@@ -19,6 +19,15 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 10:16–10:30 — «Rà lại 1 lượt» → «triển khai làm tất cả»: bản 2.1.1 [hiển thị]
+
+- 10:16 rà: main sạch, test 51/51, build --require-native qua, CI xanh. Nêu 5 điểm: (1) tooltip Cá nhân hoá chưa nói 2 ô theo loại; (2) README/HUONG-DAN còn ghi 2.0.0, thiếu đợt 8–9; (3) 2 ô theo loại thoát lệnh theo khung xem, đè quy tắc thoát theo mã của đợt 7; (4) chỗ trống token chỉ ~2.360; (5) nhánh `claude/dot8` còn sót.
+- 10:20 người dùng: «nến mặc định hiện đang ở chính giữa màn hình, để lại mặc định theo tv» → lề phải chart về mặc định TV (10 nến, không theo %), lưu bố cục. Sửa «Đã ưng» 12b và Phần A.
+- 10:20 «triển khai làm tất cả»: (1)(2) → **2.1.1 [hiển thị]** (nhánh `claude/v2.1.1`): tooltip Cá nhân hoá nêu «Theo loại (đợt 9): Mỹ + Chỉ số 4h 20/5; Crypto 45m 10/2,5; hai ô này thoát theo khung xem»; README, HUONG-DAN (tên script chung, bảng đợt 8–9, dòng 2.1.0/2.1.1, mục thoát lệnh nói rõ 2 ô theo loại thoát theo khung xem). Điều kiện BUY/SELL/SL/TP không đổi.
+- (3) chưa đổi mã: đo cùng việc «đo lại cuốn chiếu 2 ô theo loại» (mục 07:37 (2)) — so thoát theo khung xem với quy tắc thoát theo mã đợt 7 trên các mã thuộc 2 ô đó. (4) ghi nhận: thêm chức năng mới phải rút chữ/gom hàm trước. (5) proxy không cho Claude xoá nhánh; người dùng xoá tay trên GitHub (Branches → claude/dot8 → xoá) nếu muốn — nhánh chỉ còn bản trùng đã gộp ở 2.1.0.
+- Kiểm TV (Chrome người dùng, 10:23–10:25): mã nguồn theo commit (SHA256 khớp) dán đè script đã lưu → biên dịch, lưu bản 231, đổi tên «secPhan 2.1.1»; chart XAUUSD 15m hiện «secPhan v2.1.1», bảng và bản quyền đúng; lưu bố cục. Không Publish.
+- Hướng dẫn/PDF: đã hỏi người dùng (thẻ chọn 10:21) trước khi sinh PDF 2.1.1.
+
 ### 18/12/2026 07:37 — «Đồng ý, ghi vào nhật ký»: chốt 3 việc chờ (CHƯA LÀM)
 
 - Người dùng đồng ý cả 3 việc ở mục 07:35: (1) ô hàng Xu hướng tự co theo cỡ chữ khi độ rộng tự động [hiển thị]; (2) đo lại cuốn chiếu 2 ô Supertrend theo loại của 2.1.0 khi có dữ liệu mới; (3) nghiên cứu tiếp EMA200/ADX chỉ hiển thị bối cảnh (không chặn tín hiệu) và thoát/TP theo loại.
@@ -436,11 +445,11 @@ Người dùng: «Cập nhật lại toàn bộ repo, lưu ý các ghi chú đã
 
 ## Phần A. Trạng thái và tiếp nối (trước là TIEP-NOI.md)
 
-### ĐỌC TRƯỚC — trạng thái 18/12/2026 07:35 (thay các dòng trạng thái cũ bên dưới)
+### ĐỌC TRƯỚC — trạng thái 18/12/2026 10:30 (thay các dòng trạng thái cũ bên dưới)
 
-- **Bản hiện hành: secPhan 2.1.0** (main, Release `v2.1.0` kèm secPhan-huong-dan-2.1.0.pdf, 18/12/2026): Supertrend theo loại × khung (Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; đợt 9). Đợt 8: bộ lọc vào lệnh không ổn định, giữ phần vào. Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`; bản lưu dạng tag `luu-tru-v1/v2/v3`.
+- **Bản hiện hành: secPhan 2.1.1** (18/12/2026, [hiển thị]: tooltip/tài liệu; logic = 2.1.0: Supertrend theo loại × khung, Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; đợt 9; 2 ô này thoát theo khung xem — chờ đo so với quy tắc thoát đợt 7). Token ~97.890/100.256 (trống ~2.360). Đợt 8: bộ lọc vào lệnh không ổn định, giữ phần vào. Từ 2.0.0 đánh số SemVer, tag `vX.Y.Z`; bản 1.x giữ tag `secPhan-1.x`; bản lưu dạng tag `luu-tru-v1/v2/v3`.
 - Mã: `tradingview/secPhan.pine`; hướng dẫn đầy đủ docs/HUONG-DAN.md (sinh PDF: `python3 scripts/huong_dan_pdf.py X.Y.Z`, build hiện vẫn đòi PDF — chỉ sinh khi người dùng đồng ý làm hướng dẫn cho bản đó, 18/12 07:11; 2.1.0: người dùng chọn có (07:15)); lịch sử docs/LICH-SU.md; logic docs/LOGIC.md.
-- **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.1.0» (bản 230; bản 229 = 2.0.0 trong lịch sử). Chart OANDA:XAUUSD 15m chạy v2.1.0, «Hiện lịch sử» bật, lề phải 50%, bảng thông tin chữ Nhỏ + rộng 30%; bố cục đã lưu. Bản mới: mở script qua nút Source code của chart (hoặc Pine Editor → Recently used) → dán đè → Save → Rename «secPhan X.Y.Z» → kiểm chart → lưu bố cục. Không Publish. **TV chỉ 1 phiên/tài khoản:** Claude dùng trình duyệt khác sẽ ngắt Chrome của người dùng (18/12: chart lệch, không chạy theo nến) → làm trên Chrome của người dùng, hoặc hỏi trước và đóng phiên khi xong.
+- **TradingView của người dùng:** script đã lưu duy nhất «secPhan 2.1.1» (bản 231; 230 = 2.1.0, 229 = 2.0.0 trong lịch sử). Chart OANDA:XAUUSD 15m chạy v2.1.1, «Hiện lịch sử» bật, lề phải mặc định TV (10 nến), bảng thông tin chữ Nhỏ + rộng 30%; bố cục đã lưu. Bản mới: mở script qua nút Source code của chart (hoặc Pine Editor → Recently used) → dán đè → Save → Rename «secPhan X.Y.Z» → kiểm chart → lưu bố cục. Không Publish. **TV chỉ 1 phiên/tài khoản:** Claude dùng trình duyệt khác sẽ ngắt Chrome của người dùng (18/12: chart lệch, không chạy theo nến) → làm trên Chrome của người dùng, hoặc hỏi trước và đóng phiên khi xong.
 - **Pine sát trần 100.256 token** (2.0.0 phải nén): thêm gì cũng phải rút chữ/gom hàm; giữ kiểu simple cho tham số request.security_lower_tf.
 - **Nghiên cứu TV** (VN sau cùng, chỉ dữ liệu TV): đợt 3 công cụ + giờ biến động; đợt 4 thoát khung nhỏ; đợt 5 mô hình; đợt 6 đo lại mọi lựa chọn; **đợt 7 thoát theo mã → loại** (KET-QUA-TV-DOT7.md).
 - **Kho nhiều dự án (16:42):** main = secPhan; nhánh `forPhan` (dự án mới, từ 2.0.0), `robPhan` (robot MT5); bản lưu là tag `luu-tru-v1` 1.10.0, `luu-tru-v2` 2.0.0, `luu-tru-v3` 3.5.0 (17:03, không còn nhánh lưu trữ). Chạy độc lập; tag riêng `forPhan-v…`, `robPhan-v…`.
@@ -468,7 +477,7 @@ So mã với bản trước (`git diff <tag trước> -- tradingview/secPhan.pin
 10. Vùng SL/TP bắt đầu đúng nến tín hiệu, **dừng ở nến cuối** (không vẽ quá nến hiện tại); đường TP/SL bậc thang, cập nhật từng nến.
 11. Nhãn vào/đóng sát nến, không chèn nhau, không chèn nến; MUA dưới, BÁN trên; SL/TP tạm trong nến nét đứt màu khác.
 12. Lịch sử mặc định ẩn; giá trục phải tắt mặc định; Supertrend/EMA50/200 bật.
-12b. Chart: lề phải **50% bề rộng** (nến cuối ở giữa mọi mức zoom, không dùng «200 nến» cố định); bảng thông tin «Cỡ chữ» Nhỏ, «Độ rộng các bảng» 30% (18/12 07:28–07:30).
+12b. Chart: lề phải **mặc định TV (10 nến)** (18/12 10:20, bỏ 50% của 07:28); bảng thông tin «Cỡ chữ» Nhỏ, «Độ rộng các bảng» 30% (18/12 07:28–07:30).
 
 *Lựa chọn và mặc định*
 13. Menu: lựa chọn trước, thông số số để dưới. Ô tích 1m riêng cho BUY/SELL/thoát; 1m vào chỉ cùng chiều Supertrend khung xem.
