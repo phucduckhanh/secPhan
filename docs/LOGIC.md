@@ -3,7 +3,17 @@
 Phiên bản: v1.0.0 (18/12/2026). Tín hiệu theo secPhan 2.1.0 (nhánh `main`, docs/LOGIC.md).
 
 ## 1. Loại mã
-Tự nhận theo tên/đường dẫn mã của sàn (chỉnh tay được ở ô Loại mã): Vàng/bạc (XAU, XAG, GOLD, SILVER), Crypto (BTC, ETH, SOL, XRP, LTC, ADA, DOGE, BNB…), Mỹ + Chỉ số (NAS100, US500, US30, US2000, cổ phiếu Mỹ), Ngoại tệ/CFD/khác. Robot không giao dịch cổ phiếu Việt Nam.
+5 loại như secPhan, theo thứ tự đã thống nhất (cổ phiếu Việt Nam sau cùng). Tự nhận theo tên/đường dẫn/đồng tiền của mã trên sàn, chỉnh tay được ở ô Loại mã.
+
+| Thứ tự | Loại | Ví dụ trên MT5 | Chiều tự động | Khung tham chiếu (khi bật lọc) | SL tự động |
+|---|---|---|---|---|---|
+| 1 | Ngoại tệ/CFD/khác | EURUSD | Hai chiều | 3 giờ | 3 ATR |
+| 2 | Vàng/bạc | XAUUSD, XAGUSD | Hai chiều | 3 giờ | 3 ATR |
+| 3 | Crypto | BTCUSD, ETHUSD | Hai chiều | 4 giờ | 2 ATR |
+| 4 | Cổ phiếu Mỹ + Chỉ số | NAS100, US500, cổ phiếu Mỹ | Cổ phiếu chỉ MUA; chỉ số hai chiều | Ngày | 2 ATR |
+| 5 | Cổ phiếu Việt Nam | mã tính bằng VND, VNINDEX, VN30 | Cổ phiếu chỉ MUA; chỉ số hai chiều | Ngày | 2 ATR |
+
+Khung giao dịch > 1 giờ thì tham chiếu Ngày. Pepperstone MT5 không có cổ phiếu Việt Nam; loại này để khớp secPhan khi có sàn MT5 cho mã Việt Nam.
 
 ## 2. Khung và nến
 - Khung giao dịch chọn ở ô (15', 30', **45' mặc định**, 1 giờ, 4 giờ, Ngày). Dưới Ngày: dựng từ nến M15 của sàn theo mốc giờ UTC (Pepperstone GMT+2/+3 theo giờ hè Mỹ), để mốc nến gần TradingView. Ngày: nến D1 của sàn.

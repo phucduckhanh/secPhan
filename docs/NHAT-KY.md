@@ -4,6 +4,10 @@ File ghi chú duy nhất của nhánh robPhan. Phần 0: trao đổi (mới nh�
 
 ## Phần 0 — Trao đổi
 
+### 18/12/2026 10:31 — đủ 5 loại mã, Việt Nam sau cùng
+- Người dùng: «Sửa lại, việt nam là sau cùng, đủ 5 nhóm theo thứ tự đã thống nhất». Thứ tự đã thống nhất ở secPhan (16/12 22:11): Ngoại tệ/CFD → Vàng/bạc → Crypto → Cổ phiếu Mỹ + Chỉ số → Cổ phiếu VN sau cùng. Quy tắc cũ «chỉ lấy và lưu dữ liệu Việt Nam» đã bị thay (secPhan 16/12) bằng «đủ 5 loại, Việt Nam sau cùng».
+- Đã sửa robot: ô Loại mã đủ 5 loại theo thứ tự trên (thêm Cổ phiếu VN: chỉ MUA, chỉ số hai chiều, tham chiếu Ngày); LOGIC.md mục 1 thành bảng 5 loại. Kiểm thử robot sẽ theo cùng thứ tự, Việt Nam sau cùng.
+
 ### 18/12/2026 10:21–10:30 — làm lại robPhan từ đầu, bản 1.0.0
 - Người dùng mở thread «Xây robPhan». Chọn hướng: xây robot theo tín hiệu secPhan 2.1.0 (thay cho chạy demo bản cũ trước, hay làm danh sách chờ trên bản cũ).
 - Kho riêng phucduckhanh/robPhan: kiểm qua GitHub API, chỉ có nhánh main ở 06cb91d, trùng đầu nhánh `robPhan` cũ; không tag, Release, issue, PR. Báo người dùng xoá được (người dùng tự xoá ở Settings).
@@ -19,7 +23,7 @@ File ghi chú duy nhất của nhánh robPhan. Phần 0: trao đổi (mới nh�
 1. Lọc tham chiếu: robot 1.0.0 mặc định TẮT cho khớp secPhan 2.1.0. Robot cũ (11/12, mục 60b secPhan) giữ lọc 3 giờ/4 giờ vì an toàn. Giữ tắt hay bật?
 2. Hồ sơ theo mã (XAUUSD/ETH 45' 14/2) đo trên OANDA/Binance, robot chạy giá Pepperstone: dùng (mặc định) hay chỉ dùng theo loại?
 3. SL bảo hiểm: k×ATR như robot cũ (vàng 3, crypto 2) hay 2,5 ATR cho cả 3 mã?
-4. Kiểm thử sau phí + swap cần nến vàng/BTC/ETH (data.binance.vision, Dukascopy). CLAUDE.md của main ghi «chỉ lấy và lưu dữ liệu Việt Nam»: được lấy tạm (không lưu vào kho) cho robPhan không?
+4. Kiểm thử sau phí + swap theo thứ tự 5 loại (Ngoại tệ/CFD → Vàng/bạc → Crypto → Mỹ + Chỉ số → Việt Nam sau cùng): bắt đầu khi người dùng nói «làm». Nguồn nến: Dukascopy (ngoại tệ, vàng/bạc, chỉ số), data.binance.vision (crypto), dữ liệu VN sẵn có của secPhan; không lưu nến vào kho.
 5. Có viết hướng dẫn cài đặt/sử dụng robPhan 1.0.0 không?
 
 **Việc chờ khác (từ robot cũ, chưa kiểm lại với logic mới):**

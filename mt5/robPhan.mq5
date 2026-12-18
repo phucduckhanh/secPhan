@@ -15,17 +15,18 @@
 #include <Trade/Trade.mqh>
 
 enum ENUM_ASSET { ASSET_AUTO = 0,   // Tự nhận
-                  ASSET_METAL = 1,  // Vàng/bạc
-                  ASSET_CRYPTO = 2, // Crypto
-                  ASSET_USIDX = 3,  // Cổ phiếu Mỹ + Chỉ số
-                  ASSET_OTHER = 4 };// Ngoại tệ/CFD/khác
+                  ASSET_OTHER = 1,  // Ngoại tệ/CFD/khác
+                  ASSET_METAL = 2,  // Vàng/bạc
+                  ASSET_CRYPTO = 3, // Crypto
+                  ASSET_USIDX = 4,  // Cổ phiếu Mỹ + Chỉ số
+                  ASSET_VN = 5 };   // Cổ phiếu Việt Nam (sau cùng)
 enum ENUM_TF    { TF_15 = 15,       // 15 phút
                   TF_30 = 30,       // 30 phút
                   TF_45 = 45,       // 45 phút (mặc định)
                   TF_60 = 60,       // 1 giờ
                   TF_240 = 240,     // 4 giờ
                   TF_D1 = 1440 };   // Ngày (nến D1 của sàn)
-enum ENUM_SIDE  { SIDE_AUTO = 0,    // Tự động (cổ phiếu: chỉ MUA; chỉ số, mã khác: hai chiều)
+enum ENUM_SIDE  { SIDE_AUTO = 0,    // Tự động (cổ phiếu Mỹ, CP VN: chỉ MUA; chỉ số, mã khác: hai chiều)
                   SIDE_BOTH = 1,    // Cả hai
                   SIDE_BUY = 2,     // Chỉ MUA
                   SIDE_SELL = 3 };  // Chỉ BÁN
@@ -99,7 +100,8 @@ void   GASet(string k, double v) { GlobalVariableSet(gva + k, v); }
 void   GAEnsure(string k) { if(!GlobalVariableCheck(gva + k)) GlobalVariableSet(gva + k, 0); }
 
 //+------------------------------------------------------------------+
-//| Nhận loại mã (5 loại như secPhan, robot không có CP Việt Nam)     |
+//| Nhận loại mã: 5 loại như secPhan, theo thứ tự đã thống nhất       |
+//| Ngoại tệ/CFD → Vàng/bạc → Crypto → Mỹ + Chỉ số → CP Việt Nam      |
 //+------------------------------------------------------------------+
 bool Has(string s, string k) { return StringFind(s, k) >= 0; }
 bool IsStockSym(string sym)
@@ -108,11 +110,13 @@ bool IsStockSym(string sym)
    StringToUpper(n); StringToUpper(p);
    return Has(p, "SHARE") || Has(p, "STOCK") || Has(p, "EQUIT") || Has(n, ".US") || Has(n, ".NAS") || Has(n, ".NYSE");
 }
+bool IsVnIndex(string sym) { string n = sym; StringToUpper(n); return Has(n, "VNINDEX") || Has(n, "VN30"); }
 ENUM_ASSET DetectAsset(string sym)
 {
    if(InpAsset != ASSET_AUTO && sym == _Symbol) return InpAsset;
    string n = sym, p = SymbolInfoString(sym, SYMBOL_PATH);
    StringToUpper(n); StringToUpper(p);
+   if(SymbolInfoString(sym, SYMBOL_CURRENCY_PROFIT) == "VND" || Has(p, "VIETNAM") || IsVnIndex(sym)) return ASSET_VN;
    if(Has(n, "XAU") || Has(n, "XAG") || Has(n, "GOLD") || Has(n, "SILVER") || Has(p, "METAL")) return ASSET_METAL;
    if(Has(p, "CRYPTO") || StringFind(n, "BTC") == 0 || StringFind(n, "ETH") == 0 || StringFind(n, "SOL") == 0 ||
       StringFind(n, "XRP") == 0 || StringFind(n, "LTC") == 0 || StringFind(n, "ADA") == 0 || StringFind(n, "DOGE") == 0 || StringFind(n, "BNB") == 0) return ASSET_CRYPTO;
@@ -131,7 +135,7 @@ double WeightOf(string sym)
 }
 string AssetName(ENUM_ASSET a)
 {
-   return a == ASSET_METAL ? "Vàng/bạc" : a == ASSET_CRYPTO ? "Crypto" : a == ASSET_USIDX ? "Mỹ + Chỉ số" : "Ngoại tệ/CFD/khác";
+   return a == ASSET_OTHER ? "Ngoại tệ/CFD/khác" : a == ASSET_METAL ? "Vàng/bạc" : a == ASSET_CRYPTO ? "Crypto" : a == ASSET_USIDX ? "Mỹ + Chỉ số" : "Cổ phiếu VN";
 }
 string MinName(int m) { return m >= 1440 ? "Ngày" : m < 60 ? IntegerToString(m) + "'" : m % 60 == 0 ? IntegerToString(m / 60) + " giờ" : IntegerToString(m) + "'"; }
 
@@ -165,12 +169,12 @@ void SetParams()
    bool stock = IsStockSym(_Symbol);
    gLowMin = (int)InpTf;
    gIntra = gLowMin < 1440;
-   gSide = InpSide == SIDE_BUY ? 1 : InpSide == SIDE_SELL ? -1 : InpSide == SIDE_BOTH ? 0 : (stock ? 1 : 0);
+   gSide = InpSide == SIDE_BUY ? 1 : InpSide == SIDE_SELL ? -1 : InpSide == SIDE_BOTH ? 0 : ((stock || gAsset == ASSET_VN) && !IsVnIndex(_Symbol) ? 1 : 0);
    gProfile = ProfileOf(_Symbol, gAsset, gLowMin);
    gStLen = ProfLen(gProfile); gFac = ProfFac(gProfile);
    gParWhy = gProfile == 1 || gProfile == 2 ? "hồ sơ theo mã" : gProfile >= 3 ? "theo loại × khung (đợt 9)" : InpPersonal && !InpRefFilter ? "cơ sở, chưa có hồ sơ" : "tham số tay";
-   // khung tham chiếu như secPhan: khung > 1 giờ dùng Ngày; Crypto 4 giờ; Mỹ + Chỉ số Ngày; còn lại 3 giờ
-   gRefMin = gLowMin > 60 ? 1440 : gAsset == ASSET_CRYPTO ? 240 : gAsset == ASSET_USIDX ? 1440 : 180;
+   // khung tham chiếu như secPhan: khung > 1 giờ dùng Ngày; Crypto 4 giờ; Mỹ + Chỉ số, CP VN Ngày; còn lại 3 giờ
+   gRefMin = gLowMin > 60 ? 1440 : gAsset == ASSET_CRYPTO ? 240 : (gAsset == ASSET_USIDX || gAsset == ASSET_VN) ? 1440 : 180;
    gUseRef = InpRefFilter && gIntra && gRefMin > gLowMin;
    gSlX = !InpSlAuto ? InpSlAtr : (gAsset == ASSET_METAL || gAsset == ASSET_OTHER) ? 3.0 : 2.0;
    gW = WeightOf(_Symbol);
