@@ -19,6 +19,37 @@ Tài liệu khác (không phải ghi chú): [LOGIC.md](LOGIC.md), [HUONG-DAN.md]
 
 Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Chưa build/sửa Pine khi người dùng chưa chốt để làm (16/12 21:27: «Chưa build khi chưa chốt để làm»).
 
+### 18/12/2026 00:24–00:40 — ĐÃ ĐO đợt 9 (tham số Supertrend)
+
+- 17 lượt, 0 lỗi; chi tiết docs/KET-QUA-TV-DOT9.md, số liệu nghien-cuu/ket-qua/dot9/tong_hop.txt.
+- Theo luật khoá trước, đạt rõ: Mỹ + Chỉ số 4h → 20/5, Crypto 45m → 10/2,5; sát ngưỡng: Vàng/bạc 45m 7/3, Mỹ 45m 7/5 (vẫn lỗ). 13 ô còn lại giữ 10/3; bộ tốt nhất quá khứ thường tụt ở nửa sau.
+- Đề xuất chờ chốt: chỉ đổi 2 ô đạt rõ, giữ 10/3 còn lại, đo lại cuốn chiếu trước khi phát hành. Chưa sửa Pine. Chart trả về XAUUSD 15m, đã gỡ script đo.
+
+### 18/12/2026 00:22 — «Nghiên cứu tối ưu nhất» → đợt 9: lưới tham số Supertrend theo loại × khung, chọn NGOÀI MẪU
+
+- Lý do chọn: đợt 3–8 đã đo phần thoát, mô hình, bộ lọc vào; tham số Supertrend (lõi tín hiệu) mới chỉ có 4 hồ sơ cá nhân hoá theo mã, mặc định vẫn 10/3 cho mọi loại. Đợt 8 cho thấy 10/4, 14/2 lệch rõ theo loại (Mỹ 4h, VN 1D, Crypto 45m).
+- Lưới: chu kỳ ATR 7/10/14/20 × hệ số 1,5/2/2,5/3/3,5/4/5 = 28 bộ; cơ sở 10/3. Cùng 40 mã × 15m/45m/4h/1D, 5.000 nến, vào/ra theo Supertrend đảo (như đợt 8). Script nghien-cuu/dot9/tradingview_dot9.pine (sinh bởi tao_dot9.py).
+- Luật khoá trước khi đo: mỗi loại × khung, chọn bộ có hệ số lời/lỗ gộp cao nhất ở NỬA 1 (mỗi bộ cần ≥ 15 lệnh/mã trung bình ở nửa 1); nhận bộ đó chỉ khi ở NỬA 2 (ngoài mẫu) nó hơn 10/3 cả hệ số lời/lỗ gộp lẫn tổng % gộp VÀ tổng % tốt hơn ở ≥ 2/3 số mã. Không đạt → giữ 10/3. Chưa sửa Pine.
+
+### 18/12/2026 00:21 — «Chốt lại»: chốt kết quả đợt 8
+
+- Người dùng chốt: giữ phần VÀO của secPhan như 2.0.0, không thêm bộ lọc ADX/EMA200/RSI/CCI/Stoch/điểm E/khối lượng/Choppiness, không đổi tham số Supertrend. Không đổi Pine, không đổi số phiên bản. Ghi vào Phần 1.
+
+### 18/12/2026 00:10–00:19 — người dùng chọn «Đo ngay, ngắt phiên Chrome» → ĐÃ ĐO đợt 8
+
+- Đo trên TV (built-in browser, Untitled script, không Save/Publish): 19 lượt, 140 mã×khung, 0 lỗi. Chi tiết: docs/KET-QUA-TV-DOT8.md, số liệu nghien-cuu/ket-qua/dot8/tong_hop.txt.
+- Kết quả: chỉ 10/190 phép thử đạt luật khoá trước (≈ mức may rủi), rải rác không thành quy luật. RSI/CCI/Stoch/Choppiness gần như trùng cơ sở; ADX/EMA200 bỏ ~½ lệnh và mất nhịp dài.
+- Đề xuất: giữ phần VÀO như 2.0.0. Chưa sửa secPhan.pine.
+- Sau đo: gỡ script đo, chart trả về OANDA:XAUUSD 15m chỉ còn «secPhan v2.0.0»; script đã lưu «secPhan 2.0.0» không bị ghi đè.
+
+### 18/12/2026 00:07 — «Nghiên cứu nguyên tắc và phân tích để tìm ra phương án tối ưu hơn» → đợt 8 (bộ lọc VÀO lệnh), CHƯA ĐO
+
+- Rà đợt 3–7: đợt 4–7 tối ưu phần THOÁT; phần VÀO vẫn là Supertrend đảo (lệnh dương 30–45%, lời dựa vào vài nhịp dài). Đợt 3: RSI/CCI/Stoch… dùng để bắt ĐẢO CHIỀU ≈ 50% (không có lợi thế), hội tụ ≥ 3 công cụ hiếm.
+- Giả thuyết đợt 8: dùng chúng làm bộ lọc THUẬN xu hướng tại lúc Supertrend đảo (vào khi cùng chiều, không thì đứng ngoài tới lần đảo sau), mỗi lần đổi một yếu tố, so với cơ sở K (thoát theo khung xem): ADX>20, giá cùng phía EMA200, RSI>50, CCI>0, Stoch>50, RSI+CCI+Stoch cùng chiều (điểm E), KL ≥ MA20, Choppiness<61,8, Supertrend 10/4, 14/2.
+- Quy tắc chọn khoá trước khi đo: thắng khi tổng % và hệ số lời/lỗ tốt hơn cơ sở ở ≥ 2/3 số mã của loại × khung VÀ cùng chiều ở cả hai nửa thời gian; mã cần ≥ 30 lệnh cơ sở.
+- Script: nghien-cuu/dot8/tradingview_dot8.pine (8 mã/lượt qua request.security, kết quả đọc từ runtime.error, không lưu từng lệnh). 40 mã đợt 7 × 15m/45m/4h/1D, tới 5000 nến.
+- Chưa đo: TradingView đang mở trên Chrome của người dùng (TV chỉ cho 1 phiên/tài khoản; kết nối sẽ ngắt phiên của người dùng) → hỏi người dùng thời điểm đo.
+
 ### 17/12/2026 17:46–17:48 — «bạn làm»: dán bản rút gọn chữ vào script TV, giữ tên «secPhan 2.0.0»
 
 - PR45 đã gộp (main 25d1e01, workflow xanh, Release v2.0.0 giữ nguyên, không ghi đè).
@@ -659,6 +690,9 @@ Giữ mặc định1m/5m/15m/45m và lựa chọn bật/tắt từng khung đã 
 ## Phần 1. Đã thống nhất (cập nhật tới 13/12/2026)
 
 **Cập nhật 13/12/2026 — yêu cầu mới nhất, ưu tiên hơn phần cũ:**
+
+
+- **[CHỐT 18/12/2026 — đợt 8] Phần VÀO giữ như 2.0.0:** đo 10 bộ lọc vào lệnh (ADX>20, EMA200, RSI>50, CCI>0, Stoch>50, điểm E, KL ≥ MA20, Choppiness<61,8, Supertrend 10/4, 14/2) trên 40 mã × 4 khung: chỉ 10/190 phép thử đạt luật khoá trước, không thành quy luật → không thêm bộ lọc vào lệnh mặc định. Chi tiết docs/KET-QUA-TV-DOT8.md. Các mục «điểm E» bên dưới coi như đã đo xong ở dạng bộ lọc vào.
 
 
 - **[ĐÃ LÀM 1.7.0–1.8.0] Chốt bổ sung14/12/2026 — chưa làm:** người dùng yêu cầu bản sau có lựa chọn thoát sớm cả khi đang lỗ nếu các khung nhỏ cùng giảm, không chờ4h đảo; thử riêng từng nhóm/từng mã để tránh thoát nhầm và bỏ lỡ nhịp hồi. Đã bổ sung mục9 kế hoạch và điểm tiếp nối: tách công tắc khỏi lọc vào/LTF cũ, kiểm đối chứng bật/tắt, lưu đầy đủ kết quả; chưa chọn ngưỡng/mặc định, chưa sửa mã hoặc chạy thử.

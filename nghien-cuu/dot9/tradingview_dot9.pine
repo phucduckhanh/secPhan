@@ -1,0 +1,126 @@
+// secPhan nghiên cứu đợt 9 (18/12/2026): lưới tham số Supertrend (chu kỳ ATR × hệ số), chọn ngoài mẫu.
+// Sinh bởi nghien-cuu/dot9/tao_dot9.py. Chạy tạm trên TradingView (Untitled indicator, không Save/Publish). Chỉ dữ liệu TV.
+// Mỗi mã: vào ở đóng nến Supertrend đảo, thoát ở đóng nến đảo ngược (như cơ sở đợt 8). Cổ phiếu chỉ BUY.
+// Mỗi biến thể, mỗi nửa thời gian (theo giờ vào): n, tổng % dương, tổng % âm. Ghi bằng runtime.error: DOT9|tf|mã=v:n1,gp1,gl1,n2,gp2,gl2;...
+// Biến thể: 0=7/1.5, 1=7/2.0, 2=7/2.5, 3=7/3.0, 4=7/3.5, 5=7/4.0, 6=7/5.0, 7=10/1.5, 8=10/2.0, 9=10/2.5, 10=10/3.0, 11=10/3.5, 12=10/4.0, 13=10/5.0, 14=14/1.5, 15=14/2.0, 16=14/2.5, 17=14/3.0, 18=14/3.5, 19=14/4.0, 20=14/5.0, 21=20/1.5, 22=20/2.0, 23=20/2.5, 24=20/3.0, 25=20/3.5, 26=20/4.0, 27=20/5.0
+//@version=6
+indicator("dot9", overlay = true, calc_bars_count = 5000)
+tf = input.timeframe("D", "Khung")
+s1 = input.symbol("OANDA:EURUSD", "M1")
+s2 = input.symbol("", "M2")
+s3 = input.symbol("", "M3")
+s4 = input.symbol("", "M4")
+s5 = input.symbol("", "M5")
+s6 = input.symbol("", "M6")
+s7 = input.symbol("", "M7")
+s8 = input.symbol("", "M8")
+NV = 28
+f_stats() =>
+    bool longOnly = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr"
+    [st0, d0] = ta.supertrend(1.5, 7)
+    [st1, d1] = ta.supertrend(2.0, 7)
+    [st2, d2] = ta.supertrend(2.5, 7)
+    [st3, d3] = ta.supertrend(3.0, 7)
+    [st4, d4] = ta.supertrend(3.5, 7)
+    [st5, d5] = ta.supertrend(4.0, 7)
+    [st6, d6] = ta.supertrend(5.0, 7)
+    [st7, d7] = ta.supertrend(1.5, 10)
+    [st8, d8] = ta.supertrend(2.0, 10)
+    [st9, d9] = ta.supertrend(2.5, 10)
+    [st10, d10] = ta.supertrend(3.0, 10)
+    [st11, d11] = ta.supertrend(3.5, 10)
+    [st12, d12] = ta.supertrend(4.0, 10)
+    [st13, d13] = ta.supertrend(5.0, 10)
+    [st14, d14] = ta.supertrend(1.5, 14)
+    [st15, d15] = ta.supertrend(2.0, 14)
+    [st16, d16] = ta.supertrend(2.5, 14)
+    [st17, d17] = ta.supertrend(3.0, 14)
+    [st18, d18] = ta.supertrend(3.5, 14)
+    [st19, d19] = ta.supertrend(4.0, 14)
+    [st20, d20] = ta.supertrend(5.0, 14)
+    [st21, d21] = ta.supertrend(1.5, 20)
+    [st22, d22] = ta.supertrend(2.0, 20)
+    [st23, d23] = ta.supertrend(2.5, 20)
+    [st24, d24] = ta.supertrend(3.0, 20)
+    [st25, d25] = ta.supertrend(3.5, 20)
+    [st26, d26] = ta.supertrend(4.0, 20)
+    [st27, d27] = ta.supertrend(5.0, 20)
+    var int t0 = time
+    int split = int((t0 + timenow) / 2)
+    var array<int> pos = array.new<int>(NV, 0)
+    var array<float> ent = array.new<float>(NV, na)
+    var array<int> entT = array.new<int>(NV, 0)
+    var array<float> R = array.new<float>(NV * 6, 0.0)
+    var array<float> D = array.new<float>(NV, na)
+    var array<float> P = array.new<float>(NV, na)
+    bool ok = bar_index > 200 and barstate.isconfirmed
+    D.set(0, d0)
+    D.set(1, d1)
+    D.set(2, d2)
+    D.set(3, d3)
+    D.set(4, d4)
+    D.set(5, d5)
+    D.set(6, d6)
+    D.set(7, d7)
+    D.set(8, d8)
+    D.set(9, d9)
+    D.set(10, d10)
+    D.set(11, d11)
+    D.set(12, d12)
+    D.set(13, d13)
+    D.set(14, d14)
+    D.set(15, d15)
+    D.set(16, d16)
+    D.set(17, d17)
+    D.set(18, d18)
+    D.set(19, d19)
+    D.set(20, d20)
+    D.set(21, d21)
+    D.set(22, d22)
+    D.set(23, d23)
+    D.set(24, d24)
+    D.set(25, d25)
+    D.set(26, d26)
+    D.set(27, d27)
+    for v = 0 to NV - 1
+        float d = D.get(v)
+        float dp = P.get(v)
+        if ok and not na(dp) and d != dp
+            int s = d < 0 ? 1 : -1
+            int p = pos.get(v)
+            if p != 0
+                float pct = (close - ent.get(v)) / ent.get(v) * 100 * p
+                int k = v * 6 + (entT.get(v) < split ? 0 : 3)
+                R.set(k, R.get(k) + 1)
+                R.set(k + 1, R.get(k + 1) + math.max(pct, 0))
+                R.set(k + 2, R.get(k + 2) + math.max(-pct, 0))
+                pos.set(v, 0)
+            if not (longOnly and s == -1)
+                pos.set(v, s)
+                ent.set(v, close)
+                entT.set(v, time)
+        if barstate.isconfirmed
+            P.set(v, d)
+    R
+f_txt(array<float> R) =>
+    string out = ""
+    if not na(R)
+        for v = 0 to NV - 1
+            int k = v * 6
+            out += str.tostring(v) + ":" + str.tostring(R.get(k)) + "," + str.tostring(R.get(k + 1), "#.##") + "," + str.tostring(R.get(k + 2), "#.##") + "," + str.tostring(R.get(k + 3)) + "," + str.tostring(R.get(k + 4), "#.##") + "," + str.tostring(R.get(k + 5), "#.##") + ";"
+    out
+f_get(simple string sym) =>
+    array<float> R = sym == "" ? na : request.security(sym, tf, f_stats(), lookahead = barmerge.lookahead_off)
+    barstate.islast ? f_txt(R) : ""
+r1 = f_get(s1)
+r2 = f_get(s2)
+r3 = f_get(s3)
+r4 = f_get(s4)
+r5 = f_get(s5)
+r6 = f_get(s6)
+r7 = f_get(s7)
+r8 = f_get(s8)
+if barstate.islast
+    string txt = "DOT9|" + tf + "|" + s1 + "=" + r1 + "|" + s2 + "=" + r2 + "|" + s3 + "=" + r3 + "|" + s4 + "=" + r4 + "|" + s5 + "=" + r5 + "|" + s6 + "=" + r6 + "|" + s7 + "=" + r7 + "|" + s8 + "=" + r8
+    runtime.error(txt)
+plot(close, display = display.none)

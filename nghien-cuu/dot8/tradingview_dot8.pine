@@ -1,0 +1,98 @@
+// secPhan nghiên cứu đợt 8 (18/12/2026): bộ lọc vào lệnh cho tín hiệu Supertrend.
+// Chạy tạm trên TradingView (Untitled indicator, không Save/Publish). Chỉ dữ liệu TV.
+// Mỗi mã (request.security, khung chọn) mô phỏng cách «thoát theo khung xem» (K của đợt 6–7):
+// vào ở đóng nến Supertrend đảo, thoát ở đóng nến Supertrend đảo ngược. Biến thể chỉ đổi ĐIỀU KIỆN VÀO
+// (lọc sai thì đứng ngoài tới lần đảo sau), hai biến thể cuối đổi tham số Supertrend. Cổ phiếu chỉ BUY.
+// Kết quả mỗi biến thể: n, số lệnh dương, tổng % dương, tổng % âm (trị tuyệt đối), tổng % nửa 1, nửa 2.
+// Kết quả ghi bằng runtime.error ở nến cuối (đọc từ trạng thái lỗi của study), dạng DOT8|tf|mã|v:...;...
+//@version=6
+indicator("dot8", overlay = true, calc_bars_count = 5000)
+tf = input.timeframe("D", "Khung")
+s1 = input.symbol("OANDA:EURUSD", "M1")
+s2 = input.symbol("", "M2")
+s3 = input.symbol("", "M3")
+s4 = input.symbol("", "M4")
+s5 = input.symbol("", "M5")
+s6 = input.symbol("", "M6")
+s7 = input.symbol("", "M7")
+s8 = input.symbol("", "M8")
+NV = 11
+f_stats() =>
+    bool longOnly = syminfo.type == "stock" or syminfo.type == "fund" or syminfo.type == "dr"
+    [st, dir] = ta.supertrend(3.0, 10)
+    [stA, dirA] = ta.supertrend(4.0, 10)
+    [stB, dirB] = ta.supertrend(2.0, 14)
+    [dip, dim, adx] = ta.dmi(14, 14)
+    float ema200 = ta.ema(close, 200)
+    float rsi = ta.rsi(close, 14)
+    float cci = ta.cci(hlc3, 20)
+    float stoch = ta.sma(ta.stoch(close, high, low, 14), 3)
+    float atr1 = ta.atr(1)
+    float chop = 100 * math.log10(math.sum(atr1, 14) / (ta.highest(high, 14) - ta.lowest(low, 14))) / math.log10(14)
+    float vma = ta.sma(volume, 20)
+    var int t0 = time
+    int split = int((t0 + timenow) / 2)
+    var array<int> pos = array.new<int>(NV, 0)
+    var array<float> ent = array.new<float>(NV, na)
+    var array<int> entT = array.new<int>(NV, 0)
+    var array<float> R = array.new<float>(NV * 6, 0.0)
+    bool ok = bar_index > 200 and barstate.isconfirmed
+    bool f0 = ok and dir != dir[1] and not na(dir[1])
+    bool fA = ok and dirA != dirA[1] and not na(dirA[1])
+    bool fB = ok and dirB != dirB[1] and not na(dirB[1])
+    for v = 0 to NV - 1
+        float d = v == 9 ? dirA : v == 10 ? dirB : dir
+        bool flip = v == 9 ? fA : v == 10 ? fB : f0
+        if flip
+            int s = d < 0 ? 1 : -1
+            // đóng lệnh đang có
+            int p = pos.get(v)
+            if p != 0
+                float pct = (close - ent.get(v)) / ent.get(v) * 100 * p
+                int k = v * 6
+                R.set(k, R.get(k) + 1)
+                R.set(k + 1, R.get(k + 1) + (pct > 0 ? 1 : 0))
+                R.set(k + 2, R.get(k + 2) + math.max(pct, 0))
+                R.set(k + 3, R.get(k + 3) + math.max(-pct, 0))
+                if entT.get(v) < split
+                    R.set(k + 4, R.get(k + 4) + pct)
+                else
+                    R.set(k + 5, R.get(k + 5) + pct)
+                pos.set(v, 0)
+            bool pass = switch v
+                1 => adx > 20
+                2 => (close - ema200) * s > 0
+                3 => (rsi - 50) * s > 0
+                4 => cci * s > 0
+                5 => (stoch - 50) * s > 0
+                6 => (rsi - 50) * s > 0 and cci * s > 0 and (stoch - 50) * s > 0
+                7 => na(vma) or vma == 0 or volume >= vma
+                8 => chop < 61.8
+                => true
+            if pass and not (longOnly and s == -1)
+                pos.set(v, s)
+                ent.set(v, close)
+                entT.set(v, time)
+    R
+f_txt(array<float> R) =>
+    string out = ""
+    if not na(R)
+        for v = 0 to NV - 1
+            int k = v * 6
+            out += str.tostring(v) + ":" + str.tostring(R.get(k)) + "," + str.tostring(R.get(k + 1)) + "," + str.tostring(R.get(k + 2), "#.###") + "," + str.tostring(R.get(k + 3), "#.###") + "," + str.tostring(R.get(k + 4), "#.###") + "," + str.tostring(R.get(k + 5), "#.###") + ";"
+    out
+f_get(simple string sym) =>
+    array<float> R = sym == "" ? na : request.security(sym, tf, f_stats(), lookahead = barmerge.lookahead_off)
+    barstate.islast ? f_txt(R) : ""
+r1 = f_get(s1)
+r2 = f_get(s2)
+r3 = f_get(s3)
+r4 = f_get(s4)
+r5 = f_get(s5)
+r6 = f_get(s6)
+r7 = f_get(s7)
+r8 = f_get(s8)
+if barstate.islast
+    string txt = "DOT8|" + tf + "|" + s1 + "=" + r1 + "|" + s2 + "=" + r2 + "|" + s3 + "=" + r3 + "|" + s4 + "=" + r4 + "|" + s5 + "=" + r5 + "|" + s6 + "=" + r6 + "|" + s7 + "=" + r7 + "|" + s8 + "=" + r8
+    runtime.error(txt)
+plot(close, display = display.none)
