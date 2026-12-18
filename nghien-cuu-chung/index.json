@@ -1045,6 +1045,22 @@
       "timeframe": "1/5/15/45/60/240/1D/1W",
       "scope": "Thử bộ lọc hồi cứu trên tín hiệu Pine native",
       "status": "research_only"
+    },
+    {
+      "file": "forphan-binance-snapshot-20261218.json",
+      "sha256": "6e03c3569e4fde01a17f0a20ccc84398b2fa400d41bdba399ad02d6fe6aad658",
+      "feed": "BINANCE:BTCUSDT/ETHUSDT/SOLUSDT",
+      "timeframe": "1m/5m/15m/1h/4h/1d/1w",
+      "scope": "Kiểm kê OHLC spot thô Binance",
+      "status": "research_only"
+    },
+    {
+      "file": "forphan-binance-tv-overlap-20261218.json",
+      "sha256": "a41b95eec0e6f1b0be3ed2934f2d07e179759858748943b4a415b650f7388c89",
+      "feed": "BINANCE:BTCUSDT/ETHUSDT/SOLUSDT",
+      "timeframe": "1/5/15/60/240/1D/1W",
+      "scope": "Đối chiếu OHLC Binance và TradingView trên nến lịch sử trùng thời gian",
+      "status": "research_only"
     }
   ]
 }

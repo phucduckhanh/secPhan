@@ -184,3 +184,11 @@ Chạy lại từ gốc kho khi có log gốc trong `forPhan/kiem-thu/native-cap
 ### Thử bộ lọc trên ma trận
 
 [Báo cáo bộ lọc](../nghien-cuu-chung/doi-chieu/forphan-native-filter-matrix-20261218.json) thử ADX/DMI 14, hiệu quả đường giá 10 nến và kết hợp hai bộ lọc. Bộ lọc chỉ loại lệnh vào đã ghi và giữ lối thoát gốc. Chưa có xác nhận Pine cho các biến thể này. Chạy lại bằng `python3 forPhan/scripts/native_filter_matrix_research.py --out /tmp/forphan-filter-matrix.json` khi có log cục bộ.
+
+### OHLC spot Binance
+
+[Ảnh chụp dữ liệu](../du-lieu/binance/forphan-snapshot-20261218/manifest.json) chứa phản hồi API gốc nén cho BTCUSDT, ETHUSDT, SOLUSDT. Các nến chưa đóng bị loại khỏi thống kê. Binance không cung cấp 45m trong danh sách khung này. [Tài liệu API](https://developers.binance.com/en/docs/products/spot/rest-api).
+
+Kiểm tra lại bằng `python3 forPhan/scripts/collect_binance_snapshot.py --verify du-lieu/binance/forphan-snapshot-20261218`. Thu đợt mới bằng `--out /path/new-snapshot`. Dữ liệu Binance dùng cho nghiên cứu OHLC và chưa xác nhận tín hiệu Pine hoặc khớp phiên TradingView.
+
+[Đối chiếu nến trùng thời gian](../nghien-cuu-chung/doi-chieu/forphan-binance-tv-overlap-20261218.json) ghi riêng từng sai khác giữa API Binance và log TradingView. Có thể chạy lại bằng `python3 forPhan/scripts/audit_binance_tv_overlap.py --snapshot du-lieu/binance/forphan-snapshot-20261218 --out /tmp/binance-tv.json` khi có log TV cục bộ. Không sử dụng đoạn có sai khác làm bằng chứng khớp giá.

@@ -1889,3 +1889,15 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Báo cáo chung](nghien-cuu-chung/doi-chieu/forphan-native-filter-matrix-20261218.json) thử ADX/DMI 14, hiệu quả đường giá 10 nến và kết hợp trên các luồng vào đã ghi. Mỗi lệnh được giữ sử dụng lối thoát gốc, chưa biên dịch Pine cho các bộ lọc này.
 - Qua 382 cửa sổ, không bộ lọc nào được chọn. ADX thiếu lệnh huấn luyện ở 381 cửa sổ, hiệu quả đường giá ở 378 và kết hợp ở 382. Không biến thể nào đạt đồng thời ngưỡng lịch sử về số lệnh và rủi ro.
 - Giữ nguyên Pine và mặc định. Kết quả hồi cứu sử dụng chi phí giả định và dữ liệu đã xem, chưa đủ bằng chứng ngoài mẫu.
+
+### 18/12/2026 — forPhan, thu OHLC spot Binance
+
+- Đã thu và kiểm mã băm [21 ảnh chụp OHLC](nghien-cuu-chung/doi-chieu/forphan-binance-snapshot-20261218.json) cho BTCUSDT, ETHUSDT, SOLUSDT từ API công khai Binance lúc 22:14 UTC. Mỗi mã có 1m, 5m, 15m, 1h, 4h, 1D, 1W. Lưu phản hồi gốc nén và URL nguồn.
+- Sau mốc khóa, mỗi mã có 312 nến 1m, 61 nến 5m, 19 nến 15m và 4 nến 1h đã đóng trong ảnh chụp. Các khung lớn hơn chưa có nến mới. Nến đang chạy được loại khỏi thống kê.
+- Binance không có khung 45m trong API này. Chưa có tín hiệu Pine mới hoặc đối chiếu phiên TradingView. Các mã ngoài Binance vẫn cần đúng nguồn riêng. Không mở phát hành.
+
+### 18/12/2026 — forPhan, đối chiếu OHLC Binance và TradingView
+
+- [Báo cáo đối chiếu](nghien-cuu-chung/doi-chieu/forphan-binance-tv-overlap-20261218.json) kiểm 12.072 nến lịch sử trùng thời gian trên 21 tổ hợp Binance. Có 12.063 nến khớp OHLC và giờ đóng theo sai số ghi trong báo cáo.
+- 9 nến lệch đều ở khung tuần năm 2017, gồm BTC một nến và ETH tám nến. Báo cáo lưu từng giá trị hai nguồn. Chưa xác định nguyên nhân; không dùng các nến lệch làm bằng chứng khớp giá.
+- Đối chiếu chỉ áp dụng đoạn lịch sử trùng. Chưa kiểm tín hiệu Pine mới, 45m hoặc các nguồn khác.

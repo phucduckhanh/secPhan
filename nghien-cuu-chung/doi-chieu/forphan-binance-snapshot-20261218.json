@@ -1,0 +1,246 @@
+{
+  "scope": "binance_spot_raw_klines_research_only",
+  "manifest_sha256": "612e7b4317f6a091ee0e858fc94bf0f1eda69f9504835b914c55a501f1b97ba9",
+  "plan_sha256": "59b94fd96ee4c8633e31a6ab0a6dbd46894fc5fd79f835cbe41be567db5e686b",
+  "server_time_ms": 1797632096562,
+  "cutoff_ms": 1797613311441,
+  "snapshots": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1m",
+      "payload_sha256": "ed67682de42098c57e2d2b285dac098018f574bf09eb01006207ffbf7df58607",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797572100000,
+      "last_closed_open_ms": 1797631980000,
+      "closed_open_after_cutoff": 312
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "5m",
+      "payload_sha256": "22265f9604170094af7622bf90550be061f924f8e411d11ac7b8eb7c489283b3",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797332100000,
+      "last_closed_open_ms": 1797631500000,
+      "closed_open_after_cutoff": 61
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "15m",
+      "payload_sha256": "e9abadb30696eccbb18304dc9c20d5a84435ba61cb2d233b292ab9e0f833d395",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1796732100000,
+      "last_closed_open_ms": 1797630300000,
+      "closed_open_after_cutoff": 19
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "payload_sha256": "d3b44d52c0703d4cd09ada5d7c2a7e01b4e1d4053c1ff041ce0df27a6e1206f0",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1794034800000,
+      "last_closed_open_ms": 1797627600000,
+      "closed_open_after_cutoff": 4
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "4h",
+      "payload_sha256": "18dc319a42c2f21b01615fac517399f098f04efca6c540cf28735dca4891a084",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1783238400000,
+      "last_closed_open_ms": 1797609600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "payload_sha256": "7a2b993ab662e5a46f2c61a35721fa8ccfd13b0ce7a5dfd8864f59db7e069787",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1711238400000,
+      "last_closed_open_ms": 1797465600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1w",
+      "payload_sha256": "a54e6d20786ff597dd45fe75e708396ad49bae0c29a29e1e7b4ff9a45c816759",
+      "response_bars": 488,
+      "closed_bars": 487,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1502668800000,
+      "last_closed_open_ms": 1796601600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1m",
+      "payload_sha256": "0977b96edad3c9ca5144584b9f0dfaedc065b374a4f67447cd9317de9f77d9b4",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797572100000,
+      "last_closed_open_ms": 1797631980000,
+      "closed_open_after_cutoff": 312
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "5m",
+      "payload_sha256": "8146998f888c4e017a59cda64cb7d6c7a919a7daf500988f3728da945565f7da",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797332100000,
+      "last_closed_open_ms": 1797631500000,
+      "closed_open_after_cutoff": 61
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "15m",
+      "payload_sha256": "933c196a2cd0833f4bd6b95314767ad4638e83a94c455dd7d22bcd713035e83e",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1796732100000,
+      "last_closed_open_ms": 1797630300000,
+      "closed_open_after_cutoff": 19
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "payload_sha256": "e7f2045cb3091811aae8d08278c895a9e6511c3be9627c7517b4b0bad89752d6",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1794034800000,
+      "last_closed_open_ms": 1797627600000,
+      "closed_open_after_cutoff": 4
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "4h",
+      "payload_sha256": "db7d43f0c3917a892cdf94f49d8647e9b16002a15c0d489aa0c2265e3f3dcd4f",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1783238400000,
+      "last_closed_open_ms": 1797609600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "payload_sha256": "07073efd5cf33db44938e0261711d078cad86303dc3d621d659731dea36a5389",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1711238400000,
+      "last_closed_open_ms": 1797465600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1w",
+      "payload_sha256": "3c5a1afcc5498d3bcfecce41f4db382202feca86fea2d35223612434c6a3a800",
+      "response_bars": 488,
+      "closed_bars": 487,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1502668800000,
+      "last_closed_open_ms": 1796601600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "1m",
+      "payload_sha256": "f93ebde0f4c0cc006da4a4261e2412ede677b8c3997f74eba85db417b5e5be4b",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797572100000,
+      "last_closed_open_ms": 1797631980000,
+      "closed_open_after_cutoff": 312
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "5m",
+      "payload_sha256": "6ab047bbfb863af5d024561341089c8f110cf691a0ee04799b12e0b0adc81a27",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1797332100000,
+      "last_closed_open_ms": 1797631500000,
+      "closed_open_after_cutoff": 61
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "15m",
+      "payload_sha256": "1c2bea4dfb85087ae31b73e768237d4cd1e584b0c6500c51d6480849ae3b01de",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1796732100000,
+      "last_closed_open_ms": 1797630300000,
+      "closed_open_after_cutoff": 19
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "1h",
+      "payload_sha256": "996ec21fe7ed44d2204e397e6a53ae396a9c61c6e0722d1a72b5e80e3c5b76ce",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1794034800000,
+      "last_closed_open_ms": 1797627600000,
+      "closed_open_after_cutoff": 4
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "4h",
+      "payload_sha256": "840938da21dda1cef29dafd6deae90123b94554c77a429dff0801bed3003a9f8",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1783238400000,
+      "last_closed_open_ms": 1797609600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "1d",
+      "payload_sha256": "216b3ee2b0329aac1e4c7013a2662cab20577ada848bf217d0214aaa15b2dffd",
+      "response_bars": 1000,
+      "closed_bars": 999,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1711238400000,
+      "last_closed_open_ms": 1797465600000,
+      "closed_open_after_cutoff": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "1w",
+      "payload_sha256": "951df6003ce0269cf6687971f8539eff96855763b5582da39ebd02131219f521",
+      "response_bars": 332,
+      "closed_bars": 331,
+      "excluded_open_bars": 1,
+      "first_closed_open_ms": 1597017600000,
+      "last_closed_open_ms": 1796601600000,
+      "closed_open_after_cutoff": 0
+    }
+  ],
+  "release_eligible": false,
+  "limitations": [
+    "45m is not a native Binance interval and is not collected",
+    "Open candles in raw responses must be excluded from analysis",
+    "No TradingView signals or non-Binance feeds are included"
+  ]
+}
