@@ -21,7 +21,7 @@ Mỗi trao đổi mới ghi vào đầu phần này, mới nhất ở trên. Ch�
 
 ### 18/12/2026 07:28 — «sửa luôn»: lề phải chart theo %
 
-- 07:29 «khung thông tin nhỏ hơn một chút»: cài đặt chỉ báo trên chart «Cỡ chữ các bảng» Vừa → **Nhỏ** (không sửa mã), đã lưu bố cục.
+- 07:29 «khung thông tin nhỏ hơn một chút»: cài đặt chỉ báo trên chart «Cỡ chữ các bảng» Vừa → **Nhỏ** (không sửa mã); 07:30 «khung nhỏ theo chứ» → «Độ rộng các bảng» 0 (tự động) → **30%** vì ở chế độ tự động hàng Xu hướng có độ rộng cố định 5,5%/ô nên khung không co theo chữ (25% thì cắt chữ). Đã lưu bố cục. Có thể sửa mã sau: ô Xu hướng tự động co theo cỡ chữ.
 - Chart TV (Chrome): lề phải đổi từ cố định 200 nến sang **50% bề rộng** → nến cuối luôn ở giữa ở mọi mức zoom (thay cách «margin 200 bars» 13/12). Đã lưu bố cục, tải lại vẫn giữ; secPhan v2.1.0 bám đúng nến.
 
 ### 18/12/2026 07:21–07:27 — chart Chrome «lệch nến»; «dán giúp» → script TV «secPhan 2.1.0»
