@@ -1925,3 +1925,13 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Đóng gói ứng viên 1.0.1 cục bộ, kiểm mã băm từng tệp trong ZIP. Sửa công cụ để gói chứa đúng biên bản native 1.0.1.
 - Bổ sung `--require-release` để chặn đóng gói phát hành khi thiếu comparison và walk-forward đã duyệt. Kiểm thử xác nhận lệnh trả lỗi và không tạo gói phát hành khi cổng đóng. Chưa tạo tag hoặc GitHub Release.
+
+### 18/12/2026 — forPhan, thử TP theo nến nhỏ
+
+- [Kết quả](forPhan/nghien-cuu/ket-qua/dynamic-tp-20261218.json) dùng OHLC 1m Binance Spot BTCUSDT, ETHUSDT, SOLUSDT tháng 7–9/2026, kiểm SHA-256 theo manifest. Ghép nến 45m và 5m từ cùng dữ liệu.
+- Mô hình nghiên cứu chỉ mua, vào ở giá mở 1m sau đảo Supertrend 45m 10/2.5, SL cố định 2,4 ATR10 tại lúc tín hiệu. Giới hạn mỗi cơ hội 12 giờ để giữ cùng tập điểm vào giữa các phương án. Đây là mô hình xấp xỉ, không tái hiện toàn bộ Pine.
+- So sánh chốt toàn bộ 2R, chia cố định tại 1/2/3R, chia theo sức mạnh EMA 5m, và chia động có thoát phần còn lại khi đóng 5m dưới đáy ba nến trước. Thử chờ thêm 0/1/2 nến 5m dưới mức phá vỡ; khớp ở mở cửa 1m kế tiếp. SL luôn hoạt động. Mức 1/2/3R vẫn cố định trong thử nghiệm này.
+- Chia ba cửa sổ kiểm tra nối tiếp, dùng đoạn trước để chọn theo xác thực. Với phí giả định 5 điểm cơ bản mỗi phía, tổng R ngoài mẫu của chốt 2R và thoát động không chờ lần lượt là BTC −1,316 / +0,760 (25 lệnh), ETH −3,133 / −0,876 (23), SOL −0,930 / −2,757 (24). Các cửa sổ lịch sử đã được xem trong dự án, cần dữ liệu tương lai chưa xem để xác nhận.
+- [Thử chi phí 10 điểm cơ bản mỗi phía](forPhan/nghien-cuu/ket-qua/dynamic-tp-cost10-20261218.json) cho thoát động không chờ có tổng R lần lượt −3,058 / −3,273 / −4,537. Không có cơ sở chọn mặc định mới.
+- Mô phỏng giả định chạm SL trước TP khi cùng nến 1m, khớp TP tại mức đặt và SL khi gap tại giá mở bất lợi. Chưa mô phỏng sổ lệnh, spread riêng, trượt giá thực, bán khống hoặc trailing. Drawdown trong báo cáo tính theo lệnh đã đóng.
+- Hướng tiếp theo là đối chiếu thêm mốc 3R và cùng tỷ lệ chốt với/không thoát đảo chiều để tách tác động, thử trên dữ liệu mới và nguồn khác. Giữ nguyên Pine và mặc định.
