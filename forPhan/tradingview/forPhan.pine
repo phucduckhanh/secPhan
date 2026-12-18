@@ -1,6 +1,6 @@
 // © 2026 @phucduckhanh · forPhan · Bảo lưu mọi quyền.
 //@version=6
-indicator("forPhan v1.0.0", shorttitle = "forPhan v1.0.0", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("forPhan v1.0.1", shorttitle = "forPhan v1.0.1", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 // Giữ một output ẩn để Pine luôn nhận diện đây là indicator hợp lệ.
 plot(close, "forPhan output", display = display.none)
 
@@ -358,7 +358,7 @@ f_target(int s, float swing, float best, float px, float rangeAtr, float bbU, fl
                 break
     [math.round_to_mintick(na(res) ? anchor + s * math.max(3 * rangeAtr, syminfo.mintick) : res), why]
 
-// forPhan risk profiles: configuration only in v1.0.0 step; the baseline
+// forPhan risk profiles: configuration only in v1.0.1 step; the baseline
 // secPhan SL/exit path is intentionally not replaced before walk-forward data.
 // Returns [SL ATR multiplier, trailing ATR multiplier, minimum risk in ATR].
 f_riskProfile(int group) =>
@@ -712,17 +712,26 @@ earlyBuyEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and p
 earlySellEvent := earlySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and chartSideOn and side != "Chỉ BUY" and breakDown and forphanShortMomentum
 continuationBuyEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == 1 and breakUp and forphanLongMomentum
 continuationSellEvent := continuationSignalOn and not minuteMode and barstate.isconfirmed and pos == -1 and breakDown and forphanShortMomentum
-if reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0
-    if trend == 1 and low <= ema50
-        reEntryBuyReady := true
-    if trend == -1 and high >= ema50
-        reEntrySellReady := true
-reEntryBuyEvent := reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and reEntryBuyReady and trend == 1 and recoverUp and strongLong
-reEntrySellEvent := reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and reEntrySellReady and trend == -1 and recoverDown and strongShort
+// Discard an armed pullback when its trend or position context ends.
+if barstate.isconfirmed
+    if not reEntrySignalOn or minuteMode or pos != 0 or flip or trend != 1
+        reEntryBuyReady := false
+    if not reEntrySignalOn or minuteMode or pos != 0 or flip or trend != -1
+        reEntrySellReady := false
+    if reEntrySignalOn and not minuteMode and pos == 0 and not flip and not exitEvent
+        if trend == 1 and low <= ema50
+            reEntryBuyReady := true
+        if trend == -1 and high >= ema50
+            reEntrySellReady := true
+reEntryBuyEvent := reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and not exitEvent and chartSideOn and side != "Chỉ SELL" and reEntryBuyReady and trend == 1 and recoverUp and strongLong
+reEntrySellEvent := reEntrySignalOn and not minuteMode and barstate.isconfirmed and pos == 0 and not flip and not exitEvent and chartSideOn and side != "Chỉ BUY" and reEntrySellReady and trend == -1 and recoverDown and strongShort
 if reEntryBuyEvent
     reEntryBuyReady := false
 if reEntrySellEvent
     reEntrySellReady := false
+// Prefer the specific re-entry alert when a breakout coincides on the same bar.
+earlyBuyEvent := earlyBuyEvent and not (reEntryBuyEvent or reEntrySellEvent) and not exitEvent
+earlySellEvent := earlySellEvent and not (reEntryBuyEvent or reEntrySellEvent) and not exitEvent
 if not minuteMode and barstate.isconfirmed and flip and sideOk and chartSideOn and f_agree(trend) and pos == 0 and not na(atr) and not na(bbMid)
     pos := trend
     entry := close
@@ -779,7 +788,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "forPhan 1.0.0 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "forPhan 1.0.1 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(f_eventId("CONFIRMED_EXIT", oldEntryTime, str.tostring(exitTime)), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -787,10 +796,10 @@ if not minuteMode
         f_notify(f_eventId("CONFIRMED_ENTRY", entryTime, str.tostring(pos)), prefix + (buyEvent ? "BUY " : "SELL ") + f_fmt(entry) + " · SL " + f_stfmt(initialSL) + " · TP " + f_fmt(target))
     if earlyBuyEvent or earlySellEvent
         int earlyDir = earlyBuyEvent ? 1 : -1
-        f_notify(f_eventId("EARLY_ENTRY", time_close, str.tostring(earlyDir)), prefix + "CẢNH BÁO SỚM " + (earlyDir == 1 ? "BUY" : "SELL") + " " + f_fmt(close) + " · phá 20 nến · chưa xác nhận Supertrend")
+        f_notify(f_eventId("EARLY_ENTRY", time_close, str.tostring(earlyDir)), prefix + "CẢNH BÁO SỚM " + (earlyDir == 1 ? "BUY" : "SELL") + " " + f_fmt(close) + " · phá " + str.tostring(forphanBreakoutLen) + " nến · chưa xác nhận Supertrend")
     if continuationBuyEvent or continuationSellEvent
         int continuationDir = continuationBuyEvent ? 1 : -1
-        f_notify(f_eventId("CONTINUATION", time_close, str.tostring(continuationDir)), prefix + "TIẾP DIỄN " + (continuationDir == 1 ? "BUY" : "SELL") + " " + f_fmt(close) + " · phá 20 nến cùng hướng · giữ/đánh giá trailing")
+        f_notify(f_eventId("CONTINUATION", time_close, str.tostring(continuationDir)), prefix + "TIẾP DIỄN " + (continuationDir == 1 ? "BUY" : "SELL") + " " + f_fmt(close) + " · phá " + str.tostring(forphanBreakoutLen) + " nến cùng hướng · giữ/đánh giá trailing")
     if reEntryBuyEvent or reEntrySellEvent
         int reEntryDir = reEntryBuyEvent ? 1 : -1
         f_notify(f_eventId("RE_ENTRY", time_close, str.tostring(reEntryDir)), prefix + "VÀO LẠI " + (reEntryDir == 1 ? "BUY" : "SELL") + " " + f_fmt(close) + " · pullback EMA50 đã hồi phục · advisory")
@@ -1531,7 +1540,7 @@ f_frameCell(int col, int row, string tf, int d, int stamp, bool reference, int n
     float cellHeight = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 * tScale : cellWidth * paneAspect
     panel.cell(col, row, caption, width = cellWidth, height = cellHeight, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "ST(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính ST trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
 if barstate.islast
-    panel.cell(0, 0, "forPhan v1.0.0", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+    panel.cell(0, 0, "forPhan v1.0.1", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(3, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Các khung đang bật (chọn ở mục 3), xếp từ nhỏ đến lớn, mỗi ô tính Supertrend riêng trên nến đã đóng. ↑ xanh tăng/↓ đỏ giảm, nền xanh dương là khung đang xem. Khung tham chiếu ở dòng Tham chiếu. Các ô chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo». Không cộng số ô cùng màu thành xác suất thắng.")
     // 1.7.0: chỉ các ô đang bật, xếp theo thời lượng nhỏ → lớn (không theo thứ tự nhập); tham chiếu ở dòng riêng.
@@ -1609,7 +1618,7 @@ f_g(string c, string t) =>
     gTip.push(t)
 if barstate.islast
     if showGuide and guidePage == "Tổng quan"
-        f_g("forPhan 1.0.0 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
+        f_g("forPhan 1.0.1 · HƯỚNG DẪN", "Chỉ báo phân tích kỹ thuật độc lập của @phucduckhanh.")
         f_g("BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_g("Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_g("Nguồn tín hiệu: khung xem / 1m\nÔ tích 1m riêng: BUY · SELL · thoát", "Tích cả ba: toàn bộ BUY/SELL/thoát theo ST 1m đã đóng (ATR/TP/EMA/động lượng cùng nguồn 1m). Tích riêng BUY/SELL: vào khi ST 1m đảo cùng chiều ST khung xem. Không tích: khung đang xem; có lựa chọn thoát theo khung nhỏ và «Khung nhỏ cùng đảo» riêng.")
@@ -1672,6 +1681,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "forPhan ver 1.0.0", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nforPhan ver 1.0.0 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "forPhan ver 1.0.1", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nforPhan ver 1.0.1 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)

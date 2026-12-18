@@ -1,6 +1,6 @@
 # Logic forPhan
 
-Phiên bản: v1.0.0 (chưa phát hành).
+Phiên bản: v1.0.1 (đang kiểm chứng).
 
 forPhan dùng nền tín hiệu của secPhan 2.0.0: BUY/SELL khi Supertrend nến đã đóng đảo chiều, SL theo đường Supertrend, TP động, thoát theo mã → loại. Logic đầy đủ của nền này ở `secPhan/docs/LOGIC.md` tại tag [`v2.0.0`](https://github.com/phucduckhanh/secPhan/blob/v2.0.0/docs/LOGIC.md). Tài liệu này chỉ ghi phần forPhan khác.
 

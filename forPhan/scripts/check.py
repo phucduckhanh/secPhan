@@ -20,7 +20,7 @@ PINE = ROOT / "tradingview/forPhan.pine"
 BASE = ROOT.parent / "secPhan/tradingview/secPhan.pine"
 DATA = ROOT.parent / "du-lieu/binance"
 PROOF = ROOT / "kiem-thu"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def sha(path):

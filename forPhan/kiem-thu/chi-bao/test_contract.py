@@ -154,6 +154,20 @@ class Contract(unittest.TestCase):
         self.assertIn('forphanShortMomentum', PINE)
         self.assertIn('không thay BUY/SELL lõi', PINE)
 
+    def test_advisory_alerts_use_selected_breakout_length(self):
+        self.assertEqual(PINE.count('" · phá " + str.tostring(forphanBreakoutLen)'), 2)
+        self.assertNotIn("phá 20 nến · chưa xác nhận", PINE)
+
+    def test_reentry_state_is_scoped_to_current_trend_and_position(self):
+        block = PINE.split("// Discard an armed pullback", 1)[1].split("if not minuteMode and barstate.isconfirmed and flip", 1)[0]
+        self.assertIn("pos != 0 or flip or trend != 1", block)
+        self.assertIn("pos != 0 or flip or trend != -1", block)
+        self.assertIn("not exitEvent and chartSideOn", block)
+        self.assertIn('side != "Chỉ SELL"', block)
+        self.assertIn('side != "Chỉ BUY"', block)
+        self.assertIn("earlyBuyEvent and not (reEntryBuyEvent or reEntrySellEvent)", block)
+        self.assertIn("earlySellEvent and not (reEntryBuyEvent or reEntrySellEvent)", block)
+
     def test_forphan_learns_secphan_210_type_timeframe_profiles(self):
         self.assertIn('cls == 2 and tf == "240" ? 3', PINE)
         self.assertIn('cls == 1 and tf == "45" ? 4', PINE)

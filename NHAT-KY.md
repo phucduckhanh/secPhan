@@ -53,6 +53,12 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 18/12/2026 — [forPhan] sửa cảnh báo 1.0.1
+
+- Học từ: không. Sửa số nến trong thông báo theo chế độ 10/20/30. Xóa trạng thái pullback khi ngữ cảnh đổi, lọc chiều vào lại và tránh cảnh báo trùng cùng nến.
+- TradingView Desktop báo hoàn thành biên dịch và thêm vào XAGUSD 1D. Đã gỡ bản thử khỏi biểu đồ vì giới hạn kết nối, giữ nguyên bản cũ trên chart. Biên nhận gắn SHA-256 ở `forPhan/kiem-thu/native-1.0.1.json`.
+- 126 test đạt. Báo cáo Pine 1.0.0 được giữ làm lịch sử, ma trận không tính là bằng chứng cho nguồn 1.0.1. Cần đo lại cảnh báo, đối chiếu secPhan và OOS trên bản mới. Chưa chọn mặc định mới hoặc mở phát hành. robPhan tiếp tục tạm dừng.
+
 ### 18/12/2026 — [forPhan] đối chiếu trước khi chọn cấu hình
 
 - Tổng hợp 7 cặp Pine đã lưu trên cùng nguồn và khung. Trong các cửa sổ đã xem, lệnh xác nhận và expectancy của forPhan bằng secPhan. [Báo cáo](nghien-cuu-chung/doi-chieu/forphan-paired-oos-20261218.json) ghi số lệnh, nhịp mạnh, độ chuẩn, độ bao phủ và sụt vốn lớn nhất trong một cửa sổ.
