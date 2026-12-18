@@ -1,3 +1,19 @@
 # forPhan
 
-Chỉ báo TradingView forPhan, sản phẩm độc lập bắt đầu từ secPhan 2.0.0. Mã đang được chuyển từ nhánh `forPhan` vào thư mục này. Trạng thái, bàn giao và việc chờ: mục forPhan trong [NHAT-KY.md](../NHAT-KY.md#forphan). Tag phát hành: `forPhan-vX.Y.Z`; mỗi bản ghi «Học từ» bản nào của secPhan/robPhan.
+[forPhan v1.0.0](tradingview/forPhan.pine) đang kiểm chứng trên main. [Nhật ký chung](../NHAT-KY.md#forphan) · [Lịch sử](docs/LICH-SU.md).
+
+## TradingView
+
+Dán toàn bộ Pine vào chỉ báo mới trên chart nến chuẩn. Kiểm tra đúng nguồn, mã, khung và phiên. Bảng mặc định có 1m, 5m, 15m, 45m, 4h, 1D, 1W. Dùng cùng thang giá với nến. Khi thay khai báo hiển thị, thêm lại chỉ báo.
+
+Chọn Bắt nhịp mạnh (10 nến), Cân bằng (20) hoặc Bảo toàn (30). Bật riêng cảnh báo sớm, tiếp diễn và vào lại khi cần. Ba chế độ chỉ thay đổi cảnh báo tham khảo, giữ nguyên BUY/SELL xác nhận. Chọn Any alert() function call để nhận nội dung động. Tạo lại cảnh báo khi đổi thông số.
+
+Mã sự kiện cộng các cờ BUY 1, SELL 2, thoát 4, TP 8, sớm 16/32, tiếp diễn 64/128, vào lại 256/512 (BUY/SELL). Cột giá và giờ ưu tiên vào → thoát → TP → cảnh báo. Một nến có nhiều cờ hoặc nhiều sự kiện 1m cần đối chiếu chi tiết trước khi so sánh. Không dùng bộ giải mã của nhánh cũ.
+
+## Kiểm tra từ gốc kho
+
+- `python3 -m unittest discover -s forPhan/kiem-thu/chi-bao`
+- `python3 forPhan/scripts/check.py` kiểm mã băm Pine, metadata, nến đóng và đối chiếu từng nhóm 3 nến 15m. Thêm `--require-release` để trả mã lỗi khi còn thiếu bằng chứng.
+- `python3 forPhan/nghien-cuu/forphan_proxy_backtest.py du-lieu/binance/BTCUSDT_45m.csv du-lieu/binance/ETHUSDT_45m.csv` chạy mô phỏng ba chế độ và bốn cửa sổ cuốn chiếu. Mỗi cửa sổ chia 60/20/20. Mô phỏng dùng SL/TP giả định, chưa trừ phí, chưa tái hiện đầy đủ Pine.
+- `scripts/compare_signal_exports.py` nhận hai CSV đã chuẩn hóa, bar_time là số thứ tự nến trên trục thời gian chung. Chỉ đo độ lệch tín hiệu. [Giao thức](nghien-cuu/forphan_backtest_protocol.md) quy định bộ đo đầy đủ.
+- Biên bản comparison.json và walk_forward.json trong kiem-thu/ cần kết quả Pine đã duyệt, cùng scope do check.py in ra. Phạm vi hiện có chỉ gồm Binance Spot BTCUSDT và ETHUSDT. Phải mở rộng phạm vi trước khi kết luận về BTCUSD, vàng và mã Mỹ. CI chỉ đọc, không tạo tag.

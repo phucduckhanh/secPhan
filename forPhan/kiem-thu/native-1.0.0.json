@@ -1,0 +1,10 @@
+{
+  "indicator": "forPhan v1.0.0",
+  "status": "passed",
+  "pine_sha256": "c07a283a80bdaa77857b0ed09531c70f6a54958d79600b8c84820573c3d90c3b",
+  "chart": "FX_IDC:XAUUSD",
+  "timeframe": "45m",
+  "observed_vn": "2026-12-18T11:44:22+07:00",
+  "method": "TextEdit forPhan.pine → TradingView Desktop unnamed editor, line 1663. Pine console completed and updated chart. No runtime error displayed.",
+  "limits": "Local source hash. No editor readback, vertical pan, full table inspection, alert delivery or performance certification."
+}

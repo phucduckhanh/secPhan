@@ -46,7 +46,7 @@
 ## Trạng thái 3 sản phẩm (18/12/2026)
 
 - **secPhan:** bản hiện hành **v2.1.1** (Release `v2.1.1`). Script TV đã lưu «secPhan 2.1.1». Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: (1) ô Xu hướng tự co theo cỡ chữ; (2) đo lại 2 ô Supertrend theo loại so với quy tắc thoát đợt 7; (3) EMA200/ADX chỉ hiển thị bối cảnh.
-- **forPhan:** **v1.0.0 chưa phát hành** (cổng phát hành chặn ở 4 biên nhận: biên dịch TV, OHLC thô, so sánh với secPhan, walk-forward). Mã đang ở nhánh `forPhan`, sẽ chuyển vào `forPhan/`. Chi tiết ở [mục forPhan](#forphan).
+- **forPhan:** v1.0.0 đang kiểm chứng trên [main](forPhan/README.md). Đã kiểm biên dịch và hai tập Binance. Chờ so sánh và walk-forward bằng tín hiệu Pine.
 - **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
 <a id="phan-0"></a>
@@ -54,6 +54,13 @@
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
 Mỗi trao đổi mới ghi vào đầu phần này, có nhãn sản phẩm. Chưa build/sửa mã khi người dùng chưa chốt để làm.
+
+### 18/12/2026 — [forPhan] triển khai trên main
+
+- Chuyển chọn lọc từ 41a8351, dùng forPhan/tradingview/forPhan.pine và du-lieu/binance. Giữ secPhan đúng PR #60 và robPhan mới. Các đường dẫn theo nhánh trong bàn giao cũ chỉ còn giá trị lịch sử.
+- Pine Desktop FX_IDC:XAUUSD 45m báo hoàn thành và cập nhật 11:44:22. Sửa bảng 1 nhãn + 7 khung, cờ sự kiện, giờ TP. Chưa xác nhận kéo dọc, alert thực, hay xuất CSV đầy đủ.
+- Mỗi mã BTCUSDT/ETHUSDT có 17.279 nến 15m đóng tại thời điểm tải và 5.759 nến 45m ghép khớp. Loại nến đang mở khỏi phép đo, giữ nguồn gốc. Không thay cho BTCUSD.
+- Proxy 4 cửa sổ có expectancy ngoài mẫu dương 2/4 BTC và 1/4 ETH. Chưa đổi mặc định. Thiếu đối chiếu secPhan và walk-forward bằng sự kiện Pine, chưa phát hành.
 
 ### 18/12/2026 11:20–11:25 — [secPhan] hoàn lại thay đổi Pine của commit c9cc9ed
 
