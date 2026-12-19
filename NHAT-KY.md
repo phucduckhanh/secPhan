@@ -2041,3 +2041,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Việc cần làm sau là đối chiếu cùng dữ liệu, walk-forward ngoài mẫu và đo chi phí Exness trước khi đánh giá hiệu quả hoặc đồng bộ logic giao dịch cho robPhan.
 
 - Đã xuất bản [forPhan v1.0.1](https://github.com/phucduckhanh/secPhan/releases/tag/forPhan-v1.0.1) trên GitHub, tag trỏ tới commit `f8ca8c1`. Đã xác minh release có ZIP, nguồn TXT và manifest. Hai cổng nghiên cứu vẫn chưa đạt theo biên bản hoãn.
+
+### 19/12/2026 — chọn nền cho robPhan
+
+- [Nghiên cứu chọn nền](nghien-cuu-chung/CHON-NEN-ROBPHAN.md) chốt forPhan v1.0.1 làm đặc tả tín hiệu mục tiêu cho robPhan, secPhan giữ vai trò đối chứng độc lập.
+- Ma trận cũ có 1.006 điểm vào trùng và khác biệt ở một phần lệnh thoát. Pilot nguồn hiện tại chưa đủ dữ liệu ngoài mẫu. Chưa xác nhận forPhan vượt secPhan về lợi nhuận ròng.
+- Bước kỹ thuật tiếp theo là đối soát lõi MQL5 với forPhan, kiểm tra chi phí và khớp lệnh Exness trên demo. EA hiện có vẫn là bản thử, chưa đồng bộ toàn bộ forPhan. Chưa sửa EA trong lượt nghiên cứu này.
