@@ -2085,3 +2085,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Thứ tự thăm dò EURUSD, ETHUSDT, BTCUSDT, XAUUSD, SPX500USD, XAGUSD, SOLUSDT, NAS100USD, GBPUSD, USDJPY. AAPL và NVDA thiếu mẫu. Ba mã đầu có điểm dương ở 20 bps. Ở 40 bps chỉ ETH và BTC còn dương. ETH/BTC cùng nhóm.
 - Kiểm tra năm cửa sổ với hai vị thế khác nhóm. Chọn tối đa sáu mã theo điểm quá khứ đạt +1,28% ở 20 bps so với +0,59% theo thứ tự cố định. Sụt giảm lớn nhất mỗi kỳ 2,58% so với 2,20%. Chỉ lấy mã có điểm dương đạt −0,98%.
 - Mẫu đã được xem và còn ngắn, phí giả định, nguồn khác Exness. Giữ thứ tự EA hiện tại. Danh sách ưu tiên là ứng viên nghiên cứu, cần kiểm tra dữ liệu mới trước khi áp dụng.
+
+### 19/12/2026 — robPhan, M15 và theo dõi đảo chiều M1/M5
+
+- [Báo cáo](nghien-cuu-chung/doi-chieu/robphan-m15-micro-20261219.json) thử BTC/ETH/SOL trên OHLC Binance 1m, năm cửa sổ từ 27/09 đến 18/12. Tín hiệu M15 và M45 dùng Supertrend 10/3 trên nến đóng. M1/M5 dùng cùng công thức để thử thoát sớm sau 1/2 nến đối hướng, thêm 5 nến cho M1.
+- Ở phí khứ hồi giả định 20 bps, M15 không lọc có 516 lệnh, −19,60R, PF 0,93. Lọc M45 còn 180 lệnh, −1,16R, PF 0,99. Trong 180 lệnh, thoát M1 một nến đạt −37,50R, M5 một nến −42,15R. Với 10 bps, M15 không lọc +30,40R, có lọc +16,97R.
+- M45 giảm số tín hiệu và cải thiện kết quả trên mỗi lệnh trong mẫu này. Chưa chứng minh có lợi nhuận sau phí thực. Giữ M45 trong EA, tiếp tục thử M15 trên demo trước khi đổi mặc định.
+- Nguồn là Spot, bán khống giả định. Chưa có tick, spread và swap Exness. Mẫu từng được xem, R gộp chưa tính giới hạn danh mục.

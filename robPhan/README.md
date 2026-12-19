@@ -80,3 +80,13 @@ Giữ tổng rủi ro 1% ở phí 10 bps, 2/3/4 vị thế đạt +2,01%/+0,13%/
 Trong năm kỳ lịch sử, chính sách chọn tối đa sáu mã theo điểm quá khứ đạt +2,65% ở 10 bps và +1,28% ở 20 bps. Thứ tự cố định đạt +2,01% và +0,59%. Sụt giảm lớn nhất mỗi kỳ tại 20 bps lần lượt 2,58% và 2,20%. Chính sách chỉ lấy mã có điểm dương cho −0,98% ở 20 bps. Chưa đủ bằng chứng để đổi thứ tự EA. Kết quả thay đổi theo chi phí và đã thử nhiều chính sách trên lịch sử từng xem.
 
 Tái tạo bằng `python3 robPhan/scripts/rank_symbols.py --out <tệp-mới.json>` với log cục bộ. Thứ hạng chỉ áp dụng cho nguồn và khung 45m trong báo cáo, chưa xác minh trên Exness.
+
+### M15, bộ lọc M45 và thoát theo M1/M5
+
+[Báo cáo thử](../nghien-cuu-chung/doi-chieu/robphan-m15-micro-20261219.json) dùng OHLC Binance Spot 1m của BTC/ETH/SOL, kiểm tra năm cửa sổ 27/09–18/12/2026. M15 Supertrend 10/3 tạo điểm vào khi đảo hướng. So sánh lọc hướng M45 đã đóng với không lọc, rồi thử thoát theo M15 hoặc hướng M1/M5 đã đóng. Lệnh khớp giả định tại mở cửa phút kế tiếp, SL cố định theo M15 và xử lý gap bất lợi. Không vào lại trước lần đảo M15 tiếp theo.
+
+Ở phí giả định 20 bps, M15 không lọc có 516 lệnh, −19,60R và PF 0,93. Lọc M45 còn 180 lệnh, −1,16R và PF 0,99. Với lọc M45, thoát M1 một nến đối hướng đạt −37,50R, M5 một nến đạt −42,15R. Ở 10 bps, M15 không lọc đạt +30,40R và có lọc +16,97R. Chưa có bằng chứng đủ để đổi mặc định.
+
+R là rủi ro giá ban đầu của từng lệnh. Tổng R gộp không phải lợi nhuận danh mục. Các lệnh cắt qua ranh giới cửa sổ bị loại theo thời điểm thoát của phương án M15 để so sánh cùng điểm vào. Dữ liệu đã được xem, thiếu tick, phí và khớp Exness. Bán khống Spot chỉ là giả lập. Kết quả chưa áp dụng cho vàng, ngoại hối hoặc cổ phiếu.
+
+Tái tạo bằng `python3 robPhan/scripts/research_m15_micro.py --out <tệp-mới.json>` với archive Binance trong kho. EA hiện vẫn dùng M45.
