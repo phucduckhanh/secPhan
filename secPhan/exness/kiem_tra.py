@@ -237,8 +237,11 @@ def install_fake_indie(env):
     drawings.LabelAbs = Drawn
     drawings.AbsolutePosition = lambda t, p: (t, p)
 
-    class callout_position:
-        LEFT = "LEFT"
+    class callout_position:  # đúng 4 giá trị Exness Terminal báo có (19/12/2026)
+        BOTTOM_LEFT = "BOTTOM_LEFT"
+        BOTTOM_RIGHT = "BOTTOM_RIGHT"
+        TOP_LEFT = "TOP_LEFT"
+        TOP_RIGHT = "TOP_RIGHT"
 
     drawings.callout_position = callout_position
     sys.modules["indie"] = indie

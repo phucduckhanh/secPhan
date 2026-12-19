@@ -275,23 +275,29 @@ class Main(MainContext):
                     t_lab = self.time[0] + step * 3.0
                     side_txt = 'BUY ' if pos == 1 else 'SELL '
                     side_col = C_BUY if pos == 1 else C_SELL
+                    # Nhan nam ben phai moc gio; SL phia duoi khi BUY, phia tren khi SELL.
+                    call_up = callout_position.TOP_RIGHT
+                    call_dn = callout_position.BOTTOM_RIGHT
+                    call_e = call_up if pos == 1 else call_dn
+                    call_s = call_dn if pos == 1 else call_up
+                    call_t = call_up if pos == 1 else call_dn
                     lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
                                                bg_color=side_col, text_color=color.WHITE, font_size=11,
-                                               callout_position=callout_position.LEFT)
+                                               callout_position=call_e)
                     self.chart.draw(lab_e)
                     self._lab_entry.set(lab_e)
                     sl_pct = (st[1] - entry) / entry * 100.0 * float(pos)
                     lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(st[1], prec) + ' (' + fmt_pct(sl_pct) + ')',
                                                AbsolutePosition(t_lab, st[1]),
                                                bg_color=C_SL, text_color=color.WHITE, font_size=11,
-                                               callout_position=callout_position.LEFT)
+                                               callout_position=call_s)
                     self.chart.draw(lab_s)
                     self._lab_sl.set(lab_s)
                     tp_pct = (target - entry) / entry * 100.0 * float(pos)
                     lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
                                                AbsolutePosition(t_lab, target),
                                                bg_color=C_TP, text_color=color.WHITE, font_size=11,
-                                               callout_position=callout_position.LEFT)
+                                               callout_position=call_t)
                     self.chart.draw(lab_t)
                     self._lab_tp.set(lab_t)
 
