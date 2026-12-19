@@ -174,7 +174,7 @@ class _Plot:
     class marker_style:
         LABEL = "LABEL"
 
-    class marker_position:
+    class marker_position:  # noqa
         BELOW = "BELOW"
         ABOVE = "ABOVE"
 
@@ -235,7 +235,15 @@ def install_fake_indie(env):
     algos.PivotHighLow = algo("PivotHighLow", True)
     drawings = types.ModuleType("indie.drawings")
     drawings.LabelAbs = Drawn
+    drawings.LineSegment = Drawn
     drawings.AbsolutePosition = lambda t, p: (t, p)
+
+    class _Anchor:
+        TOP = "TOP"
+        RIGHT = "RIGHT"
+
+    drawings.vertical_anchor = _Anchor
+    drawings.horizontal_anchor = _Anchor
 
     class callout_position:  # đúng 4 giá trị Exness Terminal báo có (19/12/2026)
         BOTTOM_LEFT = "BOTTOM_LEFT"
@@ -275,7 +283,7 @@ def run_indie(df, tick, prec, st_atr=10, st_factor=3.0):
     env["ctx"] = m
     m._i = 0
     m.chart = FakeChart()
-    m.info = types.SimpleNamespace(tick_size=tick, price_precision=prec)
+    m.info = types.SimpleNamespace(tick_size=tick, price_precision=10 ** prec)  # Exness: hệ số giá, 100 = 2 số lẻ
     m.open = Series(df["open"].to_numpy(float), m)
     m.high = Series(h, m)
     m.low = Series(l, m)
@@ -284,15 +292,26 @@ def run_indie(df, tick, prec, st_atr=10, st_factor=3.0):
     Main.__init__(m)
     N = len(df)
     out = {k: np.full(N, np.nan) for k in ("sl_long", "sl_short", "tp_long", "tp_short", "buy", "sell")}
-    names = list(out)
+    st_line, _ = supertrend(h, l, c, st_factor, st_atr)
+    prev_pos = 0
     for i in range(N):
         m._i = i
         m.bar_index = i
         m.is_last_bar = i == N - 1
-        res = Main.calc(m, st_atr, st_factor, True)
-        for name, (_, v, off) in zip(names, res):
-            if i + off >= 0:
-                out[name][i + off] = v
+        Main.calc(m, st_atr, st_factor)
+        # Trạng thái sau lượt tính ở nến i là của nến i-1 (nến đã đóng).
+        j = i - 1
+        if j < 0:
+            continue
+        pos = m._pos.get()
+        if pos == 1:
+            out["sl_long"][j], out["tp_long"][j] = st_line[j], m._target.get()
+        elif pos == -1:
+            out["sl_short"][j], out["tp_short"][j] = st_line[j], m._target.get()
+        if pos != 0 and (pos != prev_pos or m._entry_t.get() == t[j] / 1000.0):
+            if m._entry_t.get() == t[j] / 1000.0:
+                out["buy" if pos == 1 else "sell"][j] = l[j] if pos == 1 else h[j]
+        prev_pos = pos
     return out, m.chart.live
 
 
@@ -391,10 +410,10 @@ def main() -> int:
         bad = {k: int((~same(got[k][sl], ref[k][sl])).sum()) for k in got}
         n_buy = int((~np.isnan(got["buy"])).sum())
         n_sell = int((~np.isnan(got["sell"])).sum())
-        labels = [x.a[0] for x in live]
+        labels = [x.a[0] if isinstance(x.a[0], str) else 'đường' for x in live]
         print(f"{name}: {len(df)} nến, BUY {n_buy}, SELL {n_sell}, lệch so với tham chiếu: {bad}")
-        print(f"  nhãn lệnh hiện tại: {labels}")
-        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 3:
+        print(f"  hình vẽ lệnh hiện tại: {labels}")
+        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 5:
             ok = False
         # TP luôn ở phía có lời và chỉ dời thuận chiều trong một lệnh.
         for side, s in (("tp_long", 1), ("tp_short", -1)):

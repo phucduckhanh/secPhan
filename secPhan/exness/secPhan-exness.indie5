@@ -1,31 +1,31 @@
 # indie:lang_version = 5
-# secPhan Exness 1.0.0 - (c) 2026 @phucduckhanh. Bao luu moi quyen.
-# Chi bao cho Exness Terminal (my.exness.com/webtrading), viet bang Indie.
-# Chi giu 4 thu: BUY, SELL, SL, TP. Hoc tu: secPhan v2.1.2 (Pine) - loi BUY/SELL/SL/TP.
+# secPhan mini 1.0.0 - (c) 2026 @phucduckhanh. Bao luu moi quyen.
+# Ban rut gon cua secPhan cho Exness Terminal (my.exness.com/webtrading), viet bang Indie.
+# Chi ve LENH HIEN TAI: mui ten Mua/Ban tai nen vao, duong SL va TP, kem duong Supertrend.
+# Khong giu lich su lenh.
+# Hoc tu: secPhan v2.1.2 (Pine) - loi BUY/SELL/SL/TP.
 #
-# Logic (giong secPhan 2.1.2 khi tat 1m, tat loc tham chieu, tat thoat khung nho):
-# - BUY/SELL khi Supertrend (ATR 10, he so 3) doi chieu o NEN DA DONG, du ATR14 va BB20.
+# - Mua/Ban khi Supertrend (ATR 10, he so 3) doi chieu o NEN DA DONG, du ATR14 va BB20.
 #   Gia vao = gia dong cua nen tin hieu. Doi chieu = thoat lenh cu va vao chieu moi.
-# - SL = duong Supertrend, doi thuan chieu theo tung nen.
+# - SL = duong Supertrend cua nen da dong, doi thuan chieu.
 # - TP = hoi tu cua 2 ho cong cu khac nhau (pivot 5/5, Bollinger 20/2, dinh/day 52 nen,
 #   Fibonacci 1.272/1.618) cach nhau <= 0.5 ATR; khong co thi muc don >= 1 ATR; het thi 3 ATR.
 #   TP chi doi thuan chieu, tinh lai moi nen da dong.
-# - Moi thu tinh tren nen da dong roi ve lui ve dung nen do (offset -1): khong ve lai (repaint).
-#
-# Bo so voi ban TradingView: bang thong tin, sao, nen 1m, hang Xu huong, ca nhan hoa,
-# EMA, vung ho tro/khang cu, mo hinh gia, lich phien, alert() (Indie khong co alert trong ma:
-# dat canh bao cua Exness Terminal len marker BUY/SELL).
+# - Nen dang chay khong tao tin hieu, nen khong ve lai.
+# - Exness Terminal khong cho chi bao tu viet chay o khung 45m (khung tuy chinh).
 
 from math import isnan, nan, floor
 from indie import indicator, param, plot, color, MainContext, Optional
 from indie.algorithms import Supertrend, Atr, Bb, Highest, Lowest, PivotHighLow
-from indie.drawings import LabelAbs, AbsolutePosition, callout_position
+from indie.drawings import LabelAbs, LineSegment, AbsolutePosition
 
 
-C_BUY = color.rgba(41, 98, 255, 1.0)     # #2962ff
-C_SELL = color.rgba(194, 24, 91, 1.0)    # #c2185b
-C_SL = color.rgba(245, 124, 0, 1.0)      # #f57c00
-C_TP = color.rgba(103, 58, 183, 1.0)     # #673ab7
+# Mau khac mac dinh cua bieu do Exness (nen xanh duong/do, BB xanh duong/cam).
+C_BUY = color.rgba(0, 230, 118, 1.0)     # xanh la #00e676
+C_SELL = color.rgba(255, 0, 255, 1.0)    # hong tim #ff00ff
+C_SL = color.rgba(255, 214, 0, 1.0)      # vang #ffd600
+C_TP = color.rgba(0, 229, 255, 1.0)      # xanh ngoc #00e5ff
+C_TXT_DARK = color.rgba(0, 0, 0, 1.0)
 MAX_PIVOTS = 12
 
 
@@ -35,13 +35,47 @@ def round_tick(x: float, tick: float) -> float:
     return float(floor(x / tick + 0.5)) * tick
 
 
-def fmt_price(x: float, precision: int) -> str:
-    return str(round(x, precision))
+def scale_decimals(scale: int) -> int:
+    # info.price_precision tren Exness la he so gia (100 = 2 chu so thap phan).
+    d = 0
+    v = scale
+    while v >= 10 and d < 10:
+        v = v // 10
+        d += 1
+    return d
 
 
-def fmt_pct(x: float) -> str:
-    sign = '+' if x >= 0.0 else ''
-    return sign + str(round(x, 2)) + '%'
+def pad3(v: int) -> str:
+    if v < 10:
+        return '00' + str(v)
+    if v < 100:
+        return '0' + str(v)
+    return str(v)
+
+
+def fmt_price(x: float, decimals: int) -> str:
+    # In gon kieu Exness: 47,053.09 (nhom hang nghin bang phep chia, khong dung chi so chuoi).
+    p = 1
+    k = 0
+    while k < decimals:
+        p = p * 10
+        k += 1
+    sign = '-' if x < 0.0 else ''
+    scaled = int(floor(abs(x) * float(p) + 0.5))
+    ip = scaled // p
+    fp = scaled % p
+    rest = ip // 1000
+    grouped = pad3(ip % 1000) if rest > 0 else str(ip % 1000)
+    while rest > 0:
+        g = rest % 1000
+        rest = rest // 1000
+        grouped = (pad3(g) if rest > 0 else str(g)) + ',' + grouped
+    if decimals <= 0:
+        return sign + grouped
+    fs = str(fp)
+    while len(fs) < decimals:
+        fs = '0' + fs
+    return sign + grouped + '.' + fs
 
 
 def find_target(s: int, swing: float, best: float, px: float, rng: float,
@@ -123,18 +157,11 @@ def find_target(s: int, swing: float, best: float, px: float, rng: float,
     return round_tick(res, tick)
 
 
-@indicator('secPhan Exness 1.0.0', overlay_main_pane=True)
+@indicator('secPhan mini 1.0.0', overlay_main_pane=True)
 @param.int('st_atr', default=10, min=1, max=100, title='Supertrend: ATR')
 @param.float('st_factor', default=3.0, min=0.5, step=0.5, title='Supertrend: he so')
-@param.bool('show_labels', default=True, title='Nhan gia BUY/SELL/SL/TP lenh hien tai')
-@plot.line('sl_long', color=C_SL, line_width=2, title='SL (BUY)')
-@plot.line('sl_short', color=C_SL, line_width=2, title='SL (SELL)')
-@plot.line('tp_long', color=C_TP, line_width=2, title='TP (BUY)')
-@plot.line('tp_short', color=C_TP, line_width=2, title='TP (SELL)')
-@plot.marker(title='BUY', color=C_BUY, text='BUY', style=plot.marker_style.LABEL,
-             position=plot.marker_position.BELOW, size=8)
-@plot.marker(title='SELL', color=C_SELL, text='SELL', style=plot.marker_style.LABEL,
-             position=plot.marker_position.ABOVE, size=8)
+@plot.line('st_up', color=C_BUY, line_width=2, title='Supertrend tang')
+@plot.line('st_down', color=C_SELL, line_width=2, title='Supertrend giam')
 class Main(MainContext):
     def __init__(self):
         empty_f: list[float] = []
@@ -145,26 +172,39 @@ class Main(MainContext):
         self._swing = self.new_var(0.0)
         self._best = self.new_var(0.0)
         self._target = self.new_var(0.0)
-        self._lab_entry = self.new_var(Optional[LabelAbs]())
-        self._lab_sl = self.new_var(Optional[LabelAbs]())
-        self._lab_tp = self.new_var(Optional[LabelAbs]())
+        self._entry_t = self.new_var(0.0)
+        none_lab: Optional[LabelAbs] = None
+        none_seg: Optional[LineSegment] = None
+        self._lab_e = self.new_var(none_lab)
+        self._lab_s = self.new_var(none_lab)
+        self._lab_t = self.new_var(none_lab)
+        self._seg_s = self.new_var(none_seg)
+        self._seg_t = self.new_var(none_seg)
 
-    def _erase_labels(self) -> bool:
-        old_e = self._lab_entry.get()
+    def _erase_all(self) -> bool:
+        old_e = self._lab_e.get()
         if old_e is not None:
             self.chart.erase(old_e.value())
-            self._lab_entry.set(None)
-        old_s = self._lab_sl.get()
+            self._lab_e.set(None)
+        old_s = self._lab_s.get()
         if old_s is not None:
             self.chart.erase(old_s.value())
-            self._lab_sl.set(None)
-        old_t = self._lab_tp.get()
+            self._lab_s.set(None)
+        old_t = self._lab_t.get()
         if old_t is not None:
             self.chart.erase(old_t.value())
-            self._lab_tp.set(None)
+            self._lab_t.set(None)
+        old_ss = self._seg_s.get()
+        if old_ss is not None:
+            self.chart.erase(old_ss.value())
+            self._seg_s.set(None)
+        old_st = self._seg_t.get()
+        if old_st is not None:
+            self.chart.erase(old_st.value())
+            self._seg_t.set(None)
         return True
 
-    def calc(self, st_atr, st_factor, show_labels):
+    def calc(self, st_atr, st_factor):
         # Thuat toan goi moi nen, ngoai moi if.
         st, direction = Supertrend.new(st_factor, st_atr, 'RMA')
         atr = Atr.new(14)
@@ -177,14 +217,7 @@ class Main(MainContext):
         pl_high_unused, pl = PivotHighLow.new(self.low, left_bars=5, right_bars=5)
 
         tick = self.info.tick_size
-        prec = self.info.price_precision
-
-        buy_mark = nan
-        sell_mark = nan
-        sl_long = nan
-        sl_short = nan
-        tp_long = nan
-        tp_short = nan
+        prec = scale_decimals(self.info.price_precision)
 
         # Xu ly nen [1] (da dong); nen [0] dang chay khong tao tin hieu.
         if self.bar_index >= 3:
@@ -224,6 +257,7 @@ class Main(MainContext):
             swing = self._swing.get()
             best = self._best.get()
             target = self._target.get()
+            entry_t = self._entry_t.get()
 
             # Theo doi gia thuan nhat sau nen vao lenh.
             if pos != 0:
@@ -243,10 +277,7 @@ class Main(MainContext):
                 best = entry
                 target = find_target(pos, swing, best, self.close[1], atr[1], bb_up[1], bb_low[1],
                                      hh52[1], ll52[1], piv_h, piv_l, tick)
-                if pos == 1:
-                    buy_mark = self.low[1]
-                else:
-                    sell_mark = self.high[1]
+                entry_t = self.time[1]
             elif pos != 0 and ready:
                 # TP dong: chi nhan muc moi doi thuan chieu.
                 nt = find_target(pos, swing, best, self.close[1], atr[1], bb_up[1], bb_low[1],
@@ -259,53 +290,44 @@ class Main(MainContext):
             self._swing.set(swing)
             self._best.set(best)
             self._target.set(target)
+            self._entry_t.set(entry_t)
 
-            if pos == 1:
-                sl_long = st[1]
-                tp_long = target
-            elif pos == -1:
-                sl_short = st[1]
-                tp_short = target
-
-            # Nhan gia cua lenh hien tai o ben phai nen cuoi.
+            # Chi ve lenh hien tai (khong giu lich su): xoa roi ve lai o nen cuoi.
             if self.is_last_bar:
-                self._erase_labels()
-                if show_labels and pos != 0:
-                    step = self.time[0] - self.time[1]
-                    t_lab = self.time[0] + step * 3.0
-                    side_txt = 'BUY ' if pos == 1 else 'SELL '
+                self._erase_all()
+                if pos != 0:
+                    sl = st[1]
+                    # Duong SL/TP keo qua nen cuoi 3 nen; nhan SL/TP o dau phai duong.
+                    t_end = self.time[0] + (self.time[0] - self.time[1]) * 3.0
+                    side_txt = '▲ ' if pos == 1 else '▼ '
                     side_col = C_BUY if pos == 1 else C_SELL
-                    # Nhan nam ben phai moc gio; SL phia duoi khi BUY, phia tren khi SELL.
-                    call_up = callout_position.TOP_RIGHT
-                    call_dn = callout_position.BOTTOM_RIGHT
-                    call_e = call_up if pos == 1 else call_dn
-                    call_s = call_dn if pos == 1 else call_up
-                    call_t = call_up if pos == 1 else call_dn
-                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
-                                               bg_color=side_col, text_color=color.WHITE, font_size=11,
-                                               callout_position=call_e)
-                    self.chart.draw(lab_e)
-                    self._lab_entry.set(lab_e)
-                    sl_pct = (st[1] - entry) / entry * 100.0 * float(pos)
-                    lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(st[1], prec) + ' (' + fmt_pct(sl_pct) + ')',
-                                               AbsolutePosition(t_lab, st[1]),
-                                               bg_color=C_SL, text_color=color.WHITE, font_size=11,
-                                               callout_position=call_s)
-                    self.chart.draw(lab_s)
-                    self._lab_sl.set(lab_s)
-                    tp_pct = (target - entry) / entry * 100.0 * float(pos)
-                    lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
-                                               AbsolutePosition(t_lab, target),
-                                               bg_color=C_TP, text_color=color.WHITE, font_size=11,
-                                               callout_position=call_t)
-                    self.chart.draw(lab_t)
-                    self._lab_tp.set(lab_t)
+                    txt_col = C_TXT_DARK if pos == 1 else color.WHITE
 
-        return (
-            plot.Line(sl_long, offset=-1),
-            plot.Line(sl_short, offset=-1),
-            plot.Line(tp_long, offset=-1),
-            plot.Line(tp_short, offset=-1),
-            plot.Marker(buy_mark, offset=-1),
-            plot.Marker(sell_mark, offset=-1),
-        )
+                    seg_s: LineSegment = LineSegment(AbsolutePosition(entry_t, sl), AbsolutePosition(t_end, sl),
+                                                     color=C_SL, line_width=2)
+                    self.chart.draw(seg_s)
+                    self._seg_s.set(seg_s)
+                    seg_t: LineSegment = LineSegment(AbsolutePosition(entry_t, target), AbsolutePosition(t_end, target),
+                                                     color=C_TP, line_width=2)
+                    self.chart.draw(seg_t)
+                    self._seg_t.set(seg_t)
+
+                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(entry_t, entry),
+                                               bg_color=side_col, text_color=txt_col, font_size=9)
+                    self.chart.draw(lab_e)
+                    self._lab_e.set(lab_e)
+                    lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(sl, prec),
+                                               AbsolutePosition(t_end, sl),
+                                               bg_color=C_SL, text_color=C_TXT_DARK, font_size=9)
+                    self.chart.draw(lab_s)
+                    self._lab_s.set(lab_s)
+                    lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec),
+                                               AbsolutePosition(t_end, target),
+                                               bg_color=C_TP, text_color=C_TXT_DARK, font_size=9)
+                    self.chart.draw(lab_t)
+                    self._lab_t.set(lab_t)
+
+        # Duong Supertrend (ca nen dang chay, nhu chart TradingView): tang xanh la, giam hong tim.
+        st_up = st[0] if direction[0] < 0 else nan
+        st_down = st[0] if direction[0] > 0 else nan
+        return st_up, st_down

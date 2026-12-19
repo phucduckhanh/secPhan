@@ -1,6 +1,6 @@
-# secPhan Exness
+# secPhan mini (Exness Terminal)
 
-Chỉ báo **secPhan Exness 1.0.0** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Chỉ giữ 4 thứ: **BUY, SELL, SL, TP**. Mọi phần khác của secPhan TradingView đã bỏ cho gọn.
+Chỉ báo **secPhan mini 1.0.0** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Bản rút gọn của secPhan: chỉ vẽ **lệnh hiện tại** (mũi tên Mua/Bán, đường SL, đường TP) và đường **Supertrend**. Không giữ lịch sử lệnh.
 
 - Mã: [secPhan-exness.indie5](secPhan-exness.indie5).
 - Học từ: secPhan v2.1.2 (Pine), lõi BUY/SELL/SL/TP.
@@ -10,21 +10,22 @@ Chỉ báo **secPhan Exness 1.0.0** cho [Exness Terminal](https://my.exness.com/
 Theo [hướng dẫn của Exness](https://get.exness.help/hc/en-us/articles/27261267831068-Custom-indicators-in-Exness-Terminal): chỉ có trên bản web, máy chủ Exness Platform hoặc MT5, tài khoản Standard, Standard Cent, Pro, Zero, Raw Spread và demo.
 
 1. Đăng nhập Exness Terminal (web), mở biểu đồ.
-2. Mở thẻ **Indicators**, chọn **Create new script**.
-3. Xoá mã mẫu, dán toàn bộ nội dung `secPhan-exness.indie5`. Dòng đầu phải đúng `# indie:lang_version = 5`.
-4. Áp vào biểu đồ, lưu lại để dùng cho mã khác.
+2. Mở thẻ **Indicators** (biểu tượng `{ }`), chọn **Create new script**.
+3. Xoá mã mẫu, dán toàn bộ nội dung `secPhan-exness.indie5`, bấm **Thêm vào biểu đồ**, rồi **Lưu**.
+
+**Khung thời gian:** Exness Terminal không cho chỉ báo tự viết chạy ở khung **45m** (khung tuỳ chỉnh), báo «Khung thời gian đã chọn không được hỗ trợ». Đã chạy được ở 15m và 1h (kiểm 19/12/2026 trên BTC).
 
 ## Hiển thị
 
 | Thành phần | Màu | Ý nghĩa |
 |---|---|---|
-| Nhãn **BUY** dưới nến | xanh dương | Supertrend đổi lên ở nến đã đóng. Giá vào là giá đóng cửa nến đó. |
-| Nhãn **SELL** trên nến | hồng | Supertrend đổi xuống ở nến đã đóng. |
-| Đường **SL** | cam | Đường Supertrend, dời thuận chiều theo từng nến. Thoát khi nến đóng qua Supertrend, lúc đó có luôn tín hiệu chiều ngược. |
-| Đường **TP** | tím chàm | Mục tiêu động, chỉ dời thuận chiều. |
-| Nhãn giá bên phải nến cuối | | Lệnh hiện tại: giá BUY/SELL, SL và TP kèm % so với giá vào. Tắt được trong cài đặt. |
+| ▲ giá | xanh lá | Mua: Supertrend đổi lên ở nến đã đóng; nhãn đặt ở nến vào lệnh, giá là giá đóng cửa nến đó. |
+| ▼ giá | hồng tím | Bán: Supertrend đổi xuống ở nến đã đóng. |
+| Đường **SL** | vàng | Supertrend của nến đã đóng, từ nến vào lệnh tới quá nến cuối 3 nến. |
+| Đường **TP** | xanh ngọc | Mục tiêu động, chỉ dời thuận chiều. |
+| Đường Supertrend | xanh lá khi tăng, hồng tím khi giảm | Cả nến đang chạy. Chỗ đường đổi màu là chỗ có lệnh mới. |
 
-Cài đặt chỉ có 3 ô: **Supertrend: ATR** (mặc định 10), **Supertrend: hệ số** (mặc định 3), bật/tắt nhãn giá.
+Màu chọn khác mặc định của biểu đồ Exness (nến xanh dương/đỏ, BB xanh dương/cam). Giá in gọn kiểu Exness (47,053.09), số lẻ theo hệ số giá của mã. Cài đặt chỉ có **Supertrend: ATR** (10) và **hệ số** (3).
 
 ## Logic
 
@@ -37,9 +38,9 @@ Giống secPhan 2.1.2 trên TradingView khi tắt nến 1m, tắt lọc khung th
 
 ## Khác bản TradingView
 
-- Không có bảng thông tin, sao ★, nến 1m, hàng Xu hướng, Cá nhân hoá, EMA, vùng SL/TP, hỗ trợ/kháng cự, mô hình giá, lịch phiên.
+- Không có lịch sử lệnh, bảng thông tin, sao ★, nến 1m, hàng Xu hướng, Cá nhân hoá, EMA, vùng SL/TP, hỗ trợ/kháng cự, mô hình giá, lịch phiên.
 - Mặc định 10/3 cho mọi mã. Bản TradingView mặc định bật Cá nhân hoá; muốn giống thì chỉnh tay: Crypto khung 45m dùng 10 / 2,5; chỉ số Mỹ khung 4h dùng 20 / 5. Các mức này đo trên dữ liệu TradingView (Binance, OANDA…), chưa đo trên giá Exness.
-- Indie không gửi được cảnh báo từ trong mã. Muốn nhận báo, đặt cảnh báo của Exness Terminal lên marker BUY/SELL (nếu Terminal cho phép).
+- Indie không gửi được cảnh báo từ trong mã.
 - Giá Exness (bid, CFD) có thể khác nguồn TradingView, nên tín hiệu có thể lệch vài nến so với chart TradingView cùng mã.
 
 ## Kiểm tra
@@ -52,5 +53,11 @@ Chỉ báo chỉ để phân tích kỹ thuật, không tính vốn, phí, swap 
 
 ### 1.0.0 — 19/12/2026
 
-- Bản đầu: BUY, SELL, SL, TP theo lõi secPhan 2.1.2; nhãn giá lệnh hiện tại; không vẽ lại.
+- Bản đầu, đã chạy trên Exness Terminal (BTC 15m, 1h): mũi tên Mua/Bán, SL, TP của lệnh hiện tại, đường Supertrend; không giữ lịch sử, không vẽ lại.
 - Học từ: secPhan v2.1.2 — Supertrend đổi chiều ở nến đã đóng, SL theo Supertrend, TP hội tụ 2 họ công cụ chỉ dời thuận.
+
+## Ghi chú Indie trên Exness (đo 19/12/2026)
+
+- `info.price_precision` là hệ số giá (100 = 2 số lẻ), không phải số chữ số.
+- `callout_position` chỉ có TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT; cỡ `@plot.marker` 1–7.
+- Lỗi trong phần vẽ có thể làm mất nhãn mà không báo lỗi; kiểm hình sau mỗi lần sửa.
