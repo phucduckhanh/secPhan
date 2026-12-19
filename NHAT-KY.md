@@ -2098,3 +2098,11 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Báo cáo chốt một phần](nghien-cuu-chung/doi-chieu/robphan-partial-exit-20261219.json) kiểm tra 25/50/75%, M1/M5 đối hướng, ngưỡng lãi 0/0,5/1R theo nghĩa chốt không điều kiện lãi hoặc chờ 0,5/1R. So sánh có và không lọc M45.
 - Với lọc M45, 180 lệnh, phí 20 bps và thêm 2 bps cho phần chốt sớm, mốc M15 đạt −1,16R. Chốt 50% tại ít nhất 1R sau 5 nến M1 đối hướng đạt +2,72R. Một nến M5 đối hướng đạt +3,34R. Cả hai vượt mốc ở 3/5 kỳ.
 - Tổng R gộp và sụt giảm theo chuỗi lệnh chưa phản ánh danh mục. Kết quả phụ thuộc mã, đặc biệt ETH. Nhiều cấu hình đã thử trên lịch sử cũ, chưa có kiểm chứng ngoài mẫu mới và phí Exness thực. Giữ EA hiện tại, ghi hai phương án làm ứng viên demo.
+
+### 19/12/2026 — robPhan, bốn mã tự động
+
+- [Nghiên cứu](nghien-cuu-chung/doi-chieu/robphan-four-symbols-20261219.json) tập trung EURUSD, ETHUSDT, BTCUSDT, XAUUSD trên nguồn Pine 45m lịch sử. So sánh 2/3/4 vị thế, tổng rủi ro 1% và rủi ro mỗi lệnh 0,5%, phí 10/20/40 bps, đòn bẩy giả định 1:20/1:100.
+- Trong năm kỳ 03–18/12, ở 20 bps và tổng 1%, hai vị thế đạt +3,38%, sụt giảm lớn nhất mỗi kỳ 1,61%. Bốn vị thế đạt +2,16%, sụt giảm 1,37%. Với 0,5% mỗi lệnh và tổng 2%, bốn vị thế đạt +4,31%, sụt giảm 2,72%.
+- Mô phỏng có lúc giữ bốn vị thế, tối đa hai lệnh mở đúng cùng dấu thời gian. Mỗi tín hiệu và giới hạn vốn quyết định việc mở lệnh.
+- Thêm danh sách mã cho phép và thứ tự ưu tiên vào EA. Tạo preset demo bốn mã, 0,25% mỗi lệnh, tổng 1%, nhóm 0,5%. BTC/ETH cùng nhóm. Preset tắt gửi lệnh, yêu cầu xác minh tên mã, giờ máy chủ và chi phí.
+- MetaEditor biên dịch 0 lỗi, 0 cảnh báo. Chưa chạy khớp lệnh demo. EA hiện dùng M45. Dữ liệu 1 phút Dukascopy bị giới hạn truy cập nên chưa xác nhận M15/chốt một phần trên cả bốn mã. Tài khoản thật tiếp tục khóa.

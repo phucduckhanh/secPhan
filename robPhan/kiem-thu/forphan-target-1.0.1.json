@@ -1,7 +1,7 @@
 {
   "target": "forPhan v1.0.1",
   "pine_sha256": "52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4",
-  "ea_sha256": "7d68563cde75456b3dc873669f5c0a283d68c3276c9c58115e2e0cc3cb0f35f9",
+  "ea_sha256": "ac01e8f4437edd7a8cc07b1097346ea0bc47ab3e45bd1e2b7c107efee3c56805",
   "scope": "development_45m_confirmed_supertrend",
   "limitations": [
     "Broker feed and sessions require separate validation",

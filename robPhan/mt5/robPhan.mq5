@@ -8,6 +8,8 @@
 input bool EnableDemoOrders = false;
 // Exact broker names in the same order as the 12 canonical instruments.
 input string BrokerSymbols = "XAUUSD,XAGUSD,BTCUSD,ETHUSD,SOLUSD,EURUSD,GBPUSD,USDJPY,US500,USTEC,AAPL,NVDA";
+// Empty enables all 12. Otherwise names also define simultaneous-signal priority.
+input string EnabledCanonicalSymbols = "";
 // Optional independently validated broker profiles, e.g. "XAUUSD=14/2;ETHUSDT=14/2".
 // Keys are canonical names, not broker names. Empty uses base ATR inputs.
 input string SignalProfiles = "";
@@ -37,6 +39,8 @@ string canonical[12]={"XAUUSD","XAGUSD","BTCUSDT","ETHUSDT","SOLUSDT","EURUSD",
 int profileN[12];
 double profileF[12];
 int riskGroup[12]={0,0,1,1,1,2,2,2,3,3,3,3}; // Metals, crypto, FX USD, US equities.
+bool enabled[12];
+int scanOrder[12], scanCount;
 datetime processed[];
 datetime lastM15[];
 double peak = 0;
@@ -345,7 +349,27 @@ int OnInit()
       ServerUtcOffsetMinutes%15!=0 || MathAbs(ServerUtcOffsetMinutes)>840) return INIT_PARAMETERS_INCORRECT;
    int n=StringSplit(BrokerSymbols,',',symbols);
    if(n!=12) return INIT_PARAMETERS_INCORRECT;
-   for(int i=0;i<12;i++) { profileN[i]=AtrLength; profileF[i]=AtrFactor; }
+   scanCount=0;
+   for(int i=0;i<12;i++)
+   {
+      profileN[i]=AtrLength; profileF[i]=AtrFactor;
+      enabled[i]=StringLen(EnabledCanonicalSymbols)==0;
+      if(enabled[i]) scanOrder[scanCount++]=i;
+   }
+   if(StringLen(EnabledCanonicalSymbols)>0)
+   {
+      string selected[];
+      int count=StringSplit(EnabledCanonicalSymbols,',',selected);
+      for(int j=0;j<count;j++)
+      {
+         StringTrimLeft(selected[j]); StringTrimRight(selected[j]);
+         int slot=-1;
+         for(int i=0;i<12;i++) if(canonical[i]==selected[j]) slot=i;
+         if(slot<0 || enabled[slot]) return INIT_PARAMETERS_INCORRECT;
+         enabled[slot]=true;
+         scanOrder[scanCount++]=slot;
+      }
+   }
    if(StringLen(SignalProfiles)>0)
    {
       string items[];
@@ -378,7 +402,7 @@ int OnInit()
    {
       StringTrimLeft(symbols[i]); StringTrimRight(symbols[i]);
       if(symbols[i]=="") return INIT_PARAMETERS_INCORRECT;
-      if(!SymbolSelect(symbols[i],true)) Print("Unavailable symbol: ",symbols[i]);
+      if(enabled[i] && !SymbolSelect(symbols[i],true)) Print("Unavailable symbol: ",symbols[i]);
       for(int j=0;j<i;j++) if(symbols[i]==symbols[j]) return INIT_PARAMETERS_INCORRECT;
    }
    long leverage=AccountInfoInteger(ACCOUNT_LEVERAGE);
@@ -397,7 +421,10 @@ int OnInit()
 void OnTimer()
 {
    Drawdown();
-   for(int i=0;i<ArraySize(symbols);i++)
+   for(int j=0;j<scanCount;j++)
+   {
+      int i=scanOrder[j];
       if(SymbolSelect(symbols[i],true)) Process(symbols[i],i);
+   }
 }
 void OnDeinit(const int reason) { EventKillTimer(); }

@@ -100,3 +100,13 @@ Với lọc M45, 180 lệnh, phí giả định 20 bps cộng 2 bps trên phần
 Đây là kết quả thăm dò trên dữ liệu đã xem, có nhiều cấu hình được thử. Chưa xác nhận trên dữ liệu Exness mới. Phí chia theo khối lượng, chưa tính lot tối thiểu, spread biến động, swap hoặc trượt giá thực. EA chưa triển khai chốt một phần.
 
 Tái tạo bằng `python3 robPhan/scripts/research_partial_exit.py --out <tệp-mới.json>`.
+
+### Thử tự động tối đa bốn mã
+
+[So sánh bốn mã](../nghien-cuu-chung/doi-chieu/robphan-four-symbols-20261219.json) dùng tín hiệu Pine 45m lịch sử cho EURUSD, ETHUSDT, BTCUSDT, XAUUSD. Năm kỳ kiểm tra 03–18/12, phí giả định 20 bps mỗi vòng, ký quỹ tuyến tính 1:100. Giữ tổng rủi ro 1%, hai vị thế tối đa 0,5% mỗi lệnh đạt +3,38%, sụt giảm lớn nhất mỗi kỳ 1,61%. Bốn vị thế tối đa 0,25% đạt +2,16%, sụt giảm 1,37%. Mô hình từng có bốn vị thế cùng mở nhưng tối đa hai lệnh mở đúng cùng dấu thời gian.
+
+Khi cho phép tổng rủi ro 2% và 0,5% mỗi lệnh, bốn vị thế đạt +4,31% và sụt giảm 2,72% ở 20 bps. Mẫu ngắn và đã xem trước. Nguồn khác Exness, SL và giá đánh dấu theo nến 45m, chưa có phí, bước lot hoặc khớp lệnh thực. Rủi ro giữ chỗ theo SL ban đầu có thể khác EA.
+
+[Preset bốn mã](mt5/presets/robPhan-four-demo.set) dành cho thử demo, mặc định khóa gửi lệnh. `EnabledCanonicalSymbols` chọn mã và thứ tự xử lý tín hiệu cùng lúc. Preset cho tối đa 4 vị thế, 0,25% mỗi lệnh, tổng 1%, nhóm tối đa 0,5%, tối đa 2 vị thế mỗi nhóm. BTC và ETH cùng nhóm. Tên broker, lệch UTC, chi phí và lot cần xác minh trong MT5 trước khi bật demo. EA xét từng lệnh theo thứ tự và điều kiện hiện có. EA vẫn dùng M45, chưa triển khai M15 hoặc chốt một phần. Tài khoản thật bị khóa.
+
+Chạy lại bằng `python3 robPhan/scripts/research_four_symbols.py --out <tệp-mới.json>` với log TradingView cục bộ.
