@@ -120,3 +120,11 @@ Chạy lại bằng `python3 robPhan/scripts/research_four_symbols.py --out <t�
 Với tổng 1% và trần nhóm 0,5%, hai vị thế đạt +3,38%, bốn vị thế +2,16% ở 20 bps. Số lệnh và vòng quay được ghi theo kỳ. Không tăng mặc định hoặc bật lệnh thật dựa trên mẫu ngắn đã xem. Chưa tính lot tối thiểu, phí Exness hoặc trượt giá thực.
 
 Tái tạo bằng `python3 robPhan/scripts/research_profit_risk.py --out <tệp-mới.json>`.
+
+### Pilot demo 1.000 USD
+
+[Preset 1.000 USD](mt5/presets/robPhan-1000-demo.set) theo dõi EURUSD, ETHUSD, BTCUSD, XAUUSD. Tối đa hai vị thế, mỗi lệnh 0,25%, tổng 0,5%, tối đa một vị thế mỗi nhóm và ký quỹ tối đa 20% equity. Trần vốn tính rủi ro là 1.000 USD. SL có thể trượt giá nên mức lỗ thực tế có thể cao hơn.
+
+Preset khóa gửi lệnh. Trong MT5, gắn một EA robPhan lên một chart và tải preset. Kiểm tra tên 12 mã theo đúng thứ tự trong BrokerSymbols, xác minh độ lệch giờ máy chủ so với UTC và việc tài khoản là demo. Điền RiskCostPerLot theo chi phí khứ hồi ước tính bằng tiền tệ tài khoản trên một lot; giá trị 0 ban đầu chưa tính phí. Sau khi xác minh mới bật các cờ xác nhận và EnableDemoOrders. EA từ chối tài khoản thật. Kiểm tra thông số lot thực trong MT5, đặc biệt ETHUSD có thể yêu cầu tối thiểu 0,1 lot theo Exness. Bỏ qua lệnh nếu lot tối thiểu vượt ngân sách.
+
+Trần 1:100 áp dụng cho đòn bẩy tài khoản; ký quỹ từng mã do broker tính. Nếu tài khoản có đòn bẩy cao hơn, EA không mở lệnh. Theo dõi nhật ký khớp lệnh, spread, phí, trượt giá và lệnh bị từ chối trước khi cân nhắc thay đổi cấu hình. Không gắn thêm bản EA có cùng Magic trên tài khoản.

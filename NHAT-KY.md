@@ -2136,3 +2136,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Với phí 20 bps, hai vị thế 1% mỗi lệnh đạt +9,12%, sụt giảm lớn nhất mỗi kỳ 3,48%. Bốn vị thế 1% đạt +8,60%, sụt giảm 5,34%. Ở 10 bps, bốn vị thế đạt +13,68%. Ở 80 bps, tất cả kịch bản đều lỗ.
 - Giữ tổng 1% và nhóm 0,5%, hai vị thế đạt +3,38%, bốn vị thế +2,16% ở 20 bps. Khuyến nghị giữ giới hạn rủi ro demo hiện tại và xác minh phí Exness trước khi tăng.
 - Mẫu M45 lịch sử ngắn, nhiều phép thử trên cùng dữ liệu. Chưa xác nhận mức lợi nhuận tối đa hoặc thực thi. Không đổi EA hay bật giao dịch thật.
+
+### 19/12/2026 — robPhan, chuẩn bị pilot demo 1.000 USD
+
+- Tạo preset robPhan-1000-demo cho bốn mã EURUSD, ETHUSD, BTCUSD, XAUUSD. Tối đa hai vị thế, 0,25% mỗi lệnh, tổng 0,5%, một vị thế mỗi nhóm, ký quỹ tối đa 20%, trần đòn bẩy 1:100.
+- Cài nguồn và EX5 đã đối chiếu SHA-256 với biên nhận native-1.0.1 vào thư mục Experts/robPhan-1.0.1-demo trên MT5 macOS và chép preset vào MQL5/Presets. Chưa gắn EA hoặc gửi lệnh.
+- Giữ các cờ gửi lệnh và xác nhận tắt. Tên mã, giờ máy chủ, chi phí, lot và tài khoản demo cần xác minh tại MT5. RiskCostPerLot mặc định 0 chưa tính chi phí. Không thay đổi mã EA hoặc mở giao dịch thật.
+- Khi kiểm tra chung phát hiện 10 báo cáo robPhan đã có nhưng thiếu trong index.json. Bổ sung mã băm và phạm vi, xác minh lại đủ 146 báo cáo.

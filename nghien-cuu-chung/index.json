@@ -1093,6 +1093,86 @@
       "timeframe": "1/5/15/45/60/240/1D/1W",
       "scope": "So sánh sự kiện và lệnh trên 96 tổ hợp",
       "status": "research_only"
+    },
+    {
+      "file": "robphan-concurrency-20261219.json",
+      "sha256": "475ae20ea16f74cd6fc82352584dd6b1827f24ec4c6476a3490a09d8c366e58d",
+      "feed": "MULTI",
+      "timeframe": "45/1",
+      "scope": "So sánh số vị thế và giới hạn nhóm",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-forphan-pilot-btc45-20261219.json",
+      "sha256": "db4e1d18b6ec6aadb4cc8ad44590a0e77d9625d09d1585aab2bf6b98faf36366",
+      "feed": "BINANCE:BTCUSDT",
+      "timeframe": "45",
+      "scope": "Đối chiếu pilot robPhan và forPhan",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-four-symbols-20261219.json",
+      "sha256": "1f09dd10412a93430397acdb19c8f6bad4381c2e6ec2d17abb0ef20a33ae3142",
+      "feed": "OANDA:EURUSD,XAUUSD;BINANCE:ETHUSDT,BTCUSDT",
+      "timeframe": "45",
+      "scope": "So sánh hai đến bốn vị thế",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-m15-micro-20261219.json",
+      "sha256": "9d1b721a4762233eeb5944fa6baa7949cd436a2cc8b0af933999f85d89c61b03",
+      "feed": "BINANCE:BTCUSDT,ETHUSDT,SOLUSDT",
+      "timeframe": "1/5/15/45",
+      "scope": "Thử lọc M45 và thoát M1/M5",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-partial-exit-20261219.json",
+      "sha256": "4f5ea0842e30b58a9de1323e9f4e14e2f6bce38435fa1458c0512009058c6109",
+      "feed": "BINANCE:BTCUSDT,ETHUSDT,SOLUSDT",
+      "timeframe": "1/5/15/45",
+      "scope": "Thử chốt một phần theo M1/M5",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-portfolio-45m-20261219.json",
+      "sha256": "33749238e27cf527d173c5d9d0ee61b8bfcb6228b468d894d7265c8a36fb363c",
+      "feed": "MULTI",
+      "timeframe": "45",
+      "scope": "Nghiên cứu danh mục lịch sử",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-profit-risk-20261219.json",
+      "sha256": "f36ecd3735a3414e4bec5d50cdd9104ef24531da033e757c8ceed8a73a955723",
+      "feed": "OANDA:EURUSD,XAUUSD;BINANCE:ETHUSDT,BTCUSDT",
+      "timeframe": "45",
+      "scope": "So sánh lợi nhuận và rủi ro bốn mã",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-sizing-scenarios-20261219.json",
+      "sha256": "9190f872b0873631b0585963b2c796229d15c2b544f00d8868f741092d6e84a6",
+      "feed": "SYNTHETIC",
+      "timeframe": "N/A",
+      "scope": "Ví dụ tính lot giả định",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-symbol-priority-20261219.json",
+      "sha256": "00a903d86f1198d9ff3c87176ef58cddcc7d601ddca53e4c132ee321555b93af",
+      "feed": "MULTI",
+      "timeframe": "45",
+      "scope": "Xếp hạng mã theo dữ liệu lịch sử",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-three-four-20261219.json",
+      "sha256": "04bb94bdc9a63f109b070e228217d8564f8143b975160f65826f0e333e7ef9bc",
+      "feed": "MULTI",
+      "timeframe": "45",
+      "scope": "So sánh ba và bốn vị thế",
+      "status": "research_only"
     }
   ]
 }
