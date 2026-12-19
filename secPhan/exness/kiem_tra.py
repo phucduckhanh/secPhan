@@ -240,6 +240,10 @@ def install_fake_indie(env):
 
     class _Anchor:
         TOP = "TOP"
+        MIDDLE = "MIDDLE"
+        BOTTOM = "BOTTOM"
+        LEFT = "LEFT"
+        CENTER = "CENTER"
         RIGHT = "RIGHT"
 
     drawings.vertical_anchor = _Anchor

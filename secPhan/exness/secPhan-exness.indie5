@@ -17,7 +17,7 @@
 from math import isnan, nan, floor
 from indie import indicator, param, plot, color, MainContext, Optional
 from indie.algorithms import Supertrend, Atr, Bb, Highest, Lowest, PivotHighLow
-from indie.drawings import LabelAbs, LineSegment, AbsolutePosition, callout_position
+from indie.drawings import LabelAbs, LineSegment, AbsolutePosition
 
 
 # Mau: Mua/Ban khac mac dinh bieu do; SL vang Exness; TP tim; Supertrend nhu secPhan TradingView.
@@ -25,8 +25,8 @@ C_BUY = color.rgba(0, 230, 118, 1.0)     # xanh la #00e676
 C_SELL = color.rgba(255, 0, 255, 1.0)    # hong tim #ff00ff
 C_SL = color.rgba(255, 222, 2, 1.0)      # vang Exness #ffde02
 C_TP = color.rgba(170, 0, 255, 1.0)      # tim #aa00ff
-C_ST_UP = color.rgba(38, 166, 154, 1.0)  # Supertrend tang, nhu secPhan TradingView #26a69a
-C_ST_DN = color.rgba(239, 83, 80, 1.0)   # Supertrend giam #ef5350
+C_ST_UP = color.rgba(0, 229, 255, 1.0)   # Supertrend tang, xanh lo #00e5ff (khac nen va BB)
+C_ST_DN = color.rgba(255, 128, 171, 1.0) # Supertrend giam, hong nhat #ff80ab (khac nen do va BB cam)
 C_TXT_DARK = color.rgba(0, 0, 0, 1.0)
 # Duong dan toi nhan: cung mau nhung nhat (nguoi dung 19/12/2026).
 L_BUY = color.rgba(0, 230, 118, 0.35)
@@ -326,12 +326,7 @@ class Main(MainContext):
                     txt_col = C_TXT_DARK if pos == 1 else color.WHITE
                     sl_pct = (sl - entry) / entry * 100.0 * float(pos)
                     tp_pct = (target - entry) / entry * 100.0 * float(pos)
-                    # Muc tren cung: hop nam tren mui ten; muc duoi cung: hop nam duoi.
-                    c_above = callout_position.BOTTOM_LEFT
-                    c_below = callout_position.TOP_LEFT
-                    c_e = c_below if pos == 1 else c_above
-                    c_s = c_below if pos == 1 else c_above
-                    c_t = c_above if pos == 1 else c_below
+                    # LabelAbs khong callout: hop bat dau o t_lab, giua hop dung muc gia; '◀' la mui ten chi giua khung.
 
                     seg_e: LineSegment = LineSegment(AbsolutePosition(entry_t, entry), AbsolutePosition(t_lab, entry),
                                                      color=L_BUY if pos == 1 else L_SELL, line_width=1)
@@ -346,21 +341,18 @@ class Main(MainContext):
                     self.chart.draw(seg_t)
                     self._seg_t.set(seg_t)
 
-                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
-                                               bg_color=side_col, text_color=txt_col, font_size=8,
-                                               callout_position=c_e)
+                    lab_e: LabelAbs = LabelAbs('◀ ' + side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
+                                               bg_color=side_col, text_color=txt_col, font_size=8)
                     self.chart.draw(lab_e)
                     self._lab_e.set(lab_e)
-                    lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(sl, prec) + ' (' + fmt_pct(sl_pct) + ')',
+                    lab_s: LabelAbs = LabelAbs('◀ SL ' + fmt_price(sl, prec) + ' (' + fmt_pct(sl_pct) + ')',
                                                AbsolutePosition(t_lab, sl),
-                                               bg_color=C_SL, text_color=C_TXT_DARK, font_size=8,
-                                               callout_position=c_s)
+                                               bg_color=C_SL, text_color=C_TXT_DARK, font_size=8)
                     self.chart.draw(lab_s)
                     self._lab_s.set(lab_s)
-                    lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
+                    lab_t: LabelAbs = LabelAbs('◀ TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
                                                AbsolutePosition(t_lab, target),
-                                               bg_color=C_TP, text_color=color.WHITE, font_size=8,
-                                               callout_position=c_t)
+                                               bg_color=C_TP, text_color=color.WHITE, font_size=8)
                     self.chart.draw(lab_t)
                     self._lab_t.set(lab_t)
 

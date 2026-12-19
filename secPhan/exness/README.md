@@ -19,13 +19,13 @@ Theo [hướng dẫn của Exness](https://get.exness.help/hc/en-us/articles/272
 
 | Thành phần | Màu | Ý nghĩa |
 |---|---|---|
-| ▲ giá | xanh lá | Mua: Supertrend đổi lên ở nến đã đóng; nhãn đặt ở nến vào lệnh, giá là giá đóng cửa nến đó. |
-| ▼ giá | hồng tím | Bán: Supertrend đổi xuống ở nến đã đóng. |
+| ◀ BUY giá | xanh lá | Mua: Supertrend đổi lên ở nến đã đóng; giá là giá đóng cửa nến đó. Nhãn cách nến hiện tại 2 nến, mũi tên chỉ giữa khung vào đúng mức giá. |
+| ◀ SELL giá | hồng tím | Bán: Supertrend đổi xuống ở nến đã đóng. |
 | Đường **SL** | vàng Exness | Supertrend của nến đã đóng, từ nến vào lệnh tới quá nến cuối 3 nến. |
 | Đường **TP** | tím | Mục tiêu động, chỉ dời thuận chiều. |
-| Đường Supertrend | xanh ngọc khi tăng, đỏ khi giảm (như secPhan TradingView) | Cả nến đang chạy. Chỗ đường đổi màu là chỗ có lệnh mới. |
+| Đường Supertrend (đậm) | xanh lơ #00e5ff khi tăng, hồng nhạt #ff80ab khi giảm (khác nến xanh/đỏ và BB) | Cả nến đang chạy. Chỗ đường đổi màu là chỗ có lệnh mới. |
 
-Mũi tên Mua/Bán khác màu mặc định của biểu đồ Exness; SL vàng Exness; TP tím; Supertrend giữ màu secPhan. Giá in gọn kiểu Exness (47,053.09), số lẻ theo hệ số giá của mã. Cài đặt chỉ có **Supertrend: ATR** (10) và **hệ số** (3).
+Mũi tên Mua/Bán khác màu mặc định của biểu đồ Exness; SL vàng Exness; TP tím; nhãn SL/TP kèm %; đường dẫn tới nhãn mờ, Supertrend đậm khác màu nến. Giá in gọn kiểu Exness (47,053.09), số lẻ theo hệ số giá của mã. Cài đặt chỉ có **Supertrend: ATR** (10) và **hệ số** (3).
 
 ## Logic
 
