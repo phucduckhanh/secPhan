@@ -2026,3 +2026,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Báo cáo thử](forPhan/nghien-cuu/ket-qua/native-pilot-btc45-20261219.json) ghi mã băm log và kết quả. Trên đoạn lịch sử sau 200 nến khởi động, hai bên cùng 11 lệnh đóng, expectancy khoảng 0,149R, PF 1,465, drawdown 2,022R với phí giả định 10 bps mỗi vòng. Có 1 lệnh thoát thiếu điểm vào trong cửa sổ và một vị thế còn mở, không tính vào 11 lệnh.
 - Precision 25%, recall 12%, bỏ sót 22/25 nhịp theo định nghĩa ATR của công cụ. Kết quả chỉ áp dụng cho đoạn thử này, chưa phản ánh phí Exness.
 - Có 0 nến mở sau mốc đăng ký trong log. Chưa đủ dữ liệu ngoài mẫu để mở comparison hoặc walk_forward. Cần tiếp tục thu trên các nến đã đóng sau mốc, cùng nguồn và thiết lập. Giữ mặc định Cân bằng, chưa phát hành. Đã trả nguồn forPhan sản xuất lên chart thử.
+
+### 19/12/2026 — forPhan, quyết định phát hành
+
+- Chạy `build.py --require-release` trên main. 227/227 kiểm thử đạt, lệnh từ chối phát hành vì comparison và walk_forward chưa đạt. native_compile và raw_ohlc đạt theo phạm vi hiện có.
+- Đã tạo gói ứng viên 1.0.1 cục bộ, kèm manifest và cảnh báo chưa phát hành. Đã kiểm SHA-256 từng tệp và tính toàn vẹn ZIP.
+- Giữ nguyên tiêu chí đã thống nhất. Chưa tạo tag hoặc GitHub Release. Cần dữ liệu ngoài mẫu đúng phiên bản và duyệt đối chiếu trước khi phát hành.
