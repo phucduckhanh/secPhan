@@ -90,3 +90,13 @@ Tái tạo bằng `python3 robPhan/scripts/rank_symbols.py --out <tệp-mới.js
 R là rủi ro giá ban đầu của từng lệnh. Tổng R gộp không phải lợi nhuận danh mục. Các lệnh cắt qua ranh giới cửa sổ bị loại theo thời điểm thoát của phương án M15 để so sánh cùng điểm vào. Dữ liệu đã được xem, thiếu tick, phí và khớp Exness. Bán khống Spot chỉ là giả lập. Kết quả chưa áp dụng cho vàng, ngoại hối hoặc cổ phiếu.
 
 Tái tạo bằng `python3 robPhan/scripts/research_m15_micro.py --out <tệp-mới.json>` với archive Binance trong kho. EA hiện vẫn dùng M45.
+
+### Thử chốt một phần theo M1/M5
+
+[Báo cáo](../nghien-cuu-chung/doi-chieu/robphan-partial-exit-20261219.json) so sánh chốt 25/50/75% khi Supertrend M1/M5 đã đóng báo ngược hướng. Thử chốt ngay theo tín hiệu hoặc khi lãi chưa thực hiện đạt 0,5R/1R. Phần còn lại giữ lối thoát M15 và SL ban đầu. So sánh trên cùng lệnh vào với M45 lọc hướng và không lọc.
+
+Với lọc M45, 180 lệnh, phí giả định 20 bps cộng 2 bps trên phần chốt sớm, M15 không chốt sớm đạt −1,16R. Chốt 50% khi lãi ít nhất 1R và M1 đối hướng 5 nến đạt +2,72R, M5 đối hướng một nến đạt +3,34R. Cả hai vượt mốc M15 ở 3/5 kỳ. Kết quả theo mã còn khác nhau, phần lớn cải thiện ở ETH.
+
+Đây là kết quả thăm dò trên dữ liệu đã xem, có nhiều cấu hình được thử. Chưa xác nhận trên dữ liệu Exness mới. Phí chia theo khối lượng, chưa tính lot tối thiểu, spread biến động, swap hoặc trượt giá thực. EA chưa triển khai chốt một phần.
+
+Tái tạo bằng `python3 robPhan/scripts/research_partial_exit.py --out <tệp-mới.json>`.

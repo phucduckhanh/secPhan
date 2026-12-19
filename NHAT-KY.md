@@ -2092,3 +2092,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Ở phí khứ hồi giả định 20 bps, M15 không lọc có 516 lệnh, −19,60R, PF 0,93. Lọc M45 còn 180 lệnh, −1,16R, PF 0,99. Trong 180 lệnh, thoát M1 một nến đạt −37,50R, M5 một nến −42,15R. Với 10 bps, M15 không lọc +30,40R, có lọc +16,97R.
 - M45 giảm số tín hiệu và cải thiện kết quả trên mỗi lệnh trong mẫu này. Chưa chứng minh có lợi nhuận sau phí thực. Giữ M45 trong EA, tiếp tục thử M15 trên demo trước khi đổi mặc định.
 - Nguồn là Spot, bán khống giả định. Chưa có tick, spread và swap Exness. Mẫu từng được xem, R gộp chưa tính giới hạn danh mục.
+
+### 19/12/2026 — robPhan, thử chốt một phần
+
+- [Báo cáo chốt một phần](nghien-cuu-chung/doi-chieu/robphan-partial-exit-20261219.json) kiểm tra 25/50/75%, M1/M5 đối hướng, ngưỡng lãi 0/0,5/1R theo nghĩa chốt không điều kiện lãi hoặc chờ 0,5/1R. So sánh có và không lọc M45.
+- Với lọc M45, 180 lệnh, phí 20 bps và thêm 2 bps cho phần chốt sớm, mốc M15 đạt −1,16R. Chốt 50% tại ít nhất 1R sau 5 nến M1 đối hướng đạt +2,72R. Một nến M5 đối hướng đạt +3,34R. Cả hai vượt mốc ở 3/5 kỳ.
+- Tổng R gộp và sụt giảm theo chuỗi lệnh chưa phản ánh danh mục. Kết quả phụ thuộc mã, đặc biệt ETH. Nhiều cấu hình đã thử trên lịch sử cũ, chưa có kiểm chứng ngoài mẫu mới và phí Exness thực. Giữ EA hiện tại, ghi hai phương án làm ứng viên demo.
