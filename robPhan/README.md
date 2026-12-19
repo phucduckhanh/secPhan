@@ -9,10 +9,20 @@ Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghi
 - Thứ tự `BrokerSymbols` là XAUUSD, XAGUSD, BTCUSDT, ETHUSDT, SOLUSDT, EURUSD, GBPUSD, USDJPY, SPX500USD, NAS100USD, AAPL, NVDA. Thay bằng đúng 12 tên mã của tài khoản Exness, xác minh nguồn và phiên. Tên mặc định chỉ là gợi ý.
 - `SignalProfiles` cho phép nhập hồ sơ đã xác minh theo từng mã, ví dụ `XAUUSD=14/2;ETHUSDT=14/2`. Mặc định trống dùng ATR 10/3. Không tự áp hồ sơ TradingView sang feed Exness.
 - `MaxAccountLeverage=100` giới hạn tài khoản tối đa 1:100 cho lệnh mới. MT5 tính ký quỹ từng mã qua `OrderCalcMargin`. Khối lượng dùng `OrderCalcProfit` tại SL, làm tròn xuống bước lot và giảm khi thiếu ký quỹ.
-- Mặc định demo rủi ro mỗi lệnh tối đa 1%, tổng theo SL 4%, mỗi nhóm 2%, ký quỹ 20% equity và tối đa 4 vị thế của robot. Nhóm gồm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Rủi ro nhóm tính cả vị thế khác trên các mã đã ánh xạ. `RiskCostPerLot` là chi phí khứ hồi ước tính theo tiền tài khoản mỗi lot, mặc định 0 do chưa có số liệu thực. Gap, trượt giá và phí có thể làm lỗ vượt mức dự kiến.
+- Mặc định demo tối đa 2 vị thế, mỗi nhóm tối đa 1 vị thế. Rủi ro mỗi lệnh tối đa 0,5%, tổng theo SL 1%, mỗi nhóm 0,5%, ký quỹ 20% equity. Nhóm gồm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Giới hạn nhóm tính cả vị thế khác trên các mã đã ánh xạ. `RiskCostPerLot` là chi phí khứ hồi ước tính theo tiền tài khoản mỗi lot, mặc định 0 do chưa có số liệu thực. Gap, trượt giá và phí có thể làm lỗ vượt mức dự kiến.
 - Chỉ ghi tín hiệu mặc định. Lệnh demo cần bật cả ba xác nhận. Tài khoản thật bị khóa. Kiểm tra lệch giờ máy chủ và quy tắc DST trước khi chạy.
 
 [Biên nhận MetaEditor](kiem-thu/native-1.0.1.json) ghi 0 lỗi, 0 cảnh báo. Chưa kiểm thử thực thi MQL 1.0.1, Strategy Tester hoặc khớp lệnh Exness.
+
+### Nghiên cứu số mã đồng thời ngày 19/12
+
+[Báo cáo](../nghien-cuu-chung/doi-chieu/robphan-concurrency-20261219.json) so sánh 1/2/3/4/6/12 vị thế, rủi ro 0,5% và 1%, phí giả định 10/20 bps và đòn bẩy 1:20/1:100. Năm cửa sổ kiểm tra liên tiếp bắt đầu không có vị thế. Dữ liệu 12 mã lịch sử 45m có kỳ kiểm tra 03–18/12. Binance BTC/ETH/SOL có kỳ kiểm tra 27/09–18/12. Binance dùng Supertrend 10/3 làm mô hình thay thế, nguồn và khớp lệnh khác Exness.
+
+Với hai vị thế, rủi ro 0,5% mỗi lệnh, tổng 1%, đòn bẩy giả định 1:100 và trần một vị thế mỗi nhóm, 12 mã đạt +2,01% ở phí 10 bps và +0,59% ở phí 20 bps. Sụt giảm lớn nhất trong một cửa sổ lần lượt 2,14% và 2,20%. Bỏ trần số vị thế nhóm cho +1,13% và −0,04%. Trên ba mã crypto, trần nhóm chỉ cho một vị thế và đạt +3,59% ở 10 bps, so với +8,48% khi cho hai vị thế cùng nhóm. Sụt giảm lớn nhất lần lượt 2,73% và 5,18%.
+
+Mô phỏng đánh dấu theo giá đóng nến và thời điểm sự kiện, dùng SL giả định với giá mở cửa bất lợi khi có gap. Chưa có dữ liệu tick, phí Exness, bước lot hay swap thực. Mô hình giữ rủi ro ban đầu của vị thế, EA tính rủi ro từ giá hiện tại tới SL. Các cửa sổ đã được xem và mẫu 12 mã ngắn. Kết quả mang tính thăm dò, chưa chứng minh cấu hình tối ưu. EA xét tín hiệu đồng thời theo thứ tự `BrokerSymbols`.
+
+Tái tạo bằng `python3 robPhan/scripts/research_concurrency.py --out <tệp-mới.json>` từ gốc kho. Cần log TradingView cục bộ khớp mã băm và các archive Binance trong kho.
 
 ### Nghiên cứu khối lượng
 
@@ -20,7 +30,7 @@ Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghi
 
 `python3 robPhan/nghien-cuu/sizing.py --out <tệp-mới.json>` tái tạo bảng. Mô hình dùng ký quỹ tuyến tính giả định, chưa tính tương quan, gap hoặc điều kiện Exness thực.
 
-### Phân bổ đồng thời
+### Phân bổ đồng thời, nghiên cứu ban đầu
 
 [Nghiên cứu danh mục 45m](../nghien-cuu-chung/doi-chieu/robphan-portfolio-45m-20261219.json) dùng 12 nguồn TradingView lịch sử, chia theo thời gian 50% huấn luyện, 25% xác thực và 25% kiểm tra. Mô phỏng so sánh 1/2/4/6/8/12 vị thế, chọn mã theo huấn luyện hoặc theo dõi toàn bộ. Với chi phí giả định 10 bps và đòn bẩy 1:100, theo dõi cả 12 và tối đa 4 vị thế cho kết quả xác thực +4,62%, kiểm tra +0,54%. Với thứ tự mặc định EA và trần nhóm 2%, kết quả là +0,05% và −0,32%, sụt giảm đo được ở kỳ kiểm tra 4,77%. Với 20 bps, phương án 4 vị thế chưa có trần nhóm đạt −2,31% kỳ kiểm tra.
 

@@ -2063,3 +2063,11 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Chọn 4 vị thế và trần nhóm 2% làm cấu hình demo để tiếp tục đo. Mỗi lệnh tối đa 1%, tổng 4%, ký quỹ tối đa 20% equity. Nhóm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Đây là giới hạn quy ước, chưa tối ưu theo tương quan thực.
 - EA xét đồng thời theo thứ tự mã cấu hình, nghiên cứu ưu tiên thứ hạng huấn luyện. Mô phỏng chỉ đo sụt giảm vốn đã chốt và đánh dấu cuối kỳ, chưa đo sụt giảm trong lệnh hoặc phí, trượt giá và quy cách lot Exness. Nguồn Pine lịch sử có trước thay đổi trình bày.
 - Biên dịch EA mới bằng MetaEditor đạt 0 lỗi, 0 cảnh báo. Chưa kiểm thử thực thi MQL và khớp lệnh demo. Tài khoản thật tiếp tục khóa.
+
+### 19/12/2026 — robPhan, rà lại số mã giao dịch đồng thời
+
+- [Nghiên cứu mở rộng](nghien-cuu-chung/doi-chieu/robphan-concurrency-20261219.json) so sánh 1/2/3/4/6/12 vị thế, rủi ro 0,5%/1%, phí giả định 10/20 bps và đòn bẩy 1:20/1:100. Kiểm tra năm cửa sổ liên tiếp, đánh dấu vốn theo giá đóng và sự kiện, mô phỏng SL và gap. Thử thêm chọn mã theo dữ liệu quá khứ, giới hạn nhóm và tương quan giá.
+- Mẫu 12 mã có kỳ kiểm tra 03–18/12. Với hai vị thế, mỗi lệnh 0,5%, tổng 1% và tối đa một vị thế mỗi nhóm, lợi nhuận ghép giả định +2,01% ở 10 bps, +0,59% ở 20 bps. Sụt giảm lớn nhất trong một cửa sổ lần lượt 2,14% và 2,20%. Không giới hạn số vị thế nhóm cho +1,13% và −0,04%.
+- Binance BTC/ETH/SOL có kỳ kiểm tra 27/09–18/12. Giới hạn một vị thế nhóm crypto cho +3,59% và sụt giảm 2,73% ở 10 bps. Cho hai vị thế cùng nhóm đạt +8,48% và sụt giảm 5,18%. Tương quan BTC/ETH trên mẫu này khoảng 0,88.
+- Chọn cấu hình demo tối đa hai vị thế trên 12 mã theo dõi, tối đa một vị thế mỗi nhóm, 0,5% mỗi lệnh, 1% tổng. Giữ trần ký quỹ 20% và 1:100. Đã cập nhật EA và biên dịch MetaEditor 0 lỗi, 0 cảnh báo. Giao dịch thật vẫn khóa.
+- Nguồn lịch sử đã được xem, mẫu 12 mã ngắn, mô hình crypto là Supertrend thay thế, chưa có phí và khớp lệnh Exness. Chưa xác nhận tối ưu. Rủi ro giữ chỗ trong mô phỏng khác cách EA tính từ giá hiện tại tới SL. Cần kiểm chứng trên demo và dữ liệu mới.

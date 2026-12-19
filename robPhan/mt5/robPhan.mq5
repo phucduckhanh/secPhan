@@ -16,10 +16,11 @@ input int ServerUtcOffsetMinutes = 0;
 input bool ConfirmServerUtcOffset = false;
 input int MaxAccountLeverage = 100; // 1:100 ceiling; symbol margin is calculated by MT5.
 input double CapitalLimit = 0.0; // 0 uses current account equity
-input double RiskPercent = 1.0;
-input double MaxOpenRiskPercent = 4.0;
-input int MaxRobotPositions = 4; // Demo pilot, at most one position per configured symbol.
-input double MaxGroupRiskPercent = 2.0; // Shared exposure within each configured group.
+input double RiskPercent = 0.5;
+input double MaxOpenRiskPercent = 1.0;
+input int MaxRobotPositions = 2; // Demo pilot, at most one position per configured symbol.
+input double MaxGroupRiskPercent = 0.5; // Shared exposure within each configured group.
+input int MaxPositionsPerGroup = 1;
 input double RiskCostPerLot = 0.0; // Estimated round-trip costs in account currency per lot.
 input double MaxMarginPercent = 20.0;
 input double MaxDrawdownPercent = 30.0;
@@ -201,6 +202,19 @@ int RobotPositionCount()
    return count;
 }
 
+int GroupPositionCount(int group)
+{
+   int count=0;
+   for(int i=PositionsTotal()-1;i>=0;i--)
+   {
+      if(PositionGetTicket(i)==0) return 2147483647;
+      string s=PositionGetString(POSITION_SYMBOL);
+      for(int j=0;j<ArraySize(symbols);j++)
+         if(symbols[j]==s && riskGroup[j]==group) { count++; break; }
+   }
+   return count;
+}
+
 // Reduce volume to the broker's step when the margin budget is tighter.
 double FitMargin(string s, ENUM_ORDER_TYPE side, double volume, double price, double sl, double budget, double marginBudget)
 {
@@ -311,6 +325,7 @@ void Process(string s, int slot)
    double volume=SizeFor(s,side,price,sl,budget);
    if(volume<=0) { Print("Minimum lot exceeds risk or invalid: ",s); return; }
    if(RobotPositionCount()>=MaxRobotPositions) return;
+   if(GroupPositionCount(riskGroup[slot])>=MaxPositionsPerGroup) return;
    double marginBudget=MathMin(AccountInfoDouble(ACCOUNT_MARGIN_FREE),
       equity*MaxMarginPercent/100-AccountInfoDouble(ACCOUNT_MARGIN));
    volume=FitMargin(s,side,volume,price,sl,budget,marginBudget);
@@ -322,7 +337,8 @@ void Process(string s, int slot)
 
 int OnInit()
 {
-   if(MaxRobotPositions<1 || MaxRobotPositions>12 || RiskCostPerLot<0 || MaxAccountLeverage<1 || CapitalLimit<0 || AtrLength<2 || AtrLength>100 || AtrFactor<=0 || RiskPercent<=0 || RiskPercent>2 ||
+   if(MaxRobotPositions<1 || MaxRobotPositions>12 || MaxPositionsPerGroup<1 || MaxPositionsPerGroup>12 ||
+      RiskCostPerLot<0 || MaxAccountLeverage<1 || CapitalLimit<0 || AtrLength<2 || AtrLength>100 || AtrFactor<=0 || RiskPercent<=0 || RiskPercent>2 ||
       MaxOpenRiskPercent<=0 || MaxOpenRiskPercent>4 || MaxGroupRiskPercent<=0 ||
       MaxGroupRiskPercent>2 || MaxMarginPercent<=0 ||
       MaxMarginPercent>100 || MaxDrawdownPercent<=0 || MaxDrawdownPercent>30 ||
