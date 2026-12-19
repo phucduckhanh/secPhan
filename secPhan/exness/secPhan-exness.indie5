@@ -28,6 +28,11 @@ C_TP = color.rgba(170, 0, 255, 1.0)      # tim #aa00ff
 C_ST_UP = color.rgba(38, 166, 154, 1.0)  # Supertrend tang, nhu secPhan TradingView #26a69a
 C_ST_DN = color.rgba(239, 83, 80, 1.0)   # Supertrend giam #ef5350
 C_TXT_DARK = color.rgba(0, 0, 0, 1.0)
+# Duong dan toi nhan: cung mau nhung nhat (nguoi dung 19/12/2026).
+L_BUY = color.rgba(0, 230, 118, 0.35)
+L_SELL = color.rgba(255, 0, 255, 0.35)
+L_SL = color.rgba(255, 222, 2, 0.35)
+L_TP = color.rgba(170, 0, 255, 0.35)
 MAX_PIVOTS = 12
 
 
@@ -171,8 +176,8 @@ def find_target(s: int, swing: float, best: float, px: float, rng: float,
 @indicator('secPhan mini 1.0.0', overlay_main_pane=True)
 @param.int('st_atr', default=10, min=1, max=100, title='Supertrend: ATR')
 @param.float('st_factor', default=3.0, min=0.5, step=0.5, title='Supertrend: he so')
-@plot.line('st_up', color=C_ST_UP, line_width=1, title='Supertrend tang')
-@plot.line('st_down', color=C_ST_DN, line_width=1, title='Supertrend giam')
+@plot.line('st_up', color=C_ST_UP, line_width=2, title='Supertrend tang')
+@plot.line('st_down', color=C_ST_DN, line_width=2, title='Supertrend giam')
 class Main(MainContext):
     def __init__(self):
         empty_f: list[float] = []
@@ -329,15 +334,15 @@ class Main(MainContext):
                     c_t = c_above if pos == 1 else c_below
 
                     seg_e: LineSegment = LineSegment(AbsolutePosition(entry_t, entry), AbsolutePosition(t_lab, entry),
-                                                     color=side_col, line_width=1)
+                                                     color=L_BUY if pos == 1 else L_SELL, line_width=1)
                     self.chart.draw(seg_e)
                     self._seg_e.set(seg_e)
                     seg_s: LineSegment = LineSegment(AbsolutePosition(entry_t, sl), AbsolutePosition(t_lab, sl),
-                                                     color=C_SL, line_width=1)
+                                                     color=L_SL, line_width=1)
                     self.chart.draw(seg_s)
                     self._seg_s.set(seg_s)
                     seg_t: LineSegment = LineSegment(AbsolutePosition(entry_t, target), AbsolutePosition(t_lab, target),
-                                                     color=C_TP, line_width=1)
+                                                     color=L_TP, line_width=1)
                     self.chart.draw(seg_t)
                     self._seg_t.set(seg_t)
 
