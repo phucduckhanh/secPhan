@@ -2039,3 +2039,5 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - native_compile và raw_ohlc đạt theo phạm vi đã ghi. comparison và walk_forward vẫn chưa đạt. Không xác nhận lợi nhuận hoặc lựa chọn chế độ tối ưu.
 - Gói phát hành ghi rõ ngoại lệ. Công cụ `build_deferred_release.py` chỉ chấp nhận đúng nguồn và hai cổng được hoãn. Cổng chuẩn `--require-release` vẫn khóa.
 - Việc cần làm sau là đối chiếu cùng dữ liệu, walk-forward ngoài mẫu và đo chi phí Exness trước khi đánh giá hiệu quả hoặc đồng bộ logic giao dịch cho robPhan.
+
+- Đã xuất bản [forPhan v1.0.1](https://github.com/phucduckhanh/secPhan/releases/tag/forPhan-v1.0.1) trên GitHub, tag trỏ tới commit `f8ca8c1`. Đã xác minh release có ZIP, nguồn TXT và manifest. Hai cổng nghiên cứu vẫn chưa đạt theo biên bản hoãn.
