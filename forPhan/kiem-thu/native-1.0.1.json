@@ -1,65 +1,82 @@
 {
   "indicator": "forPhan v1.0.1",
   "status": "passed",
-  "pine_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
-  "limits": "Chưa đọc lại toàn bộ mã từ trình soạn, kiểm kéo dọc, cảnh báo hoặc hiệu quả giao dịch. Phiên hiện giới hạn kết nối; script thử chưa lưu lên thư viện TradingView.",
-  "chart": "OANDA:XAGUSD",
-  "timeframe": "1D",
-  "observed_vn": "2026-12-18",
-  "method": "Dán nguồn cục bộ vào script mới trong TradingView Desktop. Console báo hoàn thành và thêm vào biểu đồ. Sau đó gỡ riêng bản thử để khôi phục biểu đồ.",
-  "web_verification": {
-    "observed_vn": "2026-12-18T20:56:00+07:00",
-    "source_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
-    "method": "Dán nguyên nguồn từ main vào Pine Editor web, thêm riêng vào chart thử, đóng tab sau kiểm tra.",
-    "charts": [
-      {
-        "symbol": "BINANCE:ETHUSDT",
+  "pine_sha256": "52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4",
+  "observed_vn": "2026-12-19T07:00:45+07:00",
+  "method": "TradingView Desktop: dán nguồn vào trình soạn Pine mới, cập nhật trên biểu đồ. Console báo Đã hoàn thành và Đã cập nhật trên biểu đồ. Đọc lại toàn bộ nguồn bằng clipboard và chuẩn hóa CRLF thành LF, trùng SHA-256 nguồn repo.",
+  "chart": "BINANCE:BTCUSDT",
+  "timeframe": "45",
+  "observed": [
+    "Bảng forPhan v1.0.1 hiển thị 1m, 5m, 15m, 45m, 4h, 1D, 1W và dòng Tham chiếu.",
+    "Nguồn ban đầu được biên dịch trên BINANCE:SOLUSDT 1W, sau đó chuyển biểu đồ sang BINANCE:BTCUSDT 45m."
+  ],
+  "limits": [
+    "Chỉ xác nhận biên dịch và quan sát bảng trên Desktop. Chưa xác nhận cảnh báo thời gian thực, kéo dọc trên bản này hoặc hiệu quả giao dịch.",
+    "Không lưu script vào thư viện do giới hạn gói Basic. Không mua gói hoặc tạo cảnh báo."
+  ],
+  "previous_verification": {
+    "indicator": "forPhan v1.0.1",
+    "status": "passed",
+    "pine_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+    "limits": "Chưa đọc lại toàn bộ mã từ trình soạn, kiểm kéo dọc, cảnh báo hoặc hiệu quả giao dịch. Phiên hiện giới hạn kết nối; script thử chưa lưu lên thư viện TradingView.",
+    "chart": "OANDA:XAGUSD",
+    "timeframe": "1D",
+    "observed_vn": "2026-12-18",
+    "method": "Dán nguồn cục bộ vào script mới trong TradingView Desktop. Console báo hoàn thành và thêm vào biểu đồ. Sau đó gỡ riêng bản thử để khôi phục biểu đồ.",
+    "web_verification": {
+      "observed_vn": "2026-12-18T20:56:00+07:00",
+      "source_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+      "method": "Dán nguyên nguồn từ main vào Pine Editor web, thêm riêng vào chart thử, đóng tab sau kiểm tra.",
+      "charts": [
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "timeframe": "45",
+          "observed": "Thêm chỉ báo vào chart"
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "timeframe": "45",
+          "observed": "Chỉ báo hiển thị riêng"
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "timeframe": "240",
+          "observed": "Bảng chỉ báo hiển thị ở 4h"
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "timeframe": "1D",
+          "observed": "Bảng chỉ báo hiển thị ở 1D"
+        },
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "timeframe": "45",
+          "observed": "Kéo dọc vùng nến khoảng 110 px. Nhãn SELL và đường giá dịch cùng nến trong quan sát trực quan."
+        }
+      ],
+      "alert_options": [
+        "Any alert() function call",
+        "forPhan BUY",
+        "forPhan SELL",
+        "forPhan THOÁT",
+        "forPhan CHẠM TP"
+      ],
+      "limits": [
+        "Chưa kiểm tra gửi alert thời gian thực. Kéo dọc chỉ kiểm tra trực quan trên một chart ETHUSDT 45m.",
+        "Chưa đo thời gian chạy định lượng, không bảo đảm mọi gói hoặc mọi cấu hình.",
+        "Không lưu script lên thư viện hay tạo alert."
+      ],
+      "delivery_probe": {
+        "observed_vn": "2026-12-18T21:01:00+07:00",
+        "symbol": "BINANCE:BTCUSDT",
         "timeframe": "45",
-        "observed": "Thêm chỉ báo vào chart"
-      },
-      {
-        "symbol": "BATS:AAPL",
-        "timeframe": "45",
-        "observed": "Chỉ báo hiển thị riêng"
-      },
-      {
-        "symbol": "BATS:AAPL",
-        "timeframe": "240",
-        "observed": "Bảng chỉ báo hiển thị ở 4h"
-      },
-      {
-        "symbol": "BATS:AAPL",
-        "timeframe": "1D",
-        "observed": "Bảng chỉ báo hiển thị ở 1D"
-      },
-      {
-        "symbol": "BINANCE:ETHUSDT",
-        "timeframe": "45",
-        "observed": "Kéo dọc vùng nến khoảng 110 px. Nhãn SELL và đường giá dịch cùng nến trong quan sát trực quan."
+        "probe_sha256": "abe39c27a552515839dee731cbff206a5e43b5fceec1abdd20d65cbe5dd4d416",
+        "compile": "passed",
+        "creation": "blocked",
+        "reason": "TradingView Basic báo giới hạn 0 technical alerts; lưu alert thất bại.",
+        "delivery": "unverified",
+        "method": "Bản thử tạm dùng f_notify, chỉ cho phép thông báo TEST. Chọn Any alert() function call, App và Toasts, hết hạn cuối ngày. Không nâng cấp gói. Đã hủy và đóng tab."
       }
-    ],
-    "alert_options": [
-      "Any alert() function call",
-      "forPhan BUY",
-      "forPhan SELL",
-      "forPhan THOÁT",
-      "forPhan CHẠM TP"
-    ],
-    "limits": [
-      "Chưa kiểm tra gửi alert thời gian thực. Kéo dọc chỉ kiểm tra trực quan trên một chart ETHUSDT 45m.",
-      "Chưa đo thời gian chạy định lượng, không bảo đảm mọi gói hoặc mọi cấu hình.",
-      "Không lưu script lên thư viện hay tạo alert."
-    ],
-    "delivery_probe": {
-      "observed_vn": "2026-12-18T21:01:00+07:00",
-      "symbol": "BINANCE:BTCUSDT",
-      "timeframe": "45",
-      "probe_sha256": "abe39c27a552515839dee731cbff206a5e43b5fceec1abdd20d65cbe5dd4d416",
-      "compile": "passed",
-      "creation": "blocked",
-      "reason": "TradingView Basic báo giới hạn 0 technical alerts; lưu alert thất bại.",
-      "delivery": "unverified",
-      "method": "Bản thử tạm dùng f_notify, chỉ cho phép thông báo TEST. Chọn Any alert() function call, App và Toasts, hết hạn cuối ngày. Không nâng cấp gói. Đã hủy và đóng tab."
     }
   }
 }

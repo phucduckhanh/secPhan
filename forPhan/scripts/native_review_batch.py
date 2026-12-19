@@ -15,7 +15,7 @@ import native_review_all as all_review
 from tv_audit_capture import MODES, align, sha
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAN = ROOT / "forPhan/kiem-thu/native-all-plan-20261218.json"
+PLAN = ROOT / "forPhan/kiem-thu/native-all-plan-current.json"
 REPORT = ROOT / "forPhan/kiem-thu/native-batch-review.json"
 APPROVAL = ROOT / "forPhan/kiem-thu/native-batch-approval.json"
 SCRIPTS = ("native_review_batch.py", "native_mode_verified.py", "native_review_all.py")

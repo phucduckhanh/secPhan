@@ -1,5 +1,4 @@
 # © 2026 @phucduckhanh · Bảo lưu mọi quyền.
-from historical_pine_fixture import setUpModule, tearDownModule
 import json
 from pathlib import Path
 import sys
@@ -37,7 +36,7 @@ class NativeAllReviewTests(unittest.TestCase):
             common_window(a, b)
 
     def test_registration_covers_all_and_rejects_tampering(self):
-        plan = json.loads((ROOT / "forPhan/kiem-thu/native-all-plan-20261218.json").read_text())
+        plan = json.loads((ROOT / "forPhan/kiem-thu/native-all-plan-current.json").read_text())
         self.assertEqual(plan, current.registration(plan["cutoff_ms"]))
         self.assertEqual(len(plan["markets"]), 96)
         self.assertTrue(all(m["last_inspected_time"] < plan["cutoff_ms"] for m in plan["markets"]))

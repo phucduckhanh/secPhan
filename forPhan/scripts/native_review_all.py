@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "nghien-cuu-chung"
 PREVIOUS = ROOT / "forPhan/kiem-thu/native-current-plan-20261218.json"
 OVERLAP = SHARED / "doi-chieu/forphan-settings-overlap-20261218.json"
+# Historical reports remain bound to the source actually captured.
+HISTORICAL_FOR = ROOT / "forPhan/kiem-thu/fixtures/forPhan-v1.0.1-historical.pine"
+HISTORICAL_FOR_SHA = "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a"
 
 
 def registration(cutoff):
@@ -22,10 +25,15 @@ def registration(cutoff):
     index = json.loads((SHARED / "index.json").read_text())
     entries = {r["file"]: r["sha256"] for r in index["reports"]}
     sources = {tag: sha(path) for tag, path in SOURCES.items()}
+    historical = dict(sources)
     if matrix["pine_sha256"] != sources:
+        if sha(HISTORICAL_FOR) != HISTORICAL_FOR_SHA:
+            raise ValueError("Historical source changed")
+        historical["for"] = HISTORICAL_FOR_SHA
+    if matrix["pine_sha256"] != historical:
         raise ValueError("Stale matrix")
     overlap = json.loads(OVERLAP.read_text())
-    if overlap["source_sha256"] != sources or entries.get(OVERLAP.name) != sha(OVERLAP):
+    if overlap["source_sha256"] != historical or entries.get(OVERLAP.name) != sha(OVERLAP):
         raise ValueError("Stale settings review")
     extra = {(r["symbol"], r["timeframe"]): r["capture_window"]["last_time"] for r in overlap["results"]}
     markets = []
@@ -37,7 +45,7 @@ def registration(cutoff):
         report = json.loads(path.read_text())
         tf = {"D": "1D", "W": "1W"}.get(row["frame"], row["frame"])
         key = row["feed"], tf
-        if (entries.get(name) != sha(path) or report["source_sha256"] != sources
+        if (entries.get(name) != sha(path) or report["source_sha256"] != historical
                 or (report["symbol"], report["timeframe"]) != key):
             raise ValueError("Invalid paired report")
         edges = report.get("alignment", {}).get("capture_edges", {})
@@ -47,6 +55,10 @@ def registration(cutoff):
     if len(markets) != 96 or len({(m["symbol"], m["timeframe"]) for m in markets}) != 96:
         raise ValueError("Expected 96 distinct contexts")
     previous = json.loads(PREVIOUS.read_text())
+    if historical != sources:
+        prior = json.loads((ROOT / "forPhan/kiem-thu/native-all-plan-20261218.json").read_text())
+        if cutoff <= prior["cutoff_ms"]:
+            raise ValueError("New source requires a new cutoff")
     if cutoff <= max(m["last_inspected_time"] for m in markets) or cutoff <= previous["cutoff_ms"]:
         raise ValueError("Cutoff must follow all inspected data")
     scripts = ("native_review_all.py", "native_holdout_gate.py", "native_entry_filter_research.py",

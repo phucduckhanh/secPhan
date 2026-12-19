@@ -1992,3 +1992,16 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Khi kiểm chứng robPhan theo tín hiệu forPhan trên Exness, ghi rõ mã giao dịch, loại tài khoản, tiền tệ tài khoản và thời điểm lấy biểu phí. Tính spread, commission, swap qua đêm, trượt giá và quy đổi tiền tệ nếu có. Dùng thông số đúng sản phẩm và tài khoản.
 - Báo cáo lợi nhuận gộp và ròng sau chi phí, expectancy, profit factor và drawdown. Phân biệt giá tín hiệu với giá khớp và tránh tính spread hai lần.
 - Dữ liệu nghiên cứu Binance Spot hiện có không xác nhận chi phí hay lợi nhuận của robPhan trên Exness. Khi forPhan đổi logic hoặc tham số tín hiệu, đồng bộ robPhan theo phiên bản tương ứng. Chưa có biểu phí hoặc lịch sử khớp Exness của tài khoản để xác minh. Không ghi nhận con số giả định như phí thực.
+
+### 19/12/2026 — forPhan, xác nhận biên dịch bản hiển thị mới
+
+- TradingView Desktop báo hoàn thành và cập nhật trên biểu đồ với nguồn hiện tại. Đọc lại toàn bộ nguồn trong Pine Editor, chuẩn hóa xuống dòng và xác nhận SHA-256 trùng repo. [Biên bản native](forPhan/kiem-thu/native-1.0.1.json) giữ lại biên bản cũ trong mục lịch sử.
+- Quan sát bảng trên BINANCE:BTCUSDT 45m có đủ 7 khung và dòng Tham chiếu. Bản này chưa kiểm lại kéo dọc hoặc gửi cảnh báo thực. Không lưu vào thư viện vì gói Basic giới hạn số script.
+- Xác nhận biên dịch không mở các cổng comparison và walk_forward. Chưa phát hành hoặc thay mặc định tín hiệu. secPhan độc lập, forPhan là nền tín hiệu của robPhan trên Exness.
+
+### 19/12/2026 — forPhan, đăng ký kiểm chứng nguồn hiện tại
+
+- Bộ đăng ký đối chiếu trước đây từ chối nguồn mới vì ma trận lịch sử mang mã băm cũ. Sửa công cụ để xác minh báo cáo lịch sử bằng nguồn lưu tại fixtures và giữ mã băm nguồn hiện tại cho các lượt thu mới.
+- [Kế hoạch hiện tại](forPhan/kiem-thu/native-all-plan-current.json) khóa mã băm secPhan và forPhan hiện tại, 96 tổ hợp mã/khung và mốc bắt đầu mới. Kế hoạch cũ và báo cáo cũ giữ nguyên.
+- Chạy kiểm kê log cục bộ theo kế hoạch mới. 0/96 tổ hợp có đủ cặp secPhan–forPhan và ba chế độ sau mốc mới. Log cũ không chứng minh bản mới. Cần thu log TradingView đúng phiên bản, chấm điểm, kiểm tra ngoài mẫu và duyệt trước khi xét phát hành.
+- 225 kiểm thử đạt. Cổng native_compile và raw_ohlc đạt theo phạm vi kiểm tra hiện có. Cổng comparison và walk_forward vẫn đóng. Chưa chọn lại chế độ mặc định hoặc phát hành.
