@@ -2153,3 +2153,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Theo yêu cầu, chuyển khung chữ lên trên đường chỉ, cách nến hiện tại 3 nến. Giữ kiểu khung và mũi tên của Exness, không thêm đoạn nối. Dùng độ lệch hiển thị 0,20 ATR.
 - Đã nạp và lưu trên Exness, kiểm thử Python BTC/ETH đạt. Vị trí theo pixel có thể thay đổi khi zoom vì Indie neo nhãn theo giá. Công thức tín hiệu giữ nguyên.
+
+### 19/12/2026 — secPhan mini 1.0.5, giảm rối màu Exness
+
+- Đổi BUY xanh chanh, SELL hồng đào, SL kem, TP tím nhạt. Supertrend tăng xanh ngọc, giảm xám xanh. Đường chỉ giảm độ đậm và kết thúc tại khung thông báo.
+- Giữ khung chữ cách nến hiện tại 3 nến và công thức tín hiệu. Kiểm thử Python BTC/ETH đạt. Đã cập nhật và lưu trên Exness Chrome, kiểm tra hiển thị BTC 15m. Màu thực tế còn phụ thuộc giao diện và các chỉ báo khác trên chart.
