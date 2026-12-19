@@ -1,0 +1,13 @@
+{
+  "indicator": "robPhan 1.0.1 development",
+  "status": "compiled",
+  "source_sha256": "5748a878bda47f2adae893093cab3c6eebe973676cfd060e60eecf9c6686ea00",
+  "ex5_sha256": "8d9ce54cad23a955f98fa821771a7721dea723cad37d2dc7054a3afabf42cd45",
+  "compiler": "MetaEditor 5 X64 Regular, isolated Wine prefix",
+  "errors": 0,
+  "warnings": 0,
+  "limits": [
+    "Compilation only",
+    "No MT5 execution, full forPhan parity or broker validation"
+  ]
+}

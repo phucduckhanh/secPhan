@@ -1,0 +1,31 @@
+{
+  "scope": "offline_mirror_historical_pilot",
+  "symbol": "BINANCE:BTCUSDT",
+  "timeframe": "45",
+  "source_sha256": "52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4",
+  "ea_sha256": "fe2107a46318b59be99e07c43f0240e662b17fd038f31b4154e09b32055cc42b",
+  "reference_sha256": "1f7ba799b7defefd829144b4bbc1647d97398b32503c42b0a2dd747911181943",
+  "script_sha256": "9c216064174db157bbfbe8fd8488d337068deaa4f7685395da79393462d5758a",
+  "capture_receipt": {
+    "probe_prefix_sha256": "38327573830c7e9d614e2ecb36e38b1d11a588011bbe718026bb724c2f8e855e",
+    "checked_inputs": 74,
+    "capture_sha256": "0540cd202ad4c237926c9a918ca0cf5f24adef56691722eb13510d4814405bf9",
+    "probe": "fast_600"
+  },
+  "warmup": 200,
+  "bars_scored": 399,
+  "profile": [
+    10,
+    2.5
+  ],
+  "raw_flips": 12,
+  "pine_entries": 12,
+  "matched": 12,
+  "raw_only": 0,
+  "pine_only": 0,
+  "limits": [
+    "Raw flips differ from position-aware Pine entries",
+    "Python mirror only; no MQL execution or Exness feed verification",
+    "Historical capture is not untouched out-of-sample evidence"
+  ]
+}

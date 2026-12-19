@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -11,20 +12,24 @@ from audit_bar_aggregation import compare_prices
 
 
 class NativeParityTests(unittest.TestCase):
-    def test_native_receipt_matches_current_sources(self):
+    def test_historical_native_receipt_matches_archived_source(self):
         root = Path(__file__).resolve().parents[2]
         receipt = json.loads((root / "nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json").read_text())
-        self.assertEqual(receipt["ea_sha256"], native_parity.sha(native_parity.EA))
+        archived = root / "robPhan/kiem-thu/fixtures/robPhan-1.0.0.mq5"
+        self.assertEqual(receipt["ea_sha256"], native_parity.sha(archived))
         self.assertEqual(receipt["script_sha256"], native_parity.sha(Path(native_parity.__file__)))
-        self.assertEqual(receipt["generated_mql_sha256"],
-                         hashlib.sha256(native_parity.generated_source().encode()).hexdigest())
+        with patch.object(native_parity, "EA", archived):
+            self.assertEqual(receipt["generated_mql_sha256"],
+                             hashlib.sha256(native_parity.generated_source().encode()).hexdigest())
         self.assertTrue(receipt["passed"])
         self.assertTrue(all(r["observed"] > 0 and r["missing"] == r["mismatches"] == 0
                             for r in receipt["results"]))
 
     def test_generated_script_uses_current_ea_core_without_trade_calls(self):
-        source = native_parity.generated_source()
-        ea = native_parity.EA.read_text()
+        import native_parity_v101 as current
+        source = current.generated_source()
+        ea = current.EA.read_text()
+        self.assertIn("Directions(prefix,AtrLength,AtrFactor,prev,dir,line)", source)
         core = ea[ea.index("// Build complete UTC-aligned"):ea.index("double Drawdown()")]
         self.assertIn(core, source)
         for call in ("OrderSend(", "OrderSendAsync(", "trade.Buy(", "trade.Sell("):

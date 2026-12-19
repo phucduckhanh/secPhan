@@ -2047,3 +2047,19 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Nghiên cứu chọn nền](nghien-cuu-chung/CHON-NEN-ROBPHAN.md) chốt forPhan v1.0.1 làm đặc tả tín hiệu mục tiêu cho robPhan, secPhan giữ vai trò đối chứng độc lập.
 - Ma trận cũ có 1.006 điểm vào trùng và khác biệt ở một phần lệnh thoát. Pilot nguồn hiện tại chưa đủ dữ liệu ngoài mẫu. Chưa xác nhận forPhan vượt secPhan về lợi nhuận ròng.
 - Bước kỹ thuật tiếp theo là đối soát lõi MQL5 với forPhan, kiểm tra chi phí và khớp lệnh Exness trên demo. EA hiện có vẫn là bản thử, chưa đồng bộ toàn bộ forPhan. Chưa sửa EA trong lượt nghiên cứu này.
+
+### 19/12/2026 — robPhan 1.0.1 phát triển và nghiên cứu khối lượng
+
+- Đồng bộ nền Supertrend xác nhận 45m theo mục tiêu forPhan 1.0.1. Giới hạn đúng 12 mã, ánh xạ tên broker theo thứ tự và cho phép cấu hình hồ sơ riêng sau khi xác minh. [Phạm vi](robPhan/kiem-thu/forphan-target-1.0.1.json) còn thiếu thoát khung nhỏ và TP động.
+- Hỗ trợ trần đòn bẩy 1:100, tính SL và ký quỹ qua MT5, làm tròn lot xuống, giới hạn số vị thế và tổng rủi ro. Thêm chi phí khứ hồi mỗi lot tùy chỉnh, hiện chưa có phí Exness thực. Lệnh thật vẫn khóa.
+- [Kịch bản khối lượng](nghien-cuu-chung/doi-chieu/robphan-sizing-scenarios-20261219.json) dùng vốn và hợp đồng giả định. Với 1:100, SL 1%, rủi ro 1%, phí 0, bốn vị thế dùng 4% rủi ro và 4% ký quỹ. Chưa mô phỏng tương quan, gap hoặc phí thực.
+- [Pilot](nghien-cuu-chung/doi-chieu/robphan-forphan-pilot-btc45-20261219.json) đối chiếu Python với forPhan trên BTCUSDT 45m cho 12/12 đảo chiều trùng. Chưa xác minh MQL5 chạy tương đương Pine.
+- MetaEditor biên dịch nguồn mới 0 lỗi, 0 cảnh báo. Biên nhận cũ được giữ cho nguồn lịch sử. Cần chạy script parity mới trong MT5, Strategy Tester và demo Exness trước khi cân nhắc giao dịch thật.
+
+### 19/12/2026 — robPhan, phân bổ danh mục thử nghiệm
+
+- [Nghiên cứu danh mục](nghien-cuu-chung/doi-chieu/robphan-portfolio-45m-20261219.json) kiểm tra 12 mã 45m từ dữ liệu TradingView lịch sử, 17/11–18/12 UTC, sau khởi động. Chia 50%/25%/25% theo thời gian. Xếp hạng chỉ từ tập huấn luyện, so với theo dõi toàn bộ và giới hạn 1/2/4/6/8/12 vị thế.
+- Với 1:100 và phí giả định 10 bps khứ hồi, toàn bộ mã, 4 vị thế cho +4,62% xác thực và +0,54% kiểm tra. Với thứ tự mã mặc định EA, chưa có trần nhóm đạt +5,02% và +1,11%; thêm trần nhóm 2% đạt +0,05% và −0,32%, sụt giảm đo được kỳ kiểm tra 4,77% so với 5,99%. Khi phí 20 bps, phương án 4 vị thế không có trần nhóm còn −2,31% kỳ kiểm tra.
+- Chọn 4 vị thế và trần nhóm 2% làm cấu hình demo để tiếp tục đo. Mỗi lệnh tối đa 1%, tổng 4%, ký quỹ tối đa 20% equity. Nhóm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Đây là giới hạn quy ước, chưa tối ưu theo tương quan thực.
+- EA xét đồng thời theo thứ tự mã cấu hình, nghiên cứu ưu tiên thứ hạng huấn luyện. Mô phỏng chỉ đo sụt giảm vốn đã chốt và đánh dấu cuối kỳ, chưa đo sụt giảm trong lệnh hoặc phí, trượt giá và quy cách lot Exness. Nguồn Pine lịch sử có trước thay đổi trình bày.
+- Biên dịch EA mới bằng MetaEditor đạt 0 lỗi, 0 cảnh báo. Chưa kiểm thử thực thi MQL và khớp lệnh demo. Tài khoản thật tiếp tục khóa.

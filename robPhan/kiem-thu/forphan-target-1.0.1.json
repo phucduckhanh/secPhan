@@ -1,0 +1,12 @@
+{
+  "target": "forPhan v1.0.1",
+  "pine_sha256": "52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4",
+  "ea_sha256": "5748a878bda47f2adae893093cab3c6eebe973676cfd060e60eecf9c6686ea00",
+  "scope": "development_45m_confirmed_supertrend",
+  "limitations": [
+    "Broker feed and sessions require separate validation",
+    "Lower-timeframe exits, dynamic TP and all forPhan state transitions are not yet implemented",
+    "Advisory early entries are not orders",
+    "No real-account orders permitted"
+  ]
+}

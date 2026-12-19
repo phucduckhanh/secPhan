@@ -2,23 +2,35 @@
 
 Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghien-cuu-chung/) và [nhật ký chung](../NHAT-KY.md#robphan) lưu bối cảnh nghiên cứu.
 
-## Bản thử nghiệm 1.0.0
+## Bản phát triển 1.0.1
 
-Nguồn [robPhan.mq5](mt5/robPhan.mq5) tạo nến 45 phút từ M15 đã đóng theo UTC, tính Supertrend Wilder, theo dõi danh sách mã có thể chỉnh theo tên broker. Tín hiệu đảo chiều đóng nến dùng để mở/đóng vị thế. Stop tại broker được siết theo Supertrend trên nến đóng. Đây là quy tắc khớp lệnh riêng cần đối soát với secPhan.
+[EA MT5](mt5/robPhan.mq5) lấy forPhan v1.0.1 làm đặc tả mục tiêu. [Biên bản nguồn](kiem-thu/forphan-target-1.0.1.json) ghi phạm vi đã triển khai. Hiện có Supertrend xác nhận 45m, ghép từ M15 đã đóng theo UTC, và ánh xạ 12 mã. Chưa có đầy đủ thoát khung nhỏ, TP động và trạng thái Pine. SL tại broker có thể khớp trong nến. Tắt trailing broker mặc định.
 
-Học từ secPhan v2.1.2 — Supertrend và nến đóng. Học từ forPhan v1.0.0 — nguyên tắc tách dữ liệu nghiên cứu và kiểm tra ngoài mẫu. Bản này chưa triển khai đầy đủ walk-forward.
+- Thứ tự `BrokerSymbols` là XAUUSD, XAGUSD, BTCUSDT, ETHUSDT, SOLUSDT, EURUSD, GBPUSD, USDJPY, SPX500USD, NAS100USD, AAPL, NVDA. Thay bằng đúng 12 tên mã của tài khoản Exness, xác minh nguồn và phiên. Tên mặc định chỉ là gợi ý.
+- `SignalProfiles` cho phép nhập hồ sơ đã xác minh theo từng mã, ví dụ `XAUUSD=14/2;ETHUSDT=14/2`. Mặc định trống dùng ATR 10/3. Không tự áp hồ sơ TradingView sang feed Exness.
+- `MaxAccountLeverage=100` giới hạn tài khoản tối đa 1:100 cho lệnh mới. MT5 tính ký quỹ từng mã qua `OrderCalcMargin`. Khối lượng dùng `OrderCalcProfit` tại SL, làm tròn xuống bước lot và giảm khi thiếu ký quỹ.
+- Mặc định demo rủi ro mỗi lệnh tối đa 1%, tổng theo SL 4%, mỗi nhóm 2%, ký quỹ 20% equity và tối đa 4 vị thế của robot. Nhóm gồm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Rủi ro nhóm tính cả vị thế khác trên các mã đã ánh xạ. `RiskCostPerLot` là chi phí khứ hồi ước tính theo tiền tài khoản mỗi lot, mặc định 0 do chưa có số liệu thực. Gap, trượt giá và phí có thể làm lỗ vượt mức dự kiến.
+- Chỉ ghi tín hiệu mặc định. Lệnh demo cần bật cả ba xác nhận. Tài khoản thật bị khóa. Kiểm tra lệch giờ máy chủ và quy tắc DST trước khi chạy.
 
-- Mặc định chỉ ghi tín hiệu. Đặt lệnh chỉ được phép trên tài khoản demo khi bật cả ba ô `EnableDemoOrders`, `ConfirmBrokerSymbols` và `ConfirmServerUtcOffset`. Tài khoản thật bị chặn.
-- Xác minh tên mã, phiên và lệch giờ máy chủ trước khi bật demo. Nếu broker đổi giờ mùa hè, phải cập nhật độ lệch UTC và xác minh lại mốc 45 phút. Chưa xác nhận các tên mã mặc định với Exness.
-- Giới hạn rủi ro mỗi lệnh, tổng rủi ro theo stop của vị thế, ký quỹ và sụt vốn từ đỉnh equity. Từ 25% sụt vốn với trần mặc định 30%, giảm nửa rủi ro. Không mở lệnh mới khi chạm trần. Lệnh đang mở vẫn có thể lỗ thêm. Mức lot tối thiểu vượt ngân sách sẽ bị bỏ qua.
-- `CapitalLimit` giới hạn vốn dùng tính rủi ro theo đơn vị tiền tài khoản, 0 dùng equity hiện tại. Rủi ro tính theo giá và stop, chưa tính đủ phí, gap, trượt giá, swap hoặc tương quan USD. Lệnh chờ chưa được tính vào rủi ro.
-- Trạng thái đỉnh equity được lưu trong biến toàn cục của terminal theo tài khoản và magic. Nạp/rút tiền cần rà lại mốc này trước khi tiếp tục.
+[Biên nhận MetaEditor](kiem-thu/native-1.0.1.json) ghi 0 lỗi, 0 cảnh báo. Chưa kiểm thử thực thi MQL 1.0.1, Strategy Tester hoặc khớp lệnh Exness.
 
-## Kiểm chứng
+### Nghiên cứu khối lượng
 
-`python3 -m unittest discover -s robPhan/kiem-thu` kiểm tra tham chiếu Python và hợp đồng nguồn. [Biên nhận MetaEditor](kiem-thu/native-1.0.0.json) gắn với SHA-256 của nguồn, biên dịch 0 lỗi và 0 cảnh báo. Kết quả lõi MQL và Python được kiểm riêng như bên dưới. Strategy Tester, phí broker và demo hai tuần vẫn chưa được xác minh. Chưa đủ điều kiện phát hành hay giao dịch thật. Tệp EX5 thử nghiệm không được phát hành.
+[Bảng kịch bản](../nghien-cuu-chung/doi-chieu/robphan-sizing-scenarios-20261219.json) thử 1:100, 1:50, 1:20, SL 0,25–4%, rủi ro 0,25–1%, 1–12 cơ hội và chi phí giả định 0/10 bps. Vốn giả định 10.000, hợp đồng giả định 10.000/lot, bước 0,01 lot. Tại 1:100, SL 1%, rủi ro 1%, phí 0, bốn vị thế dùng 4% rủi ro và 4% ký quỹ. Có phí giả định 10 bps, mô hình có thể mở thêm một vị thế rất nhỏ trước khi chạm trần. Số vị thế thực phụ thuộc lot tối thiểu, ký quỹ và phí từng mã.
 
-© 2026 @phucduckhanh. Bảo lưu mọi quyền. Thư viện chuẩn MQL5 thuộc chủ sở hữu tương ứng.
+`python3 robPhan/nghien-cuu/sizing.py --out <tệp-mới.json>` tái tạo bảng. Mô hình dùng ký quỹ tuyến tính giả định, chưa tính tương quan, gap hoặc điều kiện Exness thực.
+
+### Phân bổ đồng thời
+
+[Nghiên cứu danh mục 45m](../nghien-cuu-chung/doi-chieu/robphan-portfolio-45m-20261219.json) dùng 12 nguồn TradingView lịch sử, chia theo thời gian 50% huấn luyện, 25% xác thực và 25% kiểm tra. Mô phỏng so sánh 1/2/4/6/8/12 vị thế, chọn mã theo huấn luyện hoặc theo dõi toàn bộ. Với chi phí giả định 10 bps và đòn bẩy 1:100, theo dõi cả 12 và tối đa 4 vị thế cho kết quả xác thực +4,62%, kiểm tra +0,54%. Với thứ tự mặc định EA và trần nhóm 2%, kết quả là +0,05% và −0,32%, sụt giảm đo được ở kỳ kiểm tra 4,77%. Với 20 bps, phương án 4 vị thế chưa có trần nhóm đạt −2,31% kỳ kiểm tra.
+
+Với thứ tự mã mặc định của EA, phép thử 4 vị thế cho +5,02% xác thực và +1,11% kiểm tra khi chưa có trần nhóm. Thêm trần nhóm 2% cho +0,05% và −0,32%, sụt giảm đo được kỳ kiểm tra 4,77% so với 5,99%. Trần nhóm được chọn làm giới hạn rủi ro demo, chưa chứng minh cải thiện lợi nhuận.
+
+Chưa xác định số mã tối ưu hay lợi nhuận Exness. Các kỳ bắt đầu không có vị thế, mô hình chỉ đo sụt giảm theo vốn đã chốt và đánh dấu cuối kỳ. Chưa tính sụt giảm trong lệnh, lot, spread theo thời điểm, swap và trượt giá thực. Nguồn Pine lịch sử có trước thay đổi trình bày. Bảng xếp hạng dùng dữ liệu huấn luyện, còn EA xét theo thứ tự `BrokerSymbols` khi nhiều mã cùng có tín hiệu. Trần nhóm chỉ là giới hạn theo danh mục quy ước, chưa đo tương quan thực.
+
+Tái tạo bằng `python3 robPhan/scripts/research_portfolio.py --captures <thư-mục-log-gốc> --out <tệp-mới.json>`. Cần log TradingView cục bộ khớp mã băm trong báo cáo.
+
+[Pilot so với forPhan](../nghien-cuu-chung/doi-chieu/robphan-forphan-pilot-btc45-20261219.json) có 12/12 đảo chiều thô trùng trên BTCUSDT 45m sau khởi động. Đây là phép đối chiếu bản Python, chưa xác nhận EA MQL5 đầy đủ.
 
 ### Đối chiếu tham chiếu Pine
 
@@ -36,11 +48,11 @@ Chạy `python3 robPhan/scripts/walk_forward_binance.py --out <tệp.json>` từ
 
 [Báo cáo ghép nến](../nghien-cuu-chung/doi-chieu/binance-aggregation-20261218.json) đối chiếu OHLC Binance 1m, 15m và 45m. Tái tạo bằng \`python3 robPhan/scripts/audit_bar_aggregation.py --out <báo-cáo.json>\`.
 
-[Báo cáo lõi MQL](../nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json) ghi kết quả chạy script chỉ đọc trên MT5 và so sánh với Python. Để tái lập từ gốc kho
+[Báo cáo lịch sử lõi MQL](../nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json) ghi kết quả chạy script chỉ đọc trên MT5 và so sánh với Python. Để tái lập từ gốc kho
 
-1. Chạy \`python3 robPhan/scripts/native_parity.py prepare <thư-mục-tạm>\`.
+1. Chạy \`python3 robPhan/scripts/native_parity_v101.py prepare <thư-mục-tạm>\`.
 2. Biên dịch \`PhanParity.mq5\` trong MetaEditor. Chép EX5 vào MQL5/Scripts và hai tệp CSV đầu vào vào MQL5/Files của MT5 thử nghiệm tách riêng. Tắt giao dịch và kết nối mạng khi chạy script.
 3. Chép hai tệp \`*_result.csv\` từ MQL5/Files về thư mục tạm, giữ nguyên các tệp đã tạo.
-4. Chạy \`python3 robPhan/scripts/native_parity.py compare <thư-mục-tạm> --out <báo-cáo.json>\`.
+4. Chạy \`python3 robPhan/scripts/native_parity_v101.py compare <thư-mục-tạm> --out <báo-cáo.json>\`.
 
 Script chỉ gọi hàm ghép nến và Supertrend trích từ EA, không gửi lệnh. Phép đo dùng tối đa 1.800 nến M15 đã đóng mỗi mã và bốn độ lệch giờ cố định. Chưa kiểm tra vòng đời lệnh, phiên broker, chuyển giờ mùa hè hoặc toàn bộ Strategy Tester.

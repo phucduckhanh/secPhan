@@ -1,0 +1,2242 @@
+{
+  "scope": "historical_native_forphan_portfolio_research_only",
+  "promotion": false,
+  "matrix_sha256": "80764cb2eff23d19c6f4fb9e2fe9f69109984aa4c7d9312c5d086ae6efd59b49",
+  "pine_sha256": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+  "script_sha256": "28a1f3fdc981dea3164e24ea1cbe24ac9cf924738361de5721754165fc16122a",
+  "capture_sha256": {
+    "OANDA:XAUUSD": "82de0bde45b70f67cbc504ba1e044cbe308962347623d6dcc54027a0b412e25f",
+    "OANDA:XAGUSD": "bcae71167f3b3de852619efce7de20d16e88ff57593ed4bbc2bc6c7eb587e5c9",
+    "BINANCE:BTCUSDT": "1f915c3a37a0ae6e9e857a97c2f4dfe31f7ddcc1f29b3c8c0b370a7803ee12bd",
+    "BINANCE:ETHUSDT": "3c426d3787244e61d83253791c06cff0cc9745d018f66e25703109dd211e3368",
+    "BINANCE:SOLUSDT": "09524f549f1cbfb1eedaeea1aeda03ea961c3bdfc42153a23f04b82665c0438c",
+    "OANDA:EURUSD": "2d085984f94073dddd3f73a15b4a6c4e621e258eaf4c82f8ebe5becc990bb89b",
+    "OANDA:GBPUSD": "8a491f168c2b8c337da1463fba0f02e0703e32603d85d8ba83e7583f99e9512a",
+    "OANDA:USDJPY": "39e27d952af75066bcb96ab6b44d16e19985adef24dd3eb64cc26aceea226295",
+    "OANDA:SPX500USD": "30e411eead03fa596752bdef1bbea7fd5afe62fed7cabc319186a2c14e877131",
+    "OANDA:NAS100USD": "5ce9ab5c2e0f6c5079e2edb103a3159d6c4a6abbac54d3df2f05c47097342dd4",
+    "BATS:AAPL": "7179ae6a2010a2e0bcfda123afa9fb86f2876b6af17bd29ce80995f5444ebe0a",
+    "BATS:NVDA": "66c18f0b4d159ebacf204c5f784cd1125430e21557eb9ef410025e0bf8516377"
+  },
+  "windows": {
+    "start": 1794911400000,
+    "train_end": 1796258700000,
+    "validation_end": 1796932350000,
+    "end": 1797606000000
+  },
+  "training_rank": [
+    {
+      "symbol": "OANDA:XAUUSD",
+      "net_r": 11.303436682735517,
+      "trades": 11
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "net_r": 3.4026496984458032,
+      "trades": 7
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "net_r": 2.2847664667850145,
+      "trades": 5
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "net_r": 2.1101736798461466,
+      "trades": 20
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "net_r": 1.9646437169675466,
+      "trades": 9
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "net_r": 0.24005811345405811,
+      "trades": 6
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "net_r": -0.7139769556856502,
+      "trades": 14
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "net_r": -0.8998457890802801,
+      "trades": 16
+    },
+    {
+      "symbol": "OANDA:EURUSD",
+      "net_r": -5.363885040284201,
+      "trades": 11
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "net_r": -7.618750620544631,
+      "trades": 11
+    }
+  ],
+  "assumptions": {
+    "risk_per_trade": "min(1%, 4% / slots)",
+    "open_risk_cap_pct": 4,
+    "margin_cap_pct": 20,
+    "ranking": "training net R, min 3 closed trades, 10 bps",
+    "limitations": [
+      "Historical source already inspected; test is chronological only",
+      "Uniform leverage and costs; no Exness contract sizes, lot steps or slippage",
+      "Equal-time entries use training rank, except unranked symbols sorted by name",
+      "Closed-equity drawdown plus final mark only; intratrade drawdown unavailable",
+      "Each window starts flat; boundary positions marked at last known close",
+      "45m only; historical forPhan source predates release display changes"
+    ]
+  },
+  "results": [
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -1.5067694745159343,
+        "realized_drawdown_pct": 3.045743641765073,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 0.6263922295189683,
+        "realized_drawdown_pct": 2.0908585844681804,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.5067694745159343,
+        "realized_drawdown_pct": 3.045743641765073,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 0.6263922295189683,
+        "realized_drawdown_pct": 2.0908585844681804,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -1.8294619848230553,
+        "realized_drawdown_pct": 3.118663178104852,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.18814356615709515,
+        "realized_drawdown_pct": 2.3213662186912454,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.8294619848230553,
+        "realized_drawdown_pct": 3.118663178104852,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.18814356615709515,
+        "realized_drawdown_pct": 2.3213662186912454,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -2.1105593507937503,
+        "realized_drawdown_pct": 3.1795088929500026,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.85683060522046,
+        "realized_drawdown_pct": 2.5278407827352356,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -2.1105593507937503,
+        "realized_drawdown_pct": 3.1795088929500026,
+        "closed_trades": 6,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.85683060522046,
+        "realized_drawdown_pct": 2.5278407827352356,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -3.7637383378123834,
+        "realized_drawdown_pct": 5.308006845968416,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 4.3284350710542485,
+        "realized_drawdown_pct": 2.0908585844681804,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -3.7637383378123834,
+        "realized_drawdown_pct": 5.308006845968416,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 4.3284350710542485,
+        "realized_drawdown_pct": 2.0908585844681804,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.325900303583541,
+        "realized_drawdown_pct": 5.686527634478489,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 2.935476857874164,
+        "realized_drawdown_pct": 2.4043277093423243,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.325900303583541,
+        "realized_drawdown_pct": 5.686527634478489,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 2.935476857874164,
+        "realized_drawdown_pct": 2.4043277093423243,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.813695541696972,
+        "realized_drawdown_pct": 6.010608662524919,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 1.7848563027602404,
+        "realized_drawdown_pct": 2.68478998896462,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.813695541696972,
+        "realized_drawdown_pct": 6.010608662524919,
+        "closed_trades": 11,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 1.7848563027602404,
+        "realized_drawdown_pct": 2.68478998896462,
+        "closed_trades": 9,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 1.2813006429678309,
+        "realized_drawdown_pct": 2.6373378126454967,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 8.28840633143022,
+        "realized_drawdown_pct": 4.650095994290693,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 0.7790789400248466,
+        "realized_drawdown_pct": 2.589702839606345,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 3.392887883451756,
+        "realized_drawdown_pct": 2.913826232578498,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -0.8192042615019934,
+        "realized_drawdown_pct": 3.7025837475040633,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 3.873970394361459,
+        "realized_drawdown_pct": 5.027677802052965,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -0.6674686233306026,
+        "realized_drawdown_pct": 3.5701931059700995,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 4.2357531464424225,
+        "realized_drawdown_pct": 3.7148802124805647,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -2.243214162797458,
+        "realized_drawdown_pct": 4.3494746471228485,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 0.9912578005325523,
+        "realized_drawdown_pct": 5.8102466854387025,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.966757418644216,
+        "realized_drawdown_pct": 4.092390662235634,
+        "closed_trades": 20,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 1.6751420597755473,
+        "realized_drawdown_pct": 5.173931674684374,
+        "closed_trades": 23,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -2.1700573990147243,
+        "realized_drawdown_pct": 3.9709381261099352,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 6.620490548049673,
+        "realized_drawdown_pct": 3.6911958615990725,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.3291432936700764,
+        "realized_drawdown_pct": 3.1497919428941423,
+        "closed_trades": 30,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 6.070523592088639,
+        "realized_drawdown_pct": 3.1674113486684696,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -3.7366240228091874,
+        "realized_drawdown_pct": 5.167640458455802,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 3.338042075391212,
+        "realized_drawdown_pct": 4.562227188076539,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -2.6619741132202335,
+        "realized_drawdown_pct": 4.110933666705064,
+        "closed_trades": 30,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 3.173817699685988,
+        "realized_drawdown_pct": 4.216867004365843,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.85134142975604,
+        "realized_drawdown_pct": 5.996096897305458,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 1.094620768673038,
+        "realized_drawdown_pct": 5.218151873319177,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.85134142975604,
+        "realized_drawdown_pct": 5.996096897305458,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 1.094620768673038,
+        "realized_drawdown_pct": 5.218151873319177,
+        "closed_trades": 30,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.48295848469401825,
+        "realized_drawdown_pct": 3.0624497833230833,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 4.36564882041699,
+        "realized_drawdown_pct": 4.904499928683126,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.2109238535497502,
+        "realized_drawdown_pct": 2.849623993991912,
+        "closed_trades": 40,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 3.8853781289369227,
+        "realized_drawdown_pct": 4.904499928683126,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -0.9132378786486206,
+        "realized_drawdown_pct": 3.734566733520478,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 1.6351777248785337,
+        "realized_drawdown_pct": 5.161135754775648,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -0.9132378786486206,
+        "realized_drawdown_pct": 3.734566733520478,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 1.6351777248785337,
+        "realized_drawdown_pct": 5.161135754775648,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -1.9471264127222443,
+        "realized_drawdown_pct": 4.163907826671628,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": -0.3058226372521733,
+        "realized_drawdown_pct": 5.544586560589404,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.9471264127222443,
+        "realized_drawdown_pct": 4.163907826671628,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": -0.3058226372521733,
+        "realized_drawdown_pct": 5.544586560589404,
+        "closed_trades": 44,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.7281539388003466,
+        "realized_drawdown_pct": 2.9238291305967734,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 4.53998616345328,
+        "realized_drawdown_pct": 3.6263719681694964,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.3963620295690315,
+        "realized_drawdown_pct": 2.273978900746118,
+        "closed_trades": 46,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 4.764188712932937,
+        "realized_drawdown_pct": 3.247725552051939,
+        "closed_trades": 53,
+        "open_at_end": 9
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -0.875050263656274,
+        "realized_drawdown_pct": 3.6416303368281855,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 1.2771406683284692,
+        "realized_drawdown_pct": 3.815064557287706,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -0.46187717173513665,
+        "realized_drawdown_pct": 3.2348530693798074,
+        "closed_trades": 47,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 0.9028453326451746,
+        "realized_drawdown_pct": 3.815064557287706,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -2.0068294206488924,
+        "realized_drawdown_pct": 4.109856053026749,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": -0.856339765477121,
+        "realized_drawdown_pct": 4.247411532866774,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "top_ranked",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -2.0068294206488924,
+        "realized_drawdown_pct": 4.109856053026749,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": -0.856339765477121,
+        "realized_drawdown_pct": 4.247411532866774,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.420189224287496,
+        "realized_drawdown_pct": 5.076827680569817,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 1.2095769736140571,
+        "realized_drawdown_pct": 1.7158173628644615,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.420189224287496,
+        "realized_drawdown_pct": 5.076827680569817,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 1.2095769736140571,
+        "realized_drawdown_pct": 1.7158173628644615,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.713511271664473,
+        "realized_drawdown_pct": 5.30122193764111,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 0.2115932054143288,
+        "realized_drawdown_pct": 1.9301727962431792,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.713511271664473,
+        "realized_drawdown_pct": 5.30122193764111,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": 0.2115932054143288,
+        "realized_drawdown_pct": 1.9301727962431792,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -4.971607498744102,
+        "realized_drawdown_pct": 5.4962978393075845,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.5740368455024902,
+        "realized_drawdown_pct": 2.2498133750868177,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 1,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -4.971607498744102,
+        "realized_drawdown_pct": 5.4962978393075845,
+        "closed_trades": 9,
+        "open_at_end": 1
+      },
+      "test": {
+        "return_pct": -0.5740368455024902,
+        "realized_drawdown_pct": 2.2498133750868177,
+        "closed_trades": 7,
+        "open_at_end": 1
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 1.4040603264474427,
+        "realized_drawdown_pct": 2.661445980822441,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 3.804453597699653,
+        "realized_drawdown_pct": 2.6527787354534516,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.4040603264474427,
+        "realized_drawdown_pct": 2.661445980822441,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 3.2780584543930624,
+        "realized_drawdown_pct": 2.256302351399703,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.7373918564729909,
+        "realized_drawdown_pct": 2.7694130252894134,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 0.9885232888382722,
+        "realized_drawdown_pct": 2.7112020004131043,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 0.7373918564729909,
+        "realized_drawdown_pct": 2.7694130252894134,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": 1.0121658172869141,
+        "realized_drawdown_pct": 2.6469814708452777,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.13315508255071773,
+        "realized_drawdown_pct": 2.8650372191370788,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": -0.8423649499964436,
+        "realized_drawdown_pct": 3.3742620699413806,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 2,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 0.13315508255071773,
+        "realized_drawdown_pct": 2.8650372191370788,
+        "closed_trades": 14,
+        "open_at_end": 2
+      },
+      "test": {
+        "return_pct": -0.8423649499964436,
+        "realized_drawdown_pct": 3.3742620699413806,
+        "closed_trades": 12,
+        "open_at_end": 2
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 5.692714615957595,
+        "realized_drawdown_pct": 3.6183357409931616,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 5.064515802512237,
+        "realized_drawdown_pct": 4.6819402590564305,
+        "closed_trades": 21,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 5.692714615957595,
+        "realized_drawdown_pct": 3.6183357409931616,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 2.890588377737968,
+        "realized_drawdown_pct": 1.8955833052400757,
+        "closed_trades": 20,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 4.623612082747752,
+        "realized_drawdown_pct": 3.7402268867583244,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 0.5437195332232525,
+        "realized_drawdown_pct": 5.985253700661319,
+        "closed_trades": 21,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 4.623612082747752,
+        "realized_drawdown_pct": 3.7402268867583244,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": 0.4810264631940564,
+        "realized_drawdown_pct": 3.2830538758805594,
+        "closed_trades": 20,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 3.6422543144219555,
+        "realized_drawdown_pct": 3.8494640287567328,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": -2.3110761145119674,
+        "realized_drawdown_pct": 6.942340276437486,
+        "closed_trades": 21,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 4,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 3.6422543144219555,
+        "realized_drawdown_pct": 3.8494640287567328,
+        "closed_trades": 24,
+        "open_at_end": 4
+      },
+      "test": {
+        "return_pct": -2.0954534737763986,
+        "realized_drawdown_pct": 4.540382099529017,
+        "closed_trades": 21,
+        "open_at_end": 4
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 2.350600514714185,
+        "realized_drawdown_pct": 3.847426555892619,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 6.860163984872458,
+        "realized_drawdown_pct": 3.3805382961083428,
+        "closed_trades": 29,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 2.350600514714185,
+        "realized_drawdown_pct": 3.847426555892619,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 5.548492352161594,
+        "realized_drawdown_pct": 2.7830827775109555,
+        "closed_trades": 37,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 1.3542157630006324,
+        "realized_drawdown_pct": 4.005858354158409,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 2.5289381504321806,
+        "realized_drawdown_pct": 4.5899771903168185,
+        "closed_trades": 29,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.3542157630006324,
+        "realized_drawdown_pct": 4.005858354158409,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 3.1709240165932684,
+        "realized_drawdown_pct": 3.4275388965278153,
+        "closed_trades": 34,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.46380361816511506,
+        "realized_drawdown_pct": 4.134939572614305,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": -0.25423905116722656,
+        "realized_drawdown_pct": 5.470390391789448,
+        "closed_trades": 29,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 6,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 0.46380361816511506,
+        "realized_drawdown_pct": 4.134939572614305,
+        "closed_trades": 31,
+        "open_at_end": 6
+      },
+      "test": {
+        "return_pct": 0.3231445279163969,
+        "realized_drawdown_pct": 4.817948000801642,
+        "closed_trades": 35,
+        "open_at_end": 6
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.48295848469401825,
+        "realized_drawdown_pct": 3.0624497833230833,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 7.587643694696777,
+        "realized_drawdown_pct": 3.2246587687687795,
+        "closed_trades": 40,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.2109238535497502,
+        "realized_drawdown_pct": 2.849623993991912,
+        "closed_trades": 40,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 5.2383920519261995,
+        "realized_drawdown_pct": 2.409097506013494,
+        "closed_trades": 42,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -0.9132378786486206,
+        "realized_drawdown_pct": 3.734566733520478,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 3.822698605279151,
+        "realized_drawdown_pct": 3.7904278739389174,
+        "closed_trades": 40,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -0.9132378786486206,
+        "realized_drawdown_pct": 3.734566733520478,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 2.509457985745045,
+        "realized_drawdown_pct": 3.6876282085654744,
+        "closed_trades": 41,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -1.9471264127222443,
+        "realized_drawdown_pct": 4.163907826671628,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 1.2944421342916845,
+        "realized_drawdown_pct": 4.6752964504925165,
+        "closed_trades": 40,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 8,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -1.9471264127222443,
+        "realized_drawdown_pct": 4.163907826671628,
+        "closed_trades": 41,
+        "open_at_end": 8
+      },
+      "test": {
+        "return_pct": 1.519055559338578,
+        "realized_drawdown_pct": 4.25683581025168,
+        "closed_trades": 40,
+        "open_at_end": 8
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 100,
+      "validation": {
+        "return_pct": 0.7281539388003466,
+        "realized_drawdown_pct": 2.9238291305967734,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 4.53998616345328,
+        "realized_drawdown_pct": 3.6263719681694964,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 0,
+      "leverage": 20,
+      "validation": {
+        "return_pct": 1.3963620295690315,
+        "realized_drawdown_pct": 2.273978900746118,
+        "closed_trades": 46,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 4.764188712932937,
+        "realized_drawdown_pct": 3.247725552051939,
+        "closed_trades": 53,
+        "open_at_end": 9
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -0.875050263656274,
+        "realized_drawdown_pct": 3.6416303368281855,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 1.2771406683284692,
+        "realized_drawdown_pct": 3.815064557287706,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 10,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -0.46187717173513665,
+        "realized_drawdown_pct": 3.2348530693798074,
+        "closed_trades": 47,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": 0.9028453326451746,
+        "realized_drawdown_pct": 3.815064557287706,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 100,
+      "validation": {
+        "return_pct": -2.0068294206488924,
+        "realized_drawdown_pct": 4.109856053026749,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": -0.856339765477121,
+        "realized_drawdown_pct": 4.247411532866774,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    },
+    {
+      "universe_mode": "all_markets",
+      "slots": 12,
+      "symbols": [
+        "OANDA:XAUUSD",
+        "OANDA:SPX500USD",
+        "OANDA:USDJPY",
+        "BINANCE:ETHUSDT",
+        "OANDA:NAS100USD",
+        "OANDA:XAGUSD",
+        "BINANCE:SOLUSDT",
+        "BINANCE:BTCUSDT",
+        "OANDA:EURUSD",
+        "OANDA:GBPUSD",
+        "BATS:AAPL",
+        "BATS:NVDA"
+      ],
+      "cost_bps": 20,
+      "leverage": 20,
+      "validation": {
+        "return_pct": -2.0068294206488924,
+        "realized_drawdown_pct": 4.109856053026749,
+        "closed_trades": 48,
+        "open_at_end": 10
+      },
+      "test": {
+        "return_pct": -0.856339765477121,
+        "realized_drawdown_pct": 4.247411532866774,
+        "closed_trades": 55,
+        "open_at_end": 11
+      }
+    }
+  ],
+  "ea_order_baseline": {
+    "priority": [
+      "OANDA:XAUUSD",
+      "OANDA:XAGUSD",
+      "BINANCE:BTCUSDT",
+      "BINANCE:ETHUSDT",
+      "BINANCE:SOLUSDT",
+      "OANDA:EURUSD",
+      "OANDA:GBPUSD",
+      "OANDA:USDJPY",
+      "OANDA:SPX500USD",
+      "OANDA:NAS100USD",
+      "BATS:AAPL",
+      "BATS:NVDA"
+    ],
+    "slots": 4,
+    "cost_bps": 10,
+    "leverage": 100,
+    "validation": {
+      "return_pct": 5.018521521832686,
+      "realized_drawdown_pct": 3.5522195789426734,
+      "closed_trades": 24,
+      "open_at_end": 4
+    },
+    "test": {
+      "return_pct": 1.1051018009373914,
+      "realized_drawdown_pct": 5.985253700661319,
+      "closed_trades": 21,
+      "open_at_end": 4
+    }
+  },
+  "group_cap_pilot": {
+    "groups": {
+      "BINANCE:BTCUSDT": "crypto",
+      "BINANCE:ETHUSDT": "crypto",
+      "BINANCE:SOLUSDT": "crypto",
+      "OANDA:XAUUSD": "metals",
+      "OANDA:XAGUSD": "metals",
+      "OANDA:EURUSD": "fx_usd",
+      "OANDA:GBPUSD": "fx_usd",
+      "OANDA:USDJPY": "fx_usd",
+      "OANDA:SPX500USD": "us_equity",
+      "OANDA:NAS100USD": "us_equity",
+      "BATS:AAPL": "us_equity",
+      "BATS:NVDA": "us_equity"
+    },
+    "priority": [
+      "OANDA:XAUUSD",
+      "OANDA:XAGUSD",
+      "BINANCE:BTCUSDT",
+      "BINANCE:ETHUSDT",
+      "BINANCE:SOLUSDT",
+      "OANDA:EURUSD",
+      "OANDA:GBPUSD",
+      "OANDA:USDJPY",
+      "OANDA:SPX500USD",
+      "OANDA:NAS100USD",
+      "BATS:AAPL",
+      "BATS:NVDA"
+    ],
+    "slots": 4,
+    "group_risk_cap_pct": 2,
+    "cost_bps": 10,
+    "leverage": 100,
+    "validation": {
+      "return_pct": 0.04685163055868635,
+      "realized_drawdown_pct": 4.741277311646157,
+      "closed_trades": 26,
+      "open_at_end": 4
+    },
+    "test": {
+      "return_pct": -0.31864042225119293,
+      "realized_drawdown_pct": 4.7722554130930845,
+      "closed_trades": 22,
+      "open_at_end": 4
+    }
+  }
+}

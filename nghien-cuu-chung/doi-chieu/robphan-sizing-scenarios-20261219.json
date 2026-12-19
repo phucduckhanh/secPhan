@@ -1,0 +1,5855 @@
+{
+  "scope": "illustrative_sizing_only",
+  "assumptions": {
+    "equity": 10000,
+    "notional_per_lot": 10000,
+    "min_lot": 0.01,
+    "lot_step": 0.01,
+    "max_open_risk_pct": 4,
+    "max_margin_pct": 20,
+    "limits": "Synthetic linear margin and equal stops; no correlation, gaps or actual broker data"
+  },
+  "results": [
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.71
+      ],
+      "risk_pct_total": 0.24849999999999997,
+      "margin_pct_total": 0.7100000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 1.4200000000000002
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 2.8400000000000003
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 1.9879999999999998,
+      "margin_pct_total": 5.680000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 3.0,
+      "margin_pct_total": 12.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 2.9819999999999998,
+      "margin_pct_total": 8.52
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        2.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        1.42
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 1.4200000000000002
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 2.8400000000000003
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 1.9879999999999998,
+      "margin_pct_total": 5.680000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 3.9759999999999995,
+      "margin_pct_total": 11.360000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        0.06
+      ],
+      "risk_pct_total": 3.997,
+      "margin_pct_total": 11.42
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        2.85
+      ],
+      "risk_pct_total": 0.9974999999999999,
+      "margin_pct_total": 2.85
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        4.0,
+        4.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        2.85
+      ],
+      "risk_pct_total": 1.9949999999999999,
+      "margin_pct_total": 5.7
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        2.85
+      ],
+      "risk_pct_total": 3.9899999999999998,
+      "margin_pct_total": 11.4
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        2.85,
+        0.02
+      ],
+      "risk_pct_total": 3.997,
+      "margin_pct_total": 11.42
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        2.85,
+        0.02
+      ],
+      "risk_pct_total": 3.997,
+      "margin_pct_total": 11.42
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 0.25
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.22
+      ],
+      "risk_pct_total": 0.242,
+      "margin_pct_total": 0.22
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.484,
+      "margin_pct_total": 0.44
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.968,
+      "margin_pct_total": 0.88
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 1.9359999999999995,
+      "margin_pct_total": 1.76
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 3.0,
+      "margin_pct_total": 3.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 2.9039999999999995,
+      "margin_pct_total": 2.64
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.45
+      ],
+      "risk_pct_total": 0.49500000000000005,
+      "margin_pct_total": 0.44999999999999996
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 0.8999999999999999
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 1.7999999999999998
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 3.63
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.9
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 0.8999999999999999
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 1.7999999999999998
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 3.63
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 3.63
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.11
+      ],
+      "risk_pct_total": 0.231,
+      "margin_pct_total": 0.11
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.462,
+      "margin_pct_total": 0.22
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.924,
+      "margin_pct_total": 0.44
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 1.848,
+      "margin_pct_total": 0.88
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 1.44
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 2.772,
+      "margin_pct_total": 1.32
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 0.25
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.23
+      ],
+      "risk_pct_total": 0.483,
+      "margin_pct_total": 0.22999999999999998
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 0.966,
+      "margin_pct_total": 0.45999999999999996
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 1.932,
+      "margin_pct_total": 0.9199999999999999
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 3.864,
+      "margin_pct_total": 1.8399999999999999
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.06
+      ],
+      "risk_pct_total": 3.9900000000000007,
+      "margin_pct_total": 1.9
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.47
+      ],
+      "risk_pct_total": 0.9869999999999999,
+      "margin_pct_total": 0.47000000000000003
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 1.9739999999999998,
+      "margin_pct_total": 0.9400000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 3.9479999999999995,
+      "margin_pct_total": 1.8800000000000001
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 1.9
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 1.9
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.06
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.246,
+      "margin_pct_total": 0.06
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 0.72
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.952,
+      "margin_pct_total": 0.72
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.84,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.04
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 0.97
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 0.25
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.24
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 0.97
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 100,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 0.97
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.71
+      ],
+      "risk_pct_total": 0.24849999999999997,
+      "margin_pct_total": 1.4200000000000002
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 2.8400000000000003
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 5.680000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 1.9879999999999998,
+      "margin_pct_total": 11.360000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 10,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 2.9819999999999998,
+      "margin_pct_total": 17.04
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        2.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        1.42
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 2.8400000000000003
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 5.680000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 1.9879999999999998,
+      "margin_pct_total": 11.360000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 5,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        0.06
+      ],
+      "risk_pct_total": 3.5000000000000004,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 5,
+      "lots": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        1.42,
+        0.06
+      ],
+      "risk_pct_total": 3.5000000000000004,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        2.85
+      ],
+      "risk_pct_total": 0.9974999999999999,
+      "margin_pct_total": 5.7
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        4.0,
+        4.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 16.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        2.85
+      ],
+      "risk_pct_total": 1.9949999999999999,
+      "margin_pct_total": 11.4
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 3,
+      "lots": [
+        4.0,
+        4.0,
+        2.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        1.45
+      ],
+      "risk_pct_total": 3.5000000000000004,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 3,
+      "lots": [
+        4.0,
+        4.0,
+        2.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        1.45
+      ],
+      "risk_pct_total": 3.5000000000000004,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 3,
+      "lots": [
+        4.0,
+        4.0,
+        2.0
+      ],
+      "risk_pct_total": 2.5,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        2.85,
+        2.85,
+        2.85,
+        1.45
+      ],
+      "risk_pct_total": 3.5000000000000004,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.22
+      ],
+      "risk_pct_total": 0.242,
+      "margin_pct_total": 0.44
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.484,
+      "margin_pct_total": 0.88
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.968,
+      "margin_pct_total": 1.76
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 1.9359999999999995,
+      "margin_pct_total": 3.52
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 3.0,
+      "margin_pct_total": 6.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 2.9039999999999995,
+      "margin_pct_total": 5.28
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.45
+      ],
+      "risk_pct_total": 0.49500000000000005,
+      "margin_pct_total": 0.8999999999999999
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 1.7999999999999998
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 7.199999999999999
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 7.26
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.9
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 1.7999999999999998
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 7.199999999999999
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 7.26
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 8.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 7.26
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.11
+      ],
+      "risk_pct_total": 0.231,
+      "margin_pct_total": 0.22
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.462,
+      "margin_pct_total": 0.44
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.924,
+      "margin_pct_total": 0.88
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 1.92
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 1.848,
+      "margin_pct_total": 1.76
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 2.88
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 2.772,
+      "margin_pct_total": 2.64
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.23
+      ],
+      "risk_pct_total": 0.483,
+      "margin_pct_total": 0.45999999999999996
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 0.966,
+      "margin_pct_total": 0.9199999999999999
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 1.932,
+      "margin_pct_total": 1.8399999999999999
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 3.864,
+      "margin_pct_total": 3.6799999999999997
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.06
+      ],
+      "risk_pct_total": 3.9900000000000007,
+      "margin_pct_total": 3.8
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.47
+      ],
+      "risk_pct_total": 0.9869999999999999,
+      "margin_pct_total": 0.9400000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 1.9739999999999998,
+      "margin_pct_total": 1.8800000000000001
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 3.9479999999999995,
+      "margin_pct_total": 3.7600000000000002
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 3.8
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 4.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 3.8
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.246,
+      "margin_pct_total": 0.12
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 1.44
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.952,
+      "margin_pct_total": 1.44
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.24
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.84,
+      "margin_pct_total": 1.92
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 1.92
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.04
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 1.94
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 0.5
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.24
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 0.48
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 1.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 0.96
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 1.92
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 1.94
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 2.0
+    },
+    {
+      "leverage": 50,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 1.94
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.71
+      ],
+      "risk_pct_total": 0.24849999999999997,
+      "margin_pct_total": 3.55
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 7.1
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 14.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 6,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.45
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 6,
+      "lots": [
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.71,
+        0.45
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        2.0
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        1.42
+      ],
+      "risk_pct_total": 0.49699999999999994,
+      "margin_pct_total": 7.1
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        1.42,
+        1.42
+      ],
+      "risk_pct_total": 0.9939999999999999,
+      "margin_pct_total": 14.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 3,
+      "lots": [
+        1.42,
+        1.42,
+        1.16
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 3,
+      "lots": [
+        1.42,
+        1.42,
+        1.16
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        2.0,
+        2.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 3,
+      "lots": [
+        1.42,
+        1.42,
+        1.16
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        2.85
+      ],
+      "risk_pct_total": 0.9974999999999999,
+      "margin_pct_total": 14.249999999999998
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        1.15
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        1.15
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        1.15
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        4.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 0.25,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        2.85,
+        1.15
+      ],
+      "risk_pct_total": 1.4000000000000001,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.25,
+      "margin_pct_total": 1.25
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.22
+      ],
+      "risk_pct_total": 0.242,
+      "margin_pct_total": 1.0999999999999999
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 2.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.484,
+      "margin_pct_total": 2.1999999999999997
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 0.968,
+      "margin_pct_total": 4.3999999999999995
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 1.9359999999999995,
+      "margin_pct_total": 8.799999999999999
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 3.0,
+      "margin_pct_total": 15.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ],
+      "risk_pct_total": 2.9039999999999995,
+      "margin_pct_total": 13.200000000000001
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 2.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.45
+      ],
+      "risk_pct_total": 0.49500000000000005,
+      "margin_pct_total": 2.25
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 4.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 9.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 18.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 18.15
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        1.0
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.9
+      ],
+      "risk_pct_total": 0.9900000000000001,
+      "margin_pct_total": 4.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 1.9800000000000002,
+      "margin_pct_total": 9.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "risk_pct_total": 3.9600000000000004,
+      "margin_pct_total": 18.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 18.15
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 20.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 1,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.03
+      ],
+      "risk_pct_total": 3.993,
+      "margin_pct_total": 18.15
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.11
+      ],
+      "risk_pct_total": 0.231,
+      "margin_pct_total": 0.5499999999999999
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.462,
+      "margin_pct_total": 1.0999999999999999
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 0.924,
+      "margin_pct_total": 2.1999999999999997
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 4.8
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 1.848,
+      "margin_pct_total": 4.3999999999999995
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 7.199999999999999
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "risk_pct_total": 2.772,
+      "margin_pct_total": 6.6000000000000005
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 0.5,
+      "margin_pct_total": 1.25
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.23
+      ],
+      "risk_pct_total": 0.483,
+      "margin_pct_total": 1.15
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 2.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 0.966,
+      "margin_pct_total": 2.3
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 1.932,
+      "margin_pct_total": 4.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23
+      ],
+      "risk_pct_total": 3.864,
+      "margin_pct_total": 9.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.23,
+        0.06
+      ],
+      "risk_pct_total": 3.9900000000000007,
+      "margin_pct_total": 9.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.5
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 2.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.47
+      ],
+      "risk_pct_total": 0.9869999999999999,
+      "margin_pct_total": 2.35
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 1.9739999999999998,
+      "margin_pct_total": 4.7
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47
+      ],
+      "risk_pct_total": 3.9479999999999995,
+      "margin_pct_total": 9.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 9.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 10.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 2,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.47,
+        0.47,
+        0.47,
+        0.47,
+        0.02
+      ],
+      "risk_pct_total": 3.9899999999999993,
+      "margin_pct_total": 9.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.24,
+      "margin_pct_total": 0.3
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.06
+      ],
+      "risk_pct_total": 0.246,
+      "margin_pct_total": 0.3
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.88,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.25,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 12,
+      "lots": [
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "risk_pct_total": 2.952,
+      "margin_pct_total": 3.5999999999999996
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.48,
+      "margin_pct_total": 0.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.12
+      ],
+      "risk_pct_total": 0.492,
+      "margin_pct_total": 0.6
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.96,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.92,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.84,
+      "margin_pct_total": 4.8
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 8,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 4.8
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.04
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 0.5,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 9,
+      "lots": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 4.8500000000000005
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 0,
+      "opened": 1,
+      "lots": [
+        0.25
+      ],
+      "risk_pct_total": 1.0,
+      "margin_pct_total": 1.25
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 1,
+      "cost_bps": 10,
+      "opened": 1,
+      "lots": [
+        0.24
+      ],
+      "risk_pct_total": 0.984,
+      "margin_pct_total": 1.2
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 0,
+      "opened": 2,
+      "lots": [
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 2.0,
+      "margin_pct_total": 2.5
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 2,
+      "cost_bps": 10,
+      "opened": 2,
+      "lots": [
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 1.968,
+      "margin_pct_total": 2.4
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 4,
+      "cost_bps": 10,
+      "opened": 4,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "risk_pct_total": 3.936,
+      "margin_pct_total": 4.8
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 8,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 4.8500000000000005
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 0,
+      "opened": 4,
+      "lots": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "risk_pct_total": 4.0,
+      "margin_pct_total": 5.0
+    },
+    {
+      "leverage": 20,
+      "stop_pct": 4,
+      "risk_pct": 1,
+      "requested": 12,
+      "cost_bps": 10,
+      "opened": 5,
+      "lots": [
+        0.24,
+        0.24,
+        0.24,
+        0.24,
+        0.01
+      ],
+      "risk_pct_total": 3.977,
+      "margin_pct_total": 4.8500000000000005
+    }
+  ]
+}
