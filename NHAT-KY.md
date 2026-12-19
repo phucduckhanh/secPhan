@@ -2019,3 +2019,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Mô phỏng Supertrend đơn giản và phá kênh 10/20 nến, vào ở mở cửa kế tiếp, thoát theo quy tắc đóng nến chung. Chia bốn cửa sổ xác thực/ngoài mẫu trong nghiên cứu. Với chi phí giả định 10 bps mỗi vòng, bộ chọn giữ ST ở cả 12 cửa sổ. Tổng R theo BTC/ETH/SOL lần lượt −0,439 / −1,687 / −0,600 trên 10/10/11 lệnh.
 - [Nghiên cứu các khung khác](forPhan/nghien-cuu/ket-qua/snapshot-wf-current.json) lưu riêng với nguồn nến Binance và thông số giả định. Các cửa sổ lịch sử có thể đã được xem trước. Kết quả là mô phỏng đơn giản, chưa tái hiện đầy đủ Pine, chưa có chi phí Exness hoặc khớp thực.
 - Giữ lõi và mặc định Cân bằng. Chưa có cơ sở bật vào sớm hay TP thích ứng. Cổng comparison và walk_forward native vẫn đóng. Thu cặp tín hiệu mới đúng nguồn và kiểm chứng ngoài mẫu trước khi phát hành.
+
+### 19/12/2026 — forPhan, đối chiếu TradingView thử BTCUSDT 45m
+
+- Thu 5 log TradingView Desktop của secPhan, forPhan và ba chế độ advisory. Xác minh mã băm nguồn, thiết lập và OHLC trên 598 nến chung sau khi bỏ phần lệch ở hai đầu. Log thô giữ cục bộ theo điều khoản dữ liệu.
+- [Báo cáo thử](forPhan/nghien-cuu/ket-qua/native-pilot-btc45-20261219.json) ghi mã băm log và kết quả. Trên đoạn lịch sử sau 200 nến khởi động, hai bên cùng 11 lệnh đóng, expectancy khoảng 0,149R, PF 1,465, drawdown 2,022R với phí giả định 10 bps mỗi vòng. Có 1 lệnh thoát thiếu điểm vào trong cửa sổ và một vị thế còn mở, không tính vào 11 lệnh.
+- Precision 25%, recall 12%, bỏ sót 22/25 nhịp theo định nghĩa ATR của công cụ. Kết quả chỉ áp dụng cho đoạn thử này, chưa phản ánh phí Exness.
+- Có 0 nến mở sau mốc đăng ký trong log. Chưa đủ dữ liệu ngoài mẫu để mở comparison hoặc walk_forward. Cần tiếp tục thu trên các nến đã đóng sau mốc, cùng nguồn và thiết lập. Giữ mặc định Cân bằng, chưa phát hành. Đã trả nguồn forPhan sản xuất lên chart thử.
