@@ -1,4 +1,5 @@
 // © 2026 @phucduckhanh · secPhan · Bảo lưu mọi quyền.
+// 2.1.3 — 19/12/2026: [hiển thị] bật/tắt bảng thông tin và hướng dẫn riêng; chế độ chỉ xu hướng cho màn hình nhỏ.
 // 2.1.2 — 18/12/2026: [hiển thị] ô Xu hướng tự co theo cỡ chữ; ADX14 bối cảnh ở dòng EMA50/200 (không chặn tín hiệu); đợt 10 xác nhận 2 ô theo loại thoát theo khung xem.
 // 2.1.1 — 18/12/2026: [hiển thị] tooltip Cá nhân hoá nêu 2 ô Supertrend theo loại.
 // 2.1.0 — 18/12/2026: Supertrend theo loại × khung khi bật Cá nhân hoá (đợt 9, chọn ngoài mẫu): Mỹ + Chỉ số 4h 20/5, Crypto 45m 10/2,5; còn lại 10/3, hồ sơ theo mã giữ nguyên.
@@ -15,7 +16,7 @@
 // 1.4.1 — 16/12/2026: vùng SL/TP bắt đầu đúng nến tín hiệu, % sau SL/TP, tooltip bản quyền.
 // 1.4.0 — 13/12/2026: hồ sơ ST khảo sát TV, bảng trong, tooltip và vùng HT/KC tuỳ chọn.
 //@version=6
-indicator("secPhan v2.1.2", shorttitle = "secPhan v2.1.2", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
+indicator("secPhan v2.1.3", shorttitle = "secPhan v2.1.3", overlay = true, max_labels_count = 500, max_lines_count = 500, max_polylines_count = 100, max_bars_back = 500, calc_bars_count = 2500)
 
 // 1. CÀI ĐẶT THEO MỨC ẢNH HƯỞNG: tín hiệu trước, hiển thị sau.
 grpG = "1. Tín hiệu và cấu hình"
@@ -58,6 +59,8 @@ stN = input.int(10, "Supertrend: ATR", minval = 1, maxval = 100, group = grpS, d
 stF = input.float(3.0, "Supertrend: hệ số", minval = 0.5, step = 0.5, group = grpS, tooltip = "Tham số cơ sở/tay; hồ sơ Cá nhân hoá đúng nguồn/khung được ưu tiên khi bật. Tắt Cá nhân hoá để dùng riêng tham số tay. Mốc chuẩn10/3, không gọi là tối ưu mọi mã.", display = display.none)
 
 grpD = "5. Hiển thị"
+showInfo = input.bool(true, "Hiện bảng thông tin", group = grpD, display = display.none)
+panelMode = input.string("Đầy đủ", "Nội dung bảng thông tin", options = ["Đầy đủ", "Chỉ xu hướng"], group = grpD, tooltip = "Chỉ xu hướng: chỉ khung và mũi tên Supertrend nến đã đóng. Dùng trên iPhone hoặc màn hình nhỏ.", display = display.none)
 showPlan = input.bool(true, "Khuyến nghị hiện tại", group = grpD, display = display.none)
 showSTScale = input.bool(true, "Giá Supertrend ở trục phải", group = grpD, tooltip = "Đường xác định hướng tăng/giảm và căn cứ SL/thoát. Xanh tăng, đỏ giảm. Giá Supertrend nến nguồn đã đóng.", display = display.none)
 showEma = input.bool(true, "EMA 50 / 200", group = grpD, display = display.none)
@@ -71,8 +74,9 @@ showVolHour = input.bool(true, "Giờ biến động (theo loại mã)", group =
 showSR = input.bool(false, "Vùng hỗ trợ / kháng cự", group = grpD, tooltip = "Mặc định tắt. Vùng pivot đã xác nhận, chỉ để tham khảo; không thay BUY/SELL/SL/TP.", display = display.none)
 showT2 = input.bool(true, "Thông tin T+2 dự kiến (VN)", group = grpD, tooltip = "Ước tính theo ngày có dữ liệu của mã, không xác nhận quyền bán tại CTCK.", display = display.none)
 showCredit = input.bool(true, "Dòng bản quyền", group = grpD, display = display.none)
-showGuide = input.bool(false, "Bảng hướng dẫn", group = grpD, display = display.none)
-guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Công thức và tiêu chí", "Loại mã và tham số", "Quy tắc sử dụng"], group = grpD, display = display.none)
+grpGuide = "6. Bảng hướng dẫn"
+showGuide = input.bool(false, "Hiện bảng hướng dẫn", group = grpGuide, display = display.none)
+guidePage = input.string("Tổng quan", "Nội dung hướng dẫn", options = ["Tổng quan", "Công thức và tiêu chí", "Loại mã và tham số", "Quy tắc sử dụng"], group = grpGuide, display = display.none)
 srHorizon = input.string("Ngắn hạn", "Khung hỗ trợ / kháng cự", options = ["Ngắn hạn", "Trung hạn", "Dài hạn"], group = grpD, tooltip = "Ngắn: khung chart. Trung: tham chiếu lớn hơn theo loại. Dài: thêm một bậc ngày/tuần/tháng. Tên khung thực tế nằm trên vùng.", display = display.none)
 infoDetail = input.string("Gọn", "Nội dung bảng thông tin", options = ["Gọn", "Đầy đủ tiêu chí"], group = grpD, tooltip = "Mọi mục đều có tooltip. Đầy đủ thêm EMA, động lượng, biên còn và kịch bản theo công thức; không phải dự báo chắc chắn.", display = display.none)
 tblPos = input.string("Dưới phải", "Vị trí bảng", options = ["Trên phải", "Trên trái", "Dưới phải", "Dưới trái"], group = grpD, tooltip = "Chừa khoảng bên phải chart hoặc chọn bên trái để bảng không che giá. Vị trí nến cuối được lưu trong bố cục TradingView.", display = display.none)
@@ -81,10 +85,10 @@ tblWidth = input.int(0, "Độ rộng các bảng (%, 0 = tự động)", minval
 tblSz = input.string("Vừa", "Cỡ chữ các bảng", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
 tblRowH = input.float(0, "Độ cao dòng thông tin (%, 0 = tự động)", minval = 0, maxval = 5, step = 0.5, group = grpD, tooltip = "Độ rộng, độ cao dòng và cỡ chữ xác định khung bảng. Bảng nhiều dòng: giảm cỡ chữ/chiều cao nếu vùng chart hẹp.", display = display.none)
 panelFade = input.int(90, "Độ trong nền bảng thông tin (%)", minval = 0, maxval = 100, step = 5, group = grpD, tooltip = "0: đặc; 100: trong hoàn toàn. Mặc định90 để vẫn nhìn thấy đường/nhãn qua bảng. Pine không cho MA/nhãn nằm trên table cùng script.", display = display.none)
-guideSizing = input.string("Dùng chung", "Kích thước bảng hướng dẫn", options = ["Dùng chung", "Chỉnh riêng"], group = grpD, display = display.none)
-guideWidth = input.int(0, "Độ rộng hướng dẫn riêng (%, 0 = tự động)", minval = 0, maxval = 60, step = 5, group = grpD, display = display.none)
-guideRowH = input.float(0, "Độ cao dòng hướng dẫn riêng (%)", minval = 0, maxval = 5, step = 0.5, group = grpD, display = display.none)
-guideSz = input.string("Vừa", "Cỡ chữ hướng dẫn riêng", options = ["Nhỏ", "Vừa", "Lớn"], group = grpD, display = display.none)
+guideSizing = input.string("Dùng chung", "Kích thước bảng hướng dẫn", options = ["Dùng chung", "Chỉnh riêng"], group = grpGuide, display = display.none)
+guideWidth = input.int(0, "Độ rộng hướng dẫn riêng (%, 0 = tự động)", minval = 0, maxval = 60, step = 5, group = grpGuide, display = display.none)
+guideRowH = input.float(0, "Độ cao dòng hướng dẫn riêng (%)", minval = 0, maxval = 5, step = 0.5, group = grpGuide, display = display.none)
+guideSz = input.string("Vừa", "Cỡ chữ hướng dẫn riêng", options = ["Nhỏ", "Vừa", "Lớn"], group = grpGuide, display = display.none)
 bullColor = input.color(#26a69a, "Màu nến tăng / ô hướng tăng", group = grpD, tooltip = "Pine không đọc màu nến tuỳ chỉnh của chart; chọn cùng màu nến bạn đang dùng.", display = display.none)
 bearColor = input.color(#ef5350, "Màu nến giảm / ô hướng giảm", group = grpD, display = display.none)
 paneAspect = input.float(1.6, "Tỉ lệ vùng biểu đồ (rộng/cao)", minval = 0.3, maxval = 5, step = 0.1, group = grpD, tooltip = "Pine không đọc kích thước màn hình. Chỉnh theo vùng nến để 5 ô khung vuông: màn hình rộng khoảng 1.6, bảng hẹp khoảng 0.7.", display = display.none)
@@ -695,7 +699,7 @@ f_notify(string key, string message) =>
         sentAlerts.push(key)
         if sentAlerts.size() > 2000
             sentAlerts.shift()
-string prefix = "secPhan 2.1.2 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
+string prefix = "secPhan 2.1.3 · " + sourceText + " · tín hiệu " + (m1Text != "" ? m1Text : f_tf(timeframe.period)) + " · "
 if not minuteMode
     if exitEvent
         f_notify(str.tostring(oldEntryTime) + ":EXIT:" + str.tostring(exitTime), prefix + "THOÁT " + (oldPos == 1 ? "BUY" : "SELL") + " " + f_fmt(exitPrice) + " · " + exitWhy + " · " + f_time(exitTime))
@@ -1341,8 +1345,8 @@ string patRowTip = patOn and barstate.islast ? "Đang hiện: " + patSel + " (lo
 int nOnS = (fOn1 ? 1 : 0) + (on2 ? 1 : 0) + (on3 ? 1 : 0) + (on4 ? 1 : 0) + (on5 ? 1 : 0) + (on6 ? 1 : 0) + (on7 ? 1 : 0)
 int L = math.max(nOnS, 2)
 int hc = math.max(1, L - 2)
-var table panel = table.new(posName, L + 1, 22, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade)))
-if barstate.isfirst
+var table panel = showInfo and panelMode == "Đầy đủ" ? table.new(posName, L + 1, 22, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1, border_width = 1, border_color = color.new(cMuted, math.max(80, panelFade))) : na
+if barstate.isfirst and showInfo and panelMode == "Đầy đủ"
     if hc > 1
         panel.merge_cells(0, 0, hc - 1, 0)
     panel.merge_cells(hc, 0, L, 0)
@@ -1424,8 +1428,8 @@ f_frameCell(int col, int row, string tf, int d, int stamp, bool reference, int n
     string caption = reference ? f_tf(tf) + " " + (d == 1 ? "↑" : d == -1 ? "↓" : "—") : f_tf(tf) + "\n" + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
     float w = tblWidth > 0 ? tblWidth * 0.74 / L : 5.5 * tScale   // ô rộng đều theo cỡ chữ, đủ để dòng chữ dài không kéo giãn ô cuối
     panel.cell(col, row, caption, width = w, height = reference ? tblRowH : tblRowH > 0 ? tblRowH * 2 : tblWidth == 0 ? 6.4 * tScale : w * paneAspect, text_size = tSz, text_color = c, bgcolor = main ? color.new(cBuy, math.max(panelFade, light ? 78 : 55)) : color.new(c, math.max(panelFade, cellFade)), text_formatting = main ? text.format_bold : text.format_none, tooltip = (main ? "Khung chính. " : "") + (reference ? "Tham chiếu theo mã. " : "") + "Supertrend(" + str.tostring(frameN) + "," + str.tostring(frameF) + ") nến khung " + f_tf(tf) + " đã đóng: " + (d == 1 ? "↑ dải tăng đang có hiệu lực" : d == -1 ? "↓ dải giảm đang có hiệu lực" : "— chưa đủ dữ liệu") + (frameProfile >= 3 ? " · theo loại, đợt 9" : frameProfile != 0 ? " · hồ sơ riêng TV, khảo sát" : " · tham số cơ sở/tay") + ".\nXác nhận " + f_time(stamp) + ". Mỗi ô tự tính Supertrend trong đúng khung, không lấy màu nến đang chạy. Không bảo đảm hướng kế tiếp.")
-if barstate.islast
-    panel.cell(0, 0, "secPhan v2.1.2", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
+if barstate.islast and showInfo and panelMode == "Đầy đủ"
+    panel.cell(0, 0, "secPhan v2.1.3", width = tblWidth * 0.5, height = tblRowH, text_color = panelFade >= 60 ? cText : color.white, text_size = tSz, text_halign = text.align_left, bgcolor = color.new(cBuy, panelFade), text_formatting = text.format_bold, tooltip = "Rê nhãn trái: ý nghĩa/công thức. Rê kết quả phải: số liệu/tiêu chí/kịch bản. Gọn hoặc Đầy đủ tiêu chí trong cài đặt. Kịch bản là điều kiện, không phải dự báo chắc chắn.")
     panel.cell(hc, 0, syminfo.ticker + " · " + f_tf(timeframe.period), width = tblWidth * 0.5, height = tblRowH, text_color = cText, text_size = tSz, text_halign = text.align_right, bgcolor = color.new(cBuy, panelFade), tooltip = syminfo.description + "\n" + sourceText)
     panel.cell(0, 1, "Xu hướng", width = tblWidth * 0.26, text_color = cText, text_size = tSz, text_formatting = text.format_bold, text_halign = text.align_left, bgcolor = cInfo, tooltip = "Supertrend từng khung đang bật (mục 3) trên nến đã đóng; ↑ xanh tăng, ↓ đỏ giảm, nền xanh dương = khung đang xem. Chỉ để xem trừ khi bật lọc tham chiếu hoặc «Khung nhỏ cùng đảo».")
     // 1.7.0: chỉ các ô đang bật, xếp theo thời lượng nhỏ → lớn (không theo thứ tự nhập); tham chiếu ở dòng riêng.
@@ -1491,9 +1495,26 @@ if barstate.islast
     panel.cell(2, 10, filterRef ? (refValid ? "Lọc" : "Lọc · không lớn hơn khung chính") : "Chỉ xem", width = 0, height = tblRowH, text_size = tSz, text_halign = text.align_left, text_color = filterRef and not refValid ? cSL : filterRef ? cText : cMuted, bgcolor = cInfo, tooltip = "Theo mã: crypto 4h; vàng/Forex 3h; cổ phiếu/chỉ số 1D (khung nhỏ). Chỉnh tay được. Chưa kiểm chứng tối ưu. Chỉ bộ lọc được bật mới tác động tín hiệu.")
     panel.cell(0, 21, "", height = 4, bgcolor = color.new(chart.bg_color, 100))
 
+// Bảng gọn chỉ có khung và hướng. Hai cột để vừa màn hình hẹp.
+var table trendPanel = showInfo and panelMode == "Chỉ xu hướng" ? table.new(posName, 2, 4) : na
+if barstate.islast and showInfo and panelMode == "Chỉ xu hướng"
+    compactSeconds = array.new<float>()
+    for j = 0 to 6
+        compactSeconds.push(frameOn.get(j) ? timeframe.in_seconds(frameNames.get(j)) : 1e12 + j)
+    compactOrder = array.sort_indices(compactSeconds, order.ascending)
+    int compactCount = 0
+    for j = 0 to 6
+        int k = compactOrder.get(j)
+        if frameOn.get(k)
+            int d = frameDirs.get(k)
+            string caption = f_tf(frameNames.get(k)) + " " + (d == 1 ? "↑" : d == -1 ? "↓" : "—")
+            color directionColor = d == 1 ? bullColor : d == -1 ? bearColor : cMuted
+            trendPanel.cell(compactCount % 2, int(compactCount / 2), caption, text_size = size.small, text_color = directionColor, bgcolor = color.new(chart.bg_color, 85))
+            compactCount += 1
+
 // Bảng hướng dẫn độc lập, mặc định tắt; đặt phía đối diện bảng trạng thái.
 string guidePos = tblPos == "Trên trái" or tblPos == "Dưới trái" ? position.middle_right : position.middle_left
-var table guide = table.new(guidePos, 1, 12, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1)
+var table guide = showGuide ? table.new(guidePos, 1, 12, bgcolor = cInfo, frame_color = color.new(cBuy, math.max(45, panelFade)), frame_width = 1) : na
 f_guide(int row, string caption, string tip) =>
     guide.cell(0, row, caption, width = gWidth, height = gRowH, text_color = row == 0 and panelFade < 60 ? color.white : cText, text_size = gSz, text_halign = text.align_left, bgcolor = row == 0 ? color.new(cBuy, panelFade) : row % 2 == 0 ? color.new(cBuy, math.max(panelFade, light ? 94 : 90)) : cInfo, text_formatting = row == 0 ? text.format_bold : text.format_none, tooltip = tip)   // 1.7.1: nền trong như bảng thông tin (người dùng 17/12 06:47)
 // Nội dung từng trang gom vào mảng rồi vẽ trong một vòng lặp (mã biên dịch gọn hơn).
@@ -1502,9 +1523,9 @@ array<string> gTip = array.new<string>()
 f_g(string c, string t) =>
     gCap.push(c)
     gTip.push(t)
-if barstate.islast
+if barstate.islast and showGuide
     if showGuide and guidePage == "Tổng quan"
-        f_g("secPhan 2.1.2 · HƯỚNG DẪN", "Hướng dẫn đầy đủ: file PDF kèm Release trên GitHub.")
+        f_g("secPhan 2.1.3 · HƯỚNG DẪN", "Hướng dẫn đầy đủ: file PDF kèm Release trên GitHub.")
         f_g("BUY / SELL / SL / TP theo giá\nKhông tự đặt hoặc khớp lệnh", "Giá tín hiệu khác giá khớp thực tế. Cổ phiếu cơ sở mặc định BUY/THOÁT, không giả định được bán khống.")
         f_g("Supertrend: hướng + SL\nST" + str.tostring(activeStN) + "/" + str.tostring(activeStF) + " · " + paramStatus, "Chạm đường trong nến chưa phải xác nhận đảo chiều.\n" + paramTip)
         f_g("Vào: Supertrend khung xem · thoát theo mã → loại\nÔ tích 1m riêng: BUY · SELL · thoát", "Thoát theo mã đã đo, còn lại theo loại × khung (dòng Tín hiệu ghi rõ). Ô 1m: xem tooltip mục 1 cài đặt.")
@@ -1567,6 +1588,6 @@ string creditPosition = creditPos == "Trên phải" ? position.top_right : credi
 var table credit = table.new(creditPosition, 1, 1)
 if barstate.islast
     if showCredit
-        credit.cell(0, 0, "secPhan ver 2.1.2", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 2.1.1 · chỉ báo phân tích kỹ thuật độc lập.")
+        credit.cell(0, 0, "secPhan ver 2.1.3", text_size = size.small, text_color = #d500f9, bgcolor = color.new(chart.bg_color, 100), text_halign = text.align_right, tooltip = "Copyright © 2026 phucduckhanh All rights reserved\nEmail: phucduckhanh@gmail.com\nTelegram: t.me/phucduckhanh\nsecPhan ver 2.1.3 · chỉ báo phân tích kỹ thuật độc lập.")
     else
         credit.clear(0, 0, 0, 0)

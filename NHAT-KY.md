@@ -2158,3 +2158,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Đổi BUY xanh chanh, SELL hồng đào, SL kem, TP tím nhạt. Supertrend tăng xanh ngọc, giảm xám xanh. Đường chỉ giảm độ đậm và kết thúc tại khung thông báo.
 - Giữ khung chữ cách nến hiện tại 3 nến và công thức tín hiệu. Kiểm thử Python BTC/ETH đạt. Đã cập nhật và lưu trên Exness Chrome, kiểm tra hiển thị BTC 15m. Màu thực tế còn phụ thuộc giao diện và các chỉ báo khác trên chart.
+
+### 19/12/2026 — secPhan 2.1.3, bảng gọn cho iPhone
+
+- Tách cài đặt «Hiện bảng thông tin» và «Hiện bảng hướng dẫn» thành hai công tắc độc lập, hướng dẫn mặc định tắt.
+- Bảng thông tin có lựa chọn «Chỉ xu hướng» hiển thị khung và mũi tên ↑/↓ theo Supertrend nến đã đóng, xếp tăng dần, hai cột. Dấu — khi chưa có dữ liệu. Chế độ đầy đủ vẫn là mặc định.
+- Không đổi tín hiệu, SL/TP, điều kiện thoát hoặc cảnh báo. Có thể tắt riêng dòng bản quyền trong mục Hiển thị. Pine không tự nhận diện iPhone.
+- Kiểm thử hợp đồng nguồn đạt 53/53. Chưa xác nhận biên dịch và bố cục trên TradingView/iPhone bằng kiểm thử native.
