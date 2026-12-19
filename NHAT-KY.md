@@ -2005,3 +2005,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [Kế hoạch hiện tại](forPhan/kiem-thu/native-all-plan-current.json) khóa mã băm secPhan và forPhan hiện tại, 96 tổ hợp mã/khung và mốc bắt đầu mới. Kế hoạch cũ và báo cáo cũ giữ nguyên.
 - Chạy kiểm kê log cục bộ theo kế hoạch mới. 0/96 tổ hợp có đủ cặp secPhan–forPhan và ba chế độ sau mốc mới. Log cũ không chứng minh bản mới. Cần thu log TradingView đúng phiên bản, chấm điểm, kiểm tra ngoài mẫu và duyệt trước khi xét phát hành.
 - 225 kiểm thử đạt. Cổng native_compile và raw_ohlc đạt theo phạm vi kiểm tra hiện có. Cổng comparison và walk_forward vẫn đóng. Chưa chọn lại chế độ mặc định hoặc phát hành.
+
+### 19/12/2026 — chốt hướng forPhan
+
+- Giữ lõi Supertrend và Cân bằng làm mốc hiện tại, chưa xác nhận đây là chế độ tốt nhất. Cảnh báo sớm và thoát khung nhỏ tiếp tục là tùy chọn thử nghiệm.
+- Ưu tiên kiểm quy trình trên BTCUSDT, ETHUSDT, XAUUSD, EURUSD 45m và AAPL/NVDA 4h, sau đó hoàn thành 96 tổ hợp đã đăng ký. Mọi so sánh phải cùng nguồn, khung, thời gian và thiết lập.
+- Đánh giá ngoài mẫu với chi phí phù hợp. Khi có dữ liệu Exness, tính lợi nhuận ròng theo tài khoản và sản phẩm thực. Chỉ đổi mặc định khi đạt cổng, sau đó mới đồng bộ robPhan.
+- [Hướng triển khai](forPhan/docs/LOGIC.md) đã cập nhật. Chưa có bằng chứng mới mở comparison hoặc walk_forward.

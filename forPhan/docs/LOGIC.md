@@ -30,7 +30,17 @@ Mã Pine sau thay đổi hiển thị cần được biên dịch lại trên Tr
 
 ## Cổng phát hành
 
-`scripts/forphan_gate_report.py` chỉ báo `ready` khi có đủ: biên bản biên dịch TV (`kiem-thu/chi-bao/native-forphan-*.json`), OHLC thô đúng nguồn trong `du-lieu/binance/`, biên bản so sánh (`*comparison*.json`) và walk-forward (`*walk-forward*.json`) trong `kiem-thu/`. Kết quả proxy trong `nghien-cuu/ket-qua/` mang nhãn PROXY, không mở cổng.
+`python3 forPhan/scripts/check.py --require-release` kiểm tra native compile theo mã băm, OHLC, comparison và walk-forward. Kế hoạch thu mới nằm ở `kiem-thu/native-all-plan-current.json`. Kiểm kê bằng `scripts/native_inbox.py` với thư mục log và hai đường dẫn đầu ra mới. Biên bản cũ chỉ dùng làm lịch sử.
+
+### Hướng chốt ngày 19/12/2026
+
+1. Giữ BUY/SELL xác nhận Supertrend, SL/TP lõi và mặc định Cân bằng. Ba chế độ 10/20/30 chỉ điều chỉnh cảnh báo tham khảo. Tín hiệu sớm và thoát theo khung nhỏ vẫn tắt mặc định.
+2. Thu cặp secPhan–forPhan cùng nguồn, mã, khung, nến và thiết lập sau mốc kế hoạch. Ưu tiên BTCUSDT, ETHUSDT, XAUUSD 45m, EURUSD 45m và AAPL/NVDA 4h để kiểm tra quy trình trước. Sau đó hoàn tất phạm vi 96 tổ hợp đã đăng ký.
+3. Đo độ trễ, precision, recall, nhịp bỏ sót, expectancy, PF, MFE, MAE và drawdown. Chia theo thời gian, khóa lựa chọn trên tập xác thực và đánh giá ngoài mẫu chưa xem. Cùng điều kiện cho hai chỉ báo.
+4. Thử riêng tín hiệu sớm và xác nhận một nến nhỏ đã đóng, vào/ra từng phần, TP thích ứng. Kết quả nghiên cứu lịch sử chưa đủ nhất quán để thay lõi. Tính chi phí theo sản phẩm và tài khoản Exness khi có dữ liệu, gồm spread, commission, swap và trượt giá. Không dùng phí Binance làm phí Exness.
+5. Chỉ đổi mặc định khi bằng chứng ngoài mẫu đạt tiêu chí đã đăng ký và drawdown trong giới hạn. Chỉ phát hành khi mọi cổng mở. Sau đó mới đồng bộ robPhan theo phiên bản forPhan đã chốt.
+
+Kết quả so sánh chỉ có giá trị trong phạm vi dữ liệu và chi phí đã kiểm. secPhan giữ độc lập. forPhan là nền cá nhân hoá cho robPhan.
 
 ## Kiểm tra trục giá trên TradingView
 
