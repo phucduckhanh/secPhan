@@ -29,10 +29,10 @@ C_ST_UP = color.rgba(0, 229, 255, 1.0)   # Supertrend tang, xanh lo #00e5ff (kha
 C_ST_DN = color.rgba(255, 128, 171, 1.0) # Supertrend giam, hong nhat #ff80ab (khac nen do va BB cam)
 C_TXT_DARK = color.rgba(0, 0, 0, 1.0)
 # Duong dan toi nhan: cung mau nhung nhat (nguoi dung 19/12/2026).
-L_BUY = color.rgba(0, 230, 118, 0.35)
-L_SELL = color.rgba(255, 0, 255, 0.35)
-L_SL = color.rgba(255, 222, 2, 0.35)
-L_TP = color.rgba(170, 0, 255, 0.35)
+L_BUY = color.rgba(0, 230, 118, 0.6)
+L_SELL = color.rgba(255, 0, 255, 0.6)
+L_SL = color.rgba(255, 222, 2, 0.6)
+L_TP = color.rgba(170, 0, 255, 0.6)
 MAX_PIVOTS = 12
 
 
@@ -327,17 +327,18 @@ class Main(MainContext):
                     txt_col = C_TXT_DARK if pos == 1 else color.WHITE
                     sl_pct = (sl - entry) / entry * 100.0 * float(pos)
                     tp_pct = (target - entry) / entry * 100.0 * float(pos)
+                    # Duong Mua/Ban tu nen tin hieu; SL/TP tu nen cuoi (ve lai moi nen moi, SL theo ST, TP doi thuan); lien, chay duoi khung chu.
                     # LabelAbs khong callout: hop bat dau o t_lab, giua hop dung muc gia; '◀' la mui ten chi giua khung.
 
                     seg_e: LineSegment = LineSegment(AbsolutePosition(entry_t, entry), AbsolutePosition(t_end, entry),
                                                      color=L_BUY if pos == 1 else L_SELL, line_width=1)
                     self.chart.draw(seg_e)
                     self._seg_e.set(seg_e)
-                    seg_s: LineSegment = LineSegment(AbsolutePosition(entry_t, sl), AbsolutePosition(t_end, sl),
+                    seg_s: LineSegment = LineSegment(AbsolutePosition(self.time[0], sl), AbsolutePosition(t_end, sl),
                                                      color=L_SL, line_width=1)
                     self.chart.draw(seg_s)
                     self._seg_s.set(seg_s)
-                    seg_t: LineSegment = LineSegment(AbsolutePosition(entry_t, target), AbsolutePosition(t_end, target),
+                    seg_t: LineSegment = LineSegment(AbsolutePosition(self.time[0], target), AbsolutePosition(t_end, target),
                                                      color=L_TP, line_width=1)
                     self.chart.draw(seg_t)
                     self._seg_t.set(seg_t)
