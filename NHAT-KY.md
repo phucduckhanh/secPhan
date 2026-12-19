@@ -2185,3 +2185,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - [So sánh 12 mã](nghien-cuu-chung/doi-chieu/robphan-m15-12-proxy-20261219.json) dùng 5 ngày Yahoo, vàng/bạc là futures, chỉ số là cash. Mẫu ngắn, có mã không có tín hiệu. Chưa xác nhận trên Exness hoặc ngoài mẫu.
 - Biên dịch MetaEditor 0 lỗi, 0 cảnh báo. Khóa tài khoản thật và gửi lệnh mặc định. Gói kèm hướng dẫn cài và sử dụng MT5 Windows. Người dùng giao quyền tự quyết các điểm còn thiếu, ghi câu hỏi và kết quả cần kiểm chứng vào nhật ký.
 - Cần dữ liệu Exness M1/M15, đối chiếu Strategy Tester và chi phí thực trước khi đánh giá triển khai. Chưa thực hiện giao dịch thật.
+
+### 19/12/2026 — robPhan 1.0.3 demo, đối chiếu TradingView và tên MT5
+
+- Rà bản chụp OHLC Pine Logs cũ của 12 mã. [Báo cáo](nghien-cuu-chung/doi-chieu/robphan-tv-frames-20261219.json) so sánh 10/3, 14/2,5, 20/4 trên M15/M45/1h/4h/1D/1W và bộ lọc khung lớn cho M15. [Bảng diễn giải](robPhan/DOI-CHIEU-TV-20261219.md) ghi khoảng giao nhau, chi phí giả định và giới hạn.
+- M1/M5 chỉ có 5 cơ hội chung đủ dữ liệu sau khởi động. Chưa đủ chọn lại bộ xác nhận. Giữ M15 + M1 demo, chưa thêm lọc khung lớn vào EA.
+- Trước mắt 12 mã, sau đó mở rộng 5 nhóm Vàng/bạc, Crypto, Cổ phiếu Mỹ + Chỉ số, Cổ phiếu VN, Ngoại tệ/CFD/khác. Cần lịch sử dài hơn, dữ liệu Exness và kiểm chứng riêng từng mã.
+- Thêm phiên bản trên chart MT5 và tên file EA trong Navigator. Hướng dẫn cài, nâng cấp và sử dụng đã cập nhật. MetaEditor 0 lỗi, 0 cảnh báo. Chưa kiểm thử khớp lệnh Exness.

@@ -1,0 +1,14 @@
+{
+  "indicator": "robPhan 1.0.3 demo",
+  "status": "compiled",
+  "source_sha256": "58133dd3e35b0df85f80ec350377f04e57434e3fa2a6e6ac3ce9c007c115ad63",
+  "ex5_sha256": "a6a5c74045948b6b0fee5fc9e62e5c5a5573603e7feec2d63688cd5a22206f1a",
+  "compiler": "MetaEditor 5 X64 Regular, Wine",
+  "errors": 0,
+  "warnings": 0,
+  "scope": "M15 with M1 confirmation; version visible in chart comment and filename",
+  "limits": [
+    "Compilation only",
+    "No M15/M1 MQL runtime parity or Exness execution validation"
+  ]
+}

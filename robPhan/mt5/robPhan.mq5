@@ -1,7 +1,8 @@
 // © 2026 @phucduckhanh. Bảo lưu mọi quyền.
-// robPhan 1.0.2: native closed M15 signals. Demo-only.
+// robPhan 1.0.3: M15 with M1 confirmation. Demo-only.
 #property copyright "© 2026 @phucduckhanh"
-#property version "1.02"
+#property version "1.03"
+#define ROBPHAN_VERSION "1.0.3"
 #property strict
 #include <Trade/Trade.mqh>
 
@@ -340,6 +341,18 @@ void Process(string s, int slot)
    OpenPosition(s,slot,dir,line);
 }
 
+// Visible on the dedicated chart even when the filename is changed.
+void ShowStatus()
+{
+   bool demo=AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_DEMO;
+   bool allowed=demo && EnableDemoOrders && ConfirmBrokerSymbols &&
+      TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && MQLInfoInteger(MQL_TRADE_ALLOWED);
+   string mode=UseM1Confirm ? "M15 + M1" : "M15";
+   Comment("robPhan v",ROBPHAN_VERSION," | ",mode,"\n",
+      allowed ? "Demo: cho phep gui lenh" : "Khoa gui lenh",
+      " | Ma theo doi: ",IntegerToString(scanCount));
+}
+
 int OnInit()
 {
    if(MaxRobotPositions<1 || MaxRobotPositions>12 || MaxPositionsPerGroup<1 || MaxPositionsPerGroup>12 ||
@@ -422,10 +435,12 @@ int OnInit()
    trade.SetExpertMagicNumber(Magic);
    trade.SetDeviationInPoints(DeviationPoints);
    if(!EventSetTimer(10)) return INIT_FAILED;
+   ShowStatus();
    return INIT_SUCCEEDED;
 }
 void OnTimer()
 {
+   ShowStatus();
    Drawdown();
    for(int j=0;j<scanCount;j++)
    {
@@ -433,4 +448,4 @@ void OnTimer()
       if(SymbolSelect(symbols[i],true)) Process(symbols[i],i);
    }
 }
-void OnDeinit(const int reason) { EventKillTimer(); }
+void OnDeinit(const int reason) { EventKillTimer(); Comment(""); }

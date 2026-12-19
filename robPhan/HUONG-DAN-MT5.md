@@ -1,4 +1,4 @@
-# robPhan 1.0.2 — cài và sử dụng trên MT5 Windows
+# robPhan 1.0.3 — cài và sử dụng trên MT5 Windows
 
 © 2026 @phucduckhanh. Bảo lưu mọi quyền.
 
@@ -9,11 +9,18 @@ Bản thử nghiệm chỉ cho tài khoản **Demo**. M15 quyết định tín h
 ## Cài đặt
 
 1. Giải nén gói phát hành. Mở MT5 Windows, chọn **File → Open Data Folder**.
-2. Chép `robPhan.ex5` vào `MQL5\\Experts\\robPhan\\`. Có thể chép cả `robPhan.mq5` vào cùng thư mục. Tạo thư mục nếu chưa có.
-3. Nếu cần biên dịch lại, nhấn **F4**, mở `robPhan.mq5`, nhấn **F7**. Kiểm tra 0 errors. File EX5 được tạo cạnh mã nguồn.
-4. Chép `robPhan-1000-demo.set` vào `MQL5\\Presets\\`. Preset bốn vị thế có thể nạp riêng để nghiên cứu, chưa phải cấu hình mặc định.
-5. Trở lại MT5, nhấn **Ctrl+N**, nhấp phải **Expert Advisors → Refresh**. Mở một chart và kéo robPhan lên chart. Chỉ gắn một lần vì EA quét nhiều mã bằng bộ hẹn giờ.
+2. Chép `robPhan-1.0.3.ex5` vào `MQL5\\Experts\\robPhan\\`. Có thể chép cả `robPhan-1.0.3.mq5` vào cùng thư mục. Tạo thư mục nếu chưa có.
+3. Nếu cần biên dịch lại, nhấn **F4**, mở `robPhan-1.0.3.mq5`, nhấn **F7**. Kiểm tra 0 errors. File EX5 được tạo cạnh mã nguồn.
+4. Chép `robPhan-1000-demo.set` vào `MQL5\\Presets\\`. Gói cũng có `robPhan-four-demo.set` để nghiên cứu tối đa bốn vị thế. Kiểm tra giới hạn rủi ro của preset này trước khi dùng.
+5. Trở lại MT5, nhấn **Ctrl+N**, nhấp phải **Expert Advisors → Refresh**. Mở một chart và kéo robPhan lên chart. Chọn **robPhan-1.0.3**. Chỉ gắn một lần vì EA quét nhiều mã bằng bộ hẹn giờ. Trên chart sẽ hiện `robPhan v1.0.3 | M15 + M1` và trạng thái cho phép gửi lệnh.
 6. Trong **Inputs → Load**, chọn `robPhan-1000-demo.set`. Nhấn OK. Có thể dùng chart M15 để dễ theo dõi. EA đọc M15 và M1 của từng mã độc lập với khung chart.
+
+## Nâng cấp từ 1.0.2
+
+1. Kiểm tra vị thế đang mở trong **Trade**. Gỡ EA cũ sẽ dừng quản lý của EA đó, các vị thế tại sàn vẫn còn.
+2. Gỡ bản 1.0.2 khỏi chart, chép bản 1.0.3 theo các bước trên và Refresh Navigator. Không chạy hai bản cùng lúc.
+3. Gắn 1.0.3, nạp lại preset và xác minh các khóa demo, tên mã, chi phí. Kiểm tra tên phiên bản trên chart và tab Experts.
+4. Bản 1.0.3 giữ M15/M1 và các giới hạn rủi ro. Bảng đối chiếu TradingView đi kèm để tham khảo các khung dài hơn.
 
 ## Kiểm tra trước khi cho phép lệnh demo
 
@@ -33,4 +40,4 @@ Bản thử nghiệm chỉ cho tài khoản **Demo**. M15 quyết định tín h
 
 ## Giới hạn
 
-Biên dịch MetaEditor đạt 0 lỗi, 0 cảnh báo. Chưa xác nhận khớp lệnh Exness hoặc đối chiếu đầy đủ trong Strategy Tester. Kết quả nghiên cứu M1/M5 là mô phỏng trên nguồn khác, chưa chứng minh lợi nhuận. Xem báo cáo chung và nhật ký trong repo.
+Tên trên chart là bình luận của EA và có thể thay thế bình luận khác trên chart đó. Nên dùng chart riêng. Biên dịch MetaEditor đạt 0 lỗi, 0 cảnh báo. Chưa xác nhận khớp lệnh Exness hoặc đối chiếu đầy đủ trong Strategy Tester. Kết quả nghiên cứu M1/M5 là mô phỏng trên nguồn khác, chưa chứng minh lợi nhuận. Xem báo cáo chung và nhật ký trong repo.

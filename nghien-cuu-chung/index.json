@@ -1189,6 +1189,14 @@
       "timeframe": "1/5/15",
       "scope": "So sánh ngắn M1/M5 trên 12 mã tham chiếu",
       "status": "research_only"
+    },
+    {
+      "file": "robphan-tv-frames-20261219.json",
+      "sha256": "888825a99efe836686d1212bbcff9f1b4b6098fa80ba108931fb1e57978314a4",
+      "feed": "TRADINGVIEW_NATIVE_12",
+      "timeframe": "1/5/15/45/60/240/1D/1W",
+      "scope": "Đối chiếu Supertrend và khung thời gian trên OHLC TradingView cũ",
+      "status": "research_only"
     }
   ]
 }

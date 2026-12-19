@@ -43,7 +43,7 @@ class SourceContractTests(unittest.TestCase):
         import hashlib
         import json
         root = Path(__file__).resolve().parents[1]
-        receipt = json.loads((root / "kiem-thu/native-1.0.2.json").read_text())
+        receipt = json.loads((root / "kiem-thu/native-1.0.3.json").read_text())
         source = (root / "mt5/robPhan.mq5").read_bytes()
         self.assertEqual(receipt["source_sha256"], hashlib.sha256(source).hexdigest())
         self.assertEqual((receipt["errors"], receipt["warnings"]), (0, 0))

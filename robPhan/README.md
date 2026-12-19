@@ -2,13 +2,13 @@
 
 Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghien-cuu-chung/) và [nhật ký chung](../NHAT-KY.md#robphan) lưu bối cảnh nghiên cứu.
 
-## Bản demo 1.0.2 — M15 và xác nhận M1
+## Bản demo 1.0.3 — hiển thị phiên bản MT5
 
 [EA MT5](mt5/robPhan.mq5) dùng Supertrend M15 đã đóng để vào và thoát. Mặc định chờ một nến M1 đã đóng cùng hướng trước khi vào. Có thể tắt `UseM1Confirm` để so sánh. Không dùng M45 trong EA. Các khung đầu tư dài hơn sẽ được nghiên cứu riêng theo mã và loại.
 
-[Hướng dẫn cài đặt và sử dụng trên Windows](HUONG-DAN-MT5.md) · [Biên nhận biên dịch](kiem-thu/native-1.0.2.json) · [So sánh M1/M5](../nghien-cuu-chung/doi-chieu/robphan-m15-delay-20261219.json).
+[Hướng dẫn cài đặt và sử dụng trên Windows](HUONG-DAN-MT5.md) · [Biên nhận biên dịch](kiem-thu/native-1.0.3.json) · [So sánh M1/M5](../nghien-cuu-chung/doi-chieu/robphan-m15-delay-20261219.json).
 
-Tài khoản thật bị khóa. Preset demo mặc định không gửi lệnh. Chưa xác minh khớp lệnh Exness hoặc đối chiếu đầy đủ trong Strategy Tester. Các nghiên cứu M45 phía dưới là lịch sử.
+Tài khoản thật bị khóa. Preset demo mặc định không gửi lệnh. Chưa xác minh khớp lệnh Exness hoặc đối chiếu đầy đủ trong Strategy Tester. Các nghiên cứu M45 phía dưới là lịch sử. [Đối chiếu OHLC TradingView](DOI-CHIEU-TV-20261219.md) ghi kết quả 12 mã và kế hoạch mở rộng 5 nhóm.
 
 ### Nghiên cứu số mã đồng thời ngày 19/12
 
