@@ -2171,3 +2171,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Đã lưu mã 2.1.3 trong Pine Editor của script cá nhân đang dùng. TradingView biên dịch và chart Binance:BTCUSDT 45m hiển thị tên secPhan v2.1.3.
 - Bật «Chỉ xu hướng» trên chart, xác nhận bảng chỉ hiện khung và mũi tên. Lưu bố cục, TradingView báo All changes saved. Tên script trong danh sách cá nhân vẫn là secPhan 2.1.2.
 - Chưa kiểm tra trực tiếp trên iPhone. Bố cục và cài đặt trên thiết bị phụ thuộc bố cục TradingView được mở.
+
+### 19/12/2026 — robPhan, quan sát BTC M15
+
+- Người dùng nhận thấy M15 hiệu quả, đặc biệt BTC. Ghi nhận là quan sát thực tế chưa có dữ liệu kèm theo để xác nhận.
+- [Nghiên cứu M15](nghien-cuu-chung/doi-chieu/robphan-m15-micro-20261219.json) trên Binance Spot 1m, phí giả định 20 bps: BTC M15 không lọc 172 lệnh, −10,05R, PF 0,90; lọc M45 60 lệnh, −10,40R, PF 0,70. Chưa có spread và khớp lệnh Exness thực.
+- Ưu tiên kiểm chứng BTC M15 trên dữ liệu mới với chi phí Exness, so với M45 và M15 có/không lọc M45. EA vẫn dùng M45; chưa đổi mặc định hoặc bật giao dịch.
