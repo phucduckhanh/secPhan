@@ -1,5 +1,5 @@
 # indie:lang_version = 5
-# secPhan mini 1.0.1 - (c) 2026 @phucduckhanh. Bao luu moi quyen.
+# secPhan mini 1.0.2 - (c) 2026 @phucduckhanh. Bao luu moi quyen.
 # Ban rut gon cua secPhan cho Exness Terminal (my.exness.com/webtrading), viet bang Indie.
 # Chi ve LENH HIEN TAI: mui ten Mua/Ban tai nen vao, duong SL va TP, kem duong Supertrend.
 # Khong giu lich su lenh.
@@ -173,7 +173,7 @@ def find_target(s: int, swing: float, best: float, px: float, rng: float,
     return round_tick(res, tick)
 
 
-@indicator('secPhan mini 1.0.1', overlay_main_pane=True)
+@indicator('secPhan mini 1.0.2', overlay_main_pane=True)
 @param.int('st_atr', default=10, min=1, max=100, title='Supertrend: ATR')
 @param.float('st_factor', default=3.0, min=0.5, step=0.5, title='Supertrend: he so')
 @plot.line('st_up', color=C_ST_UP, line_width=2, title='Supertrend tang')
@@ -348,9 +348,9 @@ class Main(MainContext):
                                           hh52[0], ll52[0], piv_h, piv_l, tick)
                         if (nt0 - target) * float(pos) > 0.0:
                             target = nt0
-                    # Nhan cach nen hien tai 2 nen, mui ten chi vao dung muc gia.
+                    # Nhan cach nen hien tai 3 nen, mui ten chi vao dung muc gia.
                     step = self.time[0] - self.time[1]
-                    t_lab = self.time[0] + step * 2.0
+                    t_lab = self.time[0] + step * 3.0
                     t_end = t_lab + step * 10.0  # duong chay duoi khung chu
                     side_txt = 'BUY ' if pos == 1 else 'SELL '
                     side_col = C_BUY if pos == 1 else C_SELL
@@ -363,12 +363,13 @@ class Main(MainContext):
                                                      color=L_BUY if pos == 1 else L_SELL, line_width=1)
                     self.chart.draw(seg_e)
                     self._seg_e.set(seg_e)
-                    # Khung chu nam tren dong ke, mui ten goc duoi-trai bam dung muc gia (khong lech khi zoom).
+                    # Khung chu nam tren duong chi, diem neo bam dung muc gia khi zoom.
                     # SL/TP sat gia vao lenh hon 0.75 ATR thi gap mui ten ra xa de khong che nhau;
                     # duong Mua/Ban luon thang.
                     a1 = atr[1] if not isnan(atr[1]) else abs(entry) * 0.002
                     c_up = callout_position.BOTTOM_LEFT
                     gap = a1 * 0.75
+                    label_pad = a1 * 0.20
                     t_k = self.time[0] + step
                     y_s = sl
                     if abs(sl - entry) < gap:
@@ -402,19 +403,19 @@ class Main(MainContext):
                     self.chart.draw(seg_t3)
                     self._seg_t3.set(seg_t3)
 
-                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
+                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry + label_pad),
                                                bg_color=side_col, text_color=txt_col, font_size=8,
                                                callout_position=c_up)
                     self.chart.draw(lab_e)
                     self._lab_e.set(lab_e)
                     lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(sl, prec) + ' (' + fmt_pct(sl_pct) + ')',
-                                               AbsolutePosition(t_lab, y_s),
+                                               AbsolutePosition(t_lab, y_s + label_pad),
                                                bg_color=C_SL, text_color=C_TXT_DARK, font_size=8,
                                                callout_position=c_up)
                     self.chart.draw(lab_s)
                     self._lab_s.set(lab_s)
                     lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
-                                               AbsolutePosition(t_lab, y_t),
+                                               AbsolutePosition(t_lab, y_t + label_pad),
                                                bg_color=C_TP, text_color=color.WHITE, font_size=8,
                                                callout_position=c_up)
                     self.chart.draw(lab_t)

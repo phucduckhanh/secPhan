@@ -1,6 +1,6 @@
 # secPhan mini (Exness Terminal)
 
-Chỉ báo **secPhan mini 1.0.1** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Bản rút gọn của secPhan: chỉ vẽ **lệnh hiện tại** (mũi tên Mua/Bán, đường SL, đường TP) và đường **Supertrend**. Không giữ lịch sử lệnh.
+Chỉ báo **secPhan mini 1.0.2** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Bản rút gọn của secPhan: chỉ vẽ **lệnh hiện tại** (mũi tên Mua/Bán, đường SL, đường TP) và đường **Supertrend**. Không giữ lịch sử lệnh.
 
 - Mã: [secPhan-exness.indie5](secPhan-exness.indie5).
 - Học từ: secPhan v2.1.2 (Pine), lõi BUY/SELL/SL/TP.
@@ -25,7 +25,7 @@ Theo [hướng dẫn của Exness](https://get.exness.help/hc/en-us/articles/272
 | **TP** giá (%) | tím | Mục tiêu động, tính lại cả với nến đang chạy, chỉ dời thuận chiều. Đường từ nến cuối tới khung chữ. |
 | Đường Supertrend (đậm) | xanh lơ #00e5ff khi tăng, hồng nhạt #ff80ab khi giảm (khác nến xanh/đỏ và BB) | Cả nến đang chạy. Chỗ đường đổi màu là chỗ có lệnh mới. |
 
-Mũi tên Mua/Bán khác màu mặc định của biểu đồ Exness; SL vàng Exness; TP tím; Khung chữ đặt cách nến hiện tại 2 nến, nằm trên dòng kẻ, mũi tên góc dưới bám đúng giá (Exness không cho canh giữa khung); SL/TP sát giá vào lệnh dưới 0,75 ATR thì mũi tên gập ra xa cho khỏi che nhau. Đường dẫn nét liền mờ, Supertrend đậm khác màu nến. Giá in gọn kiểu Exness (47,053.09), số lẻ theo hệ số giá của mã. Cài đặt chỉ có **Supertrend: ATR** (10) và **hệ số** (3).
+Mũi tên Mua/Bán khác màu mặc định của biểu đồ Exness; SL vàng Exness; TP tím; Khung chữ đặt cách nến hiện tại 3 nến, nằm trên dòng kẻ, mũi tên góc dưới bám đúng giá (Exness không cho canh giữa khung); SL/TP sát giá vào lệnh dưới 0,75 ATR thì mũi tên gập ra xa cho khỏi che nhau. Đường dẫn nét liền mờ, Supertrend đậm khác màu nến. Giá in gọn kiểu Exness (47,053.09), số lẻ theo hệ số giá của mã. Cài đặt chỉ có **Supertrend: ATR** (10) và **hệ số** (3).
 
 ## Logic
 
@@ -50,6 +50,14 @@ Giống secPhan 2.1.2 trên TradingView khi tắt nến 1m, tắt lọc khung th
 Chỉ báo chỉ để phân tích kỹ thuật, không tính vốn, phí, swap hay lợi nhuận tài khoản.
 
 ## Lịch sử
+
+### 1.0.2 — 19/12/2026
+
+- Đặt khung chữ trên đường chỉ cách nến hiện tại 3 nến. Thêm ký hiệu mũi tên trên nhãn BUY/SELL, SL và TP.
+
+### 1.0.2 — 19/12/2026
+
+- Đưa khung chữ lên phía trên đường chỉ, cách nến hiện tại 3 nến. Dùng độ lệch hiển thị theo ATR để giữ khung phía trên khi thay đổi tỷ lệ chart. Đường giá và công thức tín hiệu giữ nguyên.
 
 ### 1.0.1 — 19/12/2026
 

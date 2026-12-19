@@ -2148,3 +2148,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 
 - Đổi màu SELL và đường dẫn sang cam đỏ #ff7043 để phân biệt TP tím. Giữ nguyên logic BUY/SELL/SL/TP.
 - Kiểm thử đối chiếu BTCUSDT và ETHUSDT 45m không lệch. Đã cập nhật trên Exness Chrome, biểu đồ hiển thị tên secPhan mini 1.0.1 và giao diện báo đã lưu. Biểu đồ hiện ở 15m, chưa quan sát tín hiệu SELL mới trên khung này.
+
+### 19/12/2026 — secPhan mini 1.0.2, vị trí nhãn Exness
+
+- Theo yêu cầu, chuyển khung chữ lên trên đường chỉ, cách nến hiện tại 3 nến. Giữ kiểu khung và mũi tên của Exness, không thêm đoạn nối. Dùng độ lệch hiển thị 0,20 ATR.
+- Đã nạp và lưu trên Exness, kiểm thử Python BTC/ETH đạt. Vị trí theo pixel có thể thay đổi khi zoom vì Indie neo nhãn theo giá. Công thức tín hiệu giữ nguyên.
