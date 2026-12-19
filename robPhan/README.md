@@ -72,3 +72,11 @@ Script chỉ gọi hàm ghép nến và Supertrend trích từ EA, không gửi 
 [Báo cáo](../nghien-cuu-chung/doi-chieu/robphan-three-four-20261219.json) thử 0,5%/0,75%/1% mỗi lệnh và một phương án giữ tổng rủi ro 1%. Mỗi nhóm tối đa một vị thế. Với phí giả định 10 bps, rủi ro 0,5% mỗi lệnh, 2/3/4 vị thế đạt +2,01%/+0,17%/+0,75% lợi nhuận ghép qua năm kỳ. Sụt giảm lớn nhất mỗi kỳ lần lượt 2,14%/3,93%/3,89%. Với phí 20 bps, lợi nhuận lần lượt +0,59%/−1,73%/−1,51%.
 
 Giữ tổng rủi ro 1% ở phí 10 bps, 2/3/4 vị thế đạt +2,01%/+0,13%/+0,40%. Mẫu 12 mã ngắn, đã được xem trước và phí chỉ là giả định. Giữ hai vị thế làm mặc định demo. Chạy lại bằng `python3 robPhan/scripts/compare_three_four.py --out <tệp-mới.json>` với log TradingView cục bộ.
+
+### Xếp hạng mã để theo dõi
+
+[Báo cáo ưu tiên](../nghien-cuu-chung/doi-chieu/robphan-symbol-priority-20261219.json) xếp theo điểm xác thực sau phí giả định 20 bps, có phạt drawdown và giảm trọng số mẫu nhỏ. Cần ít nhất 3 lệnh huấn luyện và 2 lệnh xác thực. Thứ tự thăm dò là EURUSD, ETHUSDT, BTCUSDT, XAUUSD, SPX500USD, XAGUSD, SOLUSDT, NAS100USD, GBPUSD, USDJPY. AAPL và NVDA thiếu mẫu để xếp hạng. Chỉ ba mã đầu có điểm dương ở 20 bps. ETH và BTC cùng nhóm crypto.
+
+Trong năm kỳ lịch sử, chính sách chọn tối đa sáu mã theo điểm quá khứ đạt +2,65% ở 10 bps và +1,28% ở 20 bps. Thứ tự cố định đạt +2,01% và +0,59%. Sụt giảm lớn nhất mỗi kỳ tại 20 bps lần lượt 2,58% và 2,20%. Chính sách chỉ lấy mã có điểm dương cho −0,98% ở 20 bps. Chưa đủ bằng chứng để đổi thứ tự EA. Kết quả thay đổi theo chi phí và đã thử nhiều chính sách trên lịch sử từng xem.
+
+Tái tạo bằng `python3 robPhan/scripts/rank_symbols.py --out <tệp-mới.json>` với log cục bộ. Thứ hạng chỉ áp dụng cho nguồn và khung 45m trong báo cáo, chưa xác minh trên Exness.

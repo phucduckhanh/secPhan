@@ -1,0 +1,2671 @@
+{
+  "scope": "exploratory_native_historical_ranking",
+  "promotion": false,
+  "source_sha256": {
+    "robPhan/scripts/rank_symbols.py": "0af7d6848720bb0aba35c7b39d092deca60991b51381bcd5db368fb01aead5ec",
+    "robPhan/scripts/research_concurrency.py": "d64cfbb76c0d10b0725112e1851f17d792df4193c950e677873365a58cf0424e",
+    "robPhan/scripts/research_portfolio.py": "28a1f3fdc981dea3164e24ea1cbe24ac9cf924738361de5721754165fc16122a",
+    "forPhan/scripts/tv_audit_capture.py": "0fdec42f563d3d1c550fd6b0826cf2e13c01d6e0383af055dd2f19841215dcb5",
+    "forPhan/kiem-thu/fixtures/forPhan-v1.0.1-historical.pine": "a962fd7dfcc2dfa1a4f2fb49719f7176e11699a103a8ec37f759bdb30096ee2a",
+    "nghien-cuu-chung/doi-chieu/forphan-secphan-native-events-matrix-20261218.json": "80764cb2eff23d19c6f4fb9e2fe9f69109984aa4c7d9312c5d086ae6efd59b49"
+  },
+  "native_capture_sha256": {
+    "OANDA:XAUUSD": "82de0bde45b70f67cbc504ba1e044cbe308962347623d6dcc54027a0b412e25f",
+    "OANDA:XAGUSD": "bcae71167f3b3de852619efce7de20d16e88ff57593ed4bbc2bc6c7eb587e5c9",
+    "BINANCE:BTCUSDT": "1f915c3a37a0ae6e9e857a97c2f4dfe31f7ddcc1f29b3c8c0b370a7803ee12bd",
+    "BINANCE:ETHUSDT": "3c426d3787244e61d83253791c06cff0cc9745d018f66e25703109dd211e3368",
+    "BINANCE:SOLUSDT": "09524f549f1cbfb1eedaeea1aeda03ea961c3bdfc42153a23f04b82665c0438c",
+    "OANDA:EURUSD": "2d085984f94073dddd3f73a15b4a6c4e621e258eaf4c82f8ebe5becc990bb89b",
+    "OANDA:GBPUSD": "8a491f168c2b8c337da1463fba0f02e0703e32603d85d8ba83e7583f99e9512a",
+    "OANDA:USDJPY": "39e27d952af75066bcb96ab6b44d16e19985adef24dd3eb64cc26aceea226295",
+    "OANDA:SPX500USD": "30e411eead03fa596752bdef1bbea7fd5afe62fed7cabc319186a2c14e877131",
+    "OANDA:NAS100USD": "5ce9ab5c2e0f6c5079e2edb103a3159d6c4a6abbac54d3df2f05c47097342dd4",
+    "BATS:AAPL": "7179ae6a2010a2e0bcfda123afa9fb86f2876b6af17bd29ce80995f5444ebe0a",
+    "BATS:NVDA": "66c18f0b4d159ebacf204c5f784cd1125430e21557eb9ef410025e0bf8516377"
+  },
+  "rule": "Past 70/30 train/validation, min 3/2 closed trades; score=(validation net R - 0.25 * validation drawdown R)/(validation trades+5), 20 bps",
+  "limitations": [
+    "Five adjacent historical test windows, flat at each start",
+    "Rank only uses past closed trades; all policies examined on previously viewed history",
+    "Rank affects simultaneous entries; positions already open are retained",
+    "One position per group, two total, 0.5% risk each, 1% total",
+    "Synthetic stops, bar-close marks, no tick data or actual Exness costs",
+    "Historical Pine signals predate display changes; no broker parity"
+  ],
+  "final_ranking": [
+    {
+      "symbol": "OANDA:EURUSD",
+      "eligible": true,
+      "score": 0.22348184470024648,
+      "train": {
+        "trades": 14,
+        "net_r": -10.395814963353093,
+        "expectancy_r": -0.7425582116680781,
+        "pf": 0.14042231699349272,
+        "drawdown_r": 10.395814963353093
+      },
+      "validation": {
+        "trades": 6,
+        "net_r": 2.710009208317758,
+        "expectancy_r": 0.451668201386293,
+        "pf": 3.1406329985652253,
+        "drawdown_r": 1.0068356664601876
+      }
+    },
+    {
+      "symbol": "BINANCE:ETHUSDT",
+      "eligible": true,
+      "score": 0.19545913638030557,
+      "train": {
+        "trades": 23,
+        "net_r": 9.043164463347615,
+        "expectancy_r": 0.3931810636238094,
+        "pf": 2.055303838029229,
+        "drawdown_r": 3.7418317356435953
+      },
+      "validation": {
+        "trades": 11,
+        "net_r": 3.7086706551698683,
+        "expectancy_r": 0.3371518777427153,
+        "pf": 2.0790348337839073,
+        "drawdown_r": 2.3252978923399166
+      }
+    },
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "eligible": true,
+      "score": 0.06745743218363497,
+      "train": {
+        "trades": 20,
+        "net_r": 4.457809602207909,
+        "expectancy_r": 0.22289048011039542,
+        "pf": 1.5451501723734804,
+        "drawdown_r": 3.2266036990314113
+      },
+      "validation": {
+        "trades": 8,
+        "net_r": 1.3957559766476673,
+        "expectancy_r": 0.1744694970809584,
+        "pf": 1.5027369550479113,
+        "drawdown_r": 2.075237433041651
+      }
+    },
+    {
+      "symbol": "OANDA:XAUUSD",
+      "eligible": true,
+      "score": -0.1617664399567022,
+      "train": {
+        "trades": 17,
+        "net_r": 1.1824296627205872,
+        "expectancy_r": 0.06955468604238749,
+        "pf": 1.1357107251516176,
+        "drawdown_r": 3.308122105936534
+      },
+      "validation": {
+        "trades": 8,
+        "net_r": -1.355210624851924,
+        "expectancy_r": -0.1694013281064905,
+        "pf": 0.5539932750107867,
+        "drawdown_r": 2.991012378340818
+      }
+    },
+    {
+      "symbol": "OANDA:SPX500USD",
+      "eligible": true,
+      "score": -0.22403280967056588,
+      "train": {
+        "trades": 11,
+        "net_r": -0.24277061666248412,
+        "expectancy_r": -0.02207005606022583,
+        "pf": 0.9526317511519107,
+        "drawdown_r": 4.112549538243299
+      },
+      "validation": {
+        "trades": 4,
+        "net_r": -1.3896933333574835,
+        "expectancy_r": -0.34742333333937087,
+        "pf": 0.4455438076751956,
+        "drawdown_r": 2.506407814710438
+      }
+    },
+    {
+      "symbol": "OANDA:XAGUSD",
+      "eligible": true,
+      "score": -0.320771876507705,
+      "train": {
+        "trades": 11,
+        "net_r": -0.6172243476055371,
+        "expectancy_r": -0.056111304327776106,
+        "pf": 0.8319191091821204,
+        "drawdown_r": 2.147776577359178
+      },
+      "validation": {
+        "trades": 7,
+        "net_r": -3.079410014473968,
+        "expectancy_r": -0.439915716353424,
+        "pf": 0.07588815325712849,
+        "drawdown_r": 3.079410014473968
+      }
+    },
+    {
+      "symbol": "BINANCE:SOLUSDT",
+      "eligible": true,
+      "score": -0.3223613097817638,
+      "train": {
+        "trades": 19,
+        "net_r": 5.276370808612821,
+        "expectancy_r": 0.2777037267690958,
+        "pf": 1.7703699553762484,
+        "drawdown_r": 3.8708066763247384
+      },
+      "validation": {
+        "trades": 8,
+        "net_r": -2.897420569030535,
+        "expectancy_r": -0.3621775711288169,
+        "pf": 0.4399069605707767,
+        "drawdown_r": 5.17310583252958
+      }
+    },
+    {
+      "symbol": "OANDA:NAS100USD",
+      "eligible": true,
+      "score": -0.33406079959603036,
+      "train": {
+        "trades": 13,
+        "net_r": -1.817636235169862,
+        "expectancy_r": -0.13981817193614324,
+        "pf": 0.7533639425592469,
+        "drawdown_r": 4.171270812888011
+      },
+      "validation": {
+        "trades": 4,
+        "net_r": -2.4052377570914185,
+        "expectancy_r": -0.6013094392728546,
+        "pf": 0.0,
+        "drawdown_r": 2.4052377570914185
+      }
+    },
+    {
+      "symbol": "OANDA:GBPUSD",
+      "eligible": true,
+      "score": -0.37548350960993915,
+      "train": {
+        "trades": 14,
+        "net_r": -12.571194038932745,
+        "expectancy_r": -0.897942431352339,
+        "pf": 0.010115817207721535,
+        "drawdown_r": 12.571194038932745
+      },
+      "validation": {
+        "trades": 7,
+        "net_r": -3.3564626876286803,
+        "expectancy_r": -0.47949466966124005,
+        "pf": 0.4462580466031006,
+        "drawdown_r": 4.597357710762358
+      }
+    },
+    {
+      "symbol": "OANDA:USDJPY",
+      "eligible": true,
+      "score": -0.7062991617628268,
+      "train": {
+        "trades": 8,
+        "net_r": -1.745380823881493,
+        "expectancy_r": -0.21817260298518662,
+        "pf": 0.7084661885462126,
+        "drawdown_r": 3.7506813995119255
+      },
+      "validation": {
+        "trades": 7,
+        "net_r": -6.498659124746018,
+        "expectancy_r": -0.9283798749637169,
+        "pf": 0.17818834746148043,
+        "drawdown_r": 7.907723265631617
+      }
+    },
+    {
+      "symbol": "BATS:AAPL",
+      "eligible": false,
+      "score": null,
+      "train": {
+        "trades": 1,
+        "net_r": -0.22613204054421604,
+        "expectancy_r": -0.22613204054421604,
+        "pf": 0.0,
+        "drawdown_r": 0.22613204054421604
+      },
+      "validation": {
+        "trades": 0,
+        "net_r": 0.0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0
+      }
+    },
+    {
+      "symbol": "BATS:NVDA",
+      "eligible": false,
+      "score": null,
+      "train": {
+        "trades": 2,
+        "net_r": -2.3081207115427302,
+        "expectancy_r": -1.1540603557713651,
+        "pf": 0.0,
+        "drawdown_r": 2.3081207115427302
+      },
+      "validation": {
+        "trades": 0,
+        "net_r": 0.0,
+        "expectancy_r": null,
+        "pf": null,
+        "drawdown_r": 0.0
+      }
+    }
+  ],
+  "cost_sensitivity": {
+    "10": [
+      {
+        "symbol": "OANDA:EURUSD",
+        "eligible": true,
+        "score": 0.3996581794220461,
+        "train": {
+          "trades": 14,
+          "net_r": -5.942189490751325,
+          "expectancy_r": -0.4244421064822375,
+          "pf": 0.3049856949227191,
+          "drawdown_r": 5.942189490751325
+        },
+        "validation": {
+          "trades": 6,
+          "net_r": 4.568583115143472,
+          "expectancy_r": 0.7614305191905787,
+          "pf": 7.335838229323538,
+          "drawdown_r": 0.6893725660038577
+        }
+      },
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "eligible": true,
+        "score": 0.2414035504891061,
+        "train": {
+          "trades": 23,
+          "net_r": 10.060016605979905,
+          "expectancy_r": 0.4373920263469524,
+          "pf": 2.255907049934233,
+          "drawdown_r": 3.414429787588947
+        },
+        "validation": {
+          "trades": 11,
+          "net_r": 4.3543401597887765,
+          "expectancy_r": 0.3958491054353433,
+          "pf": 2.3901078448053084,
+          "drawdown_r": 1.967533407852315
+        }
+      },
+      {
+        "symbol": "BINANCE:BTCUSDT",
+        "eligible": true,
+        "score": 0.09664762805542872,
+        "train": {
+          "trades": 20,
+          "net_r": 5.195879213467809,
+          "expectancy_r": 0.25979396067339044,
+          "pf": 1.6699518750397397,
+          "drawdown_r": 3.010079013572316
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": 1.7350638138767482,
+          "expectancy_r": 0.21688297673459353,
+          "pf": 1.6711978773613156,
+          "drawdown_r": 1.9145785966247
+        }
+      },
+      {
+        "symbol": "OANDA:XAUUSD",
+        "eligible": true,
+        "score": -0.0979705305112315,
+        "train": {
+          "trades": 17,
+          "net_r": 2.627829517157024,
+          "expectancy_r": 0.15457820689158966,
+          "pf": 1.330993840016421,
+          "drawdown_r": 3.0687168529200117
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -0.6387933610345023,
+          "expectancy_r": -0.0798491701293128,
+          "pf": 0.7622430419675026,
+          "drawdown_r": 2.539294142446029
+        }
+      },
+      {
+        "symbol": "OANDA:GBPUSD",
+        "eligible": true,
+        "score": -0.16793981156430493,
+        "train": {
+          "trades": 14,
+          "net_r": -8.36624373217833,
+          "expectancy_r": -0.5975888380127378,
+          "pf": 0.0858044253371815,
+          "drawdown_r": 8.36624373217833
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -1.3110643349462994,
+          "expectancy_r": -0.18729490499232848,
+          "pf": 0.7347752821052503,
+          "drawdown_r": 2.8168536153014383
+        }
+      },
+      {
+        "symbol": "OANDA:SPX500USD",
+        "eligible": true,
+        "score": -0.17600603799621467,
+        "train": {
+          "trades": 11,
+          "net_r": 0.7402807974521948,
+          "expectancy_r": 0.06729825431383589,
+          "pf": 1.1652845063527086,
+          "drawdown_r": 3.4780057666955417
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -1.0214378748864164,
+          "expectancy_r": -0.2553594687216041,
+          "pf": 0.5461215878604676,
+          "drawdown_r": 2.250465868318063
+        }
+      },
+      {
+        "symbol": "BINANCE:SOLUSDT",
+        "eligible": true,
+        "score": -0.2912949778004605,
+        "train": {
+          "trades": 19,
+          "net_r": 5.895452972671162,
+          "expectancy_r": 0.3102869985616401,
+          "pf": 1.9131363823173657,
+          "drawdown_r": 3.6640347292755844
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -2.560211926109623,
+          "expectancy_r": -0.3200264907637029,
+          "pf": 0.4781990117909289,
+          "drawdown_r": 4.9064911411854535
+        }
+      },
+      {
+        "symbol": "OANDA:XAGUSD",
+        "eligible": true,
+        "score": -0.2968522147441353,
+        "train": {
+          "trades": 11,
+          "net_r": -0.30201258136612774,
+          "expectancy_r": -0.02745568921510252,
+          "pf": 0.9125550684393245,
+          "drawdown_r": 1.9064669476401366
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -2.8495249342368845,
+          "expectancy_r": -0.4070749906052692,
+          "pf": 0.08595444574769753,
+          "drawdown_r": 2.850806570770959
+        }
+      },
+      {
+        "symbol": "OANDA:NAS100USD",
+        "eligible": true,
+        "score": -0.3045873367397919,
+        "train": {
+          "trades": 13,
+          "net_r": -1.0950200271623018,
+          "expectancy_r": -0.08423230978171553,
+          "pf": 0.8406941077766341,
+          "drawdown_r": 3.7678377314921665
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -2.1916220950926353,
+          "expectancy_r": -0.5479055237731588,
+          "pf": 0.00319906706362989,
+          "drawdown_r": 2.198655742261966
+        }
+      },
+      {
+        "symbol": "OANDA:USDJPY",
+        "eligible": true,
+        "score": -0.41215590893903437,
+        "train": {
+          "trades": 8,
+          "net_r": 0.8319375609519886,
+          "expectancy_r": 0.10399219511899857,
+          "pf": 1.1974912584217268,
+          "drawdown_r": 2.5526620198650907
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -3.570995134355168,
+          "expectancy_r": -0.5101421620507383,
+          "pf": 0.35407853980066334,
+          "drawdown_r": 5.499503091652981
+        }
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 1,
+          "net_r": -0.18655535753103514,
+          "expectancy_r": -0.18655535753103514,
+          "pf": 0.0,
+          "drawdown_r": 0.18655535753103514
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      },
+      {
+        "symbol": "BATS:NVDA",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 2,
+          "net_r": -2.280692314080539,
+          "expectancy_r": -1.1403461570402695,
+          "pf": 0.0,
+          "drawdown_r": 2.280692314080539
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      }
+    ],
+    "20": [
+      {
+        "symbol": "OANDA:EURUSD",
+        "eligible": true,
+        "score": 0.22348184470024648,
+        "train": {
+          "trades": 14,
+          "net_r": -10.395814963353093,
+          "expectancy_r": -0.7425582116680781,
+          "pf": 0.14042231699349272,
+          "drawdown_r": 10.395814963353093
+        },
+        "validation": {
+          "trades": 6,
+          "net_r": 2.710009208317758,
+          "expectancy_r": 0.451668201386293,
+          "pf": 3.1406329985652253,
+          "drawdown_r": 1.0068356664601876
+        }
+      },
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "eligible": true,
+        "score": 0.19545913638030557,
+        "train": {
+          "trades": 23,
+          "net_r": 9.043164463347615,
+          "expectancy_r": 0.3931810636238094,
+          "pf": 2.055303838029229,
+          "drawdown_r": 3.7418317356435953
+        },
+        "validation": {
+          "trades": 11,
+          "net_r": 3.7086706551698683,
+          "expectancy_r": 0.3371518777427153,
+          "pf": 2.0790348337839073,
+          "drawdown_r": 2.3252978923399166
+        }
+      },
+      {
+        "symbol": "BINANCE:BTCUSDT",
+        "eligible": true,
+        "score": 0.06745743218363497,
+        "train": {
+          "trades": 20,
+          "net_r": 4.457809602207909,
+          "expectancy_r": 0.22289048011039542,
+          "pf": 1.5451501723734804,
+          "drawdown_r": 3.2266036990314113
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": 1.3957559766476673,
+          "expectancy_r": 0.1744694970809584,
+          "pf": 1.5027369550479113,
+          "drawdown_r": 2.075237433041651
+        }
+      },
+      {
+        "symbol": "OANDA:XAUUSD",
+        "eligible": true,
+        "score": -0.1617664399567022,
+        "train": {
+          "trades": 17,
+          "net_r": 1.1824296627205872,
+          "expectancy_r": 0.06955468604238749,
+          "pf": 1.1357107251516176,
+          "drawdown_r": 3.308122105936534
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -1.355210624851924,
+          "expectancy_r": -0.1694013281064905,
+          "pf": 0.5539932750107867,
+          "drawdown_r": 2.991012378340818
+        }
+      },
+      {
+        "symbol": "OANDA:SPX500USD",
+        "eligible": true,
+        "score": -0.22403280967056588,
+        "train": {
+          "trades": 11,
+          "net_r": -0.24277061666248412,
+          "expectancy_r": -0.02207005606022583,
+          "pf": 0.9526317511519107,
+          "drawdown_r": 4.112549538243299
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -1.3896933333574835,
+          "expectancy_r": -0.34742333333937087,
+          "pf": 0.4455438076751956,
+          "drawdown_r": 2.506407814710438
+        }
+      },
+      {
+        "symbol": "OANDA:XAGUSD",
+        "eligible": true,
+        "score": -0.320771876507705,
+        "train": {
+          "trades": 11,
+          "net_r": -0.6172243476055371,
+          "expectancy_r": -0.056111304327776106,
+          "pf": 0.8319191091821204,
+          "drawdown_r": 2.147776577359178
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -3.079410014473968,
+          "expectancy_r": -0.439915716353424,
+          "pf": 0.07588815325712849,
+          "drawdown_r": 3.079410014473968
+        }
+      },
+      {
+        "symbol": "BINANCE:SOLUSDT",
+        "eligible": true,
+        "score": -0.3223613097817638,
+        "train": {
+          "trades": 19,
+          "net_r": 5.276370808612821,
+          "expectancy_r": 0.2777037267690958,
+          "pf": 1.7703699553762484,
+          "drawdown_r": 3.8708066763247384
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -2.897420569030535,
+          "expectancy_r": -0.3621775711288169,
+          "pf": 0.4399069605707767,
+          "drawdown_r": 5.17310583252958
+        }
+      },
+      {
+        "symbol": "OANDA:NAS100USD",
+        "eligible": true,
+        "score": -0.33406079959603036,
+        "train": {
+          "trades": 13,
+          "net_r": -1.817636235169862,
+          "expectancy_r": -0.13981817193614324,
+          "pf": 0.7533639425592469,
+          "drawdown_r": 4.171270812888011
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -2.4052377570914185,
+          "expectancy_r": -0.6013094392728546,
+          "pf": 0.0,
+          "drawdown_r": 2.4052377570914185
+        }
+      },
+      {
+        "symbol": "OANDA:GBPUSD",
+        "eligible": true,
+        "score": -0.37548350960993915,
+        "train": {
+          "trades": 14,
+          "net_r": -12.571194038932745,
+          "expectancy_r": -0.897942431352339,
+          "pf": 0.010115817207721535,
+          "drawdown_r": 12.571194038932745
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -3.3564626876286803,
+          "expectancy_r": -0.47949466966124005,
+          "pf": 0.4462580466031006,
+          "drawdown_r": 4.597357710762358
+        }
+      },
+      {
+        "symbol": "OANDA:USDJPY",
+        "eligible": true,
+        "score": -0.7062991617628268,
+        "train": {
+          "trades": 8,
+          "net_r": -1.745380823881493,
+          "expectancy_r": -0.21817260298518662,
+          "pf": 0.7084661885462126,
+          "drawdown_r": 3.7506813995119255
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -6.498659124746018,
+          "expectancy_r": -0.9283798749637169,
+          "pf": 0.17818834746148043,
+          "drawdown_r": 7.907723265631617
+        }
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 1,
+          "net_r": -0.22613204054421604,
+          "expectancy_r": -0.22613204054421604,
+          "pf": 0.0,
+          "drawdown_r": 0.22613204054421604
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      },
+      {
+        "symbol": "BATS:NVDA",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 2,
+          "net_r": -2.3081207115427302,
+          "expectancy_r": -1.1540603557713651,
+          "pf": 0.0,
+          "drawdown_r": 2.3081207115427302
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      }
+    ],
+    "40": [
+      {
+        "symbol": "BINANCE:ETHUSDT",
+        "eligible": true,
+        "score": 0.10257742589560767,
+        "train": {
+          "trades": 23,
+          "net_r": 7.009460178083033,
+          "expectancy_r": 0.30475913817752315,
+          "pf": 1.7225450340320072,
+          "drawdown_r": 4.396635631752894
+        },
+        "validation": {
+          "trades": 11,
+          "net_r": 2.417331645932051,
+          "expectancy_r": 0.21975742235745918,
+          "pf": 1.5881770781703666,
+          "drawdown_r": 3.1043713264093125
+        }
+      },
+      {
+        "symbol": "BINANCE:BTCUSDT",
+        "eligible": true,
+        "score": 0.008943870428515034,
+        "train": {
+          "trades": 20,
+          "net_r": 2.9816703796881145,
+          "expectancy_r": 0.14908351898440572,
+          "pf": 1.3258471838987727,
+          "drawdown_r": 3.6596530699496013
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": 0.7171403021895058,
+          "expectancy_r": 0.08964253777368822,
+          "pf": 1.2265261206864466,
+          "drawdown_r": 2.403479946475241
+        }
+      },
+      {
+        "symbol": "OANDA:EURUSD",
+        "eligible": true,
+        "score": -0.13963147022744174,
+        "train": {
+          "trades": 14,
+          "net_r": -19.303065908556633,
+          "expectancy_r": -1.3787904220397595,
+          "pf": 0.0024810014712845683,
+          "drawdown_r": 19.303065908556633
+        },
+        "validation": {
+          "trades": 6,
+          "net_r": -1.00713860533367,
+          "expectancy_r": -0.16785643422227833,
+          "pf": 0.6666488479194606,
+          "drawdown_r": 2.115230268672757
+        }
+      },
+      {
+        "symbol": "OANDA:XAUUSD",
+        "eligible": true,
+        "score": -0.28935825884764366,
+        "train": {
+          "trades": 17,
+          "net_r": -1.7083700461522848,
+          "expectancy_r": -0.10049235565601676,
+          "pf": 0.8363184970649674,
+          "drawdown_r": 3.7869326119695788
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -2.788045152486768,
+          "expectancy_r": -0.348505644060846,
+          "pf": 0.2840976323534416,
+          "drawdown_r": 3.8944488501303964
+        }
+      },
+      {
+        "symbol": "OANDA:SPX500USD",
+        "eligible": true,
+        "score": -0.3200863530192682,
+        "train": {
+          "trades": 11,
+          "net_r": -2.208873444891843,
+          "expectancy_r": -0.20080667680834938,
+          "pf": 0.6558246995775606,
+          "drawdown_r": 5.381637081338815
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -2.126204250299617,
+          "expectancy_r": -0.5315510625749043,
+          "pf": 0.29556038436586163,
+          "drawdown_r": 3.018291707495188
+        }
+      },
+      {
+        "symbol": "OANDA:XAGUSD",
+        "eligible": true,
+        "score": -0.3686646015570973,
+        "train": {
+          "trades": 11,
+          "net_r": -1.2476478800843558,
+          "expectancy_r": -0.11342253455312325,
+          "pf": 0.6963671107452467,
+          "drawdown_r": 2.6303958367972613
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -3.5391801749481338,
+          "expectancy_r": -0.5055971678497334,
+          "pf": 0.05984488250311494,
+          "drawdown_r": 3.5391801749481338
+        }
+      },
+      {
+        "symbol": "BINANCE:SOLUSDT",
+        "eligible": true,
+        "score": -0.38449397374437055,
+        "train": {
+          "trades": 19,
+          "net_r": 4.038206480496141,
+          "expectancy_r": 0.21253718318400744,
+          "pf": 1.5268392349639364,
+          "drawdown_r": 4.284350570423046
+        },
+        "validation": {
+          "trades": 8,
+          "net_r": -3.571837854872359,
+          "expectancy_r": -0.4464797318590449,
+          "pf": 0.37405747819601093,
+          "drawdown_r": 5.706335215217833
+        }
+      },
+      {
+        "symbol": "OANDA:NAS100USD",
+        "eligible": true,
+        "score": -0.39339848348458134,
+        "train": {
+          "trades": 13,
+          "net_r": -3.2628686511849807,
+          "expectancy_r": -0.2509898962449985,
+          "pf": 0.6097859842189861,
+          "drawdown_r": 4.9781369756797
+        },
+        "validation": {
+          "trades": 4,
+          "net_r": -2.8324690810889854,
+          "expectancy_r": -0.7081172702722464,
+          "pf": 0.0,
+          "drawdown_r": 2.8324690810889854
+        }
+      },
+      {
+        "symbol": "OANDA:GBPUSD",
+        "eligible": true,
+        "score": -0.7905709057012076,
+        "train": {
+          "trades": 14,
+          "net_r": -20.98109465244157,
+          "expectancy_r": -1.4986496180315407,
+          "pf": 0.0,
+          "drawdown_r": 20.98109465244157
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -7.447259392993442,
+          "expectancy_r": -1.0638941989990631,
+          "pf": 0.10592904780401045,
+          "drawdown_r": 8.158365901684196
+        }
+      },
+      {
+        "symbol": "OANDA:USDJPY",
+        "eligible": true,
+        "score": -1.2945856674104115,
+        "train": {
+          "trades": 8,
+          "net_r": -6.900017593548457,
+          "expectancy_r": -0.8625021991935571,
+          "pf": 0.3065091336040386,
+          "drawdown_r": 6.900017593548457
+        },
+        "validation": {
+          "trades": 7,
+          "net_r": -12.353987105527716,
+          "expectancy_r": -1.7648553007896737,
+          "pf": 0.02909240397269317,
+          "drawdown_r": 12.724163613588887
+        }
+      },
+      {
+        "symbol": "BATS:AAPL",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 1,
+          "net_r": -0.3052854065705779,
+          "expectancy_r": -0.3052854065705779,
+          "pf": 0.0,
+          "drawdown_r": 0.3052854065705779
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      },
+      {
+        "symbol": "BATS:NVDA",
+        "eligible": false,
+        "score": null,
+        "train": {
+          "trades": 2,
+          "net_r": -2.3629775064671117,
+          "expectancy_r": -1.1814887532335558,
+          "pf": 0.0,
+          "drawdown_r": 2.3629775064671117
+        },
+        "validation": {
+          "trades": 0,
+          "net_r": 0.0,
+          "expectancy_r": null,
+          "pf": null,
+          "drawdown_r": 0.0
+        }
+      }
+    ]
+  },
+  "folds": [
+    {
+      "start_ms": 1796260050000,
+      "end_ms": 1796529240000,
+      "ranking": [
+        {
+          "symbol": "OANDA:XAUUSD",
+          "eligible": true,
+          "score": -0.08780144244822242,
+          "train": {
+            "trades": 6,
+            "net_r": 2.6168709732067255,
+            "expectancy_r": 0.43614516220112093,
+            "pf": 1.7910442509091984,
+            "drawdown_r": 3.308122105936534
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -0.5264797259608407,
+            "expectancy_r": -0.13161993149021017,
+            "pf": 0.5465326505094937,
+            "drawdown_r": 1.0549330242926442
+          }
+        },
+        {
+          "symbol": "BINANCE:BTCUSDT",
+          "eligible": true,
+          "score": -0.32809087658529573,
+          "train": {
+            "trades": 9,
+            "net_r": 2.2871242633345807,
+            "expectancy_r": 0.25412491814828675,
+            "pf": 1.7891141905085244,
+            "drawdown_r": 1.720683636661482
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": -2.5657818457967774,
+            "expectancy_r": -0.5131563691593555,
+            "pf": 0.103032701665317,
+            "drawdown_r": 2.860507680224719
+          }
+        },
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "eligible": true,
+          "score": -0.3897741391295411,
+          "train": {
+            "trades": 11,
+            "net_r": 2.9950283461114546,
+            "expectancy_r": 0.2722753041919504,
+            "pf": 1.6483730506969436,
+            "drawdown_r": 3.3667884223921236
+          },
+          "validation": {
+            "trades": 7,
+            "net_r": -3.7418317356435953,
+            "expectancy_r": -0.5345473908062279,
+            "pf": 0.045870070288596375,
+            "drawdown_r": 3.7418317356435953
+          }
+        },
+        {
+          "symbol": "BINANCE:SOLUSDT",
+          "eligible": true,
+          "score": -0.4403314936266131,
+          "train": {
+            "trades": 8,
+            "net_r": 3.096880648675356,
+            "expectancy_r": 0.3871100810844195,
+            "pf": 2.28644850451435,
+            "drawdown_r": 1.2932121770465903
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": -3.5226519490129053,
+            "expectancy_r": -0.7045303898025811,
+            "pf": 0.0,
+            "drawdown_r": 3.5226519490129053
+          }
+        },
+        {
+          "symbol": "OANDA:XAGUSD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 2,
+            "net_r": 0.43837055722947893,
+            "expectancy_r": 0.21918527861473946,
+            "pf": 1.772674844911853,
+            "drawdown_r": 0.5673415669167907
+          },
+          "validation": {
+            "trades": 3,
+            "net_r": -1.4505012168865317,
+            "expectancy_r": -0.4835004056288439,
+            "pf": 0.0,
+            "drawdown_r": 1.4505012168865317
+          }
+        },
+        {
+          "symbol": "OANDA:EURUSD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 9,
+            "net_r": -8.438880711024861,
+            "expectancy_r": -0.9376534123360957,
+            "pf": 0.05081416103747678,
+            "drawdown_r": 8.438880711024861
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": -1.0922999398936901,
+            "expectancy_r": -1.0922999398936901,
+            "pf": 0.0,
+            "drawdown_r": 1.0922999398936901
+          }
+        },
+        {
+          "symbol": "OANDA:GBPUSD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 9,
+            "net_r": -8.944543871733726,
+            "expectancy_r": -0.993838207970414,
+            "pf": 0.0,
+            "drawdown_r": 8.944543871733726
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": -1.9178520485417636,
+            "expectancy_r": -1.9178520485417636,
+            "pf": 0.0,
+            "drawdown_r": 1.9178520485417636
+          }
+        },
+        {
+          "symbol": "OANDA:USDJPY",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 4,
+            "net_r": -3.7506813995119255,
+            "expectancy_r": -0.9376703498779814,
+            "pf": 0.0,
+            "drawdown_r": 3.7506813995119255
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "OANDA:SPX500USD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 5,
+            "net_r": 3.8697789215808154,
+            "expectancy_r": 0.7739557843161631,
+            "pf": 6.810467252767927,
+            "drawdown_r": 0.6660013305706822
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": 0.3466252262756354,
+            "expectancy_r": 0.3466252262756354,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "OANDA:NAS100USD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 8,
+            "net_r": 1.2317687546874836,
+            "expectancy_r": 0.15397109433593545,
+            "pf": 1.326561044536792,
+            "drawdown_r": 2.6500744475385862
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": 0.5483648056147163,
+            "expectancy_r": 0.5483648056147163,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "BATS:NVDA",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.8791619326806299,
+            "expectancy_r": -0.8791619326806299,
+            "pf": 0.0,
+            "drawdown_r": 0.8791619326806299
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "policy": "fixed_all",
+          "cost_bps": 10,
+          "return_pct": 0.7870431738146833,
+          "mtm_drawdown_pct": 1.2591144537262289,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 16
+        },
+        {
+          "policy": "fixed_all",
+          "cost_bps": 20,
+          "return_pct": 0.635664088292831,
+          "mtm_drawdown_pct": 1.3375704062584592,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 16
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 10,
+          "return_pct": 0.7870431738146833,
+          "mtm_drawdown_pct": 1.2591144537262289,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 16
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 20,
+          "return_pct": 0.635664088292831,
+          "mtm_drawdown_pct": 1.3375704062584592,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 16
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 10,
+          "return_pct": 2.045334759235251,
+          "mtm_drawdown_pct": 1.1852994433071795,
+          "closed": 3,
+          "open_at_end": 2,
+          "skipped": 5
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 20,
+          "return_pct": 1.8827179534891991,
+          "mtm_drawdown_pct": 1.132713565683098,
+          "closed": 3,
+          "open_at_end": 2,
+          "skipped": 5
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 10,
+          "return_pct": 2.045334759235251,
+          "mtm_drawdown_pct": 1.1852994433071795,
+          "closed": 3,
+          "open_at_end": 2,
+          "skipped": 5
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 20,
+          "return_pct": 1.8827179534891991,
+          "mtm_drawdown_pct": 1.132713565683098,
+          "closed": 3,
+          "open_at_end": 2,
+          "skipped": 5
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 10,
+          "return_pct": 0.0,
+          "mtm_drawdown_pct": 0.0,
+          "closed": 0,
+          "open_at_end": 0,
+          "skipped": 0
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 20,
+          "return_pct": 0.0,
+          "mtm_drawdown_pct": 0.0,
+          "closed": 0,
+          "open_at_end": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "start_ms": 1796529240000,
+      "end_ms": 1796798430000,
+      "ranking": [
+        {
+          "symbol": "BINANCE:BTCUSDT",
+          "eligible": true,
+          "score": 0.49714734653397397,
+          "train": {
+            "trades": 12,
+            "net_r": 0.8383694933805549,
+            "expectancy_r": 0.06986412444837957,
+            "pf": 1.1928572517227223,
+            "drawdown_r": 1.720683636661482
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 4.693962324052529,
+            "expectancy_r": 1.1734905810131322,
+            "pf": 4.118840713934107,
+            "drawdown_r": 0.8785448209870514
+          }
+        },
+        {
+          "symbol": "BINANCE:SOLUSDT",
+          "eligible": true,
+          "score": 0.45655135226389365,
+          "train": {
+            "trades": 11,
+            "net_r": 1.506838390424654,
+            "expectancy_r": 0.1369853082204231,
+            "pf": 1.3769590982682616,
+            "drawdown_r": 1.5900422582507021
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": 4.865189104405082,
+            "expectancy_r": 0.9730378208810164,
+            "pf": 4.543743886819688,
+            "drawdown_r": 1.1987023270645796
+          }
+        },
+        {
+          "symbol": "OANDA:XAUUSD",
+          "eligible": true,
+          "score": 0.34505303390772074,
+          "train": {
+            "trades": 8,
+            "net_r": 0.5028269732261476,
+            "expectancy_r": 0.06285337165326844,
+            "pf": 1.0927354425157545,
+            "drawdown_r": 3.308122105936534
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 3.1566747029303386,
+            "expectancy_r": 0.7891686757325846,
+            "pf": 16.414234126095035,
+            "drawdown_r": 0.20478959104340752
+          }
+        },
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "eligible": true,
+          "score": 0.2502159140922839,
+          "train": {
+            "trades": 14,
+            "net_r": 5.605768099672188,
+            "expectancy_r": 0.400412007119442,
+            "pf": 2.042046613577889,
+            "drawdown_r": 3.3667884223921236
+          },
+          "validation": {
+            "trades": 7,
+            "net_r": 3.5145036264024263,
+            "expectancy_r": 0.5020719466289181,
+            "pf": 2.558004243443938,
+            "drawdown_r": 2.0476506291800805
+          }
+        },
+        {
+          "symbol": "OANDA:EURUSD",
+          "eligible": true,
+          "score": -0.09580091040874529,
+          "train": {
+            "trades": 9,
+            "net_r": -8.438880711024861,
+            "expectancy_r": -0.9376534123360957,
+            "pf": 0.05081416103747678,
+            "drawdown_r": 8.438880711024861
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -0.3975313878877945,
+            "expectancy_r": -0.19876569394389726,
+            "pf": 0.6360602309229414,
+            "drawdown_r": 1.0922999398936901
+          }
+        },
+        {
+          "symbol": "OANDA:USDJPY",
+          "eligible": true,
+          "score": -0.2842889572630807,
+          "train": {
+            "trades": 4,
+            "net_r": -3.7506813995119255,
+            "expectancy_r": -0.9376703498779814,
+            "pf": 0.0,
+            "drawdown_r": 3.7506813995119255
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -1.5920181606732517,
+            "expectancy_r": -0.7960090803366259,
+            "pf": 0.0,
+            "drawdown_r": 1.5920181606732517
+          }
+        },
+        {
+          "symbol": "OANDA:GBPUSD",
+          "eligible": true,
+          "score": -0.32412108663029643,
+          "train": {
+            "trades": 9,
+            "net_r": -8.944543871733726,
+            "expectancy_r": -0.993838207970414,
+            "pf": 0.0,
+            "drawdown_r": 8.944543871733726
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -1.789384594276634,
+            "expectancy_r": -0.894692297138317,
+            "pf": 0.06698507028360697,
+            "drawdown_r": 1.9178520485417636
+          }
+        },
+        {
+          "symbol": "OANDA:SPX500USD",
+          "eligible": true,
+          "score": -0.4539120155034092,
+          "train": {
+            "trades": 6,
+            "net_r": 2.6787706686864263,
+            "expectancy_r": 0.4464617781144044,
+            "pf": 2.4425184945400216,
+            "drawdown_r": 1.191008252894389
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.268166511624546,
+            "expectancy_r": -0.8170416279061365,
+            "pf": 0.0,
+            "drawdown_r": 3.268166511624546
+          }
+        },
+        {
+          "symbol": "OANDA:NAS100USD",
+          "eligible": true,
+          "score": -0.4996902493711197,
+          "train": {
+            "trades": 8,
+            "net_r": 1.2317687546874836,
+            "expectancy_r": 0.15397109433593545,
+            "pf": 1.326561044536792,
+            "drawdown_r": 2.6500744475385862
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.5977697954720615,
+            "expectancy_r": -0.8994424488680154,
+            "pf": 0.0,
+            "drawdown_r": 3.5977697954720615
+          }
+        },
+        {
+          "symbol": "OANDA:XAGUSD",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 2,
+            "net_r": 0.43837055722947893,
+            "expectancy_r": 0.21918527861473946,
+            "pf": 1.772674844911853,
+            "drawdown_r": 0.5673415669167907
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": -0.8263630079044425,
+            "expectancy_r": -0.1652726015808885,
+            "pf": 0.5178963268328468,
+            "drawdown_r": 1.4505012168865317
+          }
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "BATS:NVDA",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.8791619326806299,
+            "expectancy_r": -0.8791619326806299,
+            "pf": 0.0,
+            "drawdown_r": 0.8791619326806299
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": -1.4289587788621,
+            "expectancy_r": -1.4289587788621,
+            "pf": 0.0,
+            "drawdown_r": 1.4289587788621
+          }
+        }
+      ],
+      "results": [
+        {
+          "policy": "fixed_all",
+          "cost_bps": 10,
+          "return_pct": -1.9019041396450276,
+          "mtm_drawdown_pct": 2.1372217052330913,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "fixed_all",
+          "cost_bps": 20,
+          "return_pct": -1.9977795293791956,
+          "mtm_drawdown_pct": 2.2024521930522325,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 10,
+          "return_pct": -1.9019041396450276,
+          "mtm_drawdown_pct": 2.1372217052330913,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 20,
+          "return_pct": -1.9977795293791956,
+          "mtm_drawdown_pct": 2.2024521930522325,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 10,
+          "return_pct": -2.4462624996889892,
+          "mtm_drawdown_pct": 2.5210231344970344,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 3
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 20,
+          "return_pct": -2.488266310758358,
+          "mtm_drawdown_pct": 2.533242310218329,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 3
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 10,
+          "return_pct": -2.3592675270346253,
+          "mtm_drawdown_pct": 2.539779069330784,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 6
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 20,
+          "return_pct": -2.4312580973718134,
+          "mtm_drawdown_pct": 2.5794953019945996,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 6
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 10,
+          "return_pct": -2.4462624996889892,
+          "mtm_drawdown_pct": 2.5210231344970344,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 3
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 20,
+          "return_pct": -2.488266310758358,
+          "mtm_drawdown_pct": 2.533242310218329,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 3
+        }
+      ]
+    },
+    {
+      "start_ms": 1796798430000,
+      "end_ms": 1797067620000,
+      "ranking": [
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "eligible": true,
+          "score": 0.4748627674867188,
+          "train": {
+            "trades": 19,
+            "net_r": 2.6242135297858287,
+            "expectancy_r": 0.1381165015676752,
+            "pf": 1.3072482816511148,
+            "drawdown_r": 3.7418317356435953
+          },
+          "validation": {
+            "trades": 3,
+            "net_r": 3.8059602789645033,
+            "expectancy_r": 1.268653426321501,
+            "pf": 135.8074981525703,
+            "drawdown_r": 0.028232556283012192
+          }
+        },
+        {
+          "symbol": "BINANCE:SOLUSDT",
+          "eligible": true,
+          "score": 0.2233591161233319,
+          "train": {
+            "trades": 14,
+            "net_r": -0.7739260276493821,
+            "expectancy_r": -0.055280430546384436,
+            "pf": 0.8767264071580309,
+            "drawdown_r": 3.8708066763247384
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 2.109439308774924,
+            "expectancy_r": 0.527359827193731,
+            "pf": 4.694147403215431,
+            "drawdown_r": 0.39682905465974816
+          }
+        },
+        {
+          "symbol": "BINANCE:BTCUSDT",
+          "eligible": true,
+          "score": -0.1314411540801791,
+          "train": {
+            "trades": 15,
+            "net_r": -0.5744876979027669,
+            "expectancy_r": -0.03829917986018446,
+            "pf": 0.9051167788426461,
+            "drawdown_r": 3.2266036990314113
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -0.8719735130307283,
+            "expectancy_r": -0.21799337825768209,
+            "pf": 0.5891824559936678,
+            "drawdown_r": 1.2439874947635343
+          }
+        },
+        {
+          "symbol": "OANDA:XAGUSD",
+          "eligible": true,
+          "score": -0.2201374648484612,
+          "train": {
+            "trades": 6,
+            "net_r": 0.08005101286710953,
+            "expectancy_r": 0.013341835477851588,
+            "pf": 1.0396715807146408,
+            "drawdown_r": 1.4505012168865317
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -1.5849897469089207,
+            "expectancy_r": -0.3962474367272302,
+            "pf": 0.041922240458106885,
+            "drawdown_r": 1.5849897469089207
+          }
+        },
+        {
+          "symbol": "OANDA:USDJPY",
+          "eligible": true,
+          "score": -0.2967372274147178,
+          "train": {
+            "trades": 5,
+            "net_r": 0.4908276511560472,
+            "expectancy_r": 0.09816553023120944,
+            "pf": 1.1308635948710328,
+            "drawdown_r": 3.7506813995119255
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -1.6617284735224196,
+            "expectancy_r": -0.8308642367612098,
+            "pf": 0.0,
+            "drawdown_r": 1.6617284735224196
+          }
+        },
+        {
+          "symbol": "OANDA:GBPUSD",
+          "eligible": true,
+          "score": -0.3249740410640281,
+          "train": {
+            "trades": 11,
+            "net_r": -10.879806863239317,
+            "expectancy_r": -0.9890733512035742,
+            "pf": 0.0,
+            "drawdown_r": 10.879806863239317
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -1.8198546299585574,
+            "expectancy_r": -0.9099273149792787,
+            "pf": 0.0,
+            "drawdown_r": 1.8198546299585574
+          }
+        },
+        {
+          "symbol": "OANDA:XAUUSD",
+          "eligible": true,
+          "score": -0.3251563472718722,
+          "train": {
+            "trades": 11,
+            "net_r": 0.9325667708855404,
+            "expectancy_r": 0.08477879735323095,
+            "pf": 1.1657320265359972,
+            "drawdown_r": 3.308122105936534
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": -2.4800853448438427,
+            "expectancy_r": -0.4960170689687685,
+            "pf": 0.19632026650077936,
+            "drawdown_r": 3.0859125114995174
+          }
+        },
+        {
+          "symbol": "OANDA:EURUSD",
+          "eligible": true,
+          "score": -0.3769900495756409,
+          "train": {
+            "trades": 11,
+            "net_r": -8.979439237735399,
+            "expectancy_r": -0.8163126579759453,
+            "pf": 0.10052261652052885,
+            "drawdown_r": 8.979439237735399
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -2.111144277623589,
+            "expectancy_r": -1.0555721388117945,
+            "pf": 0.0,
+            "drawdown_r": 2.111144277623589
+          }
+        },
+        {
+          "symbol": "OANDA:SPX500USD",
+          "eligible": true,
+          "score": -0.4539120155034092,
+          "train": {
+            "trades": 6,
+            "net_r": 2.6787706686864263,
+            "expectancy_r": 0.4464617781144044,
+            "pf": 2.4425184945400216,
+            "drawdown_r": 1.191008252894389
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.268166511624546,
+            "expectancy_r": -0.8170416279061365,
+            "pf": 0.0,
+            "drawdown_r": 3.268166511624546
+          }
+        },
+        {
+          "symbol": "OANDA:NAS100USD",
+          "eligible": true,
+          "score": -0.4996902493711197,
+          "train": {
+            "trades": 8,
+            "net_r": 1.2317687546874836,
+            "expectancy_r": 0.15397109433593545,
+            "pf": 1.326561044536792,
+            "drawdown_r": 2.6500744475385862
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.5977697954720615,
+            "expectancy_r": -0.8994424488680154,
+            "pf": 0.0,
+            "drawdown_r": 3.5977697954720615
+          }
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.22613204054421604,
+            "expectancy_r": -0.22613204054421604,
+            "pf": 0.0,
+            "drawdown_r": 0.22613204054421604
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "BATS:NVDA",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.8791619326806299,
+            "expectancy_r": -0.8791619326806299,
+            "pf": 0.0,
+            "drawdown_r": 0.8791619326806299
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "policy": "fixed_all",
+          "cost_bps": 10,
+          "return_pct": 0.07968604492665232,
+          "mtm_drawdown_pct": 1.8497211162198428,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 22
+        },
+        {
+          "policy": "fixed_all",
+          "cost_bps": 20,
+          "return_pct": -0.07025237137293638,
+          "mtm_drawdown_pct": 1.818226932693423,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 22
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 10,
+          "return_pct": -0.13692689827928817,
+          "mtm_drawdown_pct": 2.08823705036307,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 22
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 20,
+          "return_pct": -0.2535937847532588,
+          "mtm_drawdown_pct": 2.0753244125142687,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 22
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 10,
+          "return_pct": -0.13692689827928817,
+          "mtm_drawdown_pct": 2.08823705036307,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 4
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 20,
+          "return_pct": -0.2535937847532588,
+          "mtm_drawdown_pct": 2.0753244125142687,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 4
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 10,
+          "return_pct": -0.13692689827928817,
+          "mtm_drawdown_pct": 2.08823705036307,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 10
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 20,
+          "return_pct": -0.2535937847532588,
+          "mtm_drawdown_pct": 2.0753244125142687,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 10
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 10,
+          "return_pct": 0.8045502588093223,
+          "mtm_drawdown_pct": 1.2976538506070434,
+          "closed": 2,
+          "open_at_end": 1,
+          "skipped": 2
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 20,
+          "return_pct": 0.7077712066575481,
+          "mtm_drawdown_pct": 1.2563046287203041,
+          "closed": 2,
+          "open_at_end": 1,
+          "skipped": 2
+        }
+      ]
+    },
+    {
+      "start_ms": 1797067620000,
+      "end_ms": 1797336810000,
+      "ranking": [
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "eligible": true,
+          "score": 0.3153894169004369,
+          "train": {
+            "trades": 21,
+            "net_r": 5.208971628100099,
+            "expectancy_r": 0.24804626800476662,
+            "pf": 1.6078677186066004,
+            "drawdown_r": 3.7418317356435953
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 2.8385047521039324,
+            "expectancy_r": 0.7096261880259831,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        },
+        {
+          "symbol": "BINANCE:SOLUSDT",
+          "eligible": true,
+          "score": 0.15635767489643487,
+          "train": {
+            "trades": 16,
+            "net_r": 2.9927385896083063,
+            "expectancy_r": 0.18704616185051914,
+            "pf": 1.4638243781642102,
+            "drawdown_r": 3.8708066763247384
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 1.5580298143088784,
+            "expectancy_r": 0.3895074535772196,
+            "pf": 3.5827567251169676,
+            "drawdown_r": 0.6032429609638588
+          }
+        },
+        {
+          "symbol": "BINANCE:BTCUSDT",
+          "eligible": true,
+          "score": 0.00761454410591136,
+          "train": {
+            "trades": 17,
+            "net_r": 4.451238294251587,
+            "expectancy_r": 0.26183754672068155,
+            "pf": 1.6420154186176532,
+            "drawdown_r": 3.2266036990314113
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": 0.3795277706440858,
+            "expectancy_r": 0.09488194266102146,
+            "pf": 1.3050896992467187,
+            "drawdown_r": 1.2439874947635343
+          }
+        },
+        {
+          "symbol": "OANDA:EURUSD",
+          "eligible": true,
+          "score": -0.32764507807621646,
+          "train": {
+            "trades": 12,
+            "net_r": -8.284670685729504,
+            "expectancy_r": -0.6903892238107919,
+            "pf": 0.17011812050878125,
+            "drawdown_r": 8.979439237735399
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -2.159685414218589,
+            "expectancy_r": -0.5399213535546472,
+            "pf": 0.36770518959205717,
+            "drawdown_r": 3.156481153869437
+          }
+        },
+        {
+          "symbol": "OANDA:NAS100USD",
+          "eligible": true,
+          "score": -0.3923686058015656,
+          "train": {
+            "trades": 13,
+            "net_r": -1.817636235169862,
+            "expectancy_r": -0.13981817193614324,
+            "pf": 0.7533639425592469,
+            "drawdown_r": 4.171270812888011
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -2.1972641924887673,
+            "expectancy_r": -1.0986320962443836,
+            "pf": 0.0,
+            "drawdown_r": 2.1972641924887673
+          }
+        },
+        {
+          "symbol": "OANDA:SPX500USD",
+          "eligible": true,
+          "score": -0.4139995761044465,
+          "train": {
+            "trades": 11,
+            "net_r": -0.24277061666248412,
+            "expectancy_r": -0.02207005606022583,
+            "pf": 0.9526317511519107,
+            "drawdown_r": 4.112549538243299
+          },
+          "validation": {
+            "trades": 2,
+            "net_r": -2.3183976261849004,
+            "expectancy_r": -1.1591988130924502,
+            "pf": 0.0,
+            "drawdown_r": 2.3183976261849004
+          }
+        },
+        {
+          "symbol": "OANDA:XAGUSD",
+          "eligible": true,
+          "score": -0.4471558906523432,
+          "train": {
+            "trades": 8,
+            "net_r": 0.7041892218491986,
+            "expectancy_r": 0.08802365273114983,
+            "pf": 1.3086628251134778,
+            "drawdown_r": 1.4505012168865317
+          },
+          "validation": {
+            "trades": 6,
+            "net_r": -3.9349718377406195,
+            "expectancy_r": -0.6558286396234366,
+            "pf": 0.060384504398887,
+            "drawdown_r": 3.9349718377406195
+          }
+        },
+        {
+          "symbol": "OANDA:GBPUSD",
+          "eligible": true,
+          "score": -0.455542932048032,
+          "train": {
+            "trades": 12,
+            "net_r": -10.751339408974188,
+            "expectancy_r": -0.895944950747849,
+            "pf": 0.011807880036841037,
+            "drawdown_r": 10.879806863239317
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.2799091107458302,
+            "expectancy_r": -0.8199772776864576,
+            "pf": 0.2744854646177314,
+            "drawdown_r": 3.2799091107458302
+          }
+        },
+        {
+          "symbol": "OANDA:XAUUSD",
+          "eligible": true,
+          "score": -0.49451819349355747,
+          "train": {
+            "trades": 13,
+            "net_r": 3.7655777665274828,
+            "expectancy_r": 0.28965982819442176,
+            "pf": 1.6692033791134189,
+            "drawdown_r": 3.308122105936534
+          },
+          "validation": {
+            "trades": 6,
+            "net_r": -4.351760102743306,
+            "expectancy_r": -0.7252933504572177,
+            "pf": 0.09910445664847319,
+            "drawdown_r": 4.351760102743306
+          }
+        },
+        {
+          "symbol": "OANDA:USDJPY",
+          "eligible": true,
+          "score": -0.5017325658400645,
+          "train": {
+            "trades": 7,
+            "net_r": -1.1011905095172045,
+            "expectancy_r": -0.15731292993102922,
+            "pf": 0.7938887453594644,
+            "drawdown_r": 3.7506813995119255
+          },
+          "validation": {
+            "trades": 3,
+            "net_r": -3.211088421376413,
+            "expectancy_r": -1.070362807125471,
+            "pf": 0.0,
+            "drawdown_r": 3.211088421376413
+          }
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.22613204054421604,
+            "expectancy_r": -0.22613204054421604,
+            "pf": 0.0,
+            "drawdown_r": 0.22613204054421604
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": -0.777769696276008,
+            "expectancy_r": -0.777769696276008,
+            "pf": 0.0,
+            "drawdown_r": 0.777769696276008
+          }
+        },
+        {
+          "symbol": "BATS:NVDA",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 2,
+            "net_r": -2.3081207115427302,
+            "expectancy_r": -1.1540603557713651,
+            "pf": 0.0,
+            "drawdown_r": 2.3081207115427302
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "policy": "fixed_all",
+          "cost_bps": 10,
+          "return_pct": 0.6399387126271971,
+          "mtm_drawdown_pct": 0.8745816026109842,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "fixed_all",
+          "cost_bps": 20,
+          "return_pct": 0.38696244085836273,
+          "mtm_drawdown_pct": 0.903844609803004,
+          "closed": 5,
+          "open_at_end": 2,
+          "skipped": 12
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 10,
+          "return_pct": -0.03573742840352612,
+          "mtm_drawdown_pct": 1.555343076151019,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 11
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 20,
+          "return_pct": -0.30125379226532134,
+          "mtm_drawdown_pct": 1.6079661869157456,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 11
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 10,
+          "return_pct": 0.4290982739323379,
+          "mtm_drawdown_pct": 1.217964714397883,
+          "closed": 4,
+          "open_at_end": 1,
+          "skipped": 7
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 20,
+          "return_pct": 0.2520440660882084,
+          "mtm_drawdown_pct": 1.222333979794159,
+          "closed": 4,
+          "open_at_end": 1,
+          "skipped": 7
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 10,
+          "return_pct": 0.7091479335139983,
+          "mtm_drawdown_pct": 1.217964714397883,
+          "closed": 4,
+          "open_at_end": 2,
+          "skipped": 8
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 20,
+          "return_pct": 0.46070451040127747,
+          "mtm_drawdown_pct": 1.222333979794159,
+          "closed": 4,
+          "open_at_end": 2,
+          "skipped": 8
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 10,
+          "return_pct": 0.4290982739323379,
+          "mtm_drawdown_pct": 1.217964714397883,
+          "closed": 4,
+          "open_at_end": 1,
+          "skipped": 7
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 20,
+          "return_pct": 0.2520440660882084,
+          "mtm_drawdown_pct": 1.222333979794159,
+          "closed": 4,
+          "open_at_end": 1,
+          "skipped": 7
+        }
+      ]
+    },
+    {
+      "start_ms": 1797336810000,
+      "end_ms": 1797606000000,
+      "ranking": [
+        {
+          "symbol": "BINANCE:BTCUSDT",
+          "eligible": true,
+          "score": 0.051588169469276635,
+          "train": {
+            "trades": 18,
+            "net_r": 5.701797096971443,
+            "expectancy_r": 0.3167665053873024,
+            "pf": 1.8223872567803125,
+            "drawdown_r": 3.2266036990314113
+          },
+          "validation": {
+            "trades": 7,
+            "net_r": 1.1378673918917324,
+            "expectancy_r": 0.16255248455596177,
+            "pf": 1.3626750027340473,
+            "drawdown_r": 2.075237433041651
+          }
+        },
+        {
+          "symbol": "BINANCE:ETHUSDT",
+          "eligible": true,
+          "score": -0.07114725317694183,
+          "train": {
+            "trades": 22,
+            "net_r": 8.186367785368335,
+            "expectancy_r": 0.37210762660765156,
+            "pf": 1.9553188353958129,
+            "drawdown_r": 3.7418317356435953
+          },
+          "validation": {
+            "trades": 8,
+            "net_r": -0.3435898182152646,
+            "expectancy_r": -0.04294872727690807,
+            "pf": 0.8675614521170075,
+            "drawdown_r": 2.3252978923399166
+          }
+        },
+        {
+          "symbol": "OANDA:EURUSD",
+          "eligible": true,
+          "score": -0.2237283962720804,
+          "train": {
+            "trades": 12,
+            "net_r": -8.284670685729504,
+            "expectancy_r": -0.6903892238107919,
+            "pf": 0.17011812050878125,
+            "drawdown_r": 8.979439237735399
+          },
+          "validation": {
+            "trades": 5,
+            "net_r": -1.4481636742534447,
+            "expectancy_r": -0.28963273485068897,
+            "pf": 0.5760186322399851,
+            "drawdown_r": 3.156481153869437
+          }
+        },
+        {
+          "symbol": "BINANCE:SOLUSDT",
+          "eligible": true,
+          "score": -0.3040633718138792,
+          "train": {
+            "trades": 17,
+            "net_r": 5.289965403820279,
+            "expectancy_r": 0.31117443551883994,
+            "pf": 1.8198560751202324,
+            "drawdown_r": 3.8708066763247384
+          },
+          "validation": {
+            "trades": 7,
+            "net_r": -2.6840492984419226,
+            "expectancy_r": -0.3834356140631318,
+            "pf": 0.3984767825125674,
+            "drawdown_r": 3.858844653298511
+          }
+        },
+        {
+          "symbol": "OANDA:NAS100USD",
+          "eligible": true,
+          "score": -0.3689742183484547,
+          "train": {
+            "trades": 13,
+            "net_r": -1.817636235169862,
+            "expectancy_r": -0.13981817193614324,
+            "pf": 0.7533639425592469,
+            "drawdown_r": 4.171270812888011
+          },
+          "validation": {
+            "trades": 3,
+            "net_r": -2.36143499743011,
+            "expectancy_r": -0.78714499914337,
+            "pf": 0.0,
+            "drawdown_r": 2.36143499743011
+          }
+        },
+        {
+          "symbol": "OANDA:SPX500USD",
+          "eligible": true,
+          "score": -0.391626221048506,
+          "train": {
+            "trades": 11,
+            "net_r": -0.24277061666248412,
+            "expectancy_r": -0.02207005606022583,
+            "pf": 0.9526317511519107,
+            "drawdown_r": 4.112549538243299
+          },
+          "validation": {
+            "trades": 3,
+            "net_r": -2.506407814710438,
+            "expectancy_r": -0.835469271570146,
+            "pf": 0.0,
+            "drawdown_r": 2.506407814710438
+          }
+        },
+        {
+          "symbol": "OANDA:XAGUSD",
+          "eligible": true,
+          "score": -0.4200303883912204,
+          "train": {
+            "trades": 8,
+            "net_r": 0.7041892218491986,
+            "expectancy_r": 0.08802365273114983,
+            "pf": 1.3086628251134778,
+            "drawdown_r": 1.4505012168865317
+          },
+          "validation": {
+            "trades": 7,
+            "net_r": -4.032291728555716,
+            "expectancy_r": -0.5760416755079595,
+            "pf": 0.05901312146124349,
+            "drawdown_r": 4.032291728555716
+          }
+        },
+        {
+          "symbol": "OANDA:GBPUSD",
+          "eligible": true,
+          "score": -0.455542932048032,
+          "train": {
+            "trades": 12,
+            "net_r": -10.751339408974188,
+            "expectancy_r": -0.895944950747849,
+            "pf": 0.011807880036841037,
+            "drawdown_r": 10.879806863239317
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -3.2799091107458302,
+            "expectancy_r": -0.8199772776864576,
+            "pf": 0.2744854646177314,
+            "drawdown_r": 3.2799091107458302
+          }
+        },
+        {
+          "symbol": "OANDA:XAUUSD",
+          "eligible": true,
+          "score": -0.5464305347287354,
+          "train": {
+            "trades": 14,
+            "net_r": 4.268342174220105,
+            "expectancy_r": 0.3048815838728646,
+            "pf": 1.7585526533513869,
+            "drawdown_r": 3.308122105936534
+          },
+          "validation": {
+            "trades": 8,
+            "net_r": -5.673371431159643,
+            "expectancy_r": -0.7091714288949553,
+            "pf": 0.0848846562536415,
+            "drawdown_r": 5.72090208125567
+          }
+        },
+        {
+          "symbol": "OANDA:USDJPY",
+          "eligible": true,
+          "score": -0.6637421047689483,
+          "train": {
+            "trades": 7,
+            "net_r": -1.1011905095172045,
+            "expectancy_r": -0.15731292993102922,
+            "pf": 0.7938887453594644,
+            "drawdown_r": 3.7506813995119255
+          },
+          "validation": {
+            "trades": 4,
+            "net_r": -4.778943154336428,
+            "expectancy_r": -1.194735788584107,
+            "pf": 0.0,
+            "drawdown_r": 4.778943154336428
+          }
+        },
+        {
+          "symbol": "BATS:AAPL",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 1,
+            "net_r": -0.22613204054421604,
+            "expectancy_r": -0.22613204054421604,
+            "pf": 0.0,
+            "drawdown_r": 0.22613204054421604
+          },
+          "validation": {
+            "trades": 1,
+            "net_r": -0.777769696276008,
+            "expectancy_r": -0.777769696276008,
+            "pf": 0.0,
+            "drawdown_r": 0.777769696276008
+          }
+        },
+        {
+          "symbol": "BATS:NVDA",
+          "eligible": false,
+          "score": null,
+          "train": {
+            "trades": 2,
+            "net_r": -2.3081207115427302,
+            "expectancy_r": -1.1540603557713651,
+            "pf": 0.0,
+            "drawdown_r": 2.3081207115427302
+          },
+          "validation": {
+            "trades": 0,
+            "net_r": 0.0,
+            "expectancy_r": null,
+            "pf": null,
+            "drawdown_r": 0.0
+          }
+        }
+      ],
+      "results": [
+        {
+          "policy": "fixed_all",
+          "cost_bps": 10,
+          "return_pct": 2.437875303952053,
+          "mtm_drawdown_pct": 0.8897215680417545,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 25
+        },
+        {
+          "policy": "fixed_all",
+          "cost_bps": 20,
+          "return_pct": 1.672242074935748,
+          "mtm_drawdown_pct": 0.9334785170845175,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 25
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 10,
+          "return_pct": 2.437875303952053,
+          "mtm_drawdown_pct": 0.8897215680417545,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 25
+        },
+        {
+          "policy": "rank_all",
+          "cost_bps": 20,
+          "return_pct": 1.672242074935748,
+          "mtm_drawdown_pct": 0.9334785170845175,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 25
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 10,
+          "return_pct": 2.437875303952053,
+          "mtm_drawdown_pct": 0.8897215680417545,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 7
+        },
+        {
+          "policy": "rank_top4",
+          "cost_bps": 20,
+          "return_pct": 1.672242074935748,
+          "mtm_drawdown_pct": 0.9334785170845175,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 7
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 10,
+          "return_pct": 2.437875303952053,
+          "mtm_drawdown_pct": 0.8897215680417545,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 9
+        },
+        {
+          "policy": "rank_top6",
+          "cost_bps": 20,
+          "return_pct": 1.672242074935748,
+          "mtm_drawdown_pct": 0.9334785170845175,
+          "closed": 6,
+          "open_at_end": 2,
+          "skipped": 9
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 10,
+          "return_pct": 0.6428380527711441,
+          "mtm_drawdown_pct": 0.7469454857200505,
+          "closed": 2,
+          "open_at_end": 1,
+          "skipped": 0
+        },
+        {
+          "policy": "positive_only",
+          "cost_bps": 20,
+          "return_pct": 0.576273374255698,
+          "mtm_drawdown_pct": 0.7387285875615329,
+          "closed": 2,
+          "open_at_end": 1,
+          "skipped": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "policy": "fixed_all",
+      "cost_bps": 10,
+      "compounded_oos_pct": 2.0098577268198747,
+      "worst_fold_mtm_dd_pct": 2.1372217052330913,
+      "positive_folds": 4,
+      "closed": 27
+    },
+    {
+      "policy": "fixed_all",
+      "cost_bps": 20,
+      "compounded_oos_pct": 0.5917438819932341,
+      "worst_fold_mtm_dd_pct": 2.2024521930522325,
+      "positive_folds": 3,
+      "closed": 27
+    },
+    {
+      "policy": "rank_all",
+      "cost_bps": 10,
+      "compounded_oos_pct": 1.1056759548669914,
+      "worst_fold_mtm_dd_pct": 2.1372217052330913,
+      "positive_folds": 2,
+      "closed": 28
+    },
+    {
+      "policy": "rank_all",
+      "cost_bps": 20,
+      "compounded_oos_pct": -0.28116698941152984,
+      "worst_fold_mtm_dd_pct": 2.2024521930522325,
+      "positive_folds": 2,
+      "closed": 28
+    },
+    {
+      "policy": "rank_top4",
+      "cost_bps": 10,
+      "compounded_oos_pct": 2.273264701218314,
+      "worst_fold_mtm_dd_pct": 2.5210231344970344,
+      "positive_folds": 3,
+      "closed": 23
+    },
+    {
+      "policy": "rank_top4",
+      "cost_bps": 20,
+      "compounded_oos_pct": 1.0067260795917798,
+      "worst_fold_mtm_dd_pct": 2.533242310218329,
+      "positive_folds": 3,
+      "closed": 23
+    },
+    {
+      "policy": "rank_top6",
+      "cost_bps": 10,
+      "compounded_oos_pct": 2.649914880535298,
+      "worst_fold_mtm_dd_pct": 2.539779069330784,
+      "positive_folds": 3,
+      "closed": 23
+    },
+    {
+      "policy": "rank_top6",
+      "cost_bps": 20,
+      "compounded_oos_pct": 1.2761316832732073,
+      "worst_fold_mtm_dd_pct": 2.5794953019945996,
+      "positive_folds": 3,
+      "closed": 23
+    },
+    {
+      "policy": "positive_only",
+      "cost_bps": 10,
+      "compounded_oos_pct": -0.6045538285455399,
+      "worst_fold_mtm_dd_pct": 2.5210231344970344,
+      "positive_folds": 3,
+      "closed": 13
+    },
+    {
+      "policy": "positive_only",
+      "cost_bps": 20,
+      "compounded_oos_pct": -0.9832565786135339,
+      "worst_fold_mtm_dd_pct": 2.533242310218329,
+      "positive_folds": 3,
+      "closed": 13
+    }
+  ]
+}

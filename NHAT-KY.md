@@ -2078,3 +2078,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Với 0,5% mỗi lệnh và 10 bps, 2/3/4 vị thế đạt +2,01%/+0,17%/+0,75% qua năm kỳ, sụt giảm lớn nhất mỗi kỳ 2,14%/3,93%/3,89%. Với 20 bps, lợi nhuận +0,59%/−1,73%/−1,51%.
 - Giữ tổng rủi ro 1%, phí 10 bps, 2/3/4 vị thế đạt +2,01%/+0,13%/+0,40%. Với 2 vị thế, tăng rủi ro từ 0,5% lên 0,75%/1% cho +2,99%/+3,96% và sụt giảm 3,19%/4,24% ở 10 bps.
 - Giữ hai vị thế và 0,5% mỗi lệnh làm mặc định demo. Mẫu lịch sử 12 mã ngắn, đã xem trước, chưa có phí khớp Exness và chưa xác nhận tối ưu. EA không đổi.
+
+### 19/12/2026 — robPhan, xếp hạng mã thử nghiệm
+
+- [Báo cáo ưu tiên](nghien-cuu-chung/doi-chieu/robphan-symbol-priority-20261219.json) dùng 12 nguồn 45m lịch sử. Xếp theo điểm xác thực 20 bps sau phạt drawdown và giảm trọng số mẫu nhỏ. Cần 3 lệnh huấn luyện, 2 lệnh xác thực.
+- Thứ tự thăm dò EURUSD, ETHUSDT, BTCUSDT, XAUUSD, SPX500USD, XAGUSD, SOLUSDT, NAS100USD, GBPUSD, USDJPY. AAPL và NVDA thiếu mẫu. Ba mã đầu có điểm dương ở 20 bps. Ở 40 bps chỉ ETH và BTC còn dương. ETH/BTC cùng nhóm.
+- Kiểm tra năm cửa sổ với hai vị thế khác nhóm. Chọn tối đa sáu mã theo điểm quá khứ đạt +1,28% ở 20 bps so với +0,59% theo thứ tự cố định. Sụt giảm lớn nhất mỗi kỳ 2,58% so với 2,20%. Chỉ lấy mã có điểm dương đạt −0,98%.
+- Mẫu đã được xem và còn ngắn, phí giả định, nguồn khác Exness. Giữ thứ tự EA hiện tại. Danh sách ưu tiên là ứng viên nghiên cứu, cần kiểm tra dữ liệu mới trước khi áp dụng.
