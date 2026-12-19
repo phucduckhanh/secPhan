@@ -1,0 +1,11 @@
+{
+  "version": "1.0.1",
+  "decision": "user_requested_deferral",
+  "pine_sha256": "52bc80b3f9640f5d262ebdd0e7acba18cdef9a5ab6239437b36b19f77e26a5e4",
+  "deferred_gates": [
+    "comparison",
+    "walk_forward"
+  ],
+  "reason": "Người dùng yêu cầu phát hành hiện tại và ghi đối chiếu, walk-forward làm sau.",
+  "follow_up": "Hoàn tất đối chiếu cùng nguồn và walk-forward ngoài mẫu, tính chi phí Exness trước khi kết luận hiệu quả hoặc đổi mặc định."
+}

@@ -2032,3 +2032,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Chạy `build.py --require-release` trên main. 227/227 kiểm thử đạt, lệnh từ chối phát hành vì comparison và walk_forward chưa đạt. native_compile và raw_ohlc đạt theo phạm vi hiện có.
 - Đã tạo gói ứng viên 1.0.1 cục bộ, kèm manifest và cảnh báo chưa phát hành. Đã kiểm SHA-256 từng tệp và tính toàn vẹn ZIP.
 - Giữ nguyên tiêu chí đã thống nhất. Chưa tạo tag hoặc GitHub Release. Cần dữ liệu ngoài mẫu đúng phiên bản và duyệt đối chiếu trước khi phát hành.
+
+### 19/12/2026 — quyết định phát hành forPhan v1.0.1, hoãn nghiên cứu
+
+- Người dùng yêu cầu bỏ qua đối chiếu và walk-forward cho lần phát hành này, ghi làm sau. [Biên bản hoãn](forPhan/kiem-thu/release-waiver-1.0.1.json) khóa theo mã băm Pine 1.0.1.
+- native_compile và raw_ohlc đạt theo phạm vi đã ghi. comparison và walk_forward vẫn chưa đạt. Không xác nhận lợi nhuận hoặc lựa chọn chế độ tối ưu.
+- Gói phát hành ghi rõ ngoại lệ. Công cụ `build_deferred_release.py` chỉ chấp nhận đúng nguồn và hai cổng được hoãn. Cổng chuẩn `--require-release` vẫn khóa.
+- Việc cần làm sau là đối chiếu cùng dữ liệu, walk-forward ngoài mẫu và đo chi phí Exness trước khi đánh giá hiệu quả hoặc đồng bộ logic giao dịch cho robPhan.

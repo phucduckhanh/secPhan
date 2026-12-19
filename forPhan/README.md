@@ -2,7 +2,7 @@
 
 [Kết quả đối chiếu chung](../nghien-cuu-chung/) dùng cho secPhan, forPhan và robPhan.
 
-[forPhan v1.0.1](tradingview/forPhan.pine) đang kiểm chứng trên main. [Nhật ký chung](../NHAT-KY.md#forphan) · [Lịch sử](docs/LICH-SU.md).
+[forPhan v1.0.1](tradingview/forPhan.pine) phát hành theo quyết định hoãn đối chiếu và walk-forward. Hai cổng nghiên cứu chưa đạt. Xem [biên bản](kiem-thu/release-waiver-1.0.1.json). [Nhật ký chung](../NHAT-KY.md#forphan) · [Lịch sử](docs/LICH-SU.md).
 
 ## TradingView
 
