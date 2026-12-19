@@ -2143,3 +2143,8 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Cài nguồn và EX5 đã đối chiếu SHA-256 với biên nhận native-1.0.1 vào thư mục Experts/robPhan-1.0.1-demo trên MT5 macOS và chép preset vào MQL5/Presets. Chưa gắn EA hoặc gửi lệnh.
 - Giữ các cờ gửi lệnh và xác nhận tắt. Tên mã, giờ máy chủ, chi phí, lot và tài khoản demo cần xác minh tại MT5. RiskCostPerLot mặc định 0 chưa tính chi phí. Không thay đổi mã EA hoặc mở giao dịch thật.
 - Khi kiểm tra chung phát hiện 10 báo cáo robPhan đã có nhưng thiếu trong index.json. Bổ sung mã băm và phạm vi, xác minh lại đủ 146 báo cáo.
+
+### 19/12/2026 — secPhan mini 1.0.1 trên Exness
+
+- Đổi màu SELL và đường dẫn sang cam đỏ #ff7043 để phân biệt TP tím. Giữ nguyên logic BUY/SELL/SL/TP.
+- Kiểm thử đối chiếu BTCUSDT và ETHUSDT 45m không lệch. Đã cập nhật trên Exness Chrome, biểu đồ hiển thị tên secPhan mini 1.0.1 và giao diện báo đã lưu. Biểu đồ hiện ở 15m, chưa quan sát tín hiệu SELL mới trên khung này.

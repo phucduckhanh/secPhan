@@ -1,6 +1,6 @@
 # secPhan mini (Exness Terminal)
 
-Chỉ báo **secPhan mini 1.0.0** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Bản rút gọn của secPhan: chỉ vẽ **lệnh hiện tại** (mũi tên Mua/Bán, đường SL, đường TP) và đường **Supertrend**. Không giữ lịch sử lệnh.
+Chỉ báo **secPhan mini 1.0.1** cho [Exness Terminal](https://my.exness.com/webtrading/), viết bằng Indie (ngôn ngữ chỉ báo tự viết của Exness Terminal, nền Python). Bản rút gọn của secPhan: chỉ vẽ **lệnh hiện tại** (mũi tên Mua/Bán, đường SL, đường TP) và đường **Supertrend**. Không giữ lịch sử lệnh.
 
 - Mã: [secPhan-exness.indie5](secPhan-exness.indie5).
 - Học từ: secPhan v2.1.2 (Pine), lõi BUY/SELL/SL/TP.
@@ -20,7 +20,7 @@ Theo [hướng dẫn của Exness](https://get.exness.help/hc/en-us/articles/272
 | Thành phần | Màu | Ý nghĩa |
 |---|---|---|
 | BUY giá | xanh lá | Mua: Supertrend đổi lên ở nến đã đóng; giá là giá đóng cửa nến đó. Đường thẳng từ nến tín hiệu tới khung chữ. |
-| SELL giá | hồng tím | Bán: Supertrend đổi xuống ở nến đã đóng. |
+| SELL giá | cam đỏ (#ff7043) | Bán: Supertrend đổi xuống ở nến đã đóng. |
 | **SL** giá (%) | vàng Exness | Supertrend của nến đang chạy (cùng chiều lệnh), cập nhật liên tục. Đường từ nến cuối tới khung chữ. |
 | **TP** giá (%) | tím | Mục tiêu động, tính lại cả với nến đang chạy, chỉ dời thuận chiều. Đường từ nến cuối tới khung chữ. |
 | Đường Supertrend (đậm) | xanh lơ #00e5ff khi tăng, hồng nhạt #ff80ab khi giảm (khác nến xanh/đỏ và BB) | Cả nến đang chạy. Chỗ đường đổi màu là chỗ có lệnh mới. |
@@ -50,6 +50,10 @@ Giống secPhan 2.1.2 trên TradingView khi tắt nến 1m, tắt lọc khung th
 Chỉ báo chỉ để phân tích kỹ thuật, không tính vốn, phí, swap hay lợi nhuận tài khoản.
 
 ## Lịch sử
+
+### 1.0.1 — 19/12/2026
+
+- Đổi SELL và đường dẫn sang cam đỏ để phân biệt với TP tím. Giữ nguyên công thức.
 
 ### 1.0.0 — 19/12/2026
 
