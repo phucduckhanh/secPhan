@@ -2165,3 +2165,9 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Bảng thông tin có lựa chọn «Chỉ xu hướng» hiển thị khung và mũi tên ↑/↓ theo Supertrend nến đã đóng, xếp tăng dần, hai cột. Dấu — khi chưa có dữ liệu. Chế độ đầy đủ vẫn là mặc định.
 - Không đổi tín hiệu, SL/TP, điều kiện thoát hoặc cảnh báo. Có thể tắt riêng dòng bản quyền trong mục Hiển thị. Pine không tự nhận diện iPhone.
 - Kiểm thử hợp đồng nguồn đạt 53/53. Chưa xác nhận biên dịch và bố cục trên TradingView/iPhone bằng kiểm thử native.
+
+### 19/12/2026 — Nạp secPhan 2.1.3 vào TradingView
+
+- Đã lưu mã 2.1.3 trong Pine Editor của script cá nhân đang dùng. TradingView biên dịch và chart Binance:BTCUSDT 45m hiển thị tên secPhan v2.1.3.
+- Bật «Chỉ xu hướng» trên chart, xác nhận bảng chỉ hiện khung và mũi tên. Lưu bố cục, TradingView báo All changes saved. Tên script trong danh sách cá nhân vẫn là secPhan 2.1.2.
+- Chưa kiểm tra trực tiếp trên iPhone. Bố cục và cài đặt trên thiết bị phụ thuộc bố cục TradingView được mở.
