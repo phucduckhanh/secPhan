@@ -2071,3 +2071,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Binance BTC/ETH/SOL có kỳ kiểm tra 27/09–18/12. Giới hạn một vị thế nhóm crypto cho +3,59% và sụt giảm 2,73% ở 10 bps. Cho hai vị thế cùng nhóm đạt +8,48% và sụt giảm 5,18%. Tương quan BTC/ETH trên mẫu này khoảng 0,88.
 - Chọn cấu hình demo tối đa hai vị thế trên 12 mã theo dõi, tối đa một vị thế mỗi nhóm, 0,5% mỗi lệnh, 1% tổng. Giữ trần ký quỹ 20% và 1:100. Đã cập nhật EA và biên dịch MetaEditor 0 lỗi, 0 cảnh báo. Giao dịch thật vẫn khóa.
 - Nguồn lịch sử đã được xem, mẫu 12 mã ngắn, mô hình crypto là Supertrend thay thế, chưa có phí và khớp lệnh Exness. Chưa xác nhận tối ưu. Rủi ro giữ chỗ trong mô phỏng khác cách EA tính từ giá hiện tại tới SL. Cần kiểm chứng trên demo và dữ liệu mới.
+
+### 19/12/2026 — robPhan, so sánh tăng lên 3–4 mã
+
+- [Thử nghiệm bổ sung](nghien-cuu-chung/doi-chieu/robphan-three-four-20261219.json) so sánh 1–4 vị thế khác nhóm, rủi ro mỗi lệnh 0,5%/0,75%/1% và tổng rủi ro cố định 1%. Phí khứ hồi giả định 10/20/40 bps.
+- Với 0,5% mỗi lệnh và 10 bps, 2/3/4 vị thế đạt +2,01%/+0,17%/+0,75% qua năm kỳ, sụt giảm lớn nhất mỗi kỳ 2,14%/3,93%/3,89%. Với 20 bps, lợi nhuận +0,59%/−1,73%/−1,51%.
+- Giữ tổng rủi ro 1%, phí 10 bps, 2/3/4 vị thế đạt +2,01%/+0,13%/+0,40%. Với 2 vị thế, tăng rủi ro từ 0,5% lên 0,75%/1% cho +2,99%/+3,96% và sụt giảm 3,19%/4,24% ở 10 bps.
+- Giữ hai vị thế và 0,5% mỗi lệnh làm mặc định demo. Mẫu lịch sử 12 mã ngắn, đã xem trước, chưa có phí khớp Exness và chưa xác nhận tối ưu. EA không đổi.

@@ -66,3 +66,9 @@ Chạy `python3 robPhan/scripts/walk_forward_binance.py --out <tệp.json>` từ
 4. Chạy \`python3 robPhan/scripts/native_parity_v101.py compare <thư-mục-tạm> --out <báo-cáo.json>\`.
 
 Script chỉ gọi hàm ghép nến và Supertrend trích từ EA, không gửi lệnh. Phép đo dùng tối đa 1.800 nến M15 đã đóng mỗi mã và bốn độ lệch giờ cố định. Chưa kiểm tra vòng đời lệnh, phiên broker, chuyển giờ mùa hè hoặc toàn bộ Strategy Tester.
+
+### So sánh 2, 3 và 4 vị thế
+
+[Báo cáo](../nghien-cuu-chung/doi-chieu/robphan-three-four-20261219.json) thử 0,5%/0,75%/1% mỗi lệnh và một phương án giữ tổng rủi ro 1%. Mỗi nhóm tối đa một vị thế. Với phí giả định 10 bps, rủi ro 0,5% mỗi lệnh, 2/3/4 vị thế đạt +2,01%/+0,17%/+0,75% lợi nhuận ghép qua năm kỳ. Sụt giảm lớn nhất mỗi kỳ lần lượt 2,14%/3,93%/3,89%. Với phí 20 bps, lợi nhuận lần lượt +0,59%/−1,73%/−1,51%.
+
+Giữ tổng rủi ro 1% ở phí 10 bps, 2/3/4 vị thế đạt +2,01%/+0,13%/+0,40%. Mẫu 12 mã ngắn, đã được xem trước và phí chỉ là giả định. Giữ hai vị thế làm mặc định demo. Chạy lại bằng `python3 robPhan/scripts/compare_three_four.py --out <tệp-mới.json>` với log TradingView cục bộ.
