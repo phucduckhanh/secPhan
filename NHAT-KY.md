@@ -2012,3 +2012,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Ưu tiên kiểm quy trình trên BTCUSDT, ETHUSDT, XAUUSD, EURUSD 45m và AAPL/NVDA 4h, sau đó hoàn thành 96 tổ hợp đã đăng ký. Mọi so sánh phải cùng nguồn, khung, thời gian và thiết lập.
 - Đánh giá ngoài mẫu với chi phí phù hợp. Khi có dữ liệu Exness, tính lợi nhuận ròng theo tài khoản và sản phẩm thực. Chỉ đổi mặc định khi đạt cổng, sau đó mới đồng bộ robPhan.
 - [Hướng triển khai](forPhan/docs/LOGIC.md) đã cập nhật. Chưa có bằng chứng mới mở comparison hoặc walk_forward.
+
+### 19/12/2026 — forPhan, kết quả nghiên cứu 45m
+
+- Thu và kiểm mã băm dữ liệu Binance Spot công khai. [Kết quả 45m](forPhan/nghien-cuu/ket-qua/snapshot-45m-wf-20261219.json) dùng 3.000 nến 15m mỗi mã, bỏ nến chưa đóng và ghép 999 nến 45m đầy đủ. Nguồn thô và manifest ở `du-lieu/binance/forphan-45m-20261219/`.
+- Mô phỏng Supertrend đơn giản và phá kênh 10/20 nến, vào ở mở cửa kế tiếp, thoát theo quy tắc đóng nến chung. Chia bốn cửa sổ xác thực/ngoài mẫu trong nghiên cứu. Với chi phí giả định 10 bps mỗi vòng, bộ chọn giữ ST ở cả 12 cửa sổ. Tổng R theo BTC/ETH/SOL lần lượt −0,439 / −1,687 / −0,600 trên 10/10/11 lệnh.
+- [Nghiên cứu các khung khác](forPhan/nghien-cuu/ket-qua/snapshot-wf-current.json) lưu riêng với nguồn nến Binance và thông số giả định. Các cửa sổ lịch sử có thể đã được xem trước. Kết quả là mô phỏng đơn giản, chưa tái hiện đầy đủ Pine, chưa có chi phí Exness hoặc khớp thực.
+- Giữ lõi và mặc định Cân bằng. Chưa có cơ sở bật vào sớm hay TP thích ứng. Cổng comparison và walk_forward native vẫn đóng. Thu cặp tín hiệu mới đúng nguồn và kiểm chứng ngoài mẫu trước khi phát hành.

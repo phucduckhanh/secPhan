@@ -1,0 +1,101 @@
+{
+  "scope": "binance_spot_15m_raw_pages",
+  "server_time_ms": 1797640399103,
+  "cutoff_ms": 1797638599595,
+  "plan_sha256": "e11cca63bac185c11dce5905d103339785e18825d0f6e1943e072d34f3c4e5dc",
+  "entries": [
+    {
+      "symbol": "BTCUSDT",
+      "pages": [
+        {
+          "file": "BTCUSDT-15m-0.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&endTime=1797640399102&limit=1000",
+          "sha256": "f8bf88ca041c085436a2e46fb2ec7d0feb9319cd22623f0d65abf80b25954599",
+          "raw_sha256": "f69902ed4eb70588ef00d5a095b7f2a23117830f1c2a6d1a23819a232c885592"
+        },
+        {
+          "file": "BTCUSDT-15m-1.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&endTime=1796741099999&limit=1000",
+          "sha256": "c8a46034f09a2a9b1725443d32a33dc1b354b6313ddf98f4fea0030541061c43",
+          "raw_sha256": "e933d4adbc72803913cef0658949ac005ed6f947986948aeb25ec30fb245eb89"
+        },
+        {
+          "file": "BTCUSDT-15m-2.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&endTime=1795841099999&limit=1000",
+          "sha256": "149889b59d75df59f0b2fa81d67ef63477a961824a7eaadc8f8db6f76fd0f226",
+          "raw_sha256": "abbaa7afcf02d34ab6d56c01924c92239673aed8a5da98ebb85ecda00fabf71a"
+        }
+      ],
+      "stats": {
+        "response_bars": 3000,
+        "closed_bars": 2999,
+        "excluded_open_bars": 1,
+        "first_closed_open_ms": 1794941100000,
+        "last_closed_open_ms": 1797639300000,
+        "closed_open_after_cutoff": 1
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "pages": [
+        {
+          "file": "ETHUSDT-15m-0.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=15m&endTime=1797640399102&limit=1000",
+          "sha256": "9623c086f93e899d51c7e71a785232da5545c60630738403faf596e066443f8f",
+          "raw_sha256": "8bb3694dd985c34c1bde13a432aff25c8afb6518ce63beb4ade5e028322b375c"
+        },
+        {
+          "file": "ETHUSDT-15m-1.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=15m&endTime=1796741099999&limit=1000",
+          "sha256": "07f1e7e4b93e66f537959fe0b33ec6951be0cdbe4344cd1acbadf474241396ed",
+          "raw_sha256": "0ca2921d2f3541bb3e97fdcea0382bfd8f434051be27b1aa06df274b67441386"
+        },
+        {
+          "file": "ETHUSDT-15m-2.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=15m&endTime=1795841099999&limit=1000",
+          "sha256": "b44a61e7638d9a9cd91231f8a7543dccd89348d30ca04761783e0e3744af69cf",
+          "raw_sha256": "470992ec2a3183b7c89a529f8dde657ee8614247944396c8a51adc2f4867505e"
+        }
+      ],
+      "stats": {
+        "response_bars": 3000,
+        "closed_bars": 2999,
+        "excluded_open_bars": 1,
+        "first_closed_open_ms": 1794941100000,
+        "last_closed_open_ms": 1797639300000,
+        "closed_open_after_cutoff": 1
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "pages": [
+        {
+          "file": "SOLUSDT-15m-0.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=15m&endTime=1797640399102&limit=1000",
+          "sha256": "c14364dde9314133e9b46e3cdff6bd0887a2ccbd7f7b2c0a3df8224dc45940d0",
+          "raw_sha256": "905fee7a60b38bd2f6ea4772ed5dd91544278604bd39ec431014a5bd9b237934"
+        },
+        {
+          "file": "SOLUSDT-15m-1.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=15m&endTime=1796741099999&limit=1000",
+          "sha256": "ae396b402636b882b777caebe0efef755006284c2bdca1b676b58430835d236c",
+          "raw_sha256": "a0b7b7ddb8f0282c9be3b251140dda556d4474eee8990c3f75bcc4419d067d15"
+        },
+        {
+          "file": "SOLUSDT-15m-2.json.gz",
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=SOLUSDT&interval=15m&endTime=1795841099999&limit=1000",
+          "sha256": "59f2676f2ef9c335e813b3e9a310d082c575895aee6b6e8cc188f3860c6ab449",
+          "raw_sha256": "0d9d3f990669ffa1e55743b990f9551ebaadee8ef58d474e3154b7c4b027f23d"
+        }
+      ],
+      "stats": {
+        "response_bars": 3000,
+        "closed_bars": 2999,
+        "excluded_open_bars": 1,
+        "first_closed_open_ms": 1794941100000,
+        "last_closed_open_ms": 1797639300000,
+        "closed_open_after_cutoff": 1
+      }
+    }
+  ]
+}
