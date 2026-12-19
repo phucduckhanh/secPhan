@@ -19,6 +19,8 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy pandas
       - run: python secPhan/scripts/build.py --output out
+      - name: Kiểm tra secPhan Exness (Indie)
+        run: python secPhan/exness/kiem_tra.py
       - uses: actions/upload-artifact@v4
         with:
           name: secPhan-TradingView
@@ -26,3 +28,4 @@ jobs:
             out/*.zip
             out/*.txt
             out/*manifest.json
+            secPhan/exness/secPhan-exness.indie5
