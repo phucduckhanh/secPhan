@@ -56,7 +56,7 @@
 ### 19/12/2026 08:46–09:00 — [secPhan] secPhan mini chạy trên Exness Terminal
 
 - Người dùng dán thử, báo lỗi `callout_position.LEFT` và «khung thời gian không được hỗ trợ», rồi cho Claude vào Chrome. Đã sửa trực tiếp trên Terminal: cỡ marker tối đa 7; khung 45m không được hỗ trợ cho chỉ báo tự viết (15m, 1h chạy được); `info.price_precision` là hệ số giá (100 = 2 số lẻ).
-- Người dùng chỉnh: «không cần lịch sử, chỉ cần mua bán sl tp»; «mũi tên mua bán nhỏ gọn»; «màu nên khác mặc định của biểu đồ»; «đây là bản secPhan mini»; «nhớ có đường ST»; «giá viết gọn như mặc định của exness». Đã làm: tên **secPhan mini 1.0.0**, chỉ vẽ lệnh hiện tại (▲/▼ giá, SL vàng, TP xanh ngọc), đường Supertrend xanh lá/hồng tím, giá kiểu 47,053.09. PR 66 người dùng chọn chờ thử trên Terminal rồi mới gộp.
+- Người dùng chỉnh: «không cần lịch sử, chỉ cần mua bán sl tp»; «mũi tên mua bán nhỏ gọn»; «màu nên khác mặc định của biểu đồ»; «đây là bản secPhan mini»; «nhớ có đường ST»; «giá viết gọn như mặc định của exness». Đã làm: tên **secPhan mini 1.0.0**, chỉ vẽ lệnh hiện tại (▲/▼ giá, SL vàng, TP xanh ngọc), giá kiểu 47,053.09. 09:00 người dùng: TP màu tím, SL màu sàn (vàng Exness), Supertrend giữ màu secPhan cũ (#26a69a/#ef5350) → đã đổi. PR 66 người dùng chọn chờ thử trên Terminal rồi mới gộp.
 
 ### 19/12/2026 08:35 — [secPhan] secPhan Exness 1.0.0 cho Exness Terminal (Indie)
 

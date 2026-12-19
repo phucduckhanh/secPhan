@@ -20,11 +20,13 @@ from indie.algorithms import Supertrend, Atr, Bb, Highest, Lowest, PivotHighLow
 from indie.drawings import LabelAbs, LineSegment, AbsolutePosition
 
 
-# Mau khac mac dinh cua bieu do Exness (nen xanh duong/do, BB xanh duong/cam).
+# Mau: Mua/Ban khac mac dinh bieu do; SL vang Exness; TP tim; Supertrend nhu secPhan TradingView.
 C_BUY = color.rgba(0, 230, 118, 1.0)     # xanh la #00e676
 C_SELL = color.rgba(255, 0, 255, 1.0)    # hong tim #ff00ff
-C_SL = color.rgba(255, 214, 0, 1.0)      # vang #ffd600
-C_TP = color.rgba(0, 229, 255, 1.0)      # xanh ngoc #00e5ff
+C_SL = color.rgba(255, 222, 2, 1.0)      # vang Exness #ffde02
+C_TP = color.rgba(170, 0, 255, 1.0)      # tim #aa00ff
+C_ST_UP = color.rgba(38, 166, 154, 1.0)  # Supertrend tang, nhu secPhan TradingView #26a69a
+C_ST_DN = color.rgba(239, 83, 80, 1.0)   # Supertrend giam #ef5350
 C_TXT_DARK = color.rgba(0, 0, 0, 1.0)
 MAX_PIVOTS = 12
 
@@ -160,8 +162,8 @@ def find_target(s: int, swing: float, best: float, px: float, rng: float,
 @indicator('secPhan mini 1.0.0', overlay_main_pane=True)
 @param.int('st_atr', default=10, min=1, max=100, title='Supertrend: ATR')
 @param.float('st_factor', default=3.0, min=0.5, step=0.5, title='Supertrend: he so')
-@plot.line('st_up', color=C_BUY, line_width=2, title='Supertrend tang')
-@plot.line('st_down', color=C_SELL, line_width=2, title='Supertrend giam')
+@plot.line('st_up', color=C_ST_UP, line_width=2, title='Supertrend tang')
+@plot.line('st_down', color=C_ST_DN, line_width=2, title='Supertrend giam')
 class Main(MainContext):
     def __init__(self):
         empty_f: list[float] = []
@@ -323,11 +325,11 @@ class Main(MainContext):
                     self._lab_s.set(lab_s)
                     lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec),
                                                AbsolutePosition(t_end, target),
-                                               bg_color=C_TP, text_color=C_TXT_DARK, font_size=9)
+                                               bg_color=C_TP, text_color=color.WHITE, font_size=9)
                     self.chart.draw(lab_t)
                     self._lab_t.set(lab_t)
 
-        # Duong Supertrend (ca nen dang chay, nhu chart TradingView): tang xanh la, giam hong tim.
+        # Duong Supertrend (ca nen dang chay): mau nhu secPhan TradingView, tang xanh ngoc, giam do.
         st_up = st[0] if direction[0] < 0 else nan
         st_down = st[0] if direction[0] > 0 else nan
         return st_up, st_down
