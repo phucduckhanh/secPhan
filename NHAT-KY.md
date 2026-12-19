@@ -55,7 +55,7 @@
 
 ### 19/12/2026 09:10 — [secPhan] secPhan mini: nhãn và màu theo góp ý
 - Nhãn BUY/SELL, SL, TP cách nến hiện tại 2 nến, có giá và % (SL/TP), mũi tên «◀» chỉ giữa khung (LabelAbs không callout tự neo giữa cạnh trái; LabelAbs không có tham số horizontal_anchor, line_segment_style không có trên Exness).
-- Supertrend đậm (2), đổi màu xanh lơ #00e5ff / hồng nhạt #ff80ab vì màu cũ trùng nến và BB; đường dẫn tới nhãn mờ 35%. Đã kiểm trên Exness BTC 1h. PR 66 vẫn chờ người dùng duyệt.
+- Supertrend đậm (2), đổi màu xanh lơ #00e5ff / hồng nhạt #ff80ab vì màu cũ trùng nến và BB; đường dẫn tới nhãn mờ 35%, chạy tiếp dưới khung chữ (thêm 10 nến). Đã kiểm trên Exness BTC 1h. PR 66 vẫn chờ người dùng duyệt.
 
 ### 19/12/2026 08:46–09:00 — [secPhan] secPhan mini chạy trên Exness Terminal
 

@@ -321,6 +321,7 @@ class Main(MainContext):
                     # Nhan cach nen hien tai 2 nen, mui ten chi vao dung muc gia.
                     step = self.time[0] - self.time[1]
                     t_lab = self.time[0] + step * 2.0
+                    t_end = t_lab + step * 10.0  # duong chay duoi khung chu
                     side_txt = 'BUY ' if pos == 1 else 'SELL '
                     side_col = C_BUY if pos == 1 else C_SELL
                     txt_col = C_TXT_DARK if pos == 1 else color.WHITE
@@ -328,15 +329,15 @@ class Main(MainContext):
                     tp_pct = (target - entry) / entry * 100.0 * float(pos)
                     # LabelAbs khong callout: hop bat dau o t_lab, giua hop dung muc gia; '◀' la mui ten chi giua khung.
 
-                    seg_e: LineSegment = LineSegment(AbsolutePosition(entry_t, entry), AbsolutePosition(t_lab, entry),
+                    seg_e: LineSegment = LineSegment(AbsolutePosition(entry_t, entry), AbsolutePosition(t_end, entry),
                                                      color=L_BUY if pos == 1 else L_SELL, line_width=1)
                     self.chart.draw(seg_e)
                     self._seg_e.set(seg_e)
-                    seg_s: LineSegment = LineSegment(AbsolutePosition(entry_t, sl), AbsolutePosition(t_lab, sl),
+                    seg_s: LineSegment = LineSegment(AbsolutePosition(entry_t, sl), AbsolutePosition(t_end, sl),
                                                      color=L_SL, line_width=1)
                     self.chart.draw(seg_s)
                     self._seg_s.set(seg_s)
-                    seg_t: LineSegment = LineSegment(AbsolutePosition(entry_t, target), AbsolutePosition(t_lab, target),
+                    seg_t: LineSegment = LineSegment(AbsolutePosition(entry_t, target), AbsolutePosition(t_end, target),
                                                      color=L_TP, line_width=1)
                     self.chart.draw(seg_t)
                     self._seg_t.set(seg_t)
