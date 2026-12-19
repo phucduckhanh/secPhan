@@ -53,6 +53,11 @@
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
 
+### 19/12/2026 09:20 — [secPhan] secPhan mini: SL/TP chạy theo nến đang chạy, khung thẳng tâm, gập mũi tên
+- Người dùng: SL/TP cập nhật liên tục theo nến mới nhất. Nay SL = ST nến đang chạy (nếu cùng chiều lệnh, không thì ST nến đã đóng); TP tính lại với dữ liệu nến đang chạy, chỉ hiện mức thuận hơn. Chỉ đổi hình vẽ; tín hiệu Mua/Bán và trạng thái lệnh vẫn chốt ở nến đã đóng (kiem_tra.py vẫn khớp tham chiếu).
+- LabelAbs của Exness không có horizontal_anchor/vertical_anchor, khung neo góc trên-trái. Để khung thẳng tâm đường: dời điểm neo lên 0.3 ATR (vừa ở mức zoom thường; phóng to trục giá thì khung lệch lên).
+- SL/TP cách giá vào lệnh dưới 0.75 ATR thì gập mũi tên (đoạn ngang ngắn → chéo → ngang dưới khung) để không che khung Mua/Bán; đường Mua/Bán luôn thẳng.
+
 ### 19/12/2026 09:10 — [secPhan] secPhan mini: nhãn và màu theo góp ý
 - Nhãn BUY/SELL, SL, TP cách nến hiện tại 2 nến, có giá và % (SL/TP), mũi tên «◀» chỉ giữa khung (LabelAbs không callout tự neo giữa cạnh trái; LabelAbs không có tham số horizontal_anchor, line_segment_style không có trên Exness).
 - Supertrend đậm (2), đổi màu xanh lơ #00e5ff / hồng nhạt #ff80ab vì màu cũ trùng nến và BB; đường dẫn tới nhãn nét liền mờ 60%, chạy tiếp dưới khung chữ (thêm 10 nến). Đường Mua/Bán xuất phát từ nến có tín hiệu; đường SL/TP xuất phát từ nến cuối, vẽ lại mỗi nến mới (SL theo ST, TP chỉ dời thuận). Đã kiểm trên Exness BTC 1h. PR 66 vẫn chờ người dùng duyệt.

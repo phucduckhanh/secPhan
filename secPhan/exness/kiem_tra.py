@@ -423,7 +423,7 @@ def main() -> int:
         labels = [x.a[0] if isinstance(x.a[0], str) else 'đường' for x in live]
         print(f"{name}: {len(df)} nến, BUY {n_buy}, SELL {n_sell}, lệch so với tham chiếu: {bad}")
         print(f"  hình vẽ lệnh hiện tại: {labels}")
-        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 6:
+        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 10:  # 7 đường (vào lệnh 1, SL 3, TP 3) + 3 nhãn
             ok = False
         # TP luôn ở phía có lời và chỉ dời thuận chiều trong một lệnh.
         for side, s in (("tp_long", 1), ("tp_short", -1)):
