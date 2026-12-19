@@ -2,17 +2,13 @@
 
 Robot MT5 phát triển độc lập. [Kết quả đối chiếu chung](../nghien-cuu-chung/) và [nhật ký chung](../NHAT-KY.md#robphan) lưu bối cảnh nghiên cứu.
 
-## Bản phát triển 1.0.1
+## Bản demo 1.0.2 — M15 và xác nhận M1
 
-[EA MT5](mt5/robPhan.mq5) lấy forPhan v1.0.1 làm đặc tả mục tiêu. [Biên bản nguồn](kiem-thu/forphan-target-1.0.1.json) ghi phạm vi đã triển khai. Hiện có Supertrend xác nhận 45m, ghép từ M15 đã đóng theo UTC, và ánh xạ 12 mã. Chưa có đầy đủ thoát khung nhỏ, TP động và trạng thái Pine. SL tại broker có thể khớp trong nến. Tắt trailing broker mặc định.
+[EA MT5](mt5/robPhan.mq5) dùng Supertrend M15 đã đóng để vào và thoát. Mặc định chờ một nến M1 đã đóng cùng hướng trước khi vào. Có thể tắt `UseM1Confirm` để so sánh. Không dùng M45 trong EA. Các khung đầu tư dài hơn sẽ được nghiên cứu riêng theo mã và loại.
 
-- Thứ tự `BrokerSymbols` là XAUUSD, XAGUSD, BTCUSDT, ETHUSDT, SOLUSDT, EURUSD, GBPUSD, USDJPY, SPX500USD, NAS100USD, AAPL, NVDA. Thay bằng đúng 12 tên mã của tài khoản Exness, xác minh nguồn và phiên. Tên mặc định chỉ là gợi ý.
-- `SignalProfiles` cho phép nhập hồ sơ đã xác minh theo từng mã, ví dụ `XAUUSD=14/2;ETHUSDT=14/2`. Mặc định trống dùng ATR 10/3. Không tự áp hồ sơ TradingView sang feed Exness.
-- `MaxAccountLeverage=100` giới hạn tài khoản tối đa 1:100 cho lệnh mới. MT5 tính ký quỹ từng mã qua `OrderCalcMargin`. Khối lượng dùng `OrderCalcProfit` tại SL, làm tròn xuống bước lot và giảm khi thiếu ký quỹ.
-- Mặc định demo tối đa 2 vị thế, mỗi nhóm tối đa 1 vị thế. Rủi ro mỗi lệnh tối đa 0,5%, tổng theo SL 1%, mỗi nhóm 0,5%, ký quỹ 20% equity. Nhóm gồm kim loại, crypto, ngoại hối USD và cổ phiếu/chỉ số Mỹ. Giới hạn nhóm tính cả vị thế khác trên các mã đã ánh xạ. `RiskCostPerLot` là chi phí khứ hồi ước tính theo tiền tài khoản mỗi lot, mặc định 0 do chưa có số liệu thực. Gap, trượt giá và phí có thể làm lỗ vượt mức dự kiến.
-- Chỉ ghi tín hiệu mặc định. Lệnh demo cần bật cả ba xác nhận. Tài khoản thật bị khóa. Kiểm tra lệch giờ máy chủ và quy tắc DST trước khi chạy.
+[Hướng dẫn cài đặt và sử dụng trên Windows](HUONG-DAN-MT5.md) · [Biên nhận biên dịch](kiem-thu/native-1.0.2.json) · [So sánh M1/M5](../nghien-cuu-chung/doi-chieu/robphan-m15-delay-20261219.json).
 
-[Biên nhận MetaEditor](kiem-thu/native-1.0.1.json) ghi 0 lỗi, 0 cảnh báo. Chưa kiểm thử thực thi MQL 1.0.1, Strategy Tester hoặc khớp lệnh Exness.
+Tài khoản thật bị khóa. Preset demo mặc định không gửi lệnh. Chưa xác minh khớp lệnh Exness hoặc đối chiếu đầy đủ trong Strategy Tester. Các nghiên cứu M45 phía dưới là lịch sử.
 
 ### Nghiên cứu số mã đồng thời ngày 19/12
 

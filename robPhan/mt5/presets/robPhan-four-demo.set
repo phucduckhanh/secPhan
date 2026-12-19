@@ -1,10 +1,9 @@
 EnableDemoOrders=false
+UseM1Confirm=true
 BrokerSymbols=XAUUSD,XAGUSD,BTCUSD,ETHUSD,SOLUSD,EURUSD,GBPUSD,USDJPY,US500,USTEC,AAPL,NVDA
 EnabledCanonicalSymbols=EURUSD,ETHUSDT,BTCUSDT,XAUUSD
 SignalProfiles=
 ConfirmBrokerSymbols=false
-ServerUtcOffsetMinutes=0
-ConfirmServerUtcOffset=false
 MaxAccountLeverage=100
 CapitalLimit=0
 RiskPercent=0.25

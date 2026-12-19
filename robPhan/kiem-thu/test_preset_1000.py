@@ -8,7 +8,7 @@ class PilotPresetTests(unittest.TestCase):
         settings = dict(line.split("=", 1) for line in path.read_text().splitlines() if line)
         self.assertEqual(settings["EnableDemoOrders"], "false")
         self.assertEqual(settings["ConfirmBrokerSymbols"], "false")
-        self.assertEqual(settings["ConfirmServerUtcOffset"], "false")
+        self.assertNotIn("ConfirmServerUtcOffset", settings)
         self.assertEqual(settings["EnabledCanonicalSymbols"], "EURUSD,ETHUSDT,BTCUSDT,XAUUSD")
         self.assertEqual(float(settings["CapitalLimit"]), 1000)
         self.assertEqual(float(settings["RiskPercent"]), 0.25)

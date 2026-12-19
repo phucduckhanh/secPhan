@@ -1173,6 +1173,22 @@
       "timeframe": "45",
       "scope": "So sánh ba và bốn vị thế",
       "status": "research_only"
+    },
+    {
+      "file": "robphan-m15-delay-20261219.json",
+      "sha256": "011af801e7b2c1fcbc0fb72a7a2c74eb778779369bbddc26e0fd9fc37cc7fd7d",
+      "feed": "BINANCE:BTCUSDT/ETHUSDT/SOLUSDT",
+      "timeframe": "1/5/15",
+      "scope": "So sánh chờ một nến M1/M5 và xác nhận sau tín hiệu M15",
+      "status": "research_only"
+    },
+    {
+      "file": "robphan-m15-12-proxy-20261219.json",
+      "sha256": "c0a1c67042e827a1a5a74a501429b706021d63e795274d40530098ab231a6966",
+      "feed": "YAHOO_FINANCE_PROXY",
+      "timeframe": "1/5/15",
+      "scope": "So sánh ngắn M1/M5 trên 12 mã tham chiếu",
+      "status": "research_only"
     }
   ]
 }

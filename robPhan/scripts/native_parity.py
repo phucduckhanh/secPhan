@@ -18,7 +18,7 @@ sys.path[:0] = [str(ROOT / "robPhan/nghien-cuu"), str(ROOT / "forPhan/scripts")]
 from reference import bars45, directions
 from audit_bar_aggregation import read_prices, PROFILES, OFFSETS, sha
 
-EA = ROOT / "robPhan/mt5/robPhan.mq5"
+EA = ROOT / "robPhan/kiem-thu/fixtures/robPhan-1.0.0.mq5"
 
 
 def closed_prices(symbol):

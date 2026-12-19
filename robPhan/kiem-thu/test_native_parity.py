@@ -17,7 +17,7 @@ class NativeParityTests(unittest.TestCase):
         receipt = json.loads((root / "nghien-cuu-chung/doi-chieu/robphan-native-core-20261218.json").read_text())
         archived = root / "robPhan/kiem-thu/fixtures/robPhan-1.0.0.mq5"
         self.assertEqual(receipt["ea_sha256"], native_parity.sha(archived))
-        self.assertEqual(receipt["script_sha256"], native_parity.sha(Path(native_parity.__file__)))
+        self.assertEqual(receipt["script_sha256"], native_parity.sha(root / "robPhan/kiem-thu/fixtures/native_parity-1.0.0.py"))
         with patch.object(native_parity, "EA", archived):
             self.assertEqual(receipt["generated_mql_sha256"],
                              hashlib.sha256(native_parity.generated_source().encode()).hexdigest())
@@ -25,11 +25,11 @@ class NativeParityTests(unittest.TestCase):
         self.assertTrue(all(r["observed"] > 0 and r["missing"] == r["mismatches"] == 0
                             for r in receipt["results"]))
 
-    def test_generated_script_uses_current_ea_core_without_trade_calls(self):
-        import native_parity_v101 as current
-        source = current.generated_source()
-        ea = current.EA.read_text()
-        self.assertIn("Directions(prefix,AtrLength,AtrFactor,prev,dir,line)", source)
+    def test_generated_script_uses_archived_m45_core_without_trade_calls(self):
+        archived = Path(__file__).resolve().parent / "fixtures/robPhan-1.0.1.mq5"
+        with patch.object(native_parity, "EA", archived):
+            source = native_parity.generated_source()
+        ea = archived.read_text()
         core = ea[ea.index("// Build complete UTC-aligned"):ea.index("double Drawdown()")]
         self.assertIn(core, source)
         for call in ("OrderSend(", "OrderSendAsync(", "trade.Buy(", "trade.Sell("):

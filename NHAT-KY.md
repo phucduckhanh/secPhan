@@ -2177,3 +2177,11 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Người dùng nhận thấy M15 hiệu quả, đặc biệt BTC. Ghi nhận là quan sát thực tế chưa có dữ liệu kèm theo để xác nhận.
 - [Nghiên cứu M15](nghien-cuu-chung/doi-chieu/robphan-m15-micro-20261219.json) trên Binance Spot 1m, phí giả định 20 bps: BTC M15 không lọc 172 lệnh, −10,05R, PF 0,90; lọc M45 60 lệnh, −10,40R, PF 0,70. Chưa có spread và khớp lệnh Exness thực.
 - Ưu tiên kiểm chứng BTC M15 trên dữ liệu mới với chi phí Exness, so với M45 và M15 có/không lọc M45. EA vẫn dùng M45; chưa đổi mặc định hoặc bật giao dịch.
+
+### 19/12/2026 — robPhan 1.0.2 demo, M15 và xác nhận M1
+
+- Theo định hướng người dùng, EA chỉ dùng M15 quyết định vào/thoát, chờ một nến M1 đóng cùng hướng trước khi vào. M5 chỉ dùng trong nghiên cứu. M45 và các khung đầu tư sẽ nghiên cứu riêng theo loại/mã, tham khảo cách phân hồ sơ của secPhan.
+- [So sánh Binance](nghien-cuu-chung/doi-chieu/robphan-m15-delay-20261219.json) trên BTC/ETH/SOL cho thấy M1 xác nhận cải thiện BTC trong mẫu phí 20 bps, từ −18,14R lên −13,39R. M5 xác nhận −21,15R. Cả ba vẫn âm. M1 là lựa chọn thử demo.
+- [So sánh 12 mã](nghien-cuu-chung/doi-chieu/robphan-m15-12-proxy-20261219.json) dùng 5 ngày Yahoo, vàng/bạc là futures, chỉ số là cash. Mẫu ngắn, có mã không có tín hiệu. Chưa xác nhận trên Exness hoặc ngoài mẫu.
+- Biên dịch MetaEditor 0 lỗi, 0 cảnh báo. Khóa tài khoản thật và gửi lệnh mặc định. Gói kèm hướng dẫn cài và sử dụng MT5 Windows. Người dùng giao quyền tự quyết các điểm còn thiếu, ghi câu hỏi và kết quả cần kiểm chứng vào nhật ký.
+- Cần dữ liệu Exness M1/M15, đối chiếu Strategy Tester và chi phí thực trước khi đánh giá triển khai. Chưa thực hiện giao dịch thật.

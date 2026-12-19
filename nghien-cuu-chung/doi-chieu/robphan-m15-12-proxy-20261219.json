@@ -1,0 +1,1240 @@
+{
+  "scope": "exploratory_12_symbol_proxy",
+  "promotion": false,
+  "assumptions": [
+    "Yahoo chart range=5d interval=1m, regular session where provided",
+    "M15 Supertrend 10/3; 60 M15 bars warmup; complete M15/M5 bars only",
+    "Wait one M1 or M5 candle after M15 flip; aligned requires matching Supertrend 10/3",
+    "Entry next minute open; fixed initial M15 stop, gap at next observed open; exit next M15 flip",
+    "Missing signal-time minute or incomplete wait skipped; no filled missing bars",
+    "10/20 bps round trip assumed; no spread, swap or tick execution; shorts hypothetical",
+    "Short sample, Yahoo symbols differ from Exness; metals futures and indices are proxies",
+    "Source response hashes identify snapshots; Yahoo rolling endpoint may change"
+  ],
+  "symbols": {
+    "XAUUSD": {
+      "source": "GC=F",
+      "note": "gold futures proxy",
+      "sha256": "df8f48d4454693bba1e2578664f666abc6a9224d2ef4e7f11066b7b7b55cf938",
+      "start_ms": 1797224400000,
+      "end_ms": 1797631200000,
+      "m1_bars": 6531,
+      "m15_bars": 428,
+      "opportunities": 10,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -3.0842930539517988,
+            "expectancy_r": -0.3084293053951799,
+            "pf": 0.4749608113141416,
+            "sequential_dd_r": 3.847540312110937
+          },
+          "20": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -4.425388530879637,
+            "expectancy_r": -0.4425388530879637,
+            "pf": 0.3512689463542351,
+            "sequential_dd_r": 5.060771950394842
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -2.9600840796183525,
+            "expectancy_r": -0.29600840796183525,
+            "pf": 0.4960050755235647,
+            "sequential_dd_r": 3.675944620417787
+          },
+          "20": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -4.304390755895937,
+            "expectancy_r": -0.43043907558959366,
+            "pf": 0.3685504096913162,
+            "sequential_dd_r": 4.895852598525588
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 9,
+            "skipped": 1,
+            "net_r": -1.8033696094740734,
+            "expectancy_r": -0.20037440105267482,
+            "pf": 0.6176488618606566,
+            "sequential_dd_r": 2.5192301502735077
+          },
+          "20": {
+            "trades": 9,
+            "skipped": 1,
+            "net_r": -2.99096181560738,
+            "expectancy_r": -0.3323290906230422,
+            "pf": 0.45651016924052124,
+            "sequential_dd_r": 3.5824236582370306
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -3.39399916125347,
+            "expectancy_r": -0.33939991612534703,
+            "pf": 0.42342436218793883,
+            "sequential_dd_r": 4.075969164318366
+          },
+          "20": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -4.723149226270197,
+            "expectancy_r": -0.4723149226270197,
+            "pf": 0.3099266279742735,
+            "sequential_dd_r": 5.283198767273187
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -3.39399916125347,
+            "expectancy_r": -0.33939991612534703,
+            "pf": 0.42342436218793883,
+            "sequential_dd_r": 4.075969164318366
+          },
+          "20": {
+            "trades": 10,
+            "skipped": 0,
+            "net_r": -4.723149226270197,
+            "expectancy_r": -0.4723149226270197,
+            "pf": 0.3099266279742735,
+            "sequential_dd_r": 5.283198767273187
+          }
+        }
+      }
+    },
+    "XAGUSD": {
+      "source": "SI=F",
+      "note": "silver futures proxy",
+      "sha256": "da99a5bf80c469eff511e7ac98244eb0378b4c339de9b602b2de557ea0546c4e",
+      "start_ms": 1797224400000,
+      "end_ms": 1797631200000,
+      "m1_bars": 6393,
+      "m15_bars": 349,
+      "opportunities": 8,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.369712519315536,
+            "expectancy_r": -0.171214064914442,
+            "pf": 0.6152835671029048,
+            "sequential_dd_r": 2.1586192527515733
+          },
+          "20": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.8835077252103645,
+            "expectancy_r": -0.23543846565129556,
+            "pf": 0.5055877515662409,
+            "sequential_dd_r": 2.541546517506839
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.2429473625132612,
+            "expectancy_r": -0.15536842031415765,
+            "pf": 0.6516639964228218,
+            "sequential_dd_r": 2.092596673837291
+          },
+          "20": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.7514737004374332,
+            "expectancy_r": -0.21893421255467915,
+            "pf": 0.5400699777974146,
+            "sequential_dd_r": 2.4672918861302127
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.2429473625132612,
+            "expectancy_r": -0.15536842031415765,
+            "pf": 0.6516639964228218,
+            "sequential_dd_r": 2.092596673837291
+          },
+          "20": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.7514737004374332,
+            "expectancy_r": -0.21893421255467915,
+            "pf": 0.5400699777974146,
+            "sequential_dd_r": 2.4672918861302127
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -0.6239007209296827,
+            "expectancy_r": -0.07798759011621034,
+            "pf": 0.8255325568223215,
+            "sequential_dd_r": 2.0229785234658877
+          },
+          "20": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.169036250652476,
+            "expectancy_r": -0.1461295313315595,
+            "pf": 0.6990765653224569,
+            "sequential_dd_r": 2.184848775785874
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -0.6239007209296827,
+            "expectancy_r": -0.07798759011621034,
+            "pf": 0.8255325568223215,
+            "sequential_dd_r": 2.0229785234658877
+          },
+          "20": {
+            "trades": 8,
+            "skipped": 0,
+            "net_r": -1.169036250652476,
+            "expectancy_r": -0.1461295313315595,
+            "pf": 0.6990765653224569,
+            "sequential_dd_r": 2.184848775785874
+          }
+        }
+      }
+    },
+    "BTCUSDT": {
+      "source": "BTC-USD",
+      "note": "Yahoo USD crypto, different venue",
+      "sha256": "3a5c2d3755d99fd7af9bb36919f685248296b08ca318d01ed27e02bcb0c43f82",
+      "start_ms": 1797292800000,
+      "end_ms": 1797657480000,
+      "m1_bars": 6078,
+      "m15_bars": 405,
+      "opportunities": 4,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.6062131397958089,
+            "expectancy_r": 0.15155328494895223,
+            "pf": 1.3567492197104358,
+            "sequential_dd_r": 1.699269700681775
+          },
+          "20": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.382080711136586,
+            "expectancy_r": 0.0955201777841465,
+            "pf": 1.2097489664606849,
+            "sequential_dd_r": 1.8216095058003692
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.6086260372922996,
+            "expectancy_r": 0.1521565093230749,
+            "pf": 1.3631077472484054,
+            "sequential_dd_r": 1.6761582254975487
+          },
+          "20": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.3804716415876762,
+            "expectancy_r": 0.09511791039691905,
+            "pf": 1.2110237987900854,
+            "sequential_dd_r": 1.802979776542399
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.6086260372922996,
+            "expectancy_r": 0.1521565093230749,
+            "pf": 1.3631077472484054,
+            "sequential_dd_r": 1.6761582254975487
+          },
+          "20": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.3804716415876762,
+            "expectancy_r": 0.09511791039691905,
+            "pf": 1.2110237987900854,
+            "sequential_dd_r": 1.802979776542399
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.4781716033723806,
+            "expectancy_r": 0.11954290084309516,
+            "pf": 1.285101557821717,
+            "sequential_dd_r": 1.6771974415916602
+          },
+          "20": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.26002131174880927,
+            "expectancy_r": 0.06500532793720232,
+            "pf": 1.1446984898614012,
+            "sequential_dd_r": 1.7969870452543706
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.4781716033723806,
+            "expectancy_r": 0.11954290084309516,
+            "pf": 1.285101557821717,
+            "sequential_dd_r": 1.6771974415916602
+          },
+          "20": {
+            "trades": 4,
+            "skipped": 0,
+            "net_r": 0.26002131174880927,
+            "expectancy_r": 0.06500532793720232,
+            "pf": 1.1446984898614012,
+            "sequential_dd_r": 1.7969870452543706
+          }
+        }
+      }
+    },
+    "ETHUSDT": {
+      "source": "ETH-USD",
+      "note": "Yahoo USD crypto, different venue",
+      "sha256": "1b003fd92a0a3289982a95bf2eeb9eeceb8f3103760def968d751a8d23a83017",
+      "start_ms": 1797292800000,
+      "end_ms": 1797657480000,
+      "m1_bars": 6078,
+      "m15_bars": 405,
+      "opportunities": 7,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.5063648182244498,
+            "expectancy_r": 0.21519497403206425,
+            "pf": 1.3696755177699933,
+            "sequential_dd_r": 3.8722913798539134
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.1427946142889782,
+            "expectancy_r": 0.16325637346985403,
+            "pf": 1.2639329047717238,
+            "sequential_dd_r": 4.075231464398504
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.7563760904731565,
+            "expectancy_r": 0.25091087006759377,
+            "pf": 1.4280198460939046,
+            "sequential_dd_r": 3.9081159756179513
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.4042394976793897,
+            "expectancy_r": 0.2006056425256271,
+            "pf": 1.3234603423745892,
+            "sequential_dd_r": 4.0933517347656165
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.7563760904731565,
+            "expectancy_r": 0.25091087006759377,
+            "pf": 1.4280198460939046,
+            "sequential_dd_r": 3.9081159756179513
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.4042394976793897,
+            "expectancy_r": 0.2006056425256271,
+            "pf": 1.3234603423745892,
+            "sequential_dd_r": 4.0933517347656165
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.8667735972297754,
+            "expectancy_r": 0.2666819424613965,
+            "pf": 1.4447202223705344,
+            "sequential_dd_r": 3.9096740628305504
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.5011774882078102,
+            "expectancy_r": 0.21445392688683002,
+            "pf": 1.3378232508774275,
+            "sequential_dd_r": 4.109312277319814
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.8667735972297754,
+            "expectancy_r": 0.2666819424613965,
+            "pf": 1.4447202223705344,
+            "sequential_dd_r": 3.9096740628305504
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.5011774882078102,
+            "expectancy_r": 0.21445392688683002,
+            "pf": 1.3378232508774275,
+            "sequential_dd_r": 4.109312277319814
+          }
+        }
+      }
+    },
+    "SOLUSDT": {
+      "source": "SOL-USD",
+      "note": "Yahoo USD crypto, different venue",
+      "sha256": "b726b37e93cd0277170e5f1c2e95ff9d0d1740be6a6f5117f97283dfbd4f69eb",
+      "start_ms": 1797292800000,
+      "end_ms": 1797657480000,
+      "m1_bars": 6078,
+      "m15_bars": 405,
+      "opportunities": 7,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.355168078779011,
+            "expectancy_r": 0.33645258268271583,
+            "pf": 1.7291763485810459,
+            "sequential_dd_r": 3.229901906942119
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.987560598775967,
+            "expectancy_r": 0.2839372283965667,
+            "pf": 1.5822182174595487,
+            "sequential_dd_r": 3.4137726013598306
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.144485391496344,
+            "expectancy_r": 0.3063550559280492,
+            "pf": 1.656236446968176,
+            "sequential_dd_r": 3.267854751749776
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.7828752610919858,
+            "expectancy_r": 0.25469646587028366,
+            "pf": 1.517014167500916,
+            "sequential_dd_r": 3.4484069744352346
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.144485391496344,
+            "expectancy_r": 0.3063550559280492,
+            "pf": 1.656236446968176,
+            "sequential_dd_r": 3.267854751749776
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 1.7828752610919858,
+            "expectancy_r": 0.25469646587028366,
+            "pf": 1.517014167500916,
+            "sequential_dd_r": 3.4484069744352346
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.5689602402737752,
+            "expectancy_r": 0.36699432003911076,
+            "pf": 1.77799153594715,
+            "sequential_dd_r": 3.302041373941487
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.2006556707808684,
+            "expectancy_r": 0.31437938154012407,
+            "pf": 1.6321931136713086,
+            "sequential_dd_r": 3.480986463141132
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.5689602402737752,
+            "expectancy_r": 0.36699432003911076,
+            "pf": 1.77799153594715,
+            "sequential_dd_r": 3.302041373941487
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 2.2006556707808684,
+            "expectancy_r": 0.31437938154012407,
+            "pf": 1.6321931136713086,
+            "sequential_dd_r": 3.480986463141132
+          }
+        }
+      }
+    },
+    "EURUSD": {
+      "source": "EURUSD=X",
+      "note": "Yahoo FX",
+      "sha256": "0dd163e2089bef00cedf1e1feac5e23973888def0005b670f792a44286af47a5",
+      "start_ms": 1797206400000,
+      "end_ms": 1797633000000,
+      "m1_bars": 7105,
+      "m15_bars": 469,
+      "opportunities": 7,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 0.8369677262704065,
+            "expectancy_r": 0.1195668180386295,
+            "pf": 1.1626567026079173,
+            "sequential_dd_r": 3.639934910953548
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": -4.047495435249325,
+            "expectancy_r": -0.5782136336070465,
+            "pf": 0.524528908333764,
+            "sequential_dd_r": 5.610534600981123
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 0.9450756898176956,
+            "expectancy_r": 0.13501081283109936,
+            "pf": 1.1843473615077469,
+            "sequential_dd_r": 3.5690267498631076
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": -3.9540854768529754,
+            "expectancy_r": -0.5648693538361393,
+            "pf": 0.5303484967462182,
+            "sequential_dd_r": 5.468845207155541
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 3,
+            "skipped": 4,
+            "net_r": 3.8616481725864205,
+            "expectancy_r": 1.2872160575288067,
+            "pf": 3.4792679014679537,
+            "sequential_dd_r": 1.5575759966480307
+          },
+          "20": {
+            "trades": 3,
+            "skipped": 4,
+            "net_r": 2.053127310597693,
+            "expectancy_r": 0.6843757701992309,
+            "pf": 1.8512215082501635,
+            "sequential_dd_r": 2.036597032289809
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": 0.7346151917098308,
+            "expectancy_r": 0.10494502738711868,
+            "pf": 1.138050734713074,
+            "sequential_dd_r": 3.6999427377347893
+          },
+          "20": {
+            "trades": 7,
+            "skipped": 0,
+            "net_r": -4.293698855294601,
+            "expectancy_r": -0.6133855507563716,
+            "pf": 0.509784793399471,
+            "sequential_dd_r": 5.726851065234609
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 6,
+            "skipped": 1,
+            "net_r": -4.530130676363509,
+            "expectancy_r": -0.7550217793939181,
+            "pf": 0.1486864479856254,
+            "sequential_dd_r": 4.919765214563368
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 1,
+            "net_r": -8.758803883441113,
+            "expectancy_r": -1.4598006472401854,
+            "pf": 0.0,
+            "sequential_dd_r": 8.758803883441113
+          }
+        }
+      }
+    },
+    "GBPUSD": {
+      "source": "GBPUSD=X",
+      "note": "Yahoo FX",
+      "sha256": "14452ba448ab8cde2032bb45635c0af0e039b28562db7054f752b2d0882aa915",
+      "start_ms": 1797206400000,
+      "end_ms": 1797633000000,
+      "m1_bars": 7105,
+      "m15_bars": 469,
+      "opportunities": 15,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -15.392010002965712,
+            "expectancy_r": -1.0261340001977142,
+            "pf": 0.21243276373797956,
+            "sequential_dd_r": 16.32991046167874
+          },
+          "20": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -23.611304654698284,
+            "expectancy_r": -1.5740869769798855,
+            "pf": 0.11774817141485883,
+            "sequential_dd_r": 23.611304654698284
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -15.617722713902802,
+            "expectancy_r": -1.0411815142601868,
+            "pf": 0.214740214929338,
+            "sequential_dd_r": 16.642034045036702
+          },
+          "20": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -23.950146610137796,
+            "expectancy_r": -1.5966764406758531,
+            "pf": 0.11910102369653347,
+            "sequential_dd_r": 23.950146610137796
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 11,
+            "skipped": 4,
+            "net_r": -8.678975621758397,
+            "expectancy_r": -0.7889977837962179,
+            "pf": 0.32980154626882124,
+            "sequential_dd_r": 11.303151213533294
+          },
+          "20": {
+            "trades": 11,
+            "skipped": 4,
+            "net_r": -14.0434704275515,
+            "expectancy_r": -1.276679129777409,
+            "pf": 0.1873755800606786,
+            "sequential_dd_r": 14.82559622165427
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -16.354367176376947,
+            "expectancy_r": -1.0902911450917965,
+            "pf": 0.19988387558438647,
+            "sequential_dd_r": 17.443445694160413
+          },
+          "20": {
+            "trades": 15,
+            "skipped": 0,
+            "net_r": -25.295795096400866,
+            "expectancy_r": -1.6863863397600578,
+            "pf": 0.11210821066513792,
+            "sequential_dd_r": 25.295795096400866
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 13,
+            "skipped": 2,
+            "net_r": -12.27438423274506,
+            "expectancy_r": -0.9441834025188508,
+            "pf": 0.2497324301077764,
+            "sequential_dd_r": 13.363462750528527
+          },
+          "20": {
+            "trades": 13,
+            "skipped": 2,
+            "net_r": -19.037446939019787,
+            "expectancy_r": -1.4644189953092144,
+            "pf": 0.14366775557419864,
+            "sequential_dd_r": 19.037446939019787
+          }
+        }
+      }
+    },
+    "USDJPY": {
+      "source": "JPY=X",
+      "note": "Yahoo FX",
+      "sha256": "1bcf43c8339947e2ef365fb109b5e9ce1288f8508287c27105cf26b745d01a9e",
+      "start_ms": 1797206400000,
+      "end_ms": 1797631200000,
+      "m1_bars": 7073,
+      "m15_bars": 466,
+      "opportunities": 6,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -1.4178958037221014,
+            "expectancy_r": -0.2363159672870169,
+            "pf": 0.7069772787874297,
+            "sequential_dd_r": 4.83885958691068
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -5.250414992452766,
+            "expectancy_r": -0.8750691654087944,
+            "pf": 0.3224216288299488,
+            "sequential_dd_r": 7.748793668526167
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -1.4810680226666855,
+            "expectancy_r": -0.24684467044444758,
+            "pf": 0.6947700298466393,
+            "sequential_dd_r": 4.852302091837616
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -5.213865120094503,
+            "expectancy_r": -0.8689775200157506,
+            "pf": 0.32048359901712675,
+            "sequential_dd_r": 7.6729054847727145
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -1.4810680226666855,
+            "expectancy_r": -0.24684467044444758,
+            "pf": 0.6947700298466393,
+            "sequential_dd_r": 4.852302091837616
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -5.213865120094503,
+            "expectancy_r": -0.8689775200157506,
+            "pf": 0.32048359901712675,
+            "sequential_dd_r": 7.6729054847727145
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -1.678031652172428,
+            "expectancy_r": -0.27967194202873796,
+            "pf": 0.6596202396594579,
+            "sequential_dd_r": 4.929880820450652
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -5.4282487413669624,
+            "expectancy_r": -0.9047081235611604,
+            "pf": 0.30343220637374263,
+            "sequential_dd_r": 7.792850589758221
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -1.678031652172428,
+            "expectancy_r": -0.27967194202873796,
+            "pf": 0.6596202396594579,
+            "sequential_dd_r": 4.929880820450652
+          },
+          "20": {
+            "trades": 6,
+            "skipped": 0,
+            "net_r": -5.4282487413669624,
+            "expectancy_r": -0.9047081235611604,
+            "pf": 0.30343220637374263,
+            "sequential_dd_r": 7.792850589758221
+          }
+        }
+      }
+    },
+    "SPX500USD": {
+      "source": "^GSPC",
+      "note": "cash index proxy",
+      "sha256": "4fed4fd05e2b4350d65ac6b1a0201813a7020fc2b5c241834308bb9ca7521f73",
+      "start_ms": 1797258600000,
+      "end_ms": 1797627660000,
+      "m1_bars": 1951,
+      "m15_bars": 130,
+      "opportunities": 0,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        }
+      }
+    },
+    "NAS100USD": {
+      "source": "^NDX",
+      "note": "cash index proxy",
+      "sha256": "cdb45f3d97f051a2e5e6eeaa24139600981dda5c997a2399c311e8a15e5007e0",
+      "start_ms": 1797258600000,
+      "end_ms": 1797627660000,
+      "m1_bars": 1951,
+      "m15_bars": 130,
+      "opportunities": 0,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        }
+      }
+    },
+    "AAPL": {
+      "source": "AAPL",
+      "note": "US equity",
+      "sha256": "598627ff3d5144c555c8922c20bd1a030191277aaff63d736517dad9bd4daf3c",
+      "start_ms": 1797258600000,
+      "end_ms": 1797627660000,
+      "m1_bars": 1951,
+      "m15_bars": 130,
+      "opportunities": 0,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          },
+          "20": {
+            "trades": 0,
+            "skipped": 0,
+            "net_r": 0,
+            "expectancy_r": null,
+            "pf": null,
+            "sequential_dd_r": 0
+          }
+        }
+      }
+    },
+    "NVDA": {
+      "source": "NVDA",
+      "note": "US equity",
+      "sha256": "e42c19da943a25abb4a5824b3afe8d206609a22a973fe84a52a61b59fafde841",
+      "start_ms": 1797258600000,
+      "end_ms": 1797627660000,
+      "m1_bars": 1951,
+      "m15_bars": 130,
+      "opportunities": 2,
+      "metrics": {
+        "immediate": {
+          "10": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.7684737800810977,
+            "expectancy_r": 1.3842368900405488,
+            "pf": 3.64775715191199,
+            "sequential_dd_r": 1.0455920317624052
+          },
+          "20": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.6841236320563366,
+            "expectancy_r": 1.3420618160281683,
+            "pf": 3.459826643165877,
+            "sequential_dd_r": 1.091184063524811
+          }
+        },
+        "M1_wait": {
+          "10": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.815542224179129,
+            "expectancy_r": 1.4077711120895644,
+            "pf": 3.6957337909021364,
+            "sequential_dd_r": 1.0444437183231279
+          },
+          "20": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.7319802994723568,
+            "expectancy_r": 1.3659901497361784,
+            "pf": 3.5089648457023097,
+            "sequential_dd_r": 1.0888874366462558
+          }
+        },
+        "M1_wait_aligned": {
+          "10": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.815542224179129,
+            "expectancy_r": 1.4077711120895644,
+            "pf": 3.6957337909021364,
+            "sequential_dd_r": 1.0444437183231279
+          },
+          "20": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.7319802994723568,
+            "expectancy_r": 1.3659901497361784,
+            "pf": 3.5089648457023097,
+            "sequential_dd_r": 1.0888874366462558
+          }
+        },
+        "M5_wait": {
+          "10": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.6357916622952113,
+            "expectancy_r": 1.3178958311476057,
+            "pf": 3.5261038525143524,
+            "sequential_dd_r": 1.0434217340952476
+          },
+          "20": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.554669278933887,
+            "expectancy_r": 1.2773346394669436,
+            "pf": 3.3505402145786465,
+            "sequential_dd_r": 1.0868434681904953
+          }
+        },
+        "M5_wait_aligned": {
+          "10": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.6357916622952113,
+            "expectancy_r": 1.3178958311476057,
+            "pf": 3.5261038525143524,
+            "sequential_dd_r": 1.0434217340952476
+          },
+          "20": {
+            "trades": 2,
+            "skipped": 0,
+            "net_r": 2.554669278933887,
+            "expectancy_r": 1.2773346394669436,
+            "pf": 3.3505402145786465,
+            "sequential_dd_r": 1.0868434681904953
+          }
+        }
+      }
+    }
+  }
+}

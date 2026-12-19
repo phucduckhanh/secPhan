@@ -1,11 +1,12 @@
 // © 2026 @phucduckhanh. Bảo lưu mọi quyền.
-// forPhan v1.0.1 signal target. Demo-only until native parity is verified.
+// robPhan 1.0.2: native closed M15 signals. Demo-only.
 #property copyright "© 2026 @phucduckhanh"
-#property version "1.01"
+#property version "1.02"
 #property strict
 #include <Trade/Trade.mqh>
 
 input bool EnableDemoOrders = false;
+input bool UseM1Confirm = true; // Wait one closed M1 bar after a fresh M15 flip.
 // Exact broker names in the same order as the 12 canonical instruments.
 input string BrokerSymbols = "XAUUSD,XAGUSD,BTCUSD,ETHUSD,SOLUSD,EURUSD,GBPUSD,USDJPY,US500,USTEC,AAPL,NVDA";
 // Empty enables all 12. Otherwise names also define simultaneous-signal priority.
@@ -14,8 +15,6 @@ input string EnabledCanonicalSymbols = "";
 // Keys are canonical names, not broker names. Empty uses base ATR inputs.
 input string SignalProfiles = "";
 input bool ConfirmBrokerSymbols = false;
-input int ServerUtcOffsetMinutes = 0;
-input bool ConfirmServerUtcOffset = false;
 input int MaxAccountLeverage = 100; // 1:100 ceiling; symbol margin is calculated by MT5.
 input double CapitalLimit = 0.0; // 0 uses current account equity
 input double RiskPercent = 0.5;
@@ -43,54 +42,11 @@ bool enabled[12];
 int scanOrder[12], scanCount;
 datetime processed[];
 datetime lastM15[];
+datetime pendingTime[];
+int pendingDir[];
+double pendingLine[];
 double peak = 0;
 string peakKey;
-
-// Build complete UTC-aligned 45-minute bars from closed server-time M15.
-int Build45(const MqlRates &src[], MqlRates &out[])
-{
-   ArrayResize(out, 0);
-   int count = ArraySize(src), n = 0, parts = 0;
-   long bucket = -1, offset = (long)ServerUtcOffsetMinutes * 60;
-   MqlRates current;
-   ZeroMemory(current);
-   for(int i=0; i<count; i++)
-   {
-      long utc = (long)src[i].time - offset;
-      if(utc < 0) continue;
-      long start = (utc / 2700) * 2700;
-      if(start != bucket)
-      {
-         if(parts == 3)
-         {
-            ArrayResize(out, n+1);
-            out[n++] = current;
-         }
-         bucket = start;
-         parts = 0;
-         if(utc != start) continue;
-         current = src[i];
-         current.time = (datetime)(start + offset);
-         parts = 1;
-      }
-      else
-      {
-         if(parts == 0 || parts >= 3 || utc != start + parts*900) { parts = 0; continue; }
-         current.high = MathMax(current.high, src[i].high);
-         current.low = MathMin(current.low, src[i].low);
-         current.close = src[i].close;
-         current.tick_volume += src[i].tick_volume;
-         current.real_volume += src[i].real_volume;
-         parts++;
-      }
-   }
-   if(parts == 3)
-   {
-      ArrayResize(out, n+1);
-      out[n++] = current;
-   }
-   return n;
-}
 
 bool PositiveDecimal(string value)
 {
@@ -238,7 +194,7 @@ double FitMargin(string s, ENUM_ORDER_TYPE side, double volume, double price, do
    return volume;
 }
 
-// Tighten the broker stop only on a completed 45-minute bar.
+// Tighten the broker stop only on a completed M15 bar.
 void Trail(string s, int dir, double line)
 {
    MqlTick tick;
@@ -264,47 +220,17 @@ void Trail(string s, int dir, double line)
    }
 }
 
-void Process(string s, int slot)
+// Recheck permissions and positions at the actual entry time.
+void OpenPosition(string s, int slot, int dir, double line)
 {
-   datetime currentM15=iTime(s,PERIOD_M15,0);
-   if(currentM15==0 || currentM15==lastM15[slot]) return;
-   MqlRates src[], bars[];
-   ArraySetAsSeries(src,false);
-   int copied=CopyRates(s,PERIOD_M15,1,1800,src);
-   if(copied<300) return;
-   int n=Build45(src,bars);
-   if(n<profileN[slot]+50) return;
-   lastM15[slot]=currentM15;
-   datetime end=bars[n-1].time+2700;
-   if(end==processed[slot]) return;
-   // Never trade an old signal after startup, a weekend or a data gap.
-   bool first=processed[slot]==0;
-   processed[slot]=end;
-   if(first || TimeCurrent()<end || TimeCurrent()-end>=900) return;
-   int prev=0, dir=0;
-   double line=0;
-   if(!Directions(bars,profileN[slot],profileF[slot],prev,dir,line)) return;
-   if(prev!=dir) Print("robPhan signal ",s," ",dir," close=",TimeToString(end)," ST=",line);
-   if(!EnableDemoOrders || !ConfirmBrokerSymbols || !ConfirmServerUtcOffset ||
-      AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO) return;
-   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return;
-   // forPhan exits on a confirmed Supertrend change. Broker SL remains an
-   // intrabar emergency stop, which can close earlier than the Pine event.
-   if(TrailBrokerStop) Trail(s,dir,line);
-   // Avoid modifying another strategy's position, including netting accounts.
-   for(int i=PositionsTotal()-1; i>=0; i--)
+   if(!EnableDemoOrders || !ConfirmBrokerSymbols ||
+      AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO ||
+      !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return;
+   for(int i=PositionsTotal()-1;i>=0;i--)
    {
-      ulong ticket=PositionGetTicket(i);
-      if(ticket==0 || PositionGetString(POSITION_SYMBOL)!=s) continue;
-      if((ulong)PositionGetInteger(POSITION_MAGIC)!=Magic) return;
-      bool isBuy=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY;
-      if(isBuy==(dir==1)) return;
-      trade.SetTypeFillingBySymbol(s);
-      if(!trade.PositionClose(ticket) || trade.ResultRetcode()!=TRADE_RETCODE_DONE)
-      { Print("Close failed ",s," ",trade.ResultRetcodeDescription()); return; }
+      if(PositionGetTicket(i)==0) return;
+      if(PositionGetString(POSITION_SYMBOL)==s) return;
    }
-   // Only open on a fresh confirmed flip, never re-enter after a stop.
-   if(prev==dir) return;
    long leverage=AccountInfoInteger(ACCOUNT_LEVERAGE);
    if(leverage<1 || leverage>MaxAccountLeverage) return;
    double dd=Drawdown();
@@ -339,14 +265,88 @@ void Process(string s, int slot)
    Print("Order ",s," accepted=",sent," retcode=",trade.ResultRetcode()," ",trade.ResultRetcodeDescription());
 }
 
+// A single completed M1 candle must agree with the M15 direction.
+void CheckPending(string s, int slot)
+{
+   datetime signal=pendingTime[slot];
+   if(signal==0) return;
+   datetime now=TimeCurrent();
+   if(iTime(s,PERIOD_M15,0)!=signal || now>=signal+120)
+   {
+      pendingTime[slot]=0;
+      return;
+   }
+   if(now<signal+60) return;
+   datetime closed=iTime(s,PERIOD_M1,1);
+   if(closed!=signal) return; // Wait for the first post-signal M1 bar to close.
+   pendingTime[slot]=0;
+   MqlRates micro[];
+   ArraySetAsSeries(micro,false);
+   int n=CopyRates(s,PERIOD_M1,1,600,micro);
+   int prev=0, dir=0;
+   double line=0;
+   if(n<profileN[slot]+50 || !Directions(micro,profileN[slot],profileF[slot],prev,dir,line)) return;
+   if(dir==pendingDir[slot]) OpenPosition(s,slot,dir,pendingLine[slot]);
+   else Print("M1 confirmation skipped ",s);
+}
+
+void Process(string s, int slot)
+{
+   CheckPending(s,slot);
+   datetime currentM15=iTime(s,PERIOD_M15,0);
+   if(currentM15==0 || currentM15==lastM15[slot]) return;
+   MqlRates bars[];
+   ArraySetAsSeries(bars,false);
+   int n=CopyRates(s,PERIOD_M15,1,600,bars);
+   if(n<profileN[slot]+50) return;
+   lastM15[slot]=currentM15;
+   datetime end=bars[n-1].time+PeriodSeconds(PERIOD_M15);
+   if(end==processed[slot]) return;
+   // Never trade an old signal after startup, a weekend or a data gap.
+   bool first=processed[slot]==0;
+   processed[slot]=end;
+   if(first || TimeCurrent()<end || TimeCurrent()-end>=900) return;
+   int prev=0, dir=0;
+   double line=0;
+   if(!Directions(bars,profileN[slot],profileF[slot],prev,dir,line)) return;
+   if(prev!=dir) Print("robPhan signal ",s," ",dir," close=",TimeToString(end)," ST=",line);
+   if(!EnableDemoOrders || !ConfirmBrokerSymbols ||
+      AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO) return;
+   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return;
+   // forPhan exits on a confirmed Supertrend change. Broker SL remains an
+   // intrabar emergency stop, which can close earlier than the Pine event.
+   if(TrailBrokerStop) Trail(s,dir,line);
+   // Avoid modifying another strategy's position, including netting accounts.
+   for(int i=PositionsTotal()-1; i>=0; i--)
+   {
+      ulong ticket=PositionGetTicket(i);
+      if(ticket==0 || PositionGetString(POSITION_SYMBOL)!=s) continue;
+      if((ulong)PositionGetInteger(POSITION_MAGIC)!=Magic) return;
+      bool isBuy=PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY;
+      if(isBuy==(dir==1)) return;
+      trade.SetTypeFillingBySymbol(s);
+      if(!trade.PositionClose(ticket) || trade.ResultRetcode()!=TRADE_RETCODE_DONE)
+      { Print("Close failed ",s," ",trade.ResultRetcodeDescription()); return; }
+   }
+   // Only open on a fresh confirmed flip, never re-enter after a stop.
+   if(prev==dir) return;
+   if(UseM1Confirm)
+   {
+      pendingTime[slot]=end;
+      pendingDir[slot]=dir;
+      pendingLine[slot]=line;
+      return;
+   }
+   OpenPosition(s,slot,dir,line);
+}
+
 int OnInit()
 {
    if(MaxRobotPositions<1 || MaxRobotPositions>12 || MaxPositionsPerGroup<1 || MaxPositionsPerGroup>12 ||
       RiskCostPerLot<0 || MaxAccountLeverage<1 || CapitalLimit<0 || AtrLength<2 || AtrLength>100 || AtrFactor<=0 || RiskPercent<=0 || RiskPercent>2 ||
       MaxOpenRiskPercent<=0 || MaxOpenRiskPercent>4 || MaxGroupRiskPercent<=0 ||
       MaxGroupRiskPercent>2 || MaxMarginPercent<=0 ||
-      MaxMarginPercent>100 || MaxDrawdownPercent<=0 || MaxDrawdownPercent>30 ||
-      ServerUtcOffsetMinutes%15!=0 || MathAbs(ServerUtcOffsetMinutes)>840) return INIT_PARAMETERS_INCORRECT;
+      MaxMarginPercent>100 || MaxDrawdownPercent<=0 || MaxDrawdownPercent>30) return INIT_PARAMETERS_INCORRECT;
    int n=StringSplit(BrokerSymbols,',',symbols);
    if(n!=12) return INIT_PARAMETERS_INCORRECT;
    scanCount=0;
@@ -396,6 +396,12 @@ int OnInit()
    }
    ArrayResize(processed,n);
    ArrayResize(lastM15,n);
+   ArrayResize(pendingTime,n);
+   ArrayResize(pendingDir,n);
+   ArrayResize(pendingLine,n);
+   ArrayInitialize(pendingTime,0);
+   ArrayInitialize(pendingDir,0);
+   ArrayInitialize(pendingLine,0);
    ArrayInitialize(processed,0);
    ArrayInitialize(lastM15,0);
    for(int i=0;i<n;i++)
