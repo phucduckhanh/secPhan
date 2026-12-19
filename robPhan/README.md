@@ -110,3 +110,13 @@ Khi cho phép tổng rủi ro 2% và 0,5% mỗi lệnh, bốn vị thế đạt 
 [Preset bốn mã](mt5/presets/robPhan-four-demo.set) dành cho thử demo, mặc định khóa gửi lệnh. `EnabledCanonicalSymbols` chọn mã và thứ tự xử lý tín hiệu cùng lúc. Preset cho tối đa 4 vị thế, 0,25% mỗi lệnh, tổng 1%, nhóm tối đa 0,5%, tối đa 2 vị thế mỗi nhóm. BTC và ETH cùng nhóm. Tên broker, lệch UTC, chi phí và lot cần xác minh trong MT5 trước khi bật demo. EA xét từng lệnh theo thứ tự và điều kiện hiện có. EA vẫn dùng M45, chưa triển khai M15 hoặc chốt một phần. Tài khoản thật bị khóa.
 
 Chạy lại bằng `python3 robPhan/scripts/research_four_symbols.py --out <tệp-mới.json>` với log TradingView cục bộ.
+
+### Khối lượng và lợi nhuận tối đa trong mô phỏng
+
+[Báo cáo](../nghien-cuu-chung/doi-chieu/robphan-profit-risk-20261219.json) thử 2/3/4 vị thế, rủi ro 0,25–1% mỗi lệnh, trần tổng và nhóm khác nhau, phí giả định 10/20/40/80 bps. Dùng tín hiệu M45 của bốn mã, năm kỳ 03–18/12. Có thêm phương án giữ tổng rủi ro 1% và nhóm 0,5%.
+
+Ở 20 bps, trong các kịch bản mở trần rủi ro theo số lệnh, hai vị thế 1% mỗi lệnh đạt +9,12% với sụt giảm lớn nhất mỗi kỳ 3,48%. Bốn vị thế 1% đạt +8,60% với sụt giảm 5,34%. Tại 10 bps, bốn vị thế đạt +13,68%. Tại 80 bps, mọi kịch bản đều lỗ. Những phương án rủi ro cao có thể mất vốn lớn hơn khi khớp thực.
+
+Với tổng 1% và trần nhóm 0,5%, hai vị thế đạt +3,38%, bốn vị thế +2,16% ở 20 bps. Số lệnh và vòng quay được ghi theo kỳ. Không tăng mặc định hoặc bật lệnh thật dựa trên mẫu ngắn đã xem. Chưa tính lot tối thiểu, phí Exness hoặc trượt giá thực.
+
+Tái tạo bằng `python3 robPhan/scripts/research_profit_risk.py --out <tệp-mới.json>`.

@@ -2106,3 +2106,10 @@ Ghi góp ý của người dùng; làm khi người dùng bảo "làm". Việc �
 - Mô phỏng có lúc giữ bốn vị thế, tối đa hai lệnh mở đúng cùng dấu thời gian. Mỗi tín hiệu và giới hạn vốn quyết định việc mở lệnh.
 - Thêm danh sách mã cho phép và thứ tự ưu tiên vào EA. Tạo preset demo bốn mã, 0,25% mỗi lệnh, tổng 1%, nhóm 0,5%. BTC/ETH cùng nhóm. Preset tắt gửi lệnh, yêu cầu xác minh tên mã, giờ máy chủ và chi phí.
 - MetaEditor biên dịch 0 lỗi, 0 cảnh báo. Chưa chạy khớp lệnh demo. EA hiện dùng M45. Dữ liệu 1 phút Dukascopy bị giới hạn truy cập nên chưa xác nhận M15/chốt một phần trên cả bốn mã. Tài khoản thật tiếp tục khóa.
+
+### 19/12/2026 — robPhan, lợi nhuận và khối lượng
+
+- [So sánh rủi ro và vòng quay](nghien-cuu-chung/doi-chieu/robphan-profit-risk-20261219.json) thử 2/3/4 vị thế, 0,25–1% mỗi lệnh, chi phí giả định 10/20/40/80 bps và ký quỹ 1:20/1:100.
+- Với phí 20 bps, hai vị thế 1% mỗi lệnh đạt +9,12%, sụt giảm lớn nhất mỗi kỳ 3,48%. Bốn vị thế 1% đạt +8,60%, sụt giảm 5,34%. Ở 10 bps, bốn vị thế đạt +13,68%. Ở 80 bps, tất cả kịch bản đều lỗ.
+- Giữ tổng 1% và nhóm 0,5%, hai vị thế đạt +3,38%, bốn vị thế +2,16% ở 20 bps. Khuyến nghị giữ giới hạn rủi ro demo hiện tại và xác minh phí Exness trước khi tăng.
+- Mẫu M45 lịch sử ngắn, nhiều phép thử trên cùng dữ liệu. Chưa xác nhận mức lợi nhuận tối đa hoặc thực thi. Không đổi EA hay bật giao dịch thật.
