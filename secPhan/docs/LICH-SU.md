@@ -2,6 +2,11 @@
 
 Từ bản sau 2.1.1, mỗi bản có dòng `Học từ: <forPhan|robPhan> vX.Y.Z — <điều đã học>` hoặc `Học từ: không` (quy ước chung 18/12/2026, xem NHAT-KY.md ở gốc kho). Tag secPhan giữ dạng `vX.Y.Z`.
 
+## secPhan mini 1.0.0 — 19/12/2026 (chỉ báo Indie cho Exness Terminal, đánh số riêng)
+
+- Bản rút gọn cho Exness Terminal web ([secPhan/exness/](../exness/README.md)): chỉ lệnh hiện tại Mua/Bán, SL, TP và đường Supertrend theo lõi 2.1.2, không lịch sử, không vẽ lại. Không đổi bản Pine TradingView, không tag.
+- Học từ: secPhan v2.1.2 — Supertrend đổi chiều ở nến đã đóng, SL theo Supertrend, TP hội tụ 2 họ công cụ chỉ dời thuận.
+
 ## 2.1.2 — 18/12/2026
 
 - [hiển thị] Ô hàng **Xu hướng** tự co theo cỡ chữ khi «Độ rộng các bảng» = 0 (trước cố định 5,5%/ô nên chữ Nhỏ vẫn khung to): Nhỏ 0,75×, Vừa giữ nguyên, Lớn 1,4×.

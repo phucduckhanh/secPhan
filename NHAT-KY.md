@@ -45,13 +45,36 @@
 
 ## Trạng thái 3 sản phẩm (18/12/2026)
 
-- **secPhan:** bản hiện hành **v2.1.2** [hiển thị] (Release `v2.1.2`, kèm PDF): ô Xu hướng co theo cỡ chữ, ADX14 bối cảnh, đợt 10 giữ thoát theo khung xem cho 2 ô theo loại. Script TV đã lưu «secPhan 2.1.2» (bản 232). Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: đo lại cuốn chiếu 2 ô theo loại khi có thêm vài tuần dữ liệu mới.
+- **secPhan:** bản hiện hành **v2.1.2** [hiển thị]. Riêng cho Exness Terminal: **secPhan mini 1.0.0** (Indie, chỉ lệnh hiện tại Mua/Bán/SL/TP + Supertrend, [secPhan/exness/](secPhan/exness/README.md)), đã chạy trên Terminal 15m/1h; 45m Terminal không hỗ trợ. Bản Pine (Release `v2.1.2`, kèm PDF): ô Xu hướng co theo cỡ chữ, ADX14 bối cảnh, đợt 10 giữ thoát theo khung xem cho 2 ô theo loại. Script TV đã lưu «secPhan 2.1.2» (bản 232). Chi tiết và danh sách «Đã ưng» ở [Phần A](#phan-a-trang-thai). Việc chờ: đo lại cuốn chiếu 2 ô theo loại khi có thêm vài tuần dữ liệu mới.
 - **forPhan:** v1.0.0 đang kiểm chứng trên [main](forPhan/README.md). Đã kiểm biên dịch và hai tập Binance. Chờ so sánh và walk-forward bằng tín hiệu Pine.
 - **robPhan:** **xây mới hoàn toàn** (người dùng 18/12/2026 11:03): mục tiêu hiệu quả tối ưu, lợi nhuận cao nhất. 12:25: đã chốt đủ thiết kế (trần sụt vốn 30%, danh mục 5 mã + 3 chỉ số, vốn là ô nhập), kế hoạch ghi ở mục robPhan, chờ «làm»; đang tạm dừng để ưu tiên secPhan. Bản nháp 1.0.0 sáng 18/12 (PR #53, #54, nhánh đã xoá) chỉ còn làm tham khảo. Chi tiết ở [mục robPhan](#robphan).
 
 <a id="phan-0"></a>
 
 ## Phần 0. Nhật ký trao đổi chung (mới nhất ở trên)
+
+### 19/12/2026 09:20 — [secPhan] secPhan mini: SL/TP chạy theo nến đang chạy, khung thẳng tâm, gập mũi tên
+- Người dùng: SL/TP cập nhật liên tục theo nến mới nhất. Nay SL = ST nến đang chạy (nếu cùng chiều lệnh, không thì ST nến đã đóng); TP tính lại với dữ liệu nến đang chạy, chỉ hiện mức thuận hơn. Chỉ đổi hình vẽ; tín hiệu Mua/Bán và trạng thái lệnh vẫn chốt ở nến đã đóng (kiem_tra.py vẫn khớp tham chiếu).
+- LabelAbs của Exness không có horizontal_anchor/vertical_anchor, khung không callout neo góc trên-trái (khung nằm dưới dòng kẻ). Thử dời lên 0.3 ATR cho thẳng tâm nhưng lệch khi zoom, người dùng chọn: khung nằm trên dòng kẻ, callout BOTTOM_LEFT, mũi tên góc dưới bám đúng giá.
+- SL/TP cách giá vào lệnh dưới 0.75 ATR thì gập mũi tên (đoạn ngang ngắn → chéo → ngang dưới khung) để không che khung Mua/Bán; đường Mua/Bán luôn thẳng.
+
+### 19/12/2026 09:10 — [secPhan] secPhan mini: nhãn và màu theo góp ý
+- Nhãn BUY/SELL, SL, TP cách nến hiện tại 2 nến, có giá và % (SL/TP), mũi tên «◀» chỉ giữa khung (LabelAbs không callout tự neo giữa cạnh trái; LabelAbs không có tham số horizontal_anchor, line_segment_style không có trên Exness).
+- Supertrend đậm (2), đổi màu xanh lơ #00e5ff / hồng nhạt #ff80ab vì màu cũ trùng nến và BB; đường dẫn tới nhãn nét liền mờ 60%, chạy tiếp dưới khung chữ (thêm 10 nến). Đường Mua/Bán xuất phát từ nến có tín hiệu; đường SL/TP xuất phát từ nến cuối, vẽ lại mỗi nến mới (SL theo ST, TP chỉ dời thuận). Đã kiểm trên Exness BTC 1h. PR 66 vẫn chờ người dùng duyệt.
+
+### 19/12/2026 08:46–09:00 — [secPhan] secPhan mini chạy trên Exness Terminal
+
+- Người dùng dán thử, báo lỗi `callout_position.LEFT` và «khung thời gian không được hỗ trợ», rồi cho Claude vào Chrome. Đã sửa trực tiếp trên Terminal: cỡ marker tối đa 7; khung 45m không được hỗ trợ cho chỉ báo tự viết (15m, 1h chạy được); `info.price_precision` là hệ số giá (100 = 2 số lẻ).
+- Người dùng chỉnh: «không cần lịch sử, chỉ cần mua bán sl tp»; «mũi tên mua bán nhỏ gọn»; «màu nên khác mặc định của biểu đồ»; «đây là bản secPhan mini»; «nhớ có đường ST»; «giá viết gọn như mặc định của exness». Đã làm: tên **secPhan mini 1.0.0**, chỉ vẽ lệnh hiện tại (▲/▼ giá, SL vàng, TP xanh ngọc), giá kiểu 47,053.09. 09:00 người dùng: TP màu tím, SL màu sàn (vàng Exness), Supertrend giữ màu secPhan cũ (#26a69a/#ef5350) → đã đổi. PR 66 người dùng chọn chờ thử trên Terminal rồi mới gộp.
+
+### 19/12/2026 08:35 — [secPhan] secPhan Exness 1.0.0 cho Exness Terminal (Indie)
+
+- Người dùng 08:34: «Nghiên cứu repo và viết secPhan cho https://my.exness.com/webtrading/»; 08:36: «Duy nhất cần Mua, bán, sl và tp, còn lại bỏ hết cho gọn». Đây là yêu cầu làm trực tiếp, thay cho chốt cũ «secPhan chỉ chạy TradingView» ở riêng phần chỉ báo cho Exness Terminal; bản Pine TradingView giữ nguyên.
+- Exness Terminal (web) chạy chỉ báo tự viết bằng **Indie** (nền Python, của charting.com/TakeProfit), thẻ Indicators → Create new script; chỉ web, máy chủ Exness Platform/MT5, có demo ([hướng dẫn Exness](https://get.exness.help/hc/en-us/articles/27261267831068-Custom-indicators-in-Exness-Terminal)). Không dán được Pine.
+- Đã viết `secPhan/exness/secPhan-exness.indie5` (đánh số riêng «secPhan Exness 1.0.0», không tag, không đổi số bản Pine 2.1.2): BUY/SELL khi Supertrend 10/3 đổi chiều ở nến đã đóng; SL = Supertrend; TP hội tụ 2 họ công cụ, chỉ dời thuận (như 2.1.2 khi tắt 1m/lọc/thoát khung nhỏ); xử lý nến vừa đóng rồi vẽ lùi 1 nến nên không vẽ lại; nhãn giá lệnh hiện tại bên phải. Bỏ bảng, ★, 1m, Xu hướng, Cá nhân hoá, EMA, vùng, mô hình, alert.
+- Kiểm: `secPhan/exness/kiem_tra.py` chạy chính tệp .indie5 trong Python (mô phỏng thư viện indie) và so từng nến với bản tham chiếu theo thứ tự Pine trên BTCUSDT/ETHUSDT 45m: 0 lệch BUY/SELL/SL/TP. CI secPhan chạy thêm bước này. **Chưa biên dịch trên Exness Terminal** (môi trường Claude không vào được Terminal/charting.com): người dùng dán thử, báo lỗi nếu có.
+- Việc chờ: người dùng dán vào Terminal, xác nhận biên dịch và hiển thị; cân nhắc tự chọn Supertrend theo loại (Crypto 45m 10/2,5, chỉ số Mỹ 4h 20/5) sau khi đo trên giá Exness.
+- Học từ: secPhan v2.1.2 — lõi BUY/SELL/SL/TP.
 
 ### 18/12/2026 — [forPhan] lưu log đã xác minh
 
