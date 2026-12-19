@@ -252,6 +252,12 @@ def install_fake_indie(env):
         TOP_RIGHT = "TOP_RIGHT"
 
     drawings.callout_position = callout_position
+
+    class line_segment_style:
+        DOTTED = "DOTTED"
+        DASHED = "DASHED"
+
+    drawings.line_segment_style = line_segment_style
     sys.modules["indie"] = indie
     sys.modules["indie.algorithms"] = algos
     sys.modules["indie.drawings"] = drawings
@@ -413,7 +419,7 @@ def main() -> int:
         labels = [x.a[0] if isinstance(x.a[0], str) else 'đường' for x in live]
         print(f"{name}: {len(df)} nến, BUY {n_buy}, SELL {n_sell}, lệch so với tham chiếu: {bad}")
         print(f"  hình vẽ lệnh hiện tại: {labels}")
-        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 5:
+        if any(bad.values()) or n_buy == 0 or n_sell == 0 or len(labels) != 6:
             ok = False
         # TP luôn ở phía có lời và chỉ dời thuận chiều trong một lệnh.
         for side, s in (("tp_long", 1), ("tp_short", -1)):
