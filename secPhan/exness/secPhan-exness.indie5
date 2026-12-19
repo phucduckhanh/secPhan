@@ -17,7 +17,7 @@
 from math import isnan, nan, floor
 from indie import indicator, param, plot, color, MainContext, Optional
 from indie.algorithms import Supertrend, Atr, Bb, Highest, Lowest, PivotHighLow
-from indie.drawings import LabelAbs, LineSegment, AbsolutePosition
+from indie.drawings import LabelAbs, LineSegment, AbsolutePosition, callout_position
 
 
 # Mau: Mua/Ban khac mac dinh bieu do; SL vang Exness; TP tim; Supertrend nhu secPhan TradingView.
@@ -363,11 +363,11 @@ class Main(MainContext):
                                                      color=L_BUY if pos == 1 else L_SELL, line_width=1)
                     self.chart.draw(seg_e)
                     self._seg_e.set(seg_e)
-                    # Khung chu Exness neo goc tren-trai, khong chinh duoc: doi diem neo len nua chieu cao
-                    # khung (uoc 0.3 ATR) cho khung thang tam duong. SL/TP sat gia vao lenh hon 0.75 ATR
-                    # thi gap mui ten ra xa de khong che nhau; duong Mua/Ban luon thang.
+                    # Khung chu nam tren dong ke, mui ten goc duoi-trai bam dung muc gia (khong lech khi zoom).
+                    # SL/TP sat gia vao lenh hon 0.75 ATR thi gap mui ten ra xa de khong che nhau;
+                    # duong Mua/Ban luon thang.
                     a1 = atr[1] if not isnan(atr[1]) else abs(entry) * 0.002
-                    half = a1 * 0.3
+                    c_up = callout_position.BOTTOM_LEFT
                     gap = a1 * 0.75
                     t_k = self.time[0] + step
                     y_s = sl
@@ -402,18 +402,21 @@ class Main(MainContext):
                     self.chart.draw(seg_t3)
                     self._seg_t3.set(seg_t3)
 
-                    lab_e: LabelAbs = LabelAbs('◀ ' + side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry + half),
-                                               bg_color=side_col, text_color=txt_col, font_size=8)
+                    lab_e: LabelAbs = LabelAbs(side_txt + fmt_price(entry, prec), AbsolutePosition(t_lab, entry),
+                                               bg_color=side_col, text_color=txt_col, font_size=8,
+                                               callout_position=c_up)
                     self.chart.draw(lab_e)
                     self._lab_e.set(lab_e)
-                    lab_s: LabelAbs = LabelAbs('◀ SL ' + fmt_price(sl, prec) + ' (' + fmt_pct(sl_pct) + ')',
-                                               AbsolutePosition(t_lab, y_s + half),
-                                               bg_color=C_SL, text_color=C_TXT_DARK, font_size=8)
+                    lab_s: LabelAbs = LabelAbs('SL ' + fmt_price(sl, prec) + ' (' + fmt_pct(sl_pct) + ')',
+                                               AbsolutePosition(t_lab, y_s),
+                                               bg_color=C_SL, text_color=C_TXT_DARK, font_size=8,
+                                               callout_position=c_up)
                     self.chart.draw(lab_s)
                     self._lab_s.set(lab_s)
-                    lab_t: LabelAbs = LabelAbs('◀ TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
-                                               AbsolutePosition(t_lab, y_t + half),
-                                               bg_color=C_TP, text_color=color.WHITE, font_size=8)
+                    lab_t: LabelAbs = LabelAbs('TP ' + fmt_price(target, prec) + ' (' + fmt_pct(tp_pct) + ')',
+                                               AbsolutePosition(t_lab, y_t),
+                                               bg_color=C_TP, text_color=color.WHITE, font_size=8,
+                                               callout_position=c_up)
                     self.chart.draw(lab_t)
                     self._lab_t.set(lab_t)
 

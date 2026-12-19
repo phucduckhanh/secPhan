@@ -55,7 +55,7 @@
 
 ### 19/12/2026 09:20 — [secPhan] secPhan mini: SL/TP chạy theo nến đang chạy, khung thẳng tâm, gập mũi tên
 - Người dùng: SL/TP cập nhật liên tục theo nến mới nhất. Nay SL = ST nến đang chạy (nếu cùng chiều lệnh, không thì ST nến đã đóng); TP tính lại với dữ liệu nến đang chạy, chỉ hiện mức thuận hơn. Chỉ đổi hình vẽ; tín hiệu Mua/Bán và trạng thái lệnh vẫn chốt ở nến đã đóng (kiem_tra.py vẫn khớp tham chiếu).
-- LabelAbs của Exness không có horizontal_anchor/vertical_anchor, khung neo góc trên-trái. Để khung thẳng tâm đường: dời điểm neo lên 0.3 ATR (vừa ở mức zoom thường; phóng to trục giá thì khung lệch lên).
+- LabelAbs của Exness không có horizontal_anchor/vertical_anchor, khung không callout neo góc trên-trái (khung nằm dưới dòng kẻ). Thử dời lên 0.3 ATR cho thẳng tâm nhưng lệch khi zoom, người dùng chọn: khung nằm trên dòng kẻ, callout BOTTOM_LEFT, mũi tên góc dưới bám đúng giá.
 - SL/TP cách giá vào lệnh dưới 0.75 ATR thì gập mũi tên (đoạn ngang ngắn → chéo → ngang dưới khung) để không che khung Mua/Bán; đường Mua/Bán luôn thẳng.
 
 ### 19/12/2026 09:10 — [secPhan] secPhan mini: nhãn và màu theo góp ý
